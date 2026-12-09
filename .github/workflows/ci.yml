@@ -26,6 +26,10 @@
 #      PR 那轮从头到尾都过、五个模型目录都在时，最后传一个名字里带树哈希的空产物 ci-passed-<树>，留 14 天；
 #      main 上找到这个产物就不再跑。缺模型的那轮不传，所以 main 上「模型都在」的要求没有放松。
 #   判不出来的都照跑：一次推了不止一个提交、查产物的接口不通、文件名认不出。
+# 依赖（MLX、xgrammar 等）编出来的东西不每次从头编：整个 .build 存进 GitHub 的缓存，钥匙是依赖的版本和补丁
+# （Package.resolved、Package.swift、tools/patches/、tools/patch_deps.sh）加 Xcode 的版本号。虚拟机里检出的源码时间是新的，
+# 引擎自己的代码照样重编；.build/checkouts 里依赖的源码跟着缓存回来、时间没变，不重编。
+# 缓存只在 main 上存（别的 PR 只读得到 main 上存的），所以 main 上还没有这把钥匙的缓存时，上面第 2 条不算数、照跑一轮来存。
 name: 测试
 
 on:
@@ -66,6 +70,7 @@ jobs:
     outputs:
       run: ${{ steps.decide.outputs.run }}
       tree: ${{ steps.decide.outputs.tree }}
+      deps: ${{ steps.decide.outputs.deps }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -77,6 +82,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           BEFORE: ${{ github.event.before }}
           GH_TOKEN: ${{ github.token }}
+          DEPS: ${{ hashFiles('Package.resolved', 'Package.swift', 'tools/patches/**', 'tools/patch_deps.sh') }}
         run: |
           set -euo pipefail
           tree="$(git rev-parse 'HEAD^{tree}')"
@@ -98,8 +104,13 @@ jobs:
           if [ "$run" = true ] && [ "$EVENT" = push ]; then
             n="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=ci-passed-$tree" \
                    -q '[.artifacts[] | select(.expired | not)] | length' || echo 0)"
-            if [ "${n:-0}" -gt 0 ]; then run=false; why="这棵树在 PR 上整轮测过（ci-passed-$tree）"; fi
+            if [ "${n:-0}" -gt 0 ]; then
+              run=false; why="这棵树在 PR 上整轮测过（ci-passed-$tree）"
+              c="$(gh api "repos/$GITHUB_REPOSITORY/actions/caches?key=spm-$DEPS-&ref=refs/heads/main" -q '.total_count' || echo 0)"
+              if [ "${c:-0}" -eq 0 ]; then run=true; why="main 上还没有这组依赖的编译缓存（spm-$DEPS-），跑一轮来存"; fi
+            fi
           fi
+          echo "deps=$DEPS" >> "$GITHUB_OUTPUT"
           echo "run=$run" >> "$GITHUB_OUTPUT"
           echo "tree=$tree" >> "$GITHUB_OUTPUT"
           if [ "$run" = true ]; then echo "跑：$why"; else echo "::notice::不跑：$why"; fi
@@ -119,6 +130,7 @@ jobs:
           sw_vers
           xcodebuild -version
           swift --version
+          echo "LUOKE_XCODE=$(xcodebuild -version | awk '/Build version/ {print $3}')" >> "$GITHUB_ENV"
       - name: 模型（宿主机只读共享进虚拟机的目录，有哪个用哪个）
         run: |
           root="$(dirname "$HOME")/Shared/luoke-models"   # 所有用户共用的那个文件夹（和家目录同一层的 Shared）
@@ -135,12 +147,28 @@ jobs:
           use LUOKE_ENGINE_MOE_MODEL_DIR gemma-4-26b-a4b-it-8bit
           use LUOKE_ENGINE_REF Qwen3.5-9B-4bit-ref
           use LUOKE_ENGINE_MEDIA_REF embeddinggemma-2-media-ref
+      - name: 依赖的编译缓存（取）
+        id: spm
+        uses: actions/cache/restore@v6
+        with:
+          path: .build
+          key: spm-${{ needs.scope.outputs.deps }}-${{ env.LUOKE_XCODE }}
       - name: 编
         run: tools/build.sh
       - name: 自检（GPU 上算对）
         run: '"$(swift build -c release --show-bin-path)/luoke-engine" selftest'
       - name: 单元测试
         run: tools/test.sh
+      - name: 依赖的编译缓存有多大（只在要存的那次看）
+        if: github.event_name == 'push' && steps.spm.outputs.cache-hit != 'true'
+        run: du -sh .build .build/checkouts .build/repositories 2>/dev/null || true
+      - name: 依赖的编译缓存（存：只在 main 上、这把钥匙还没有时）
+        # 放在单元测试之后：release 和 debug 都编过了；在「实验室包能编」之前，那一步会把 debug 的产物换掉
+        if: github.event_name == 'push' && steps.spm.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: .build
+          key: spm-${{ needs.scope.outputs.deps }}-${{ env.LUOKE_XCODE }}
       - name: 契约测试
         run: |
           if [ -z "${LUOKE_CI_MODELS:-}" ] || [ ! -d "$LUOKE_CI_MODELS/${LUOKE_CI_MODEL:-}" ]; then

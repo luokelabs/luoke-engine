@@ -9,6 +9,7 @@
 
 | 目录 | 内容 |
 |---|---|
+| [2026-12-05-nightly/](2026-12-05-nightly/) | 2026-12-05 那一晚的引擎对比（英文），M3 Ultra 256 GB、Qwen3.5-9B 4bit：分拣请求重放（一次一条、四条同时）、占的内存和起动、分拣 `samples` 的分数；对 oMLX 0.8.5、mlx-serve、ax-engine、mlx-lm、TensorFold、LM Studio 和 Python 对照版。README 的表从这里来 |
 | [2026-12-05-moe-top-k/](2026-12-05-moe-top-k/) | gemma-4 每个位置走 8、6、4 个专家，M3 Ultra 256 GB：邮件分拣门禁、luoke-bench 扫描两套的分数，`profile` 一步的用时 |
 | [2026-12-05-gemma-fused-norm/](2026-12-05-gemma-fused-norm/) | gemma-4 的残差相加和归一并成核（`--gemma-fuse-norm`）开和关，M3 Ultra 256 GB：`profile` 一步的用时、一次喂几个位置、几条并批，`serve` 里整条请求 |
 | [2026-12-05-prefix-turns/](2026-12-05-prefix-turns/) | 前缀缓存多存几处（`--prefix-snapshots`，#309、#312），M3 Ultra 256 GB：一轮一轮调工具、多轮对话、长文换着问，每条接上、重读多少个 token，首字，缓存里占多少，开关缓存答复一不一样 |
