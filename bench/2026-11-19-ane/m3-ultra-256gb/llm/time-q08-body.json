@@ -1,0 +1,67 @@
+{
+ "package": "q08-body",
+ "machine": {
+  "chip": "Apple M3 Ultra",
+  "macos": "26.4.1"
+ },
+ "runtime": {
+  "probe": "只为量用时，不进引擎",
+  "n_layers": 24,
+  "hidden": 1024,
+  "vocab": 248320,
+  "layers": [
+   0,
+   24
+  ],
+  "layer_types": [
+   "delta",
+   "delta",
+   "delta",
+   "attn",
+   "delta",
+   "delta",
+   "delta",
+   "attn",
+   "delta",
+   "delta",
+   "delta",
+   "attn",
+   "delta",
+   "delta",
+   "delta",
+   "attn",
+   "delta",
+   "delta",
+   "delta",
+   "attn",
+   "delta",
+   "delta",
+   "delta",
+   "attn"
+  ],
+  "head": false,
+  "kv_cap": 256,
+  "chunk": 8
+ },
+ "model": "Qwen3.5-0.8B-Base-4bit",
+ "calls": {
+  "extend_t8": {
+   "load_secs": 22.24,
+   "ms": 19.39,
+   "p90": 20.92,
+   "cached_load_secs": 0.6
+  },
+  "extend_t128": {
+   "load_secs": 205.31,
+   "ms": 68.59,
+   "p90": 69.39,
+   "cached_load_secs": 0.6
+  }
+ },
+ "reps": 12,
+ "load_secs_note": "load_secs 是转换后核对时第一次加载（为这台机器编译）的秒数；cached_load_secs 是计时时从缓存加载的",
+ "verify_cos_min": {
+  "extend_t8": 0.999631,
+  "extend_t128": 0.997451
+ }
+}

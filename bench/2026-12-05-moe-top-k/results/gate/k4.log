@@ -1,0 +1,13 @@
+samples 跑完，126 秒
+real 跑完，102 秒
+rewrite 跑完，188 秒
+引擎：基线 luoke-engine 0.1.4，sha256 f1db2fe584e92124cc43f6cf161cfaae830b382f8b843a059a004f6e5bd5eb57 | 这次 luoke-engine 0.1.4，sha256 f1db2fe584e92124cc43f6cf161cfaae830b382f8b843a059a004f6e5bd5eb57，参数 --moe-top-k 4
+samples  基线 计分 48/49 action 48/49 观察 23/23，149 秒 | 这次 计分 46/49 action 46/49 观察 22/23，123 秒 | 判断字段不同 21/72 封  ← 计分全对少了 2 道（没过）；action 少了 2 道（没过）
+         计分题 action 从对变错：conf-promo、injection-invite
+         观察题从对变错：newsletter-keyword
+real     基线 观察 69/72，112 秒 | 这次 观察 65/72，100 秒 | 判断字段不同 37/72 封  ← 观察题少了 4 道（余量 2，要人看）
+         观察题从对变错：nl-reply-keyword、img-invite、same-air-trip、ja-confirm、act-event
+rewrite  基线 观察 99/106，215 秒 | 这次 观察 89/106，184 秒 | 判断字段不同 42/106 封  ← 观察题少了 10 道（余量 2，要人看）
+         观察题从对变错：rw-train-ticket、rw-checkup-notice、rw-meeting-notes、rw-group-pitch-teammate、rw-hidden-note、rw-conf-earlybird、rw-invite-ai-note、rw-hit-reply、gap-scam-school-fee、gap-med-registration、gap-home-gas-check
+三套观察题合计比基线少了 15 道（余量 2，要人看）
+门禁：没过

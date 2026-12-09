@@ -1,0 +1,22 @@
+# Dependabot：每周看一次有没有新版本，有就开 PR（每种最多同时开着两个），和别的 PR 一样跑 ci.yml。
+#   github-actions：工作流里 uses: 的那些 action（.github/workflows/）。
+#   swift：Package.swift 里的 Swift 包，连 Package.resolved 一起改。Package.swift 里写的都是 exact:，
+#          升级的 PR 会改这个版本号。
+# 都不自动合：人看过 CI 再合。
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: ci
+
+  - package-ecosystem: swift
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: deps

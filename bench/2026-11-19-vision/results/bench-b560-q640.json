@@ -1,0 +1,72 @@
+{
+ "cases": [
+  {
+   "name": "png-1600x1200-b560",
+   "kind": "image",
+   "size": 560,
+   "rows": 540,
+   "text_seq": 1024,
+   "tower_ms": 1531.36,
+   "text_ms": 65.23,
+   "total_ms": 1596.51
+  },
+  {
+   "name": "say-en",
+   "kind": "audio",
+   "size": 512,
+   "rows": 53,
+   "text_seq": 128,
+   "tower_ms": 12.66,
+   "text_ms": 5.26,
+   "total_ms": 17.93
+  },
+  {
+   "name": "say-zh",
+   "kind": "audio",
+   "size": 512,
+   "rows": 103,
+   "text_seq": 128,
+   "tower_ms": 12.63,
+   "text_ms": 5.33,
+   "total_ms": 17.97
+  },
+  {
+   "name": "tone-1s",
+   "kind": "audio",
+   "size": 128,
+   "rows": 25,
+   "text_seq": 128,
+   "tower_ms": 6.36,
+   "text_ms": 5.23,
+   "total_ms": 11.59
+  },
+  {
+   "name": "tone-0.3s",
+   "kind": "audio",
+   "size": 128,
+   "rows": 8,
+   "text_seq": 128,
+   "tower_ms": 6.36,
+   "text_ms": 5.2,
+   "total_ms": 11.53
+  },
+  {
+   "name": "tone-44k-stereo",
+   "kind": "audio",
+   "size": 512,
+   "rows": 50,
+   "text_seq": 128,
+   "tower_ms": 12.64,
+   "text_ms": 5.25,
+   "total_ms": 17.91
+  }
+ ],
+ "load_secs": {
+  "vision_560": 1.9,
+  "audio_512": 0.3,
+  "audio_128": 0.3,
+  "embed_s1024": 0.9,
+  "embed_s128": 0.9
+ },
+ "reps": 7
+}

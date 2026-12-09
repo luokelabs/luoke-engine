@@ -1,0 +1,21 @@
+# docs/optimizations/prefill-timed-slices.md 的那几张表。在仓库根目录下跑（引擎是 tools/build.sh 出的 release）：
+#   bench/2026-12-02-concurrency/runs.sh bench/2026-12-05-timed-slices/list.txt <结果目录> <模型的上一级目录>
+# 标签|模型|引擎|serve 参数|脚本参数
+# 一条长提示词进来时旁边停多久（stall）
+q-stall16-off|Qwen3.5-9B-4bit|.build/release/luoke-engine||--scenarios stall --long-tokens 16384 --stall-decoders 1 --rounds 2
+q-stall16-250|Qwen3.5-9B-4bit|.build/release/luoke-engine|--prefill-slice-ms 250|--scenarios stall --long-tokens 16384 --stall-decoders 1 --rounds 2
+q-stall16-125|Qwen3.5-9B-4bit|.build/release/luoke-engine|--prefill-slice-ms 125|--scenarios stall --long-tokens 16384 --stall-decoders 1 --rounds 2
+q-stall8-off|Qwen3.5-9B-4bit|.build/release/luoke-engine||--scenarios stall --long-tokens 8192 --stall-decoders 1,4 --rounds 2
+q-stall8-250|Qwen3.5-9B-4bit|.build/release/luoke-engine|--prefill-slice-ms 250|--scenarios stall --long-tokens 8192 --stall-decoders 1,4 --rounds 2
+# 16 条连接一条接一条地发（mixed，闭环）
+q-mixed-off|Qwen3.5-9B-4bit|.build/release/luoke-engine||--scenarios mixed --long-tokens 8192 --rounds 1
+q-mixed-250|Qwen3.5-9B-4bit|.build/release/luoke-engine|--prefill-slice-ms 250|--scenarios mixed --long-tokens 8192 --rounds 1
+q-mixed-125|Qwen3.5-9B-4bit|.build/release/luoke-engine|--prefill-slice-ms 125|--scenarios mixed --long-tokens 8192 --rounds 1
+g-mixed-off|gemma-4-26b-a4b-it-8bit|.build/release/luoke-engine||--scenarios mixed --long-tokens 8192 --rounds 1
+g-mixed-250|gemma-4-26b-a4b-it-8bit|.build/release/luoke-engine|--prefill-slice-ms 250|--scenarios mixed --long-tokens 8192 --rounds 1
+# 照固定的时间表发（open，开环）
+q-open-off|Qwen3.5-9B-4bit|.build/release/luoke-engine||--scenarios open --long-tokens 8192 --rounds 2
+q-open-250|Qwen3.5-9B-4bit|.build/release/luoke-engine|--prefill-slice-ms 250|--scenarios open --long-tokens 8192 --rounds 2
+q-open-125|Qwen3.5-9B-4bit|.build/release/luoke-engine|--prefill-slice-ms 125|--scenarios open --long-tokens 8192 --rounds 2
+g-open-off|gemma-4-26b-a4b-it-8bit|.build/release/luoke-engine||--scenarios open --long-tokens 8192 --rounds 1
+g-open-250|gemma-4-26b-a4b-it-8bit|.build/release/luoke-engine|--prefill-slice-ms 250|--scenarios open --long-tokens 8192 --rounds 1

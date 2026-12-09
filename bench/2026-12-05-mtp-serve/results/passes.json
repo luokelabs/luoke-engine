@@ -1,0 +1,498 @@
+{
+ "triage-c1-r1": {
+  "off": {
+   "requests": 16,
+   "out": 2408,
+   "passes": 1104,
+   "wall_sum": 18.49,
+   "reply_drafts": [
+    1288,
+    1816
+   ],
+   "head": [
+    0,
+    0
+   ],
+   "stopped_drafting": 0
+  },
+  "d1": {
+   "requests": 16,
+   "out": 2410,
+   "passes": 888,
+   "wall_sum": 19.33,
+   "reply_drafts": [
+    1506,
+    2018
+   ],
+   "head": [
+    275,
+    382
+   ],
+   "stopped_drafting": 0
+  },
+  "d2": {
+   "requests": 16,
+   "out": 2415,
+   "passes": 823,
+   "wall_sum": 20.64,
+   "reply_drafts": [
+    1576,
+    2240
+   ],
+   "head": [
+    385,
+    652
+   ],
+   "stopped_drafting": 0
+  },
+  "d3": {
+   "requests": 16,
+   "out": 2416,
+   "passes": 739,
+   "wall_sum": 22.04,
+   "reply_drafts": [
+    1661,
+    2527
+   ],
+   "head": [
+    411,
+    805
+   ],
+   "stopped_drafting": 0
+  }
+ },
+ "reply-c1-r1": {
+  "off": {
+   "requests": 8,
+   "out": 348,
+   "passes": 348,
+   "wall_sum": 4.22,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    0,
+    0
+   ],
+   "stopped_drafting": 0
+  },
+  "d1": {
+   "requests": 8,
+   "out": 348,
+   "passes": 228,
+   "wall_sum": 4.97,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    112,
+    220
+   ],
+   "stopped_drafting": 0
+  },
+  "d2": {
+   "requests": 8,
+   "out": 349,
+   "passes": 209,
+   "wall_sum": 6.72,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    132,
+    351
+   ],
+   "stopped_drafting": 0
+  },
+  "d3": {
+   "requests": 8,
+   "out": 348,
+   "passes": 208,
+   "wall_sum": 8.71,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    132,
+    501
+   ],
+   "stopped_drafting": 0
+  }
+ },
+ "long-c1-r1": {
+  "off": {
+   "requests": 1,
+   "out": 407,
+   "passes": 407,
+   "wall_sum": 3.34,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    0,
+    0
+   ],
+   "stopped_drafting": 0
+  },
+  "d1": {
+   "requests": 1,
+   "out": 422,
+   "passes": 278,
+   "wall_sum": 4.45,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    143,
+    277
+   ],
+   "stopped_drafting": 0
+  },
+  "d2": {
+   "requests": 1,
+   "out": 377,
+   "passes": 236,
+   "wall_sum": 4.43,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    140,
+    279
+   ],
+   "stopped_drafting": 0
+  },
+  "d3": {
+   "requests": 1,
+   "out": 395,
+   "passes": 245,
+   "wall_sum": 5.46,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    149,
+    335
+   ],
+   "stopped_drafting": 0
+  }
+ },
+ "triage-c8-r1": {
+  "off": {
+   "requests": 16,
+   "out": 2410,
+   "passes": 2410,
+   "wall_sum": 86.49,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    0,
+    0
+   ],
+   "stopped_drafting": 2
+  },
+  "d1": {
+   "requests": 16,
+   "out": 2420,
+   "passes": 2420,
+   "wall_sum": 88.38,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    0,
+    0
+   ],
+   "stopped_drafting": 2
+  },
+  "d2": {
+   "requests": 16,
+   "out": 2414,
+   "passes": 2414,
+   "wall_sum": 88.22,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    0,
+    0
+   ],
+   "stopped_drafting": 2
+  },
+  "d3": {
+   "requests": 16,
+   "out": 2407,
+   "passes": 2407,
+   "wall_sum": 88.49,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    0,
+    0
+   ],
+   "stopped_drafting": 2
+  }
+ },
+ "triage-c1-r2": {
+  "off": {
+   "requests": 16,
+   "out": 2386,
+   "passes": 1218,
+   "wall_sum": 19.79,
+   "reply_drafts": [
+    1152,
+    1542
+   ],
+   "head": [
+    0,
+    0
+   ],
+   "stopped_drafting": 0
+  },
+  "d1": {
+   "requests": 16,
+   "out": 2411,
+   "passes": 900,
+   "wall_sum": 20.13,
+   "reply_drafts": [
+    1495,
+    2037
+   ],
+   "head": [
+    321,
+    443
+   ],
+   "stopped_drafting": 0
+  },
+  "d2": {
+   "requests": 16,
+   "out": 2396,
+   "passes": 861,
+   "wall_sum": 21.52,
+   "reply_drafts": [
+    1519,
+    2111
+   ],
+   "head": [
+    433,
+    725
+   ],
+   "stopped_drafting": 0
+  },
+  "d3": {
+   "requests": 16,
+   "out": 2416,
+   "passes": 771,
+   "wall_sum": 23.56,
+   "reply_drafts": [
+    1629,
+    2584
+   ],
+   "head": [
+    468,
+    918
+   ],
+   "stopped_drafting": 0
+  }
+ },
+ "reply-c1-r2": {
+  "off": {
+   "requests": 8,
+   "out": 348,
+   "passes": 348,
+   "wall_sum": 4.23,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    0,
+    0
+   ],
+   "stopped_drafting": 0
+  },
+  "d1": {
+   "requests": 8,
+   "out": 348,
+   "passes": 228,
+   "wall_sum": 4.95,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    112,
+    220
+   ],
+   "stopped_drafting": 0
+  },
+  "d2": {
+   "requests": 8,
+   "out": 349,
+   "passes": 209,
+   "wall_sum": 6.69,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    132,
+    351
+   ],
+   "stopped_drafting": 0
+  },
+  "d3": {
+   "requests": 8,
+   "out": 348,
+   "passes": 208,
+   "wall_sum": 8.69,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    132,
+    501
+   ],
+   "stopped_drafting": 0
+  }
+ },
+ "long-c1-r2": {
+  "off": {
+   "requests": 1,
+   "out": 407,
+   "passes": 407,
+   "wall_sum": 3.34,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    0,
+    0
+   ],
+   "stopped_drafting": 0
+  },
+  "d1": {
+   "requests": 1,
+   "out": 422,
+   "passes": 278,
+   "wall_sum": 4.59,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    143,
+    277
+   ],
+   "stopped_drafting": 0
+  },
+  "d2": {
+   "requests": 1,
+   "out": 377,
+   "passes": 236,
+   "wall_sum": 4.45,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    140,
+    279
+   ],
+   "stopped_drafting": 0
+  },
+  "d3": {
+   "requests": 1,
+   "out": 395,
+   "passes": 245,
+   "wall_sum": 5.49,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    149,
+    335
+   ],
+   "stopped_drafting": 0
+  }
+ },
+ "triage-c8-r2": {
+  "off": {
+   "requests": 16,
+   "out": 2386,
+   "passes": 2386,
+   "wall_sum": 87.17,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    0,
+    0
+   ],
+   "stopped_drafting": 2
+  },
+  "d1": {
+   "requests": 16,
+   "out": 2420,
+   "passes": 2420,
+   "wall_sum": 87.1,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    0,
+    0
+   ],
+   "stopped_drafting": 2
+  },
+  "d2": {
+   "requests": 16,
+   "out": 2391,
+   "passes": 2391,
+   "wall_sum": 88.01,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    0,
+    0
+   ],
+   "stopped_drafting": 2
+  },
+  "d3": {
+   "requests": 16,
+   "out": 2420,
+   "passes": 2420,
+   "wall_sum": 89.03,
+   "reply_drafts": [
+    0,
+    0
+   ],
+   "head": [
+    0,
+    0
+   ],
+   "stopped_drafting": 2
+  }
+ }
+}

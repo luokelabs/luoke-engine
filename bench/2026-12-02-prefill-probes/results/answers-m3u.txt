@@ -1,0 +1,14 @@
+M3 Ultra 256 GB 上 generate 的答复（温度 0，出 64 个 token），按文字的 md5 分组：
+448ac7c6f7b1ab94dd37501520de1f48 G-m3u-32k-bfs20
+448ac7c6f7b1ab94dd37501520de1f48 G-m3u-32k-bfs40
+448ac7c6f7b1ab94dd37501520de1f48 G-m3u-32k-bfs8
+448ac7c6f7b1ab94dd37501520de1f48 G-m3u-32k-cache0
+448ac7c6f7b1ab94dd37501520de1f48 G-m3u-32k-cache1024
+448ac7c6f7b1ab94dd37501520de1f48 G-m3u-32k-cache256
+448ac7c6f7b1ab94dd37501520de1f48 G-m3u-32k-cache4096
+448ac7c6f7b1ab94dd37501520de1f48 G-m3u-32k-default
+b1fcf1eda7370ee75f09bfdf0657787f G-m3u-16k-step1024
+b1fcf1eda7370ee75f09bfdf0657787f G-m3u-16k-step2048
+b1fcf1eda7370ee75f09bfdf0657787f G-m3u-16k-step4096
+b1fcf1eda7370ee75f09bfdf0657787f G-m3u-16k-step512
+16k 的四种步长一组相同；32k 的默认、--mlx-cache-mb、MLX_BFS_MAX_WIDTH 一组相同。

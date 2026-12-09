@@ -1,0 +1,26 @@
+
+    def merge(self, list1, list2):
+        """Merge two sorted lists into one sorted list."""
+        while list1 and list2:
+            if list1[0] < list2[0]:
+                list1.pop(0)
+            else:
+                list2.pop(0)
+        while list1:
+            list1.append(list1[0])
+        while list2:
+            list2.append(list2[0])
+        return list1
+
+    def merge_sort(self, list):
+        """Merge two sorted lists into one sorted list."""
+        if len(list) <= 1:
+            return list
+        else:
+            middle = len(list) // 2
+            left = self.merge_sort(list[0:middle])
+            right = self.merge_sort(list[middle:])
+            return self.merge(left, right)
+
+    def merge_sort(self, list):
+        """Merge two

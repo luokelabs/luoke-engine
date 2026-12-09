@@ -1,0 +1,2 @@
+luoke-engine 0.1.4 on 127.0.0.1:18791, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 512 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, fused attention default, json default, small-batch kernel off, connections ≤512, open files 2048
+01:55:58 chat 6fc858 model=Qwen3.5-9B-4bit prompt=32318 cached=0 dropped=0 out=64 blank=0 ttft=30.14s wall=30.74s decode=104.3tok/s outcome=ok

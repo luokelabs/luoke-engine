@@ -1,0 +1,79 @@
+# 每周一次（也能手动触发）：开着完整的并发检查（-strict-concurrency=complete）编一遍引擎和测试，把警告数写进这次运行的摘要。
+# 现在各个目标都是 Swift 5 语言模式，没开严格并发检查；要换成 Swift 6 模式，先得知道有多少要改。这里只是量，不拦：
+# 有警告也是绿的，编不过才失败。Package.swift 不改，开关只从命令行加。
+# 只数 Sources/、Tests/ 里的警告（-Xswiftc 也加到了依赖上，依赖的不算），同一处只算一次。
+# 跑在自托管的一次性 macOS 虚拟机里（标签 luoke-vm），和 ci.yml 一样；只编，不跑，不要模型，也不另编着色器库。
+name: 严格并发检查
+
+on:
+  schedule:
+    - cron: '43 19 * * 0'   # 每周日 19:43（UTC），虚拟机多半空着
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: strict-concurrency-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  report:
+    name: 编（-strict-concurrency=complete），数警告
+    runs-on: [self-hosted, luoke-vm-bulk]
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 工具链
+        run: |
+          sw_vers
+          xcodebuild -version
+          swift --version
+      - name: 编
+        run: |
+          set -o pipefail   # 编不过要失败，不能让 tee 盖住
+          swift build --build-tests -Xswiftc -strict-concurrency=complete 2>&1 | tee "$RUNNER_TEMP/build.log"
+      - name: 数警告，写进摘要
+        run: |
+          w="$RUNNER_TEMP/warnings.txt"
+          # 编译器打的是绝对路径：只留这个仓库的 Sources/、Tests/ 下的，去掉前缀，同一处只留一条（路径里有符号链接时两种写法都认）
+          { awk -v a="$PWD/" -v b="$(pwd -P)/" '/ warning: / { if (index($0, a) == 1) print substr($0, length(a) + 1); else if (index($0, b) == 1) print substr($0, length(b) + 1) }' "$RUNNER_TEMP/build.log" \
+              | grep -E '^(Sources|Tests)/[^:]+:[0-9]+:[0-9]+: warning: ' || true; } | sort -u > "$w"
+          total=$(wc -l < "$w" | tr -d ' ')
+          unsafe=$({ grep -rn 'nonisolated(unsafe)' Sources Tests || true; } | wc -l | tr -d ' ')
+          unchecked=$({ grep -rn '@unchecked Sendable' Sources Tests || true; } | wc -l | tr -d ' ')
+          echo "警告 $total 条（Sources/、Tests/）；代码里 nonisolated(unsafe) $unsafe 处，@unchecked Sendable $unchecked 处"
+          {
+            echo "## 严格并发检查（\`-strict-concurrency=complete\`）"
+            echo
+            echo "提交 \`${GITHUB_SHA:0:7}\`：警告 **$total** 条（只数 \`Sources/\`、\`Tests/\`，同一处算一次）。"
+            echo "代码里 \`nonisolated(unsafe)\` $unsafe 处，\`@unchecked Sendable\` $unchecked 处。"
+            echo
+            echo "| 目录 | 警告 |"
+            echo "|---|---|"
+            for d in Sources/LuokeEngine Sources/luoke-engine Sources/CXGrammarShim Tests; do
+              echo "| \`$d\` | $(grep -c "^$d/" "$w" || true) |"
+            done
+            if [ "$total" -gt 0 ]; then
+              echo
+              echo "警告最多的文件："
+              echo
+              echo '```'
+              cut -d: -f1 "$w" | sort | uniq -c | sort -rn | head -20
+              echo '```'
+              echo
+              echo "<details><summary>全部警告（最多 500 条）</summary>"
+              echo
+              echo '```'
+              head -500 "$w"
+              echo '```'
+              echo
+              echo "</details>"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

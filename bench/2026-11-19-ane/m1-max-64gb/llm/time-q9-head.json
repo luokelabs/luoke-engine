@@ -1,0 +1,27 @@
+{
+ "package": "q9-head",
+ "machine": {
+  "chip": "Apple M1 Max",
+  "macos": "26.6"
+ },
+ "runtime": {
+  "probe": "只为量用时，不进引擎",
+  "n_layers": 32,
+  "hidden": 4096,
+  "vocab": 248320,
+  "layers": [],
+  "layer_types": [],
+  "head": true,
+  "kv_cap": 256,
+  "chunk": 8
+ },
+ "model": "Qwen3.5-9B-4bit",
+ "calls": {
+  "head_b1": {
+   "load_secs": 19.3,
+   "ms": 41.18,
+   "p90": 43.6
+  }
+ },
+ "reps": 12
+}

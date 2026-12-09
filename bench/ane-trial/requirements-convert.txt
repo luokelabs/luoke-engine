@@ -1,0 +1,7 @@
+# prepare（转 Core ML）用：在内存大的机器上跑一次。
+coremltools==9.0
+torch==2.7.0
+numpy
+safetensors
+transformers==5.22.1
+tokenizers

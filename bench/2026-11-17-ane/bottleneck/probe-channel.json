@@ -1,0 +1,23 @@
+{
+ "pkg": "c0",
+ "units": "ane",
+ "parallel": 1,
+ "int8_block": "channel",
+ "compiled_mb": 355,
+ "functions": {
+  "c0_prefill": {
+   "p50_ms": 8.4,
+   "min_ms": 8.21,
+   "calls_per_sec": 118.8,
+   "load_secs": 263.7,
+   "positions": 8
+  },
+  "c0_step": {
+   "p50_ms": 8.43,
+   "min_ms": 8.31,
+   "calls_per_sec": 114.8,
+   "load_secs": 241.5,
+   "positions": 1
+  }
+ }
+}

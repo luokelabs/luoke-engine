@@ -1,0 +1,185 @@
+snap-c4096 tools: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 4096 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, prefix snapshots on, small-batch kernel off, connections ≤512, open files 2048
+snap-c4096 tools: loaded Qwen3.5-9B-4bit in 4.6s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 4096 MB)
+snap-c4096 tools: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=806 bytes=77922304 (now 1 entries, 74.3 of 4096 MB)
+snap-c4096 tools: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1076 bytes=86769664 (now 2 entries, 157.1 of 4096 MB)
+snap-c4096 tools: chat 72eb04 model=Qwen3.5-9B-4bit prompt=1080 cached=0 dropped=0 out=16 blank=0 ttft=1.04s wall=1.15s decode=128.6tok/s outcome=ok
+snap-c4096 tools: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1260 bytes=92798976 (now 3 entries, 245.6 of 4096 MB)
+snap-c4096 tools: chat 9c6c9d model=Qwen3.5-9B-4bit prompt=1264 cached=1076 dropped=0 out=16 blank=0 ttft=0.26s wall=0.37s decode=128.8tok/s outcome=ok
+snap-c4096 tools: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1417 bytes=97943552 (now 4 entries, 339.0 of 4096 MB)
+snap-c4096 tools: chat 2725c7 model=Qwen3.5-9B-4bit prompt=1421 cached=1260 dropped=0 out=16 blank=0 ttft=0.23s wall=0.35s decode=128.1tok/s outcome=ok
+snap-c4096 tools: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1592 bytes=103677952 (now 5 entries, 437.8 of 4096 MB)
+snap-c4096 tools: chat 9f3b73 model=Qwen3.5-9B-4bit prompt=1596 cached=1417 dropped=0 out=16 blank=0 ttft=0.26s wall=0.38s decode=128.3tok/s outcome=ok
+snap-c4096 tools: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1777 bytes=109740032 (now 6 entries, 542.5 of 4096 MB)
+snap-c4096 tools: chat 38706c model=Qwen3.5-9B-4bit prompt=1781 cached=1592 dropped=0 out=16 blank=0 ttft=0.26s wall=0.38s decode=128.5tok/s outcome=ok
+snap-c4096 tools: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1955 bytes=115572736 (now 7 entries, 652.7 of 4096 MB)
+snap-c4096 tools: chat 3eca98 model=Qwen3.5-9B-4bit prompt=1959 cached=1777 dropped=0 out=16 blank=0 ttft=0.26s wall=0.38s decode=128.2tok/s outcome=ok
+snap-c4096 tools: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2084 bytes=119799808 (now 8 entries, 767.0 of 4096 MB)
+snap-c4096 tools: chat f33a87 model=Qwen3.5-9B-4bit prompt=2088 cached=1955 dropped=0 out=16 blank=0 ttft=0.21s wall=0.32s decode=128.3tok/s outcome=ok
+snap-c4096 tools: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3736 bytes=173932544 (now 9 entries, 932.8 of 4096 MB)
+snap-c4096 tools: chat 95b5db model=Qwen3.5-9B-4bit prompt=3740 cached=2084 dropped=0 out=16 blank=0 ttft=1.49s wall=1.61s decode=126.6tok/s outcome=ok
+snap-c4096 tools: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3747 bytes=174292992 (now 10 entries, 1099.1 of 4096 MB)
+snap-c4096 tools: chat d12cb7 model=Qwen3.5-9B-4bit prompt=3751 cached=806 dropped=0 out=16 blank=0 ttft=2.98s wall=3.10s decode=126.9tok/s outcome=ok
+snap-c4096 chat: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 4096 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, prefix snapshots on, small-batch kernel off, connections ≤512, open files 2048
+snap-c4096 chat: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 4096 MB)
+snap-c4096 chat: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=137 bytes=56000512 (now 1 entries, 53.4 of 4096 MB)
+snap-c4096 chat: prefix cache Qwen3.5-9B-4bit: stored kind=step tokens=2185 bytes=123109376 (now 2 entries, 170.8 of 4096 MB)
+snap-c4096 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3014 bytes=150274048 (now 3 entries, 314.1 of 4096 MB)
+snap-c4096 chat: chat aa7a7f model=Qwen3.5-9B-4bit prompt=3018 cached=0 dropped=0 out=16 blank=0 ttft=2.54s wall=2.66s decode=127.7tok/s outcome=ok
+snap-c4096 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3082 bytes=152502272 (now 4 entries, 459.6 of 4096 MB)
+snap-c4096 chat: chat 9155c8 model=Qwen3.5-9B-4bit prompt=3086 cached=3014 dropped=0 out=16 blank=0 ttft=0.16s wall=0.28s decode=127.8tok/s outcome=ok
+snap-c4096 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3147 bytes=154632192 (now 5 entries, 607.0 of 4096 MB)
+snap-c4096 chat: chat 07b426 model=Qwen3.5-9B-4bit prompt=3151 cached=3082 dropped=0 out=16 blank=0 ttft=0.27s wall=0.39s decode=127.3tok/s outcome=ok
+snap-c4096 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3216 bytes=156893184 (now 6 entries, 756.7 of 4096 MB)
+snap-c4096 chat: chat 116355 model=Qwen3.5-9B-4bit prompt=3220 cached=3147 dropped=0 out=16 blank=0 ttft=0.16s wall=0.28s decode=127.6tok/s outcome=ok
+snap-c4096 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3284 bytes=159121408 (now 7 entries, 908.4 of 4096 MB)
+snap-c4096 chat: chat f95c7f model=Qwen3.5-9B-4bit prompt=3288 cached=3216 dropped=0 out=16 blank=0 ttft=0.17s wall=0.29s decode=127.8tok/s outcome=ok
+snap-c4096 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3350 bytes=161284096 (now 8 entries, 1062.2 of 4096 MB)
+snap-c4096 chat: chat abda34 model=Qwen3.5-9B-4bit prompt=3354 cached=3284 dropped=0 out=16 blank=0 ttft=0.17s wall=0.29s decode=127.5tok/s outcome=ok
+snap-c4096 doc: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 4096 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, prefix snapshots on, small-batch kernel off, connections ≤512, open files 2048
+snap-c4096 doc: loaded Qwen3.5-9B-4bit in 2.2s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 4096 MB)
+snap-c4096 doc: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=137 bytes=56000512 (now 1 entries, 53.4 of 4096 MB)
+snap-c4096 doc: prefix cache Qwen3.5-9B-4bit: stored kind=step tokens=2185 bytes=123109376 (now 2 entries, 170.8 of 4096 MB)
+snap-c4096 doc: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3496 bytes=166068224 (now 3 entries, 329.2 of 4096 MB)
+snap-c4096 doc: chat aa0a9c model=Qwen3.5-9B-4bit prompt=3500 cached=0 dropped=0 out=16 blank=0 ttft=2.99s wall=3.13s decode=104.2tok/s outcome=ok
+snap-c4096 doc: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3497 bytes=166100992 (now 4 entries, 487.6 of 4096 MB)
+snap-c4096 doc: chat 925cf1 model=Qwen3.5-9B-4bit prompt=3501 cached=2185 dropped=0 out=16 blank=0 ttft=1.16s wall=1.32s decode=99.4tok/s outcome=ok
+snap-c4096 doc: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3493 bytes=165969920 (now 5 entries, 645.9 of 4096 MB)
+snap-c4096 doc: chat cea326 model=Qwen3.5-9B-4bit prompt=3497 cached=2185 dropped=0 out=16 blank=0 ttft=1.18s wall=1.33s decode=102.8tok/s outcome=ok
+snap-c4096 doc: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3497 bytes=166100992 (now 6 entries, 804.3 of 4096 MB)
+snap-c4096 doc: chat 507a48 model=Qwen3.5-9B-4bit prompt=3501 cached=2185 dropped=0 out=16 blank=0 ttft=1.15s wall=1.27s decode=123.9tok/s outcome=ok
+snap-c1024 tools: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 1024 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, prefix snapshots on, small-batch kernel off, connections ≤512, open files 2048
+snap-c1024 tools: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 1024 MB)
+snap-c1024 tools: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=806 bytes=77922304 (now 1 entries, 74.3 of 1024 MB)
+snap-c1024 tools: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1076 bytes=86769664 (now 2 entries, 157.1 of 1024 MB)
+snap-c1024 tools: chat 40d362 model=Qwen3.5-9B-4bit prompt=1080 cached=0 dropped=0 out=16 blank=0 ttft=1.04s wall=1.16s decode=128.5tok/s outcome=ok
+snap-c1024 tools: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1260 bytes=92798976 (now 3 entries, 245.6 of 1024 MB)
+snap-c1024 tools: chat a512e1 model=Qwen3.5-9B-4bit prompt=1264 cached=1076 dropped=0 out=16 blank=0 ttft=0.27s wall=0.39s decode=128.9tok/s outcome=ok
+snap-c1024 tools: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1417 bytes=97943552 (now 4 entries, 339.0 of 1024 MB)
+snap-c1024 tools: chat d93d1d model=Qwen3.5-9B-4bit prompt=1421 cached=1260 dropped=0 out=16 blank=0 ttft=0.25s wall=0.37s decode=128.6tok/s outcome=ok
+snap-c1024 tools: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1592 bytes=103677952 (now 5 entries, 437.8 of 1024 MB)
+snap-c1024 tools: chat 2b4561 model=Qwen3.5-9B-4bit prompt=1596 cached=1417 dropped=0 out=16 blank=0 ttft=0.28s wall=0.40s decode=129.5tok/s outcome=ok
+snap-c1024 tools: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1777 bytes=109740032 (now 6 entries, 542.5 of 1024 MB)
+snap-c1024 tools: chat 85c938 model=Qwen3.5-9B-4bit prompt=1781 cached=1592 dropped=0 out=16 blank=0 ttft=0.27s wall=0.39s decode=129.3tok/s outcome=ok
+snap-c1024 tools: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1955 bytes=115572736 (now 7 entries, 652.7 of 1024 MB)
+snap-c1024 tools: chat a3e852 model=Qwen3.5-9B-4bit prompt=1959 cached=1777 dropped=0 out=16 blank=0 ttft=0.27s wall=0.39s decode=129.4tok/s outcome=ok
+snap-c1024 tools: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2084 bytes=119799808 (now 8 entries, 767.0 of 1024 MB)
+snap-c1024 tools: chat 9e378c model=Qwen3.5-9B-4bit prompt=2088 cached=1955 dropped=0 out=16 blank=0 ttft=0.24s wall=0.35s decode=129.2tok/s outcome=ok
+snap-c1024 tools: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3736 bytes=173932544 (now 9 entries, 932.8 of 1024 MB)
+snap-c1024 tools: chat 37ab07 model=Qwen3.5-9B-4bit prompt=3740 cached=2084 dropped=0 out=16 blank=0 ttft=1.45s wall=1.57s decode=127.6tok/s outcome=ok
+snap-c1024 tools: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3747 bytes=174292992 (now 10 entries, 1099.1 of 1024 MB)
+snap-c1024 tools: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=1076 bytes=86769664 why=bytes (now 9 entries, 1016.3 of 1024 MB)
+snap-c1024 tools: chat 3b22e2 model=Qwen3.5-9B-4bit prompt=3751 cached=806 dropped=0 out=16 blank=0 ttft=2.99s wall=3.11s decode=127.8tok/s outcome=ok
+snap-c1024 chat: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 1024 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, prefix snapshots on, small-batch kernel off, connections ≤512, open files 2048
+snap-c1024 chat: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 1024 MB)
+snap-c1024 chat: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=137 bytes=56000512 (now 1 entries, 53.4 of 1024 MB)
+snap-c1024 chat: prefix cache Qwen3.5-9B-4bit: stored kind=step tokens=2185 bytes=123109376 (now 2 entries, 170.8 of 1024 MB)
+snap-c1024 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3014 bytes=150274048 (now 3 entries, 314.1 of 1024 MB)
+snap-c1024 chat: chat 4eb6a4 model=Qwen3.5-9B-4bit prompt=3018 cached=0 dropped=0 out=16 blank=0 ttft=2.55s wall=2.67s decode=128.0tok/s outcome=ok
+snap-c1024 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3082 bytes=152502272 (now 4 entries, 459.6 of 1024 MB)
+snap-c1024 chat: chat 98bf12 model=Qwen3.5-9B-4bit prompt=3086 cached=3014 dropped=0 out=16 blank=0 ttft=0.16s wall=0.28s decode=126.2tok/s outcome=ok
+snap-c1024 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3147 bytes=154632192 (now 5 entries, 607.0 of 1024 MB)
+snap-c1024 chat: chat 5bd0d8 model=Qwen3.5-9B-4bit prompt=3151 cached=3082 dropped=0 out=16 blank=0 ttft=0.17s wall=0.28s decode=128.0tok/s outcome=ok
+snap-c1024 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3216 bytes=156893184 (now 6 entries, 756.7 of 1024 MB)
+snap-c1024 chat: chat 41a0ea model=Qwen3.5-9B-4bit prompt=3220 cached=3147 dropped=0 out=16 blank=0 ttft=0.17s wall=0.29s decode=127.6tok/s outcome=ok
+snap-c1024 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3284 bytes=159121408 (now 7 entries, 908.4 of 1024 MB)
+snap-c1024 chat: chat 515458 model=Qwen3.5-9B-4bit prompt=3288 cached=3216 dropped=0 out=16 blank=0 ttft=0.17s wall=0.29s decode=127.5tok/s outcome=ok
+snap-c1024 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3350 bytes=161284096 (now 8 entries, 1062.2 of 1024 MB)
+snap-c1024 chat: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=3014 bytes=150274048 why=bytes (now 7 entries, 918.9 of 1024 MB)
+snap-c1024 chat: chat c68121 model=Qwen3.5-9B-4bit prompt=3354 cached=3284 dropped=0 out=16 blank=0 ttft=0.17s wall=0.29s decode=127.9tok/s outcome=ok
+snap-c1024 doc: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 1024 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, prefix snapshots on, small-batch kernel off, connections ≤512, open files 2048
+snap-c1024 doc: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 1024 MB)
+snap-c1024 doc: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=137 bytes=56000512 (now 1 entries, 53.4 of 1024 MB)
+snap-c1024 doc: prefix cache Qwen3.5-9B-4bit: stored kind=step tokens=2185 bytes=123109376 (now 2 entries, 170.8 of 1024 MB)
+snap-c1024 doc: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3496 bytes=166068224 (now 3 entries, 329.2 of 1024 MB)
+snap-c1024 doc: chat 3b5565 model=Qwen3.5-9B-4bit prompt=3500 cached=0 dropped=0 out=16 blank=0 ttft=2.95s wall=3.07s decode=127.9tok/s outcome=ok
+snap-c1024 doc: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3497 bytes=166100992 (now 4 entries, 487.6 of 1024 MB)
+snap-c1024 doc: chat e5bbf7 model=Qwen3.5-9B-4bit prompt=3501 cached=2185 dropped=0 out=16 blank=0 ttft=1.13s wall=1.25s decode=128.1tok/s outcome=ok
+snap-c1024 doc: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3493 bytes=165969920 (now 5 entries, 645.9 of 1024 MB)
+snap-c1024 doc: chat 6f79fb model=Qwen3.5-9B-4bit prompt=3497 cached=2185 dropped=0 out=16 blank=0 ttft=1.13s wall=1.25s decode=128.0tok/s outcome=ok
+snap-c1024 doc: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3497 bytes=166100992 (now 6 entries, 804.3 of 1024 MB)
+snap-c1024 doc: chat c1dd63 model=Qwen3.5-9B-4bit prompt=3501 cached=2185 dropped=0 out=16 blank=0 ttft=1.13s wall=1.25s decode=128.1tok/s outcome=ok
+snap-c0 tools: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 0 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, prefix snapshots on, small-batch kernel off, connections ≤512, open files 2048
+snap-c0 tools: loaded Qwen3.5-9B-4bit in 2.3s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 0 MB)
+snap-c0 tools: chat b0014b model=Qwen3.5-9B-4bit prompt=1080 cached=0 dropped=0 out=16 blank=0 ttft=1.04s wall=1.15s decode=128.3tok/s outcome=ok
+snap-c0 tools: chat 98b49f model=Qwen3.5-9B-4bit prompt=1264 cached=0 dropped=0 out=16 blank=0 ttft=1.26s wall=1.38s decode=127.6tok/s outcome=ok
+snap-c0 tools: chat c20f62 model=Qwen3.5-9B-4bit prompt=1421 cached=0 dropped=0 out=16 blank=0 ttft=1.46s wall=1.58s decode=129.3tok/s outcome=ok
+snap-c0 tools: chat 39ff86 model=Qwen3.5-9B-4bit prompt=1596 cached=0 dropped=0 out=16 blank=0 ttft=1.69s wall=1.80s decode=129.0tok/s outcome=ok
+snap-c0 tools: chat 865073 model=Qwen3.5-9B-4bit prompt=1781 cached=0 dropped=0 out=16 blank=0 ttft=1.91s wall=2.02s decode=129.0tok/s outcome=ok
+snap-c0 tools: chat 414a15 model=Qwen3.5-9B-4bit prompt=1959 cached=0 dropped=0 out=16 blank=0 ttft=2.25s wall=2.39s decode=104.4tok/s outcome=ok
+snap-c0 tools: chat 71d3e8 model=Qwen3.5-9B-4bit prompt=2088 cached=0 dropped=0 out=16 blank=0 ttft=2.46s wall=2.60s decode=104.6tok/s outcome=ok
+snap-c0 tools: chat 5e957f model=Qwen3.5-9B-4bit prompt=3740 cached=0 dropped=0 out=16 blank=0 ttft=3.85s wall=3.98s decode=116.2tok/s outcome=ok
+snap-c0 tools: chat 42ffc0 model=Qwen3.5-9B-4bit prompt=3751 cached=0 dropped=0 out=16 blank=0 ttft=3.77s wall=3.89s decode=127.0tok/s outcome=ok
+snap-c0 chat: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 0 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, prefix snapshots on, small-batch kernel off, connections ≤512, open files 2048
+snap-c0 chat: loaded Qwen3.5-9B-4bit in 2.3s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 0 MB)
+snap-c0 chat: chat ec1b0a model=Qwen3.5-9B-4bit prompt=3018 cached=0 dropped=0 out=16 blank=0 ttft=2.55s wall=2.67s decode=125.4tok/s outcome=ok
+snap-c0 chat: chat 0c49d4 model=Qwen3.5-9B-4bit prompt=3086 cached=0 dropped=0 out=16 blank=0 ttft=2.68s wall=2.80s decode=127.9tok/s outcome=ok
+snap-c0 chat: chat 417819 model=Qwen3.5-9B-4bit prompt=3151 cached=0 dropped=0 out=16 blank=0 ttft=2.80s wall=2.91s decode=127.9tok/s outcome=ok
+snap-c0 chat: chat 9e8de2 model=Qwen3.5-9B-4bit prompt=3220 cached=0 dropped=0 out=16 blank=0 ttft=2.91s wall=3.03s decode=128.0tok/s outcome=ok
+snap-c0 chat: chat 08aade model=Qwen3.5-9B-4bit prompt=3288 cached=0 dropped=0 out=16 blank=0 ttft=3.03s wall=3.15s decode=127.2tok/s outcome=ok
+snap-c0 chat: chat 6c11ca model=Qwen3.5-9B-4bit prompt=3354 cached=0 dropped=0 out=16 blank=0 ttft=3.15s wall=3.27s decode=127.7tok/s outcome=ok
+snap-c0 doc: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 0 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, prefix snapshots on, small-batch kernel off, connections ≤512, open files 2048
+snap-c0 doc: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 0 MB)
+snap-c0 doc: chat ad4dc8 model=Qwen3.5-9B-4bit prompt=3500 cached=0 dropped=0 out=16 blank=0 ttft=2.98s wall=3.09s decode=127.7tok/s outcome=ok
+snap-c0 doc: chat ef69fc model=Qwen3.5-9B-4bit prompt=3501 cached=0 dropped=0 out=16 blank=0 ttft=3.01s wall=3.18s decode=87.8tok/s outcome=ok
+snap-c0 doc: chat e6552c model=Qwen3.5-9B-4bit prompt=3497 cached=0 dropped=0 out=16 blank=0 ttft=2.96s wall=3.08s decode=126.8tok/s outcome=ok
+snap-c0 doc: chat 752ef8 model=Qwen3.5-9B-4bit prompt=3501 cached=0 dropped=0 out=16 blank=0 ttft=2.96s wall=3.07s decode=127.8tok/s outcome=ok
+snap-c4096 agent: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 4096 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, prefix snapshots on, small-batch kernel off, connections ≤512, open files 2048
+snap-c4096 agent: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 4096 MB)
+snap-c4096 agent: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=806 bytes=77922304 (now 1 entries, 74.3 of 4096 MB)
+snap-c4096 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=865 bytes=79855616 (now 2 entries, 150.5 of 4096 MB)
+snap-c4096 agent: chat f7164f model=Qwen3.5-9B-4bit prompt=869 cached=0 dropped=0 out=16 blank=0 ttft=0.79s wall=0.91s decode=128.0tok/s outcome=ok
+snap-c4096 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1076 bytes=86769664 (now 3 entries, 233.2 of 4096 MB)
+snap-c4096 agent: chat 2ab285 model=Qwen3.5-9B-4bit prompt=1080 cached=865 dropped=0 out=16 blank=0 ttft=0.30s wall=0.42s decode=123.9tok/s outcome=ok
+snap-c4096 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1260 bytes=92798976 (now 4 entries, 321.7 of 4096 MB)
+snap-c4096 agent: chat 7e6a88 model=Qwen3.5-9B-4bit prompt=1264 cached=1076 dropped=0 out=16 blank=0 ttft=0.27s wall=0.39s decode=126.2tok/s outcome=ok
+snap-c4096 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1417 bytes=97943552 (now 5 entries, 415.1 of 4096 MB)
+snap-c4096 agent: chat 5864ea model=Qwen3.5-9B-4bit prompt=1421 cached=1260 dropped=0 out=16 blank=0 ttft=0.24s wall=0.36s decode=128.4tok/s outcome=ok
+snap-c4096 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1592 bytes=103677952 (now 6 entries, 514.0 of 4096 MB)
+snap-c4096 agent: chat e410dd model=Qwen3.5-9B-4bit prompt=1596 cached=1417 dropped=0 out=16 blank=0 ttft=0.28s wall=0.40s decode=127.9tok/s outcome=ok
+snap-c4096 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1777 bytes=109740032 (now 7 entries, 618.7 of 4096 MB)
+snap-c4096 agent: chat c060d8 model=Qwen3.5-9B-4bit prompt=1781 cached=1592 dropped=0 out=16 blank=0 ttft=0.27s wall=0.39s decode=128.7tok/s outcome=ok
+snap-c4096 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1955 bytes=115572736 (now 8 entries, 728.9 of 4096 MB)
+snap-c4096 agent: chat 99f970 model=Qwen3.5-9B-4bit prompt=1959 cached=1777 dropped=0 out=16 blank=0 ttft=0.26s wall=0.38s decode=128.6tok/s outcome=ok
+snap-c4096 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2084 bytes=119799808 (now 9 entries, 843.1 of 4096 MB)
+snap-c4096 agent: chat 7021b3 model=Qwen3.5-9B-4bit prompt=2088 cached=1955 dropped=0 out=16 blank=0 ttft=0.21s wall=0.32s decode=128.6tok/s outcome=ok
+snap-c4096 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3736 bytes=173932544 (now 10 entries, 1009.0 of 4096 MB)
+snap-c4096 agent: chat f43026 model=Qwen3.5-9B-4bit prompt=3740 cached=2084 dropped=0 out=16 blank=0 ttft=1.45s wall=1.56s decode=127.1tok/s outcome=ok
+snap-c4096 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3747 bytes=174292992 (now 11 entries, 1175.2 of 4096 MB)
+snap-c4096 agent: chat 2457e8 model=Qwen3.5-9B-4bit prompt=3751 cached=865 dropped=0 out=16 blank=0 ttft=2.91s wall=3.03s decode=127.4tok/s outcome=ok
+snap-c1024 agent: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 1024 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, prefix snapshots on, small-batch kernel off, connections ≤512, open files 2048
+snap-c1024 agent: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 1024 MB)
+snap-c1024 agent: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=806 bytes=77922304 (now 1 entries, 74.3 of 1024 MB)
+snap-c1024 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=865 bytes=79855616 (now 2 entries, 150.5 of 1024 MB)
+snap-c1024 agent: chat 450cc4 model=Qwen3.5-9B-4bit prompt=869 cached=0 dropped=0 out=16 blank=0 ttft=0.79s wall=0.90s decode=127.9tok/s outcome=ok
+snap-c1024 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1076 bytes=86769664 (now 3 entries, 233.2 of 1024 MB)
+snap-c1024 agent: chat f54f5c model=Qwen3.5-9B-4bit prompt=1080 cached=865 dropped=0 out=16 blank=0 ttft=0.28s wall=0.40s decode=129.1tok/s outcome=ok
+snap-c1024 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1260 bytes=92798976 (now 4 entries, 321.7 of 1024 MB)
+snap-c1024 agent: chat 23d402 model=Qwen3.5-9B-4bit prompt=1264 cached=1076 dropped=0 out=16 blank=0 ttft=0.26s wall=0.37s decode=128.9tok/s outcome=ok
+snap-c1024 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1417 bytes=97943552 (now 5 entries, 415.1 of 1024 MB)
+snap-c1024 agent: chat aa7095 model=Qwen3.5-9B-4bit prompt=1421 cached=1260 dropped=0 out=16 blank=0 ttft=0.24s wall=0.35s decode=128.6tok/s outcome=ok
+snap-c1024 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1592 bytes=103677952 (now 6 entries, 514.0 of 1024 MB)
+snap-c1024 agent: chat 1dd4a7 model=Qwen3.5-9B-4bit prompt=1596 cached=1417 dropped=0 out=16 blank=0 ttft=0.26s wall=0.38s decode=128.9tok/s outcome=ok
+snap-c1024 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1777 bytes=109740032 (now 7 entries, 618.7 of 1024 MB)
+snap-c1024 agent: chat cfaf51 model=Qwen3.5-9B-4bit prompt=1781 cached=1592 dropped=0 out=16 blank=0 ttft=0.26s wall=0.38s decode=128.9tok/s outcome=ok
+snap-c1024 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1955 bytes=115572736 (now 8 entries, 728.9 of 1024 MB)
+snap-c1024 agent: chat 0d2753 model=Qwen3.5-9B-4bit prompt=1959 cached=1777 dropped=0 out=16 blank=0 ttft=0.26s wall=0.38s decode=128.8tok/s outcome=ok
+snap-c1024 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2084 bytes=119799808 (now 9 entries, 843.1 of 1024 MB)
+snap-c1024 agent: chat 4b5be1 model=Qwen3.5-9B-4bit prompt=2088 cached=1955 dropped=0 out=16 blank=0 ttft=0.21s wall=0.32s decode=128.8tok/s outcome=ok
+snap-c1024 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3736 bytes=173932544 (now 10 entries, 1009.0 of 1024 MB)
+snap-c1024 agent: chat 17ac4e model=Qwen3.5-9B-4bit prompt=3740 cached=2084 dropped=0 out=16 blank=0 ttft=1.45s wall=1.57s decode=127.0tok/s outcome=ok
+snap-c1024 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3747 bytes=174292992 (now 11 entries, 1175.2 of 1024 MB)
+snap-c1024 agent: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=1076 bytes=86769664 why=bytes (now 10 entries, 1092.5 of 1024 MB)
+snap-c1024 agent: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=1260 bytes=92798976 why=bytes (now 9 entries, 1004.0 of 1024 MB)
+snap-c1024 agent: chat 1230ad model=Qwen3.5-9B-4bit prompt=3751 cached=865 dropped=0 out=16 blank=0 ttft=2.91s wall=3.03s decode=127.4tok/s outcome=ok
+snap-c0 agent: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 0 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, prefix snapshots on, small-batch kernel off, connections ≤512, open files 2048
+snap-c0 agent: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 0 MB)
+snap-c0 agent: chat 3df317 model=Qwen3.5-9B-4bit prompt=869 cached=0 dropped=0 out=16 blank=0 ttft=0.79s wall=0.90s decode=128.1tok/s outcome=ok
+snap-c0 agent: chat a8a1fb model=Qwen3.5-9B-4bit prompt=1080 cached=0 dropped=0 out=16 blank=0 ttft=1.03s wall=1.15s decode=129.1tok/s outcome=ok
+snap-c0 agent: chat 4917c0 model=Qwen3.5-9B-4bit prompt=1264 cached=0 dropped=0 out=16 blank=0 ttft=1.26s wall=1.37s decode=129.0tok/s outcome=ok
+snap-c0 agent: chat c72c05 model=Qwen3.5-9B-4bit prompt=1421 cached=0 dropped=0 out=16 blank=0 ttft=1.45s wall=1.57s decode=128.7tok/s outcome=ok
+snap-c0 agent: chat a7e37e model=Qwen3.5-9B-4bit prompt=1596 cached=0 dropped=0 out=16 blank=0 ttft=1.68s wall=1.80s decode=128.5tok/s outcome=ok
+snap-c0 agent: chat d71bc4 model=Qwen3.5-9B-4bit prompt=1781 cached=0 dropped=0 out=16 blank=0 ttft=1.90s wall=2.02s decode=128.9tok/s outcome=ok
+snap-c0 agent: chat f5adbc model=Qwen3.5-9B-4bit prompt=1959 cached=0 dropped=0 out=16 blank=0 ttft=2.13s wall=2.25s decode=128.7tok/s outcome=ok
+snap-c0 agent: chat aa22b3 model=Qwen3.5-9B-4bit prompt=2088 cached=0 dropped=0 out=16 blank=0 ttft=2.29s wall=2.41s decode=128.7tok/s outcome=ok
+snap-c0 agent: chat 3bea57 model=Qwen3.5-9B-4bit prompt=3740 cached=0 dropped=0 out=16 blank=0 ttft=4.06s wall=4.21s decode=101.0tok/s outcome=ok
+snap-c0 agent: chat 250182 model=Qwen3.5-9B-4bit prompt=3751 cached=0 dropped=0 out=16 blank=0 ttft=4.00s wall=4.15s decode=98.1tok/s outcome=ok

@@ -1,0 +1,1 @@
+{"chip": "Apple M1 Max", "model": "MacBookPro18,4", "memory_gb": 64, "macos": "26.6", "build": "25G72", "cpu_p": 8, "cpu_e": 2, "gpu_cores": 32, "on_battery": false, "bundle": {"commit": "94d4a357c73ea02cd8f56fcded963046e23973b5", "created": "2026-11-19 05:10", "prepared_on": {"chip": "Apple M3 Ultra", "macos": "26.4.1"}}}

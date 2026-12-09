@@ -1,0 +1,4 @@
+off: 01:05:04 draft calibration Qwen3.5-9B-4bit: 1 pos 9.5ms, 2 pos 11.8ms, 3 pos 13.7ms, 4 pos 16.2ms, 5 pos 18.7ms, 6 pos 22.0ms, 8 pos 26.7ms, 12 pos 40.7ms, 16 pos 42.1ms, 24 pos 43.3ms, 32 pos 42.9ms
+d1: 01:05:08 draft calibration Qwen3.5-9B-4bit: 1 pos 9.5ms, 2 pos 11.9ms, 3 pos 13.6ms, 4 pos 15.9ms, 5 pos 18.7ms, 6 pos 22.1ms, 8 pos 26.5ms, 12 pos 40.7ms, 16 pos 42.2ms, 24 pos 43.3ms, 32 pos 43.0ms
+d2: 01:05:13 draft calibration Qwen3.5-9B-4bit: 1 pos 9.4ms, 2 pos 11.9ms, 3 pos 13.8ms, 4 pos 16.1ms, 5 pos 18.8ms, 6 pos 22.1ms, 8 pos 26.5ms, 12 pos 40.3ms, 16 pos 42.0ms, 24 pos 43.5ms, 32 pos 42.9ms
+d3: 01:05:17 draft calibration Qwen3.5-9B-4bit: 1 pos 9.5ms, 2 pos 12.0ms, 3 pos 13.9ms, 4 pos 16.1ms, 5 pos 18.6ms, 6 pos 22.1ms, 8 pos 26.5ms, 12 pos 40.8ms, 16 pos 42.2ms, 24 pos 43.3ms, 32 pos 43.0ms

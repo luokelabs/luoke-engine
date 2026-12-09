@@ -1,0 +1,1 @@
+{"start": 1796642425.44, "ttft": 192.5168719291687, "total": 195.8281741142273, "usage": {"completion_tokens": 200, "total_tokens": 135349, "prompt_tokens": 135149, "prompt_tokens_details": {"cached_tokens": 0}}, "error": null, "answer_sha256": "3579559c020d57e9", "answer_chars": 227}

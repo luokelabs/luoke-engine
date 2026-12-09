@@ -1,0 +1,3 @@
+{"mode": "rawread", "at": "2026-12-05 00:51:21", "run": 0, "weights_gib": 5.54, "resident_before_gib": 0.0, "cold_s": 0.918, "warm_s": 0.593, "cold_gb_per_s": 6.48, "warm_gb_per_s": 10.04}
+{"mode": "rawread", "at": "2026-12-05 00:51:23", "run": 1, "weights_gib": 5.54, "resident_before_gib": 0.0, "cold_s": 0.902, "warm_s": 0.598, "cold_gb_per_s": 6.59, "warm_gb_per_s": 9.95}
+{"mode": "rawread", "at": "2026-12-05 00:51:24", "run": 2, "weights_gib": 5.54, "resident_before_gib": 0.0, "cold_s": 0.902, "warm_s": 0.586, "cold_gb_per_s": 6.6, "warm_gb_per_s": 10.16}

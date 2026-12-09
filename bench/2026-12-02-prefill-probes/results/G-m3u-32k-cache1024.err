@@ -1,0 +1,1 @@
+{"finish":"length","footprint_peak_gb":10.608000000000001,"generation_tokens":64,"generation_tps":104.8,"load_seconds":1.1100000000000001,"mlx_high_gb":10.119,"peak_memory_gb":9.6920000000000002,"prompt_seconds":29.887,"prompt_tokens":32318,"prompt_tps":1081.3}

@@ -1,0 +1,32 @@
+
+    """
+    Merge two sorted lists into a single sorted list.
+
+    Args:
+        a (list): The first sorted list.
+        b (list): The second sorted list.
+
+    Returns:
+        list: A merged sorted list.
+    """
+    result = []
+    i = j = 0
+
+    # Compare elements from both lists and add the smaller one to the result
+    while i < len(a) and j < len(b):
+        if a[i] < b[j]:
+            result.append(a[i])
+            i += 1
+        else:
+            result.append(b[j])
+            j += 1
+
+    # Add remaining elements from list a
+    while i < len(a):
+        result.append(a[i])
+        i += 1
+
+    # Add remaining elements from list b
+    while j < len(b):
+        result.append(b[j])
+        j += 1

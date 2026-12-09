@@ -1,0 +1,7 @@
+start 19:32:49 load: { 3.43 3.00 3.81 }
+experts done 19:32:55
+profile Qwen3.5-0.8B-Base-4bit done 19:34:32
+profile Qwen3.5-9B-4bit done 19:40:21
+profile gemma-4-26b-a4b-it-8bit done 19:54:37
+end 19:55:34 load: { 4.31 4.18 4.54 }
+RUNDONE

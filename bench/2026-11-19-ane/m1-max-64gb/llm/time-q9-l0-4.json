@@ -1,0 +1,40 @@
+{
+ "package": "q9-l0-4",
+ "machine": {
+  "chip": "Apple M1 Max",
+  "macos": "26.6"
+ },
+ "runtime": {
+  "probe": "只为量用时，不进引擎",
+  "n_layers": 32,
+  "hidden": 4096,
+  "vocab": 248320,
+  "layers": [
+   0,
+   4
+  ],
+  "layer_types": [
+   "delta",
+   "delta",
+   "delta",
+   "attn"
+  ],
+  "head": false,
+  "kv_cap": 256,
+  "chunk": 8
+ },
+ "model": "Qwen3.5-9B-4bit",
+ "calls": {
+  "extend_t8": {
+   "load_secs": 20.1,
+   "ms": 35.07,
+   "p90": 36.26
+  },
+  "extend_t128": {
+   "load_secs": 102.1,
+   "ms": 71.02,
+   "p90": 71.1
+  }
+ },
+ "reps": 12
+}

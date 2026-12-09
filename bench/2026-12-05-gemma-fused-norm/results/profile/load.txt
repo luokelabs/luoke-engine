@@ -1,0 +1,27 @@
+ 3:26  up 57 days, 19:42, 15 users, load averages: 3.50 4.28 4.22
+03:28:01 round 1 off
+03:30:25 exit 0
+ 3:30  up 57 days, 19:46, 15 users, load averages: 3.53 4.64 4.48
+03:30:25 round 1 on
+03:32:33 exit 0
+ 3:32  up 57 days, 19:48, 15 users, load averages: 17.97 8.61 5.99
+03:32:34 round 2 off
+03:35:23 exit 0
+ 3:35  up 57 days, 19:51, 15 users, load averages: 23.62 16.62 9.90
+03:35:23 round 2 on
+03:37:47 exit 0
+ 3:37  up 57 days, 19:53, 15 users, load averages: 38.98 24.20 13.93
+03:37:47 done
+ 8:47  up 58 days,  1:03, 15 users, load averages: 5.80 6.18 5.72
+08:47:36 round 3 off
+08:50:19 exit 0
+ 8:50  up 58 days,  1:06, 15 users, load averages: 4.65 5.57 5.55
+08:50:19 round 3 on
+08:52:44 exit 0
+ 8:52  up 58 days,  1:08, 15 users, load averages: 5.08 5.14 5.36
+08:52:44 round 4 off
+08:55:37 exit 0
+ 8:55  up 58 days,  1:11, 15 users, load averages: 5.15 5.02 5.26
+08:55:37 round 4 on
+08:57:34 exit 0
+ 8:57  up 58 days,  1:13, 15 users, load averages: 2.80 4.25 4.92

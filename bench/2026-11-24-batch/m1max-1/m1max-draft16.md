@@ -1,0 +1,27 @@
+# m1max-draft16
+
+48 requests from mail-samples.jsonl; engines: luoke (luoke-engine 0.1.0)
+
+## concurrency 1
+
+| | luoke |
+|---|---|
+| requests per minute | 7.29 |
+| tokens out per second | 21.8 |
+| first token, median s | 1.11 |
+| per request, median s | 7.418 |
+| tokens out, median | 174.5 |
+| tokens from the prefix cache, median | 881.0 |
+| failed | 0 |
+
+## concurrency 8
+
+| | luoke |
+|---|---|
+| requests per minute | 13.31 |
+| tokens out per second | 39.3 |
+| first token, median s | 4.229 |
+| per request, median s | 33.875 |
+| tokens out, median | 173.5 |
+| tokens from the prefix cache, median | 881.0 |
+| failed | 0 |

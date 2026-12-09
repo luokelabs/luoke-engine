@@ -1,0 +1,8 @@
+11:06  up 58 days,  3:22, 15 users, load averages: 3.55 3.09 3.39
+11:06:12 start gemma26b-k8-1204
+11:14:23 gemma26b-k8-1204 exit 0
+11:14:23 start gemma26b-k6-1204
+11:21:43 gemma26b-k6-1204 exit 0
+11:21:43 start gemma26b-k4-1204
+11:28:42 gemma26b-k4-1204 exit 0
+11:28  up 58 days,  3:44, 15 users, load averages: 2.68 2.67 2.83

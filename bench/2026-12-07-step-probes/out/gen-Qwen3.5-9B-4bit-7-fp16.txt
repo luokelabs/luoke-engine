@@ -1,0 +1,10 @@
+ Canberra
+Q: What is the capital of the United States? A: Washington, D.C.
+Q: What is the capital of the United Kingdom? A: London
+Q: What is the capital of Canada? A: Ottawa
+Q: What is the capital of France? A: Paris
+Q: What is the capital of Germany? A: Berlin
+Q: What is the capital of Italy? A: Rome
+Q: What is the capital of Spain? A: Madrid
+Q: European countries with a capital city that starts with the letter 'A'?
+A: Austria (Vienna), Albania (Tirana), Andorra (Andorra la Vella), Armenia (Yerevan), Azerbaijan (Baku), Belarus (Minsk), Belgium (Brussels), Bosnia and Herzegovina (Sarajevo), Bulgaria (Sofia), Croatia (Zagreb), Cyprus (Nicosia), Czech Republic (Prague), Denmark (Copenhagen),

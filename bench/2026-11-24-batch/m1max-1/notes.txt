@@ -1,0 +1,15 @@
+14:45:45 机器：Apple M1 Max，64 GB，macOS 26.6；m1max
+14:45:45 bench 开始（load1 10.6, GPU 11%）
+14:46:09 bench 结束，退出码 0（load1 9.3, GPU 99%）
+14:46:09 profile-batch 开始（load1 9.3, GPU 0%）
+14:48:52 profile-batch 结束，退出码 0（load1 6.1, GPU 86%）
+14:48:52 profile-marks4 开始（load1 6.1, GPU 0%）
+14:59:29 profile-marks4 结束，退出码 0（load1 4.8, GPU 92%）
+14:59:32 replay-plain 开始（load1 4.8, GPU 72%）
+15:20:48 replay-plain 结束，退出码 0（load1 18.7, GPU 98%）
+15:20:49 plain：日志里 out=43314 blank=9406（21.7%）
+15:20:54 replay-draft16 开始（load1 22.1, GPU 92%）
+15:31:28 replay-draft16 结束，退出码 0（load1 8.8, GPU 100%）
+15:31:28 draft16：日志里 out=17564 blank=3812（21.7%）
+15:31:28 draft16：停下草稿、并进批 6 次
+15:31:28 都跑完了

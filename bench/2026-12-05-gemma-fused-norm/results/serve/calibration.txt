@@ -1,0 +1,4 @@
+off
+08:57:38 draft calibration gemma-4-26b-a4b-it-8bit: 1 pos 13.1ms, 2 pos 15.0ms, 3 pos 16.0ms, 4 pos 18.0ms, 5 pos 19.6ms, 6 pos 23.0ms, 8 pos 26.9ms, 12 pos 36.5ms, 16 pos 42.6ms, 24 pos 50.4ms, 32 pos 58.0ms
+on
+08:57:43 draft calibration gemma-4-26b-a4b-it-8bit: 1 pos 13.0ms, 2 pos 15.2ms, 3 pos 16.1ms, 4 pos 18.1ms, 5 pos 19.3ms, 6 pos 22.6ms, 8 pos 25.5ms, 12 pos 34.1ms, 16 pos 40.9ms, 24 pos 49.7ms, 32 pos 57.5ms

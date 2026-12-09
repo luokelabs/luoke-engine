@@ -1,0 +1,1 @@
+{"memory":{"active_bytes":6047698024,"cache_bytes":51511304,"ceiling_bytes":null,"peak_bytes":7958335424},"version":"0.1.0","object":"status","backends":[{"name":"mlx","version":"0.1.0"}],"models":[{"id":"Qwen3.5-9B-4bit","weight_bytes":5950221072}]}

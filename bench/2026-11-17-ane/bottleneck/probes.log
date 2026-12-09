@@ -1,0 +1,11 @@
+== 0 13:28:49
+c0_prefill {"p50_ms": 8.84, "min_ms": 8.23, "calls_per_sec": 112.4, "load_secs": 14.4, "positions": 8}
+c0_step {"p50_ms": 8.43, "min_ms": 8.31, "calls_per_sec": 118.1, "load_secs": 14.7, "positions": 1}
+== lut4 13:29:22
+c0_prefill {"p50_ms": 5.26, "min_ms": 5.13, "calls_per_sec": 188.9, "load_secs": 13.9, "positions": 8}
+c0_step {"p50_ms": 5.17, "min_ms": 5.05, "calls_per_sec": 193.0, "load_secs": 13.6, "positions": 1}
+== channel 并行 2 13:29:54
+c0_step {"p50_ms": 10.5, "min_ms": 8.32, "calls_per_sec": 178.2, "load_secs": 56.4, "positions": 1}
+== channel 单个（对照） 13:30:53
+c0_step {"p50_ms": 8.4, "min_ms": 8.3, "calls_per_sec": 117.8, "load_secs": 0.2, "positions": 1}
+完 13:30:55

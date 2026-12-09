@@ -1,0 +1,46 @@
+# 每周一次（也能手动触发）：不要模型的单元测试在 AddressSanitizer、ThreadSanitizer 下各跑一遍。
+# 主要想查 C++ 写的那一层（Sources/CXGrammarShim/xgshim.cc 和它包的 xgrammar）的内存问题，和批量调度、工作进程这些多线程代码里的数据竞争。
+# 开了 sanitizer，MLX、xgrammar 这些 C/C++ 依赖也要插桩重编，比平时的单元测试慢得多，所以不放进每个 PR。
+# 跑在自托管的一次性 macOS 虚拟机里（标签 luoke-vm），和 ci.yml 一样；两种 sanitizer 各占一台。
+# 不设模型的环境变量：带模型的测试都跳过。
+# 本地照样跑：LUOKE_SANITIZE=address tools/test.sh（或 thread）。
+name: sanitizer
+
+on:
+  schedule:
+    - cron: '17 19 * * 6'   # 每周六 19:17（UTC），虚拟机多半空着
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sanitizers-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: 单元测试（${{ matrix.sanitizer }}）
+    runs-on: [self-hosted, luoke-vm-bulk]
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        sanitizer: [address, thread]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 工具链
+        run: |
+          sw_vers
+          xcodebuild -version
+          swift --version
+      - name: 单元测试
+        env:
+          LUOKE_SANITIZE: ${{ matrix.sanitizer }}
+        run: tools/test.sh

@@ -1,0 +1,89 @@
+{
+ "label": "warm-reply",
+ "date": "2026-12-05 08:57",
+ "machine": {
+  "cpu": "arm",
+  "system": "macOS-26.4.1-arm64-arm-64bit-Mach-O"
+ },
+ "payloads": {
+  "file": "reply8.jsonl",
+  "sha256": "718859300f2dd559d5f85fa9aefce277106abd715b072d75c77b3b7072dcf20a",
+  "requests": 1
+ },
+ "engines": {
+  "off": {
+   "url": "127.0.0.1:18571",
+   "model": "gemma-4-26b-a4b-it-8bit",
+   "server": "luoke-engine",
+   "version": "0.1.4"
+  },
+  "on": {
+   "url": "127.0.0.1:18572",
+   "model": "gemma-4-26b-a4b-it-8bit",
+   "server": "luoke-engine",
+   "version": "0.1.4"
+  }
+ },
+ "scenarios": {
+  "concurrency 1": {
+   "arms": {
+    "off": {
+     "requests": 1,
+     "failed": 0,
+     "per_minute": 207.98,
+     "tokens_per_second": 6.9,
+     "ttft_median": 0.277,
+     "total_median": 0.288,
+     "tokens_out_median": 2,
+     "cached_median": 0,
+     "wall_seconds": 0.3
+    },
+    "on": {
+     "requests": 1,
+     "failed": 0,
+     "per_minute": 210.29,
+     "tokens_per_second": 7.0,
+     "ttft_median": 0.275,
+     "total_median": 0.285,
+     "tokens_out_median": 2,
+     "cached_median": 0,
+     "wall_seconds": 0.3
+    }
+   },
+   "identical": {
+    "off=on": [
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "rows": {
+  "concurrency 1": {
+   "off": [
+    {
+     "finish": "stop",
+     "ttft": 0.277,
+     "total": 0.288,
+     "tokens_out": 2,
+     "cached": 0,
+     "error": null,
+     "tokens_in": 193,
+     "answer_sha": "b6a51c2aa0fb"
+    }
+   ],
+   "on": [
+    {
+     "finish": "stop",
+     "ttft": 0.275,
+     "total": 0.285,
+     "tokens_out": 2,
+     "cached": 0,
+     "error": null,
+     "tokens_in": 193,
+     "answer_sha": "b6a51c2aa0fb"
+    }
+   ]
+  }
+ }
+}

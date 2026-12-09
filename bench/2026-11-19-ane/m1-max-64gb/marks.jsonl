@@ -1,0 +1,70 @@
+{"label": "idle:asr-gpu@Qwen3-ASR-1.7B-8bit", "phase": "start", "t": 1795034013.4827142}
+{"label": "idle:asr-gpu@Qwen3-ASR-1.7B-8bit", "phase": "end", "t": 1795034028.510601, "items": 0}
+{"label": "asr-gpu@Qwen3-ASR-1.7B-8bit:utt", "phase": "start", "t": 1795034034.787526}
+{"label": "asr-gpu@Qwen3-ASR-1.7B-8bit:utt", "phase": "end", "t": 1795034120.826985, "items": 340}
+{"label": "idle:asr-ane@Qwen3-ASR-1.7B-8bit", "phase": "start", "t": 1795034124.238809}
+{"label": "idle:asr-ane@Qwen3-ASR-1.7B-8bit", "phase": "end", "t": 1795034139.2659268, "items": 0}
+{"label": "asr-ane@Qwen3-ASR-1.7B-8bit:utt", "phase": "start", "t": 1795034509.370069}
+{"label": "asr-ane@Qwen3-ASR-1.7B-8bit:utt", "phase": "end", "t": 1795035167.185418, "items": 340}
+{"label": "idle:asr-cpu@Qwen3-ASR-1.7B-8bit", "phase": "start", "t": 1795035171.015359}
+{"label": "idle:asr-cpu@Qwen3-ASR-1.7B-8bit", "phase": "end", "t": 1795035186.0986738, "items": 0}
+{"label": "asr-cpu@Qwen3-ASR-1.7B-8bit:utt", "phase": "start", "t": 1795035229.3840508}
+{"label": "asr-cpu@Qwen3-ASR-1.7B-8bit:utt", "phase": "end", "t": 1795035266.410651, "items": 40}
+{"label": "idle:asr-gpu@Qwen3-ASR-0.6B-8bit", "phase": "start", "t": 1795035354.215434}
+{"label": "idle:asr-gpu@Qwen3-ASR-0.6B-8bit", "phase": "end", "t": 1795035369.285663, "items": 0}
+{"label": "asr-gpu@Qwen3-ASR-0.6B-8bit:utt", "phase": "start", "t": 1795035370.5373812}
+{"label": "asr-gpu@Qwen3-ASR-0.6B-8bit:utt", "phase": "end", "t": 1795035418.59179, "items": 340}
+{"label": "idle:asr-ane@Qwen3-ASR-0.6B-8bit", "phase": "start", "t": 1795035422.0438788}
+{"label": "idle:asr-ane@Qwen3-ASR-0.6B-8bit", "phase": "end", "t": 1795035437.109549, "items": 0}
+{"label": "asr-ane@Qwen3-ASR-0.6B-8bit:utt", "phase": "start", "t": 1795035683.625462}
+{"label": "asr-ane@Qwen3-ASR-0.6B-8bit:utt", "phase": "end", "t": 1795035909.26933, "items": 340}
+{"label": "idle:asr-cpu@Qwen3-ASR-0.6B-8bit", "phase": "start", "t": 1795035953.266607}
+{"label": "idle:asr-cpu@Qwen3-ASR-0.6B-8bit", "phase": "end", "t": 1795035968.3086789, "items": 0}
+{"label": "asr-cpu@Qwen3-ASR-0.6B-8bit:utt", "phase": "start", "t": 1795035997.1562161}
+{"label": "asr-cpu@Qwen3-ASR-0.6B-8bit:utt", "phase": "end", "t": 1795036022.8312142, "items": 40}
+{"label": "idle:eg2-check", "phase": "start", "t": 1795036085.380241}
+{"label": "idle:eg2-check", "phase": "end", "t": 1795036100.455512, "items": 0}
+{"label": "idle:eg2-media-ane", "phase": "start", "t": 1795041217.737505}
+{"label": "idle:eg2-media-ane", "phase": "end", "t": 1795041232.810677, "items": 0}
+{"label": "eg2-media-ane:image-280", "phase": "start", "t": 1795041281.026709}
+{"label": "eg2-media-ane:image-280", "phase": "end", "t": 1795041301.288787, "items": 41, "steps": 41}
+{"label": "eg2-media-ane:image-70", "phase": "start", "t": 1795041301.290424}
+{"label": "eg2-media-ane:image-70", "phase": "end", "t": 1795041321.292041, "items": 288, "steps": 288}
+{"label": "eg2-media-ane:audio-512", "phase": "start", "t": 1795041321.292454}
+{"label": "eg2-media-ane:audio-512", "phase": "end", "t": 1795041341.323634, "items": 507, "steps": 507}
+{"label": "eg2-media-ane:audio-128", "phase": "start", "t": 1795041341.324945}
+{"label": "eg2-media-ane:audio-128", "phase": "end", "t": 1795041361.337098, "items": 720, "steps": 720}
+{"label": "idle:eg2-media-gpu", "phase": "start", "t": 1795041365.0686479}
+{"label": "idle:eg2-media-gpu", "phase": "end", "t": 1795041380.136446, "items": 0}
+{"label": "eg2-media-gpu:image-280", "phase": "start", "t": 1795041440.136956}
+{"label": "eg2-media-gpu:image-280", "phase": "end", "t": 1795041460.366506, "items": 63, "steps": 63}
+{"label": "eg2-media-gpu:image-70", "phase": "start", "t": 1795041460.367032}
+{"label": "eg2-media-gpu:image-70", "phase": "end", "t": 1795041480.431222, "items": 244, "steps": 244}
+{"label": "eg2-media-gpu:audio-512", "phase": "start", "t": 1795041480.431736}
+{"label": "eg2-media-gpu:audio-512", "phase": "end", "t": 1795041500.4419892, "items": 436, "steps": 436}
+{"label": "eg2-media-gpu:audio-128", "phase": "start", "t": 1795041500.442262}
+{"label": "eg2-media-gpu:audio-128", "phase": "end", "t": 1795041520.472129, "items": 564, "steps": 564}
+{"label": "idle:eg2-text-gpu", "phase": "start", "t": 1795041523.93574}
+{"label": "idle:eg2-text-gpu", "phase": "end", "t": 1795041539.004233, "items": 0}
+{"label": "eg2-text-gpu:text-short", "phase": "start", "t": 1795041545.5036669}
+{"label": "eg2-text-gpu:text-short", "phase": "end", "t": 1795041565.549796, "items": 6400, "steps": 200}
+{"label": "eg2-text-gpu:text-medium", "phase": "start", "t": 1795041567.180325}
+{"label": "eg2-text-gpu:text-medium", "phase": "end", "t": 1795041587.305633, "items": 2752, "steps": 86}
+{"label": "eg2-text-gpu:text-long", "phase": "start", "t": 1795041646.425408}
+{"label": "eg2-text-gpu:text-long", "phase": "end", "t": 1795041671.919298, "items": 96, "steps": 3}
+{"label": "idle:eg2-text-ane", "phase": "start", "t": 1795041675.3195388}
+{"label": "idle:eg2-text-ane", "phase": "end", "t": 1795041690.364171, "items": 0}
+{"label": "eg2-text-ane:text-short", "phase": "start", "t": 1795041964.1684039}
+{"label": "eg2-text-ane:text-short", "phase": "end", "t": 1795041984.1869068, "items": 8320, "steps": 260}
+{"label": "eg2-text-ane:text-medium", "phase": "start", "t": 1795041986.362537}
+{"label": "eg2-text-ane:text-medium", "phase": "end", "t": 1795042006.3680608, "items": 1952, "steps": 61}
+{"label": "eg2-text-ane:text-long", "phase": "start", "t": 1795042067.956706}
+{"label": "eg2-text-ane:text-long", "phase": "end", "t": 1795042094.203537, "items": 96, "steps": 3}
+{"label": "idle:score-gpu", "phase": "start", "t": 1795042097.63282}
+{"label": "idle:score-gpu", "phase": "end", "t": 1795042112.6936362, "items": 0}
+{"label": "score-gpu:score-session", "phase": "start", "t": 1795042129.906305}
+{"label": "score-gpu:score-session", "phase": "end", "t": 1795042150.544364, "items": 534, "steps": 6}
+{"label": "idle:score-ane", "phase": "start", "t": 1795042153.861623}
+{"label": "idle:score-ane", "phase": "end", "t": 1795042168.903378, "items": 0}
+{"label": "score-ane:score-session", "phase": "start", "t": 1795044194.393832}
+{"label": "score-ane:score-session", "phase": "end", "t": 1795044222.1732879, "items": 178, "steps": 2}

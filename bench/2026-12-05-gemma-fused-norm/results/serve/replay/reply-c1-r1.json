@@ -1,0 +1,229 @@
+{
+ "label": "reply-c1-r1",
+ "date": "2026-12-05 08:58",
+ "machine": {
+  "cpu": "arm",
+  "system": "macOS-26.4.1-arm64-arm-64bit-Mach-O"
+ },
+ "payloads": {
+  "file": "reply8.jsonl",
+  "sha256": "718859300f2dd559d5f85fa9aefce277106abd715b072d75c77b3b7072dcf20a",
+  "requests": 8
+ },
+ "engines": {
+  "off": {
+   "url": "127.0.0.1:18571",
+   "model": "gemma-4-26b-a4b-it-8bit",
+   "server": "luoke-engine",
+   "version": "0.1.4"
+  },
+  "on": {
+   "url": "127.0.0.1:18572",
+   "model": "gemma-4-26b-a4b-it-8bit",
+   "server": "luoke-engine",
+   "version": "0.1.4"
+  }
+ },
+ "scenarios": {
+  "concurrency 1": {
+   "arms": {
+    "off": {
+     "requests": 8,
+     "failed": 0,
+     "per_minute": 67.49,
+     "tokens_per_second": 76.1,
+     "ttft_median": 0.154,
+     "total_median": 0.818,
+     "tokens_out_median": 60.5,
+     "cached_median": 43.0,
+     "wall_seconds": 7.1
+    },
+    "on": {
+     "requests": 8,
+     "failed": 0,
+     "per_minute": 70.92,
+     "tokens_per_second": 79.9,
+     "ttft_median": 0.15,
+     "total_median": 0.78,
+     "tokens_out_median": 60.5,
+     "cached_median": 43.0,
+     "wall_seconds": 6.8
+    }
+   },
+   "identical": {
+    "off=on": [
+     8,
+     8
+    ]
+   }
+  }
+ },
+ "rows": {
+  "concurrency 1": {
+   "off": [
+    {
+     "finish": "stop",
+     "ttft": 0.223,
+     "total": 0.234,
+     "tokens_out": 2,
+     "cached": 0,
+     "error": null,
+     "tokens_in": 193,
+     "answer_sha": "b6a51c2aa0fb"
+    },
+    {
+     "finish": "stop",
+     "ttft": 0.147,
+     "total": 0.202,
+     "tokens_out": 6,
+     "cached": 43,
+     "error": null,
+     "tokens_in": 177,
+     "answer_sha": "aabef241caa6"
+    },
+    {
+     "finish": "stop",
+     "ttft": 0.19,
+     "total": 0.643,
+     "tokens_out": 43,
+     "cached": 43,
+     "error": null,
+     "tokens_in": 163,
+     "answer_sha": "d63a9354d43c"
+    },
+    {
+     "finish": "stop",
+     "ttft": 0.15,
+     "total": 1.529,
+     "tokens_out": 128,
+     "cached": 43,
+     "error": null,
+     "tokens_in": 200,
+     "answer_sha": "aa2fcd6ff07e"
+    },
+    {
+     "finish": "stop",
+     "ttft": 0.149,
+     "total": 1.929,
+     "tokens_out": 164,
+     "cached": 43,
+     "error": null,
+     "tokens_in": 191,
+     "answer_sha": "0134111f3a9c"
+    },
+    {
+     "finish": "stop",
+     "ttft": 0.159,
+     "total": 0.992,
+     "tokens_out": 78,
+     "cached": 43,
+     "error": null,
+     "tokens_in": 224,
+     "answer_sha": "f8b8c90ee693"
+    },
+    {
+     "finish": "stop",
+     "ttft": 0.146,
+     "total": 1.327,
+     "tokens_out": 110,
+     "cached": 43,
+     "error": null,
+     "tokens_in": 188,
+     "answer_sha": "c6d2c287e728"
+    },
+    {
+     "finish": "stop",
+     "ttft": 0.158,
+     "total": 0.256,
+     "tokens_out": 10,
+     "cached": 43,
+     "error": null,
+     "tokens_in": 205,
+     "answer_sha": "ac4392547c7c"
+    }
+   ],
+   "on": [
+    {
+     "finish": "stop",
+     "ttft": 0.224,
+     "total": 0.234,
+     "tokens_out": 2,
+     "cached": 0,
+     "error": null,
+     "tokens_in": 193,
+     "answer_sha": "b6a51c2aa0fb"
+    },
+    {
+     "finish": "stop",
+     "ttft": 0.146,
+     "total": 0.198,
+     "tokens_out": 6,
+     "cached": 43,
+     "error": null,
+     "tokens_in": 177,
+     "answer_sha": "aabef241caa6"
+    },
+    {
+     "finish": "stop",
+     "ttft": 0.189,
+     "total": 0.61,
+     "tokens_out": 43,
+     "cached": 43,
+     "error": null,
+     "tokens_in": 163,
+     "answer_sha": "d63a9354d43c"
+    },
+    {
+     "finish": "stop",
+     "ttft": 0.149,
+     "total": 1.457,
+     "tokens_out": 128,
+     "cached": 43,
+     "error": null,
+     "tokens_in": 200,
+     "answer_sha": "aa2fcd6ff07e"
+    },
+    {
+     "finish": "stop",
+     "ttft": 0.151,
+     "total": 1.814,
+     "tokens_out": 164,
+     "cached": 43,
+     "error": null,
+     "tokens_in": 191,
+     "answer_sha": "0134111f3a9c"
+    },
+    {
+     "finish": "stop",
+     "ttft": 0.158,
+     "total": 0.951,
+     "tokens_out": 78,
+     "cached": 43,
+     "error": null,
+     "tokens_in": 224,
+     "answer_sha": "f8b8c90ee693"
+    },
+    {
+     "finish": "stop",
+     "ttft": 0.144,
+     "total": 1.263,
+     "tokens_out": 110,
+     "cached": 43,
+     "error": null,
+     "tokens_in": 188,
+     "answer_sha": "c6d2c287e728"
+    },
+    {
+     "finish": "stop",
+     "ttft": 0.15,
+     "total": 0.241,
+     "tokens_out": 10,
+     "cached": 43,
+     "error": null,
+     "tokens_in": 205,
+     "answer_sha": "ac4392547c7c"
+    }
+   ]
+  }
+ }
+}

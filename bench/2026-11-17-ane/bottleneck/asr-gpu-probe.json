@@ -1,0 +1,44 @@
+{
+ "mlx": "0.32.4",
+ "rows": [
+  {
+   "secs": 1.0,
+   "positions": 13,
+   "features_ms": 2.25,
+   "whole_ms": 148.9,
+   "prep_ms": 0.97,
+   "conv_ms": 7.07,
+   "conv_out_ms": 0.79,
+   "layers_ms": 125.24,
+   "post_ms": 0.51,
+   "layers_post_compiled_ms": 129.08,
+   "conv_compiled_ms": 3.42
+  },
+  {
+   "secs": 5.0,
+   "positions": 65,
+   "features_ms": 8.01,
+   "whole_ms": 179.1,
+   "prep_ms": 0.99,
+   "conv_ms": 14.99,
+   "conv_out_ms": 1.33,
+   "layers_ms": 163.5,
+   "post_ms": 3.45,
+   "layers_post_compiled_ms": 157.26,
+   "conv_compiled_ms": 9.74
+  },
+  {
+   "secs": 10.0,
+   "positions": 130,
+   "features_ms": 8.56,
+   "whole_ms": 376.96,
+   "prep_ms": 1.43,
+   "conv_ms": 13.82,
+   "conv_out_ms": 5.99,
+   "layers_ms": 197.72,
+   "post_ms": 6.01,
+   "layers_post_compiled_ms": 186.02,
+   "conv_compiled_ms": 16.17
+  }
+ ]
+}

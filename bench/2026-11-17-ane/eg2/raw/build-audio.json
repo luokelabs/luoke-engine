@@ -1,0 +1,223 @@
+{
+ "functions": {
+  "audio_f128": {
+   "inputs": [
+    {
+     "name": "feat",
+     "shape": [
+      1,
+      1,
+      128,
+      128
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "valid0",
+     "shape": [
+      1,
+      1,
+      128,
+      1
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "valid1",
+     "shape": [
+      1,
+      1,
+      64,
+      1
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "valid2",
+     "shape": [
+      1,
+      1,
+      1,
+      32
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "mask",
+     "shape": [
+      1,
+      32,
+      1,
+      32
+     ],
+     "dtype": "fp16"
+    }
+   ],
+   "outputs": [
+    "features"
+   ],
+   "convert_secs": 32.8,
+   "op": "audio",
+   "frames": 128,
+   "positions": 32,
+   "placement": {
+    "ops": {
+     "ane": 3774,
+     "none": 4240
+    },
+    "cost_share": {
+     "ane": 1.0,
+     "none": 0.0
+    },
+    "not_on_ane": {}
+   }
+  },
+  "audio_f512": {
+   "inputs": [
+    {
+     "name": "feat",
+     "shape": [
+      1,
+      1,
+      512,
+      128
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "valid0",
+     "shape": [
+      1,
+      1,
+      512,
+      1
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "valid1",
+     "shape": [
+      1,
+      1,
+      256,
+      1
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "valid2",
+     "shape": [
+      1,
+      1,
+      1,
+      128
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "mask",
+     "shape": [
+      1,
+      128,
+      1,
+      128
+     ],
+     "dtype": "fp16"
+    }
+   ],
+   "outputs": [
+    "features"
+   ],
+   "convert_secs": 177.0,
+   "op": "audio",
+   "frames": 512,
+   "positions": 128,
+   "placement": {
+    "ops": {
+     "ane": 3774,
+     "none": 4240
+    },
+    "cost_share": {
+     "ane": 1.0,
+     "none": 0.0
+    },
+    "not_on_ane": {}
+   }
+  },
+  "audio_f1120": {
+   "inputs": [
+    {
+     "name": "feat",
+     "shape": [
+      1,
+      1,
+      1120,
+      128
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "valid0",
+     "shape": [
+      1,
+      1,
+      1120,
+      1
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "valid1",
+     "shape": [
+      1,
+      1,
+      560,
+      1
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "valid2",
+     "shape": [
+      1,
+      1,
+      1,
+      280
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "mask",
+     "shape": [
+      1,
+      280,
+      1,
+      280
+     ],
+     "dtype": "fp16"
+    }
+   ],
+   "outputs": [
+    "features"
+   ],
+   "convert_secs": 38.6,
+   "op": "audio",
+   "frames": 1120,
+   "positions": 280,
+   "placement": {
+    "ops": {
+     "ane": 3774,
+     "none": 4240
+    },
+    "cost_share": {
+     "ane": 1.0,
+     "none": 0.0
+    },
+    "not_on_ane": {}
+   }
+  }
+ },
+ "int8_block": 0,
+ "compiled_bytes": 592319159,
+ "single_function": false
+}

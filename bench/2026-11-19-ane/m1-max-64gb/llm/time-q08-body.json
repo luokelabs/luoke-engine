@@ -1,0 +1,61 @@
+{
+ "package": "q08-body",
+ "machine": {
+  "chip": "Apple M1 Max",
+  "macos": "26.6"
+ },
+ "runtime": {
+  "probe": "只为量用时，不进引擎",
+  "n_layers": 24,
+  "hidden": 1024,
+  "vocab": 248320,
+  "layers": [
+   0,
+   24
+  ],
+  "layer_types": [
+   "delta",
+   "delta",
+   "delta",
+   "attn",
+   "delta",
+   "delta",
+   "delta",
+   "attn",
+   "delta",
+   "delta",
+   "delta",
+   "attn",
+   "delta",
+   "delta",
+   "delta",
+   "attn",
+   "delta",
+   "delta",
+   "delta",
+   "attn",
+   "delta",
+   "delta",
+   "delta",
+   "attn"
+  ],
+  "head": false,
+  "kv_cap": 256,
+  "chunk": 8
+ },
+ "model": "Qwen3.5-0.8B-Base-4bit",
+ "calls": {
+  "extend_t8": {
+   "load_secs": 49.1,
+   "cached_load_secs": 0.8,
+   "ms": 31.8,
+   "p90": 34.47
+  },
+  "extend_t128": {
+   "load_secs": 734.4,
+   "error": "{\n    NSLocalizedDescription = \"`MLModelConfiguration`'s `.functionName` property must be `nil` unless the model type is ML Program.\";\n}"
+  }
+ },
+ "reps": 12,
+ "load_secs_note": "extend_t8 的 load_secs 是同一台上头一次跑 time_package 时第一次加载（编译）的秒数（那一次在 extend_t128 编不过时整个停了，没存结果）；这一次是从缓存加载的，记在 cached_load_secs"
+}

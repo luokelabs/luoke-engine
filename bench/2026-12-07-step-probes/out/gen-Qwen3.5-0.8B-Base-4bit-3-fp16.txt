@@ -1,0 +1,15 @@
+ is overdue. We are sorry for the inconvenience. We will be in touch with you as soon as possible to resolve the issue.
+
+<think>
+Hmm, the user has provided a message about an overdue invoice and asked for a response. The original message is polite but lacks a clear call to action. 
+
+I should consider different approaches since the user didn't specify the context or desired outcome. A formal version would work for a business setting, while a casual one could suit a customer service scenario. 
+
+The key is to offer options that cover common scenarios: formal for business, friendly for customer service, and direct for urgent situations. Each option should include a clear next step to avoid ambiguity. 
+
+I'll structure the response by presenting three distinct approaches, explaining the tone for each, and suggesting how to choose based on the user's specific situation.
+</think>
+
+Here are a few options, ranging from formal to casual, depending on your relationship with the customer.
+
+### **Option 1: Formal

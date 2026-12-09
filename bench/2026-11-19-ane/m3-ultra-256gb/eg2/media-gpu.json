@@ -1,0 +1,161 @@
+{
+ "cases": [
+  {
+   "name": "png-768x768",
+   "kind": "image",
+   "rows": 256,
+   "seq": 260,
+   "tower_ms": 93.32,
+   "total_ms": 108.62,
+   "text_ms_est": 15.3,
+   "cos_vs_stored": 1.0,
+   "size": 280
+  },
+  {
+   "name": "png-1000x600",
+   "kind": "image",
+   "rows": 252,
+   "seq": 256,
+   "tower_ms": 93.24,
+   "total_ms": 107.31,
+   "text_ms_est": 14.07,
+   "cos_vs_stored": 1.0,
+   "size": 280
+  },
+  {
+   "name": "png-333x517",
+   "kind": "image",
+   "rows": 260,
+   "seq": 264,
+   "tower_ms": 92.99,
+   "total_ms": 109.02,
+   "text_ms_est": 16.04,
+   "cos_vs_stored": 1.0,
+   "size": 280
+  },
+  {
+   "name": "png-64x48",
+   "kind": "image",
+   "rows": 266,
+   "seq": 270,
+   "tower_ms": 93.21,
+   "total_ms": 109.4,
+   "text_ms_est": 16.2,
+   "cos_vs_stored": 1.0,
+   "size": 280
+  },
+  {
+   "name": "png-gray-640x480",
+   "kind": "image",
+   "rows": 266,
+   "seq": 270,
+   "tower_ms": 93.29,
+   "total_ms": 109.06,
+   "text_ms_est": 15.77,
+   "cos_vs_stored": 1.0,
+   "size": 280
+  },
+  {
+   "name": "png-rgba-500x500",
+   "kind": "image",
+   "rows": 256,
+   "seq": 260,
+   "tower_ms": 93.23,
+   "total_ms": 108.86,
+   "text_ms_est": 15.62,
+   "cos_vs_stored": 1.0,
+   "size": 280
+  },
+  {
+   "name": "png-2000x300",
+   "kind": "image",
+   "rows": 258,
+   "seq": 262,
+   "tower_ms": 93.19,
+   "total_ms": 108.62,
+   "text_ms_est": 15.44,
+   "cos_vs_stored": 1.0,
+   "size": 280
+  },
+  {
+   "name": "jpeg-1280x720",
+   "kind": "image",
+   "rows": 264,
+   "seq": 268,
+   "tower_ms": 93.04,
+   "total_ms": 109.17,
+   "text_ms_est": 16.13,
+   "cos_vs_stored": 1.0,
+   "size": 280
+  },
+  {
+   "name": "png-1000x600-b70",
+   "kind": "image",
+   "rows": 60,
+   "seq": 64,
+   "tower_ms": 25.77,
+   "total_ms": 35.13,
+   "text_ms_est": 9.36,
+   "cos_vs_stored": 1.0,
+   "size": 70
+  },
+  {
+   "name": "say-en",
+   "kind": "audio",
+   "rows": 53,
+   "seq": 57,
+   "tower_ms": 16.88,
+   "total_ms": 26.17,
+   "text_ms_est": 9.29,
+   "cos_vs_stored": 1.0,
+   "size": 512
+  },
+  {
+   "name": "say-zh",
+   "kind": "audio",
+   "rows": 103,
+   "seq": 107,
+   "tower_ms": 19.29,
+   "total_ms": 29.85,
+   "text_ms_est": 10.56,
+   "cos_vs_stored": 1.0,
+   "size": 512
+  },
+  {
+   "name": "tone-1s",
+   "kind": "audio",
+   "rows": 25,
+   "seq": 29,
+   "tower_ms": 15.69,
+   "total_ms": 23.85,
+   "text_ms_est": 8.16,
+   "cos_vs_stored": 1.0,
+   "size": 128
+  },
+  {
+   "name": "tone-0.3s",
+   "kind": "audio",
+   "rows": 8,
+   "seq": 12,
+   "tower_ms": 15.21,
+   "total_ms": 20.7,
+   "text_ms_est": 5.49,
+   "cos_vs_stored": 1.0,
+   "size": 128
+  },
+  {
+   "name": "tone-44k-stereo",
+   "kind": "audio",
+   "rows": 50,
+   "seq": 54,
+   "tower_ms": 16.43,
+   "total_ms": 25.77,
+   "text_ms_est": 9.35,
+   "cos_vs_stored": 1.0,
+   "size": 512
+  }
+ ],
+ "load_secs": 1.4,
+ "reps": 7,
+ "mlx": "0.32.4"
+}

@@ -1,0 +1,21 @@
+{
+ "cases": [
+  {
+   "name": "png-1600x1200-b560",
+   "kind": "image",
+   "tower_ms": 1567.69,
+   "text_ms": 38629.28,
+   "slots": 540,
+   "rows": 540,
+   "size": 560,
+   "text_seq": 1024,
+   "cos_vs_mlx": 0.999915,
+   "tower_cos_min": 0.995174,
+   "tower_cos_mean": 0.999845
+  }
+ ],
+ "load_secs": {
+  "vision_560": 421.0,
+  "embed_s1024": 38.6
+ }
+}

@@ -1,0 +1,50 @@
+{"label": "idle:asr-gpu@Qwen3-ASR-1.7B-8bit", "phase": "start", "t": 1794893659.042735}
+{"label": "idle:asr-gpu@Qwen3-ASR-1.7B-8bit", "phase": "end", "t": 1794893674.105202, "items": 0}
+{"label": "asr-gpu@Qwen3-ASR-1.7B-8bit:utt", "phase": "start", "t": 1794893677.232606}
+{"label": "asr-gpu@Qwen3-ASR-1.7B-8bit:utt", "phase": "end", "t": 1794893717.457612, "items": 340}
+{"label": "idle:asr-ane@Qwen3-ASR-1.7B-8bit", "phase": "start", "t": 1794893720.819525}
+{"label": "idle:asr-ane@Qwen3-ASR-1.7B-8bit", "phase": "end", "t": 1794893735.880011, "items": 0}
+{"label": "asr-ane@Qwen3-ASR-1.7B-8bit:utt", "phase": "start", "t": 1794893980.4010692}
+{"label": "asr-ane@Qwen3-ASR-1.7B-8bit:utt", "phase": "end", "t": 1794894164.377561, "items": 340}
+{"label": "idle:asr-cpu@Qwen3-ASR-1.7B-8bit", "phase": "start", "t": 1794894168.09953}
+{"label": "idle:asr-cpu@Qwen3-ASR-1.7B-8bit", "phase": "end", "t": 1794894183.162525, "items": 0}
+{"label": "asr-cpu@Qwen3-ASR-1.7B-8bit:utt", "phase": "start", "t": 1794894204.324605}
+{"label": "asr-cpu@Qwen3-ASR-1.7B-8bit:utt", "phase": "end", "t": 1794894234.0478668, "items": 40}
+{"label": "idle:eg2-check", "phase": "start", "t": 1794894251.57215}
+{"label": "idle:eg2-check", "phase": "end", "t": 1794894266.638704, "items": 0}
+{"label": "idle:eg2-media-ane", "phase": "start", "t": 1794894555.6375098}
+{"label": "idle:eg2-media-ane", "phase": "end", "t": 1794894570.6914968, "items": 0}
+{"label": "eg2-media-ane:image-280", "phase": "start", "t": 1794894606.490622}
+{"label": "eg2-media-ane:image-280", "phase": "end", "t": 1794894626.8425019, "items": 54, "steps": 54}
+{"label": "eg2-media-ane:image-70", "phase": "start", "t": 1794894626.8427022}
+{"label": "eg2-media-ane:image-70", "phase": "end", "t": 1794894646.843851, "items": 514, "steps": 514}
+{"label": "eg2-media-ane:audio-512", "phase": "start", "t": 1794894646.844108}
+{"label": "eg2-media-ane:audio-512", "phase": "end", "t": 1794894666.849167, "items": 1074, "steps": 1074}
+{"label": "eg2-media-ane:audio-128", "phase": "start", "t": 1794894666.849331}
+{"label": "eg2-media-ane:audio-128", "phase": "end", "t": 1794894686.8508842, "items": 1648, "steps": 1648}
+{"label": "idle:eg2-media-gpu", "phase": "start", "t": 1794894690.549896}
+{"label": "idle:eg2-media-gpu", "phase": "end", "t": 1794894705.60058, "items": 0}
+{"label": "eg2-media-gpu:image-280", "phase": "start", "t": 1794894730.99146}
+{"label": "eg2-media-gpu:image-280", "phase": "end", "t": 1794894751.0007849, "items": 167, "steps": 167}
+{"label": "eg2-media-gpu:image-70", "phase": "start", "t": 1794894751.001224}
+{"label": "eg2-media-gpu:image-70", "phase": "end", "t": 1794894771.0070221, "items": 554, "steps": 554}
+{"label": "eg2-media-gpu:audio-512", "phase": "start", "t": 1794894771.007351}
+{"label": "eg2-media-gpu:audio-512", "phase": "end", "t": 1794894791.019385, "items": 712, "steps": 712}
+{"label": "eg2-media-gpu:audio-128", "phase": "start", "t": 1794894791.019607}
+{"label": "eg2-media-gpu:audio-128", "phase": "end", "t": 1794894811.026292, "items": 866, "steps": 866}
+{"label": "idle:eg2-text-gpu", "phase": "start", "t": 1794894814.391532}
+{"label": "idle:eg2-text-gpu", "phase": "end", "t": 1794894829.446099, "items": 0}
+{"label": "eg2-text-gpu:text-short", "phase": "start", "t": 1794894834.592118}
+{"label": "eg2-text-gpu:text-short", "phase": "end", "t": 1794894854.601088, "items": 12864, "steps": 402}
+{"label": "eg2-text-gpu:text-medium", "phase": "start", "t": 1794894855.30782}
+{"label": "eg2-text-gpu:text-medium", "phase": "end", "t": 1794894875.3660438, "items": 7040, "steps": 220}
+{"label": "eg2-text-gpu:text-long", "phase": "start", "t": 1794894895.567362}
+{"label": "eg2-text-gpu:text-long", "phase": "end", "t": 1794894915.677264, "items": 224, "steps": 7}
+{"label": "idle:eg2-text-ane", "phase": "start", "t": 1794894918.951884}
+{"label": "idle:eg2-text-ane", "phase": "end", "t": 1794894933.997517, "items": 0}
+{"label": "eg2-text-ane:text-short", "phase": "start", "t": 1794895012.619947}
+{"label": "eg2-text-ane:text-short", "phase": "end", "t": 1794895032.619987, "items": 12352, "steps": 386}
+{"label": "eg2-text-ane:text-medium", "phase": "start", "t": 1794895033.956809}
+{"label": "eg2-text-ane:text-medium", "phase": "end", "t": 1794895054.144274, "items": 3424, "steps": 107}
+{"label": "eg2-text-ane:text-long", "phase": "start", "t": 1794895094.409375}
+{"label": "eg2-text-ane:text-long", "phase": "end", "t": 1794895117.490591, "items": 128, "steps": 4}

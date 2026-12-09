@@ -1,0 +1,1153 @@
+forks snap-off docend8k: loaded Qwen3.5-9B-4bit in 5.8s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 8192 MB)
+forks snap-off docend8k: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=137 bytes=56000512 (now 1 entries, 53.4 of 8192 MB)
+forks snap-off docend8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7653 bytes=302284800 (now 2 entries, 341.7 of 8192 MB)
+forks snap-off docend8k: chat a28c85 model=Qwen3.5-9B-4bit prompt=7657 cached=0 dropped=0 out=8 blank=0 ttft=6.51s wall=6.56s decode=129.2tok/s outcome=ok
+forks snap-off docend8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7654 bytes=302317568 (now 3 entries, 630.0 of 8192 MB)
+forks snap-off docend8k: chat 8ac412 model=Qwen3.5-9B-4bit prompt=7658 cached=137 dropped=0 out=8 blank=0 ttft=6.31s wall=6.37s decode=130.7tok/s outcome=ok
+forks snap-off docend8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7650 bytes=302186496 (now 4 entries, 918.2 of 8192 MB)
+forks snap-off docend8k: chat 44b397 model=Qwen3.5-9B-4bit prompt=7654 cached=137 dropped=0 out=8 blank=0 ttft=6.31s wall=6.37s decode=130.6tok/s outcome=ok
+forks snap-off docend8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7654 bytes=302317568 (now 5 entries, 1206.5 of 8192 MB)
+forks snap-off docend8k: chat 582769 model=Qwen3.5-9B-4bit prompt=7658 cached=137 dropped=0 out=8 blank=0 ttft=6.31s wall=6.37s decode=130.5tok/s outcome=ok
+forks snap-off docend16k: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 8192 MB)
+forks snap-off docend16k: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=137 bytes=56000512 (now 1 entries, 53.4 of 8192 MB)
+forks snap-off docend16k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=15803 bytes=569344000 (now 2 entries, 596.4 of 8192 MB)
+forks snap-off docend16k: chat ee7d33 model=Qwen3.5-9B-4bit prompt=15807 cached=0 dropped=0 out=8 blank=0 ttft=13.75s wall=13.81s decode=124.1tok/s outcome=ok
+forks snap-off docend16k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=15804 bytes=569376768 (now 3 entries, 1139.4 of 8192 MB)
+forks snap-off docend16k: chat 93fec2 model=Qwen3.5-9B-4bit prompt=15808 cached=137 dropped=0 out=8 blank=0 ttft=13.61s wall=13.66s decode=124.6tok/s outcome=ok
+forks snap-off docend16k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=15800 bytes=569245696 (now 4 entries, 1682.2 of 8192 MB)
+forks snap-off docend16k: chat 717802 model=Qwen3.5-9B-4bit prompt=15804 cached=137 dropped=0 out=8 blank=0 ttft=13.60s wall=13.66s decode=124.8tok/s outcome=ok
+forks snap-off docend16k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=15804 bytes=569376768 (now 5 entries, 2225.2 of 8192 MB)
+forks snap-off docend16k: chat b56ad9 model=Qwen3.5-9B-4bit prompt=15808 cached=137 dropped=0 out=8 blank=0 ttft=13.60s wall=13.66s decode=125.2tok/s outcome=ok
+forks snap-off mid8k: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 8192 MB)
+forks snap-off mid8k: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=137 bytes=56000512 (now 1 entries, 53.4 of 8192 MB)
+forks snap-off mid8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7653 bytes=302284800 (now 2 entries, 341.7 of 8192 MB)
+forks snap-off mid8k: chat 71fb30 model=Qwen3.5-9B-4bit prompt=7657 cached=0 dropped=0 out=8 blank=0 ttft=6.46s wall=6.52s decode=130.4tok/s outcome=ok
+forks snap-off mid8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7561 bytes=299270144 (now 3 entries, 627.1 of 8192 MB)
+forks snap-off mid8k: chat 8498b5 model=Qwen3.5-9B-4bit prompt=7565 cached=137 dropped=0 out=8 blank=0 ttft=6.22s wall=6.28s decode=130.6tok/s outcome=ok
+forks snap-off mid8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7590 bytes=300220416 (now 4 entries, 913.4 of 8192 MB)
+forks snap-off mid8k: chat 9e5d95 model=Qwen3.5-9B-4bit prompt=7594 cached=137 dropped=0 out=8 blank=0 ttft=6.26s wall=6.31s decode=130.5tok/s outcome=ok
+forks snap-off mid8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7561 bytes=299270144 (now 5 entries, 1198.8 of 8192 MB)
+forks snap-off mid8k: chat 082a29 model=Qwen3.5-9B-4bit prompt=7565 cached=137 dropped=0 out=8 blank=0 ttft=6.23s wall=6.28s decode=130.5tok/s outcome=ok
+forks snap-off mid8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6440 bytes=262537216 (now 6 entries, 1449.2 of 8192 MB)
+forks snap-off mid8k: chat b0d711 model=Qwen3.5-9B-4bit prompt=6444 cached=137 dropped=0 out=8 blank=0 ttft=5.28s wall=5.33s decode=131.3tok/s outcome=ok
+forks snap-off qfirst8k: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 8192 MB)
+forks snap-off qfirst8k: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=137 bytes=56000512 (now 1 entries, 53.4 of 8192 MB)
+forks snap-off qfirst8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7653 bytes=302284800 (now 2 entries, 341.7 of 8192 MB)
+forks snap-off qfirst8k: chat f4a8cd model=Qwen3.5-9B-4bit prompt=7657 cached=0 dropped=0 out=8 blank=0 ttft=6.46s wall=6.52s decode=129.9tok/s outcome=ok
+forks snap-off qfirst8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7654 bytes=302317568 (now 3 entries, 630.0 of 8192 MB)
+forks snap-off qfirst8k: chat 5d4988 model=Qwen3.5-9B-4bit prompt=7658 cached=137 dropped=0 out=8 blank=0 ttft=6.14s wall=6.20s decode=130.5tok/s outcome=ok
+forks snap-off qfirst8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7650 bytes=302186496 (now 4 entries, 918.2 of 8192 MB)
+forks snap-off qfirst8k: chat 266355 model=Qwen3.5-9B-4bit prompt=7654 cached=137 dropped=0 out=8 blank=0 ttft=6.31s wall=6.36s decode=130.6tok/s outcome=ok
+sbagent default: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=4407 bytes=195919872 (now 1 entries, 186.8 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=4792 bytes=208535552 (now 2 entries, 385.7 of 512 MB)
+sbagent default: chat 01d7c6 model=Qwen3.5-9B-4bit prompt=4796 cached=0 dropped=0 out=1 blank=0 ttft=4.09s wall=4.09s decode=0.0tok/s outcome=ok
+sbagent default: chat 726800 model=Qwen3.5-9B-4bit prompt=3734 cached=0 dropped=0 out=1 blank=0 ttft=3.07s wall=3.07s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=8163 bytes=318996480 (now 3 entries, 689.9 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=4407 bytes=195919872 why=bytes (now 2 entries, 503.1 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8644 bytes=334757888 (now 3 entries, 822.3 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=4792 bytes=208535552 why=bytes (now 2 entries, 623.5 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=8163 bytes=318996480 why=bytes (now 1 entries, 319.2 of 512 MB)
+sbagent default: chat 04415a model=Qwen3.5-9B-4bit prompt=8648 cached=0 dropped=0 out=1 blank=0 ttft=7.39s wall=7.39s decode=0.0tok/s outcome=ok
+sbagent default: chat f4369e model=Qwen3.5-9B-4bit prompt=2985 cached=0 dropped=0 out=1 blank=0 ttft=2.46s wall=2.46s decode=0.0tok/s outcome=ok
+sbagent default: chat bdbbad model=Qwen3.5-9B-4bit prompt=3847 cached=0 dropped=0 out=1 blank=0 ttft=3.16s wall=3.16s decode=0.0tok/s outcome=ok
+sbagent default: chat 58d544 model=Qwen3.5-9B-4bit prompt=3669 cached=0 dropped=0 out=1 blank=0 ttft=3.01s wall=3.01s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7745 bytes=305299456 (now 2 entries, 610.4 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8644 bytes=334757888 why=bytes (now 1 entries, 291.2 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8186 bytes=319750144 (now 2 entries, 596.1 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7745 bytes=305299456 why=bytes (now 1 entries, 304.9 of 512 MB)
+sbagent default: chat b0022c model=Qwen3.5-9B-4bit prompt=8190 cached=0 dropped=0 out=1 blank=0 ttft=7.01s wall=7.01s decode=0.0tok/s outcome=ok
+sbagent default: chat 813add model=Qwen3.5-9B-4bit prompt=4132 cached=0 dropped=0 out=1 blank=0 ttft=3.42s wall=3.42s decode=0.0tok/s outcome=ok
+sbagent default: chat 772d74 model=Qwen3.5-9B-4bit prompt=3753 cached=0 dropped=0 out=1 blank=0 ttft=3.09s wall=3.09s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=9338 bytes=357498880 (now 2 entries, 645.9 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8186 bytes=319750144 why=bytes (now 1 entries, 340.9 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=9723 bytes=370114560 (now 2 entries, 693.9 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=9338 bytes=357498880 why=bytes (now 1 entries, 353.0 of 512 MB)
+sbagent default: chat f3c933 model=Qwen3.5-9B-4bit prompt=9727 cached=0 dropped=0 out=1 blank=0 ttft=8.34s wall=8.34s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7933 bytes=311459840 (now 2 entries, 650.0 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=9723 bytes=370114560 why=bytes (now 1 entries, 297.0 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8221 bytes=320897024 (now 2 entries, 603.1 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7933 bytes=311459840 why=bytes (now 1 entries, 306.0 of 512 MB)
+sbagent default: chat e68c4c model=Qwen3.5-9B-4bit prompt=8225 cached=0 dropped=0 out=1 blank=0 ttft=7.02s wall=7.02s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=8163 bytes=318996480 (now 2 entries, 610.2 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8221 bytes=320897024 why=bytes (now 1 entries, 304.2 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8538 bytes=331284480 (now 2 entries, 620.2 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=8163 bytes=318996480 why=bytes (now 1 entries, 315.9 of 512 MB)
+sbagent default: chat ea4ffc model=Qwen3.5-9B-4bit prompt=8542 cached=0 dropped=0 out=1 blank=0 ttft=7.31s wall=7.31s decode=0.0tok/s outcome=ok
+sbagent default: chat fb6027 model=Qwen3.5-9B-4bit prompt=3740 cached=0 dropped=0 out=1 blank=0 ttft=3.07s wall=3.07s decode=0.0tok/s outcome=ok
+sbagent default: chat 573298 model=Qwen3.5-9B-4bit prompt=2435 cached=0 dropped=0 out=1 blank=0 ttft=2.02s wall=2.03s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7745 bytes=305299456 (now 2 entries, 607.1 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8538 bytes=331284480 why=bytes (now 1 entries, 291.2 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8249 bytes=321814528 (now 2 entries, 598.1 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7745 bytes=305299456 why=bytes (now 1 entries, 306.9 of 512 MB)
+sbagent default: chat 8d9786 model=Qwen3.5-9B-4bit prompt=8253 cached=0 dropped=0 out=1 blank=0 ttft=7.06s wall=7.06s decode=0.0tok/s outcome=ok
+sbagent default: chat 29ee7a model=Qwen3.5-9B-4bit prompt=2980 cached=0 dropped=0 out=1 blank=0 ttft=2.46s wall=2.46s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7264 bytes=289538048 (now 2 entries, 583.0 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8249 bytes=321814528 why=bytes (now 1 entries, 276.1 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7687 bytes=303398912 (now 2 entries, 565.5 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7264 bytes=289538048 why=bytes (now 1 entries, 289.3 of 512 MB)
+sbagent default: chat c9dc7c model=Qwen3.5-9B-4bit prompt=7691 cached=0 dropped=0 out=1 blank=0 ttft=6.54s wall=6.54s decode=0.0tok/s outcome=ok
+sbagent default: chat f94e75 model=Qwen3.5-9B-4bit prompt=4187 cached=0 dropped=0 out=1 blank=0 ttft=3.45s wall=3.45s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=8285 bytes=322994176 (now 2 entries, 597.4 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=7687 bytes=303398912 why=bytes (now 1 entries, 308.0 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8697 bytes=336494592 (now 2 entries, 628.9 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=8285 bytes=322994176 why=bytes (now 1 entries, 320.9 of 512 MB)
+sbagent default: chat f487b5 model=Qwen3.5-9B-4bit prompt=8701 cached=0 dropped=0 out=1 blank=0 ttft=7.44s wall=7.44s decode=0.0tok/s outcome=ok
+sbagent default: chat 6c5131 model=Qwen3.5-9B-4bit prompt=3618 cached=0 dropped=0 out=1 blank=0 ttft=2.98s wall=2.98s decode=0.0tok/s outcome=ok
+sbagent default: chat 42581c model=Qwen3.5-9B-4bit prompt=3096 cached=0 dropped=0 out=1 blank=0 ttft=2.54s wall=2.54s decode=0.0tok/s outcome=ok
+sbagent default: chat 1c5eec model=Qwen3.5-9B-4bit prompt=4504 cached=0 dropped=0 out=1 blank=0 ttft=3.72s wall=3.72s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=9648 bytes=367656960 (now 2 entries, 671.5 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8697 bytes=336494592 why=bytes (now 1 entries, 350.6 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=10083 bytes=381911040 (now 2 entries, 714.8 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=9648 bytes=367656960 why=bytes (now 1 entries, 364.2 of 512 MB)
+sbagent default: chat 772457 model=Qwen3.5-9B-4bit prompt=10087 cached=0 dropped=0 out=1 blank=0 ttft=8.65s wall=8.65s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=5582 bytes=234422272 (now 2 entries, 587.8 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=10083 bytes=381911040 why=bytes (now 1 entries, 223.6 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=5815 bytes=242057216 (now 2 entries, 454.4 of 512 MB)
+sbagent default: chat 19efe3 model=Qwen3.5-9B-4bit prompt=5819 cached=0 dropped=0 out=1 blank=0 ttft=4.94s wall=4.94s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6072 bytes=250478592 (now 3 entries, 693.3 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=5815 bytes=242057216 why=bytes (now 2 entries, 462.4 of 512 MB)
+sbagent default: chat d5a293 model=Qwen3.5-9B-4bit prompt=6076 cached=5582 dropped=0 out=1 blank=0 ttft=0.58s wall=0.58s decode=0.0tok/s outcome=ok
+sbagent default: chat 53c1b8 model=Qwen3.5-9B-4bit prompt=3353 cached=0 dropped=0 out=1 blank=0 ttft=2.76s wall=2.76s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7436 bytes=295174144 (now 3 entries, 743.9 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=6072 bytes=250478592 why=bytes (now 2 entries, 505.1 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7888 bytes=309985280 (now 3 entries, 800.7 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7436 bytes=295174144 why=bytes (now 2 entries, 519.2 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=5582 bytes=234422272 why=bytes (now 1 entries, 295.6 of 512 MB)
+sbagent default: chat f87670 model=Qwen3.5-9B-4bit prompt=7892 cached=0 dropped=0 out=1 blank=0 ttft=6.74s wall=6.74s decode=0.0tok/s outcome=ok
+sbagent default: chat 4ce7aa model=Qwen3.5-9B-4bit prompt=2739 cached=0 dropped=0 out=1 blank=0 ttft=2.26s wall=2.26s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=9338 bytes=357498880 (now 2 entries, 636.6 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=7888 bytes=309985280 why=bytes (now 1 entries, 340.9 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=9715 bytes=369852416 (now 2 entries, 693.7 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=9338 bytes=357498880 why=bytes (now 1 entries, 352.7 of 512 MB)
+sbagent default: chat 3ee550 model=Qwen3.5-9B-4bit prompt=9719 cached=0 dropped=0 out=1 blank=0 ttft=8.34s wall=8.34s decode=0.0tok/s outcome=ok
+sbagent default: chat 48e659 model=Qwen3.5-9B-4bit prompt=2643 cached=0 dropped=0 out=1 blank=0 ttft=2.18s wall=2.18s decode=0.0tok/s outcome=ok
+sbagent default: chat 11be7b model=Qwen3.5-9B-4bit prompt=3607 cached=0 dropped=0 out=1 blank=0 ttft=2.96s wall=2.96s decode=0.0tok/s outcome=ok
+sbagent default: chat b1a8ad model=Qwen3.5-9B-4bit prompt=4583 cached=0 dropped=0 out=1 blank=0 ttft=3.80s wall=3.80s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=4407 bytes=195919872 (now 2 entries, 539.6 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=9715 bytes=369852416 why=bytes (now 1 entries, 186.8 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=4663 bytes=204308480 (now 2 entries, 381.7 of 512 MB)
+sbagent default: chat 8b5628 model=Qwen3.5-9B-4bit prompt=4667 cached=0 dropped=0 out=1 blank=0 ttft=3.97s wall=3.97s decode=0.0tok/s outcome=ok
+sbagent default: chat c6d732 model=Qwen3.5-9B-4bit prompt=4510 cached=0 dropped=0 out=1 blank=0 ttft=3.72s wall=3.72s decode=0.0tok/s outcome=ok
+sbagent default: chat 225645 model=Qwen3.5-9B-4bit prompt=2990 cached=0 dropped=0 out=1 blank=0 ttft=2.46s wall=2.46s decode=0.0tok/s outcome=ok
+sbagent default: chat 97c262 model=Qwen3.5-9B-4bit prompt=904 cached=0 dropped=0 out=1 blank=0 ttft=0.77s wall=0.77s decode=0.0tok/s outcome=ok
+sbagent default: chat 3ec2ce model=Qwen3.5-9B-4bit prompt=5327 cached=0 dropped=0 out=1 blank=0 ttft=4.41s wall=4.41s decode=0.0tok/s outcome=ok
+sbagent default: chat b7bd87 model=Qwen3.5-9B-4bit prompt=4590 cached=0 dropped=0 out=1 blank=0 ttft=3.80s wall=3.80s decode=0.0tok/s outcome=ok
+sbagent default: chat 6e136b model=Qwen3.5-9B-4bit prompt=1904 cached=0 dropped=0 out=1 blank=0 ttft=1.56s wall=1.56s decode=0.0tok/s outcome=ok
+sbagent default: chat 83075c model=Qwen3.5-9B-4bit prompt=4871 cached=0 dropped=0 out=1 blank=0 ttft=4.04s wall=4.04s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7745 bytes=305299456 (now 3 entries, 672.8 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=4407 bytes=195919872 why=bytes (now 2 entries, 486.0 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8260 bytes=322174976 (now 3 entries, 793.2 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=4663 bytes=204308480 why=bytes (now 2 entries, 598.4 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7745 bytes=305299456 why=bytes (now 1 entries, 307.2 of 512 MB)
+sbagent default: chat f2b11c model=Qwen3.5-9B-4bit prompt=8264 cached=0 dropped=0 out=1 blank=0 ttft=7.06s wall=7.06s decode=0.0tok/s outcome=ok
+sbagent default: chat 6b7b7d model=Qwen3.5-9B-4bit prompt=1234 cached=0 dropped=0 out=1 blank=0 ttft=1.03s wall=1.03s decode=0.0tok/s outcome=ok
+sbagent default: chat b926e9 model=Qwen3.5-9B-4bit prompt=3476 cached=0 dropped=0 out=1 blank=0 ttft=2.85s wall=2.85s decode=0.0tok/s outcome=ok
+sbagent default: chat ad7578 model=Qwen3.5-9B-4bit prompt=2215 cached=0 dropped=0 out=1 blank=0 ttft=1.84s wall=1.84s decode=0.0tok/s outcome=ok
+sbagent default: chat fbb954 model=Qwen3.5-9B-4bit prompt=3144 cached=0 dropped=0 out=1 blank=0 ttft=2.58s wall=2.58s decode=0.0tok/s outcome=ok
+sbagent default: chat 9dd255 model=Qwen3.5-9B-4bit prompt=2860 cached=0 dropped=0 out=1 blank=0 ttft=2.35s wall=2.35s decode=0.0tok/s outcome=ok
+sbagent default: chat 0e82a0 model=Qwen3.5-9B-4bit prompt=1951 cached=0 dropped=0 out=1 blank=0 ttft=1.59s wall=1.59s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=5582 bytes=234422272 (now 2 entries, 530.8 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8260 bytes=322174976 why=bytes (now 1 entries, 223.6 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=5772 bytes=240648192 (now 2 entries, 453.1 of 512 MB)
+sbagent default: chat f5af7f model=Qwen3.5-9B-4bit prompt=5776 cached=0 dropped=0 out=1 blank=0 ttft=4.91s wall=4.91s decode=0.0tok/s outcome=ok
+sbagent default: chat b49efa model=Qwen3.5-9B-4bit prompt=3367 cached=0 dropped=0 out=1 blank=0 ttft=2.78s wall=2.78s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=8163 bytes=318996480 (now 3 entries, 757.3 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=5582 bytes=234422272 why=bytes (now 2 entries, 533.7 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=5772 bytes=240648192 why=bytes (now 1 entries, 304.2 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8448 bytes=328335360 (now 2 entries, 617.3 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=8163 bytes=318996480 why=bytes (now 1 entries, 313.1 of 512 MB)
+sbagent default: chat 05ee1e model=Qwen3.5-9B-4bit prompt=8452 cached=0 dropped=0 out=1 blank=0 ttft=7.23s wall=7.23s decode=0.0tok/s outcome=ok
+sbagent default: chat 98c399 model=Qwen3.5-9B-4bit prompt=2862 cached=0 dropped=0 out=1 blank=0 ttft=2.35s wall=2.35s decode=0.0tok/s outcome=ok
+sbagent default: chat e91d6a model=Qwen3.5-9B-4bit prompt=1904 cached=0 dropped=0 out=1 blank=0 ttft=1.56s wall=1.56s decode=0.0tok/s outcome=ok
+sbagent default: chat e990aa model=Qwen3.5-9B-4bit prompt=2434 cached=0 dropped=0 out=1 blank=0 ttft=2.02s wall=2.02s decode=0.0tok/s outcome=ok
+sbagent default: chat f0b658 model=Qwen3.5-9B-4bit prompt=2530 cached=0 dropped=0 out=1 blank=0 ttft=2.09s wall=2.09s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=6122 bytes=252116992 (now 2 entries, 553.6 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8448 bytes=328335360 why=bytes (now 1 entries, 240.4 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6203 bytes=254771200 (now 2 entries, 483.4 of 512 MB)
+sbagent default: chat 27fa06 model=Qwen3.5-9B-4bit prompt=6207 cached=0 dropped=0 out=1 blank=0 ttft=5.23s wall=5.23s decode=0.0tok/s outcome=ok
+sbagent default: chat 16a4e9 model=Qwen3.5-9B-4bit prompt=1424 cached=0 dropped=0 out=1 blank=0 ttft=1.19s wall=1.19s decode=0.0tok/s outcome=ok
+sbagent default: chat 996174 model=Qwen3.5-9B-4bit prompt=4393 cached=0 dropped=0 out=1 blank=0 ttft=3.64s wall=3.64s decode=0.0tok/s outcome=ok
+sbagent default: chat f55944 model=Qwen3.5-9B-4bit prompt=1626 cached=0 dropped=0 out=1 blank=0 ttft=1.34s wall=1.34s decode=0.0tok/s outcome=ok
+sbagent default: chat e01553 model=Qwen3.5-9B-4bit prompt=3319 cached=0 dropped=0 out=1 blank=0 ttft=2.73s wall=2.73s decode=0.0tok/s outcome=ok
+sbagent default: chat ced86b model=Qwen3.5-9B-4bit prompt=2320 cached=0 dropped=0 out=1 blank=0 ttft=1.92s wall=1.92s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7917 bytes=310935552 (now 3 entries, 779.9 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=6122 bytes=252116992 why=bytes (now 2 entries, 539.5 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=6203 bytes=254771200 why=bytes (now 1 entries, 296.5 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8250 bytes=321847296 (now 2 entries, 603.5 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7917 bytes=310935552 why=bytes (now 1 entries, 306.9 of 512 MB)
+sbagent default: chat 7380f7 model=Qwen3.5-9B-4bit prompt=8254 cached=0 dropped=0 out=1 blank=0 ttft=7.04s wall=7.04s decode=0.0tok/s outcome=ok
+sbagent default: chat 50db16 model=Qwen3.5-9B-4bit prompt=2919 cached=0 dropped=0 out=1 blank=0 ttft=2.40s wall=2.40s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=4407 bytes=195919872 (now 2 entries, 493.8 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=4598 bytes=202178560 (now 3 entries, 686.6 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8250 bytes=321847296 why=bytes (now 2 entries, 379.7 of 512 MB)
+sbagent default: chat 50dab1 model=Qwen3.5-9B-4bit prompt=4602 cached=0 dropped=0 out=1 blank=0 ttft=3.92s wall=3.92s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7264 bytes=289538048 (now 3 entries, 655.8 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=4407 bytes=195919872 why=bytes (now 2 entries, 468.9 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7736 bytes=305004544 (now 3 entries, 759.8 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=4598 bytes=202178560 why=bytes (now 2 entries, 567.0 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7264 bytes=289538048 why=bytes (now 1 entries, 290.9 of 512 MB)
+sbagent default: chat 8d960f model=Qwen3.5-9B-4bit prompt=7740 cached=0 dropped=0 out=1 blank=0 ttft=6.59s wall=6.59s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=9648 bytes=367656960 (now 2 entries, 641.5 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=7736 bytes=305004544 why=bytes (now 1 entries, 350.6 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=9819 bytes=373260288 (now 2 entries, 706.6 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=9648 bytes=367656960 why=bytes (now 1 entries, 356.0 of 512 MB)
+sbagent default: chat c8a41d model=Qwen3.5-9B-4bit prompt=9823 cached=0 dropped=0 out=1 blank=0 ttft=8.42s wall=8.42s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=8857 bytes=341737472 (now 2 entries, 681.9 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=9819 bytes=373260288 why=bytes (now 1 entries, 325.9 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=9047 bytes=347963392 (now 2 entries, 657.8 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=8857 bytes=341737472 why=bytes (now 1 entries, 331.8 of 512 MB)
+sbagent default: chat e5bc6a model=Qwen3.5-9B-4bit prompt=9051 cached=0 dropped=0 out=1 blank=0 ttft=7.76s wall=7.76s decode=0.0tok/s outcome=ok
+sbagent default: chat c74b1e model=Qwen3.5-9B-4bit prompt=3080 cached=0 dropped=0 out=1 blank=0 ttft=2.53s wall=2.53s decode=0.0tok/s outcome=ok
+sbagent default: chat 43c1df model=Qwen3.5-9B-4bit prompt=2781 cached=0 dropped=0 out=1 blank=0 ttft=2.29s wall=2.29s decode=0.0tok/s outcome=ok
+sbagent default: chat cc6a23 model=Qwen3.5-9B-4bit prompt=2440 cached=0 dropped=0 out=1 blank=0 ttft=2.01s wall=2.01s decode=0.0tok/s outcome=ok
+sbagent default: chat 434fc6 model=Qwen3.5-9B-4bit prompt=2190 cached=0 dropped=0 out=1 blank=0 ttft=1.81s wall=1.81s decode=0.0tok/s outcome=ok
+sbagent default: chat 6f9257 model=Qwen3.5-9B-4bit prompt=2637 cached=0 dropped=0 out=1 blank=0 ttft=2.18s wall=2.18s decode=0.0tok/s outcome=ok
+sbagent default: chat 719443 model=Qwen3.5-9B-4bit prompt=1981 cached=0 dropped=0 out=1 blank=0 ttft=1.62s wall=1.62s decode=0.0tok/s outcome=ok
+sbagent default: chat 4ae09e model=Qwen3.5-9B-4bit prompt=6092 cached=0 dropped=0 out=1 blank=0 ttft=5.05s wall=5.05s decode=0.0tok/s outcome=ok
+sbagent default: chat 8ef28d model=Qwen3.5-9B-4bit prompt=381 cached=0 dropped=0 out=1 blank=0 ttft=0.34s wall=0.34s decode=0.0tok/s outcome=ok
+sbagent default: chat efb287 model=Qwen3.5-9B-4bit prompt=2333 cached=0 dropped=0 out=1 blank=0 ttft=1.92s wall=1.92s decode=0.0tok/s outcome=ok
+sbagent default: chat 95f614 model=Qwen3.5-9B-4bit prompt=2806 cached=0 dropped=0 out=1 blank=0 ttft=2.30s wall=2.30s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=6122 bytes=252116992 (now 2 entries, 572.3 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=9047 bytes=347963392 why=bytes (now 1 entries, 240.4 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6463 bytes=263290880 (now 2 entries, 491.5 of 512 MB)
+sbagent default: chat c0ca03 model=Qwen3.5-9B-4bit prompt=6467 cached=0 dropped=0 out=1 blank=0 ttft=5.48s wall=5.48s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=6742 bytes=272433152 (now 3 entries, 751.3 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=6122 bytes=252116992 why=bytes (now 2 entries, 510.9 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7050 bytes=282525696 (now 3 entries, 780.3 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=6463 bytes=263290880 why=bytes (now 2 entries, 529.2 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=6742 bytes=272433152 why=bytes (now 1 entries, 269.4 of 512 MB)
+sbagent default: chat 6d10e7 model=Qwen3.5-9B-4bit prompt=7054 cached=0 dropped=0 out=1 blank=0 ttft=6.03s wall=6.03s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=6570 bytes=266797056 (now 2 entries, 523.9 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=7050 bytes=282525696 why=bytes (now 1 entries, 254.4 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6961 bytes=279609344 (now 2 entries, 521.1 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=6570 bytes=266797056 why=bytes (now 1 entries, 266.7 of 512 MB)
+sbagent default: chat 80193e model=Qwen3.5-9B-4bit prompt=6965 cached=0 dropped=0 out=1 blank=0 ttft=5.94s wall=5.94s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=8457 bytes=328630272 (now 2 entries, 580.1 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=6961 bytes=279609344 why=bytes (now 1 entries, 313.4 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8929 bytes=344096768 (now 2 entries, 641.6 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=8457 bytes=328630272 why=bytes (now 1 entries, 328.2 of 512 MB)
+sbagent default: chat 43d62e model=Qwen3.5-9B-4bit prompt=8933 cached=0 dropped=0 out=1 blank=0 ttft=7.67s wall=7.67s decode=0.0tok/s outcome=ok
+sbagent default: chat 0ed73f model=Qwen3.5-9B-4bit prompt=4740 cached=0 dropped=0 out=1 blank=0 ttft=3.93s wall=3.93s decode=0.0tok/s outcome=ok
+sbagent default: chat 2cffdf model=Qwen3.5-9B-4bit prompt=6042 cached=0 dropped=0 out=1 blank=0 ttft=5.00s wall=5.00s decode=0.0tok/s outcome=ok
+sbagent default: chat a723c1 model=Qwen3.5-9B-4bit prompt=2457 cached=0 dropped=0 out=1 blank=0 ttft=2.03s wall=2.03s decode=0.0tok/s outcome=ok
+sbagent default: chat 9411d6 model=Qwen3.5-9B-4bit prompt=3158 cached=0 dropped=0 out=1 blank=0 ttft=2.58s wall=2.58s decode=0.0tok/s outcome=ok
+sbagent default: chat 52d280 model=Qwen3.5-9B-4bit prompt=1238 cached=0 dropped=0 out=1 blank=0 ttft=1.03s wall=1.03s decode=0.0tok/s outcome=ok
+sbagent default: chat 6ce0be model=Qwen3.5-9B-4bit prompt=2613 cached=0 dropped=0 out=1 blank=0 ttft=2.14s wall=2.14s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=5101 bytes=218660864 (now 2 entries, 536.7 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8929 bytes=344096768 why=bytes (now 1 entries, 208.5 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=5485 bytes=231243776 (now 2 entries, 429.1 of 512 MB)
+sbagent default: chat d2b253 model=Qwen3.5-9B-4bit prompt=5489 cached=0 dropped=0 out=1 blank=0 ttft=4.67s wall=4.67s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=9338 bytes=357498880 (now 3 entries, 770.0 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=5101 bytes=218660864 why=bytes (now 2 entries, 561.5 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=5485 bytes=231243776 why=bytes (now 1 entries, 340.9 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=9990 bytes=378863616 (now 2 entries, 702.2 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=9338 bytes=357498880 why=bytes (now 1 entries, 361.3 of 512 MB)
+sbagent default: chat 7bde0d model=Qwen3.5-9B-4bit prompt=9994 cached=0 dropped=0 out=1 blank=0 ttft=8.57s wall=8.57s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7745 bytes=305299456 (now 2 entries, 652.5 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=9990 bytes=378863616 why=bytes (now 1 entries, 291.2 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8189 bytes=319848448 (now 2 entries, 596.2 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7745 bytes=305299456 why=bytes (now 1 entries, 305.0 of 512 MB)
+sbagent default: chat 49f350 model=Qwen3.5-9B-4bit prompt=8193 cached=0 dropped=0 out=1 blank=0 ttft=7.01s wall=7.01s decode=0.0tok/s outcome=ok
+sbagent default: chat 65945c model=Qwen3.5-9B-4bit prompt=6251 cached=0 dropped=0 out=1 blank=0 ttft=5.20s wall=5.20s decode=0.0tok/s outcome=ok
+sbagent default: chat 899dec model=Qwen3.5-9B-4bit prompt=2439 cached=0 dropped=0 out=1 blank=0 ttft=2.02s wall=2.02s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=6122 bytes=252116992 (now 2 entries, 545.5 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8189 bytes=319848448 why=bytes (now 1 entries, 240.4 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6410 bytes=261554176 (now 2 entries, 489.9 of 512 MB)
+sbagent default: chat 3519ed model=Qwen3.5-9B-4bit prompt=6414 cached=0 dropped=0 out=1 blank=0 ttft=5.46s wall=5.46s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7264 bytes=289538048 (now 3 entries, 766.0 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=6122 bytes=252116992 why=bytes (now 2 entries, 525.6 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=6410 bytes=261554176 why=bytes (now 1 entries, 276.1 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7660 bytes=302514176 (now 2 entries, 564.6 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7264 bytes=289538048 why=bytes (now 1 entries, 288.5 of 512 MB)
+sbagent default: chat 0c8664 model=Qwen3.5-9B-4bit prompt=7664 cached=0 dropped=0 out=1 blank=0 ttft=6.51s wall=6.51s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7933 bytes=311459840 (now 2 entries, 585.5 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=7660 bytes=302514176 why=bytes (now 1 entries, 297.0 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8211 bytes=320569344 (now 2 entries, 602.8 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7933 bytes=311459840 why=bytes (now 1 entries, 305.7 of 512 MB)
+sbagent default: chat 41f9f2 model=Qwen3.5-9B-4bit prompt=8215 cached=0 dropped=0 out=1 blank=0 ttft=7.01s wall=7.01s decode=0.0tok/s outcome=ok
+sbagent default: chat a6a914 model=Qwen3.5-9B-4bit prompt=3791 cached=0 dropped=0 out=1 blank=0 ttft=3.12s wall=3.12s decode=0.0tok/s outcome=ok
+sbagent default: chat bf8568 model=Qwen3.5-9B-4bit prompt=345 cached=0 dropped=0 out=1 blank=0 ttft=0.32s wall=0.32s decode=0.0tok/s outcome=ok
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=6122 bytes=252116992 (now 2 entries, 546.2 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8211 bytes=320569344 why=bytes (now 1 entries, 240.4 of 512 MB)
+sbagent default: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6328 bytes=258867200 (now 2 entries, 487.3 of 512 MB)
+sbagent default: chat b8cf77 model=Qwen3.5-9B-4bit prompt=6332 cached=0 dropped=0 out=1 blank=0 ttft=5.37s wall=5.37s decode=0.0tok/s outcome=ok
+sbagent default: chat cc4642 model=Qwen3.5-9B-4bit prompt=330 cached=0 dropped=0 out=1 blank=0 ttft=0.32s wall=0.32s decode=0.0tok/s outcome=ok
+sbagent default: chat 32ea7f model=Qwen3.5-9B-4bit prompt=886 cached=0 dropped=0 out=1 blank=0 ttft=0.75s wall=0.75s decode=0.0tok/s outcome=ok
+sbagent default: chat ffae69 model=Qwen3.5-9B-4bit prompt=1148 cached=0 dropped=0 out=1 blank=0 ttft=0.95s wall=0.95s decode=0.0tok/s outcome=ok
+sbagent c4096: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=4407 bytes=195919872 (now 1 entries, 186.8 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=4792 bytes=208535552 (now 2 entries, 385.7 of 4096 MB)
+sbagent c4096: chat 0f0c67 model=Qwen3.5-9B-4bit prompt=4796 cached=0 dropped=0 out=1 blank=0 ttft=4.09s wall=4.09s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 9a9cda model=Qwen3.5-9B-4bit prompt=3734 cached=0 dropped=0 out=1 blank=0 ttft=3.07s wall=3.07s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=8163 bytes=318996480 (now 3 entries, 689.9 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8644 bytes=334757888 (now 4 entries, 1009.2 of 4096 MB)
+sbagent c4096: chat 1acdf0 model=Qwen3.5-9B-4bit prompt=8648 cached=0 dropped=0 out=1 blank=0 ttft=7.39s wall=7.39s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 079253 model=Qwen3.5-9B-4bit prompt=2985 cached=0 dropped=0 out=1 blank=0 ttft=2.47s wall=2.47s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 88af7e model=Qwen3.5-9B-4bit prompt=3847 cached=0 dropped=0 out=1 blank=0 ttft=3.17s wall=3.17s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 97ee5a model=Qwen3.5-9B-4bit prompt=3669 cached=0 dropped=0 out=1 blank=0 ttft=3.01s wall=3.01s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7745 bytes=305299456 (now 5 entries, 1300.3 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8186 bytes=319750144 (now 6 entries, 1605.3 of 4096 MB)
+sbagent c4096: chat 5faf97 model=Qwen3.5-9B-4bit prompt=8190 cached=0 dropped=0 out=1 blank=0 ttft=7.01s wall=7.01s decode=0.0tok/s outcome=ok
+sbagent c4096: chat edd58a model=Qwen3.5-9B-4bit prompt=4132 cached=0 dropped=0 out=1 blank=0 ttft=3.43s wall=3.43s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 6cfa03 model=Qwen3.5-9B-4bit prompt=3753 cached=0 dropped=0 out=1 blank=0 ttft=3.09s wall=3.09s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=9338 bytes=357498880 (now 7 entries, 1946.2 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=9723 bytes=370114560 (now 8 entries, 2299.2 of 4096 MB)
+sbagent c4096: chat 5eb0e7 model=Qwen3.5-9B-4bit prompt=9727 cached=0 dropped=0 out=1 blank=0 ttft=8.34s wall=8.34s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7933 bytes=311459840 (now 9 entries, 2596.2 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8221 bytes=320897024 (now 10 entries, 2902.2 of 4096 MB)
+sbagent c4096: chat 88ba16 model=Qwen3.5-9B-4bit prompt=8225 cached=0 dropped=0 out=1 blank=0 ttft=7.01s wall=7.01s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8538 bytes=331284480 (now 11 entries, 3218.2 of 4096 MB)
+sbagent c4096: chat f63baf model=Qwen3.5-9B-4bit prompt=8542 cached=8163 dropped=0 out=1 blank=0 ttft=0.51s wall=0.51s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 21e6b8 model=Qwen3.5-9B-4bit prompt=3740 cached=0 dropped=0 out=1 blank=0 ttft=3.07s wall=3.07s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 8cb2e6 model=Qwen3.5-9B-4bit prompt=2435 cached=0 dropped=0 out=1 blank=0 ttft=2.02s wall=2.02s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8249 bytes=321814528 (now 12 entries, 3525.1 of 4096 MB)
+sbagent c4096: chat e8ea9f model=Qwen3.5-9B-4bit prompt=8253 cached=7745 dropped=0 out=1 blank=0 ttft=0.61s wall=0.61s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 2d8adf model=Qwen3.5-9B-4bit prompt=2980 cached=0 dropped=0 out=1 blank=0 ttft=2.46s wall=2.46s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7264 bytes=289538048 (now 13 entries, 3801.2 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7687 bytes=303398912 (now 14 entries, 4090.6 of 4096 MB)
+sbagent c4096: chat caf32e model=Qwen3.5-9B-4bit prompt=7691 cached=0 dropped=0 out=1 blank=0 ttft=6.54s wall=6.54s decode=0.0tok/s outcome=ok
+sbagent c4096: chat a1d04e model=Qwen3.5-9B-4bit prompt=4187 cached=0 dropped=0 out=1 blank=0 ttft=3.45s wall=3.45s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=8285 bytes=322994176 (now 15 entries, 4398.6 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=4407 bytes=195919872 why=bytes (now 14 entries, 4211.8 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=4792 bytes=208535552 why=bytes (now 13 entries, 4012.9 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8697 bytes=336494592 (now 14 entries, 4333.8 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8644 bytes=334757888 why=bytes (now 13 entries, 4014.5 of 4096 MB)
+sbagent c4096: chat c505b4 model=Qwen3.5-9B-4bit prompt=8701 cached=0 dropped=0 out=1 blank=0 ttft=7.45s wall=7.45s decode=0.0tok/s outcome=ok
+sbagent c4096: chat d1728f model=Qwen3.5-9B-4bit prompt=3618 cached=0 dropped=0 out=1 blank=0 ttft=2.98s wall=2.98s decode=0.0tok/s outcome=ok
+sbagent c4096: chat c1165e model=Qwen3.5-9B-4bit prompt=3096 cached=0 dropped=0 out=1 blank=0 ttft=2.54s wall=2.54s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 349071 model=Qwen3.5-9B-4bit prompt=4504 cached=0 dropped=0 out=1 blank=0 ttft=3.72s wall=3.72s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=9648 bytes=367656960 (now 14 entries, 4365.2 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8186 bytes=319750144 why=bytes (now 13 entries, 4060.2 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=10083 bytes=381911040 (now 14 entries, 4424.4 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=9338 bytes=357498880 why=bytes (now 13 entries, 4083.5 of 4096 MB)
+sbagent c4096: chat c7dfb5 model=Qwen3.5-9B-4bit prompt=10087 cached=0 dropped=0 out=1 blank=0 ttft=8.65s wall=8.65s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=5582 bytes=234422272 (now 14 entries, 4307.1 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=9723 bytes=370114560 why=bytes (now 13 entries, 3954.1 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=5815 bytes=242057216 (now 14 entries, 4184.9 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7933 bytes=311459840 why=bytes (now 13 entries, 3887.9 of 4096 MB)
+sbagent c4096: chat 03d5d1 model=Qwen3.5-9B-4bit prompt=5819 cached=0 dropped=0 out=1 blank=0 ttft=4.94s wall=4.94s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6072 bytes=250478592 (now 14 entries, 4126.8 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8221 bytes=320897024 why=bytes (now 13 entries, 3820.8 of 4096 MB)
+sbagent c4096: chat 7de2c6 model=Qwen3.5-9B-4bit prompt=6076 cached=5582 dropped=0 out=1 blank=0 ttft=0.58s wall=0.58s decode=0.0tok/s outcome=ok
+sbagent c4096: chat f7f4dc model=Qwen3.5-9B-4bit prompt=3353 cached=0 dropped=0 out=1 blank=0 ttft=2.76s wall=2.76s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7436 bytes=295174144 (now 14 entries, 4102.2 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8538 bytes=331284480 why=bytes (now 13 entries, 3786.3 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7888 bytes=309985280 (now 14 entries, 4081.9 of 4096 MB)
+sbagent c4096: chat 19eeef model=Qwen3.5-9B-4bit prompt=7892 cached=0 dropped=0 out=1 blank=0 ttft=6.74s wall=6.74s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 3bc951 model=Qwen3.5-9B-4bit prompt=2739 cached=0 dropped=0 out=1 blank=0 ttft=2.26s wall=2.26s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=9338 bytes=357498880 (now 15 entries, 4422.9 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8249 bytes=321814528 why=bytes (now 14 entries, 4116.0 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7264 bytes=289538048 why=bytes (now 13 entries, 3839.8 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=9715 bytes=369852416 (now 14 entries, 4192.6 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=7687 bytes=303398912 why=bytes (now 13 entries, 3903.2 of 4096 MB)
+sbagent c4096: chat 9bdf8e model=Qwen3.5-9B-4bit prompt=9719 cached=0 dropped=0 out=1 blank=0 ttft=8.34s wall=8.34s decode=0.0tok/s outcome=ok
+sbagent c4096: chat d21498 model=Qwen3.5-9B-4bit prompt=2643 cached=0 dropped=0 out=1 blank=0 ttft=2.18s wall=2.18s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 72b5a9 model=Qwen3.5-9B-4bit prompt=3607 cached=0 dropped=0 out=1 blank=0 ttft=2.97s wall=2.97s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 877000 model=Qwen3.5-9B-4bit prompt=4583 cached=0 dropped=0 out=1 blank=0 ttft=3.80s wall=3.80s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=4407 bytes=195919872 (now 14 entries, 4090.1 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=4663 bytes=204308480 (now 15 entries, 4284.9 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=8285 bytes=322994176 why=bytes (now 14 entries, 3976.9 of 4096 MB)
+sbagent c4096: chat 0bf381 model=Qwen3.5-9B-4bit prompt=4667 cached=0 dropped=0 out=1 blank=0 ttft=3.97s wall=3.97s decode=0.0tok/s outcome=ok
+sbagent c4096: chat aedc4d model=Qwen3.5-9B-4bit prompt=4510 cached=0 dropped=0 out=1 blank=0 ttft=3.72s wall=3.72s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 8b7fe6 model=Qwen3.5-9B-4bit prompt=2990 cached=0 dropped=0 out=1 blank=0 ttft=2.46s wall=2.46s decode=0.0tok/s outcome=ok
+sbagent c4096: chat a14c34 model=Qwen3.5-9B-4bit prompt=904 cached=0 dropped=0 out=1 blank=0 ttft=0.77s wall=0.77s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 1805b8 model=Qwen3.5-9B-4bit prompt=5327 cached=0 dropped=0 out=1 blank=0 ttft=4.41s wall=4.41s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 6bae41 model=Qwen3.5-9B-4bit prompt=4590 cached=0 dropped=0 out=1 blank=0 ttft=3.80s wall=3.80s decode=0.0tok/s outcome=ok
+sbagent c4096: chat ab8ce5 model=Qwen3.5-9B-4bit prompt=1904 cached=0 dropped=0 out=1 blank=0 ttft=1.57s wall=1.57s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 20d006 model=Qwen3.5-9B-4bit prompt=4871 cached=0 dropped=0 out=1 blank=0 ttft=4.04s wall=4.04s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8260 bytes=322174976 (now 15 entries, 4284.1 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8697 bytes=336494592 why=bytes (now 14 entries, 3963.2 of 4096 MB)
+sbagent c4096: chat 191202 model=Qwen3.5-9B-4bit prompt=8264 cached=7745 dropped=0 out=1 blank=0 ttft=0.61s wall=0.61s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 145ef1 model=Qwen3.5-9B-4bit prompt=1234 cached=0 dropped=0 out=1 blank=0 ttft=1.03s wall=1.03s decode=0.0tok/s outcome=ok
+sbagent c4096: chat a16ce9 model=Qwen3.5-9B-4bit prompt=3476 cached=0 dropped=0 out=1 blank=0 ttft=2.85s wall=2.85s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 42f111 model=Qwen3.5-9B-4bit prompt=2215 cached=0 dropped=0 out=1 blank=0 ttft=1.84s wall=1.84s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 6bfe14 model=Qwen3.5-9B-4bit prompt=3144 cached=0 dropped=0 out=1 blank=0 ttft=2.58s wall=2.58s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 0c1fd9 model=Qwen3.5-9B-4bit prompt=2860 cached=0 dropped=0 out=1 blank=0 ttft=2.35s wall=2.35s decode=0.0tok/s outcome=ok
+sbagent c4096: chat efc6a4 model=Qwen3.5-9B-4bit prompt=1951 cached=0 dropped=0 out=1 blank=0 ttft=1.59s wall=1.59s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=5772 bytes=240648192 (now 15 entries, 4192.7 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=9648 bytes=367656960 why=bytes (now 14 entries, 3842.1 of 4096 MB)
+sbagent c4096: chat b47c06 model=Qwen3.5-9B-4bit prompt=5776 cached=5582 dropped=0 out=1 blank=0 ttft=0.32s wall=0.32s decode=0.0tok/s outcome=ok
+sbagent c4096: chat b661b2 model=Qwen3.5-9B-4bit prompt=3367 cached=0 dropped=0 out=1 blank=0 ttft=2.78s wall=2.78s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8448 bytes=328335360 (now 15 entries, 4155.2 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=10083 bytes=381911040 why=bytes (now 14 entries, 3791.0 of 4096 MB)
+sbagent c4096: chat 1855af model=Qwen3.5-9B-4bit prompt=8452 cached=8163 dropped=0 out=1 blank=0 ttft=0.43s wall=0.43s decode=0.0tok/s outcome=ok
+sbagent c4096: chat dc7c4e model=Qwen3.5-9B-4bit prompt=2862 cached=0 dropped=0 out=1 blank=0 ttft=2.35s wall=2.35s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 000b3a model=Qwen3.5-9B-4bit prompt=1904 cached=0 dropped=0 out=1 blank=0 ttft=1.56s wall=1.56s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 50a38f model=Qwen3.5-9B-4bit prompt=2434 cached=0 dropped=0 out=1 blank=0 ttft=2.02s wall=2.02s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 0ab4d5 model=Qwen3.5-9B-4bit prompt=2530 cached=0 dropped=0 out=1 blank=0 ttft=2.09s wall=2.09s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=6122 bytes=252116992 (now 15 entries, 4031.4 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6203 bytes=254771200 (now 16 entries, 4274.4 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=5815 bytes=242057216 why=bytes (now 15 entries, 4043.6 of 4096 MB)
+sbagent c4096: chat d3821d model=Qwen3.5-9B-4bit prompt=6207 cached=0 dropped=0 out=1 blank=0 ttft=5.22s wall=5.22s decode=0.0tok/s outcome=ok
+sbagent c4096: chat da3bf2 model=Qwen3.5-9B-4bit prompt=1424 cached=0 dropped=0 out=1 blank=0 ttft=1.19s wall=1.19s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 0c56ab model=Qwen3.5-9B-4bit prompt=4393 cached=0 dropped=0 out=1 blank=0 ttft=3.64s wall=3.64s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 80d825 model=Qwen3.5-9B-4bit prompt=1626 cached=0 dropped=0 out=1 blank=0 ttft=1.34s wall=1.34s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 7d0179 model=Qwen3.5-9B-4bit prompt=3319 cached=0 dropped=0 out=1 blank=0 ttft=2.73s wall=2.73s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 94387a model=Qwen3.5-9B-4bit prompt=2320 cached=0 dropped=0 out=1 blank=0 ttft=1.92s wall=1.92s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7917 bytes=310935552 (now 16 entries, 4340.1 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=6072 bytes=250478592 why=bytes (now 15 entries, 4101.2 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7436 bytes=295174144 why=bytes (now 14 entries, 3819.7 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8250 bytes=321847296 (now 15 entries, 4126.7 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=7888 bytes=309985280 why=bytes (now 14 entries, 3831.0 of 4096 MB)
+sbagent c4096: chat 72226d model=Qwen3.5-9B-4bit prompt=8254 cached=0 dropped=0 out=1 blank=0 ttft=7.04s wall=7.04s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 587939 model=Qwen3.5-9B-4bit prompt=2919 cached=0 dropped=0 out=1 blank=0 ttft=2.40s wall=2.40s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=4598 bytes=202178560 (now 15 entries, 4023.8 of 4096 MB)
+sbagent c4096: chat 6c7909 model=Qwen3.5-9B-4bit prompt=4602 cached=4407 dropped=0 out=1 blank=0 ttft=0.30s wall=0.30s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7264 bytes=289538048 (now 16 entries, 4300.0 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=9338 bytes=357498880 why=bytes (now 15 entries, 3959.0 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7736 bytes=305004544 (now 16 entries, 4249.9 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=9715 bytes=369852416 why=bytes (now 15 entries, 3897.2 of 4096 MB)
+sbagent c4096: chat 201ab4 model=Qwen3.5-9B-4bit prompt=7740 cached=0 dropped=0 out=1 blank=0 ttft=6.59s wall=6.59s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=9648 bytes=367656960 (now 16 entries, 4247.8 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=4663 bytes=204308480 why=bytes (now 15 entries, 4053.0 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=9819 bytes=373260288 (now 16 entries, 4408.9 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8260 bytes=322174976 why=bytes (now 15 entries, 4101.7 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=5772 bytes=240648192 why=bytes (now 14 entries, 3872.2 of 4096 MB)
+sbagent c4096: chat 32749a model=Qwen3.5-9B-4bit prompt=9823 cached=0 dropped=0 out=1 blank=0 ttft=8.43s wall=8.43s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=8857 bytes=341737472 (now 15 entries, 4198.1 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8448 bytes=328335360 why=bytes (now 14 entries, 3885.0 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=9047 bytes=347963392 (now 15 entries, 4216.8 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=6122 bytes=252116992 why=bytes (now 14 entries, 3976.4 of 4096 MB)
+sbagent c4096: chat 02ae1c model=Qwen3.5-9B-4bit prompt=9051 cached=0 dropped=0 out=1 blank=0 ttft=7.76s wall=7.76s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 51ba69 model=Qwen3.5-9B-4bit prompt=3080 cached=0 dropped=0 out=1 blank=0 ttft=2.53s wall=2.53s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 470d77 model=Qwen3.5-9B-4bit prompt=2781 cached=0 dropped=0 out=1 blank=0 ttft=2.29s wall=2.29s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 856819 model=Qwen3.5-9B-4bit prompt=2440 cached=0 dropped=0 out=1 blank=0 ttft=2.01s wall=2.01s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 8485d7 model=Qwen3.5-9B-4bit prompt=2190 cached=0 dropped=0 out=1 blank=0 ttft=1.81s wall=1.81s decode=0.0tok/s outcome=ok
+sbagent c4096: chat d40967 model=Qwen3.5-9B-4bit prompt=2637 cached=0 dropped=0 out=1 blank=0 ttft=2.18s wall=2.18s decode=0.0tok/s outcome=ok
+sbagent c4096: chat c1d1bc model=Qwen3.5-9B-4bit prompt=1981 cached=0 dropped=0 out=1 blank=0 ttft=1.62s wall=1.62s decode=0.0tok/s outcome=ok
+sbagent c4096: chat b62386 model=Qwen3.5-9B-4bit prompt=6092 cached=0 dropped=0 out=1 blank=0 ttft=5.05s wall=5.05s decode=0.0tok/s outcome=ok
+sbagent c4096: chat b71e96 model=Qwen3.5-9B-4bit prompt=381 cached=0 dropped=0 out=1 blank=0 ttft=0.34s wall=0.34s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 10511f model=Qwen3.5-9B-4bit prompt=2333 cached=0 dropped=0 out=1 blank=0 ttft=1.92s wall=1.92s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 439701 model=Qwen3.5-9B-4bit prompt=2806 cached=0 dropped=0 out=1 blank=0 ttft=2.30s wall=2.30s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=6122 bytes=252116992 (now 15 entries, 4216.8 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=6203 bytes=254771200 why=bytes (now 14 entries, 3973.8 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6463 bytes=263290880 (now 15 entries, 4224.9 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7917 bytes=310935552 why=bytes (now 14 entries, 3928.4 of 4096 MB)
+sbagent c4096: chat c94b56 model=Qwen3.5-9B-4bit prompt=6467 cached=0 dropped=0 out=1 blank=0 ttft=5.48s wall=5.48s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=6742 bytes=272433152 (now 15 entries, 4188.2 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8250 bytes=321847296 why=bytes (now 14 entries, 3881.3 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7050 bytes=282525696 (now 15 entries, 4150.7 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=4598 bytes=202178560 why=bytes (now 14 entries, 3957.9 of 4096 MB)
+sbagent c4096: chat c13a98 model=Qwen3.5-9B-4bit prompt=7054 cached=0 dropped=0 out=1 blank=0 ttft=6.03s wall=6.03s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=6570 bytes=266797056 (now 15 entries, 4212.3 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7264 bytes=289538048 why=bytes (now 14 entries, 3936.2 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6961 bytes=279609344 (now 15 entries, 4202.9 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=7736 bytes=305004544 why=bytes (now 14 entries, 3912.0 of 4096 MB)
+sbagent c4096: chat 766f96 model=Qwen3.5-9B-4bit prompt=6965 cached=0 dropped=0 out=1 blank=0 ttft=5.94s wall=5.94s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=8457 bytes=328630272 (now 15 entries, 4225.4 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=9648 bytes=367656960 why=bytes (now 14 entries, 3874.8 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8929 bytes=344096768 (now 15 entries, 4202.9 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=9819 bytes=373260288 why=bytes (now 14 entries, 3847.0 of 4096 MB)
+sbagent c4096: chat ff085d model=Qwen3.5-9B-4bit prompt=8933 cached=0 dropped=0 out=1 blank=0 ttft=7.67s wall=7.67s decode=0.0tok/s outcome=ok
+sbagent c4096: chat f2a941 model=Qwen3.5-9B-4bit prompt=4740 cached=0 dropped=0 out=1 blank=0 ttft=3.93s wall=3.93s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 203506 model=Qwen3.5-9B-4bit prompt=6042 cached=0 dropped=0 out=1 blank=0 ttft=5.00s wall=5.00s decode=0.0tok/s outcome=ok
+sbagent c4096: chat c87ada model=Qwen3.5-9B-4bit prompt=2457 cached=0 dropped=0 out=1 blank=0 ttft=2.03s wall=2.03s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 9bf0e1 model=Qwen3.5-9B-4bit prompt=3158 cached=0 dropped=0 out=1 blank=0 ttft=2.58s wall=2.58s decode=0.0tok/s outcome=ok
+sbagent c4096: chat abea21 model=Qwen3.5-9B-4bit prompt=1238 cached=0 dropped=0 out=1 blank=0 ttft=1.03s wall=1.03s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 8988d8 model=Qwen3.5-9B-4bit prompt=2613 cached=0 dropped=0 out=1 blank=0 ttft=2.14s wall=2.14s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=5101 bytes=218660864 (now 15 entries, 4055.5 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=5485 bytes=231243776 (now 16 entries, 4276.0 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7745 bytes=305299456 why=bytes (now 15 entries, 3984.9 of 4096 MB)
+sbagent c4096: chat 93bd5a model=Qwen3.5-9B-4bit prompt=5489 cached=0 dropped=0 out=1 blank=0 ttft=4.66s wall=4.66s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=9338 bytes=357498880 (now 16 entries, 4325.8 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=5582 bytes=234422272 why=bytes (now 15 entries, 4102.2 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=8857 bytes=341737472 why=bytes (now 14 entries, 3776.3 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=9990 bytes=378863616 (now 15 entries, 4137.7 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=8163 bytes=318996480 why=bytes (now 14 entries, 3833.4 of 4096 MB)
+sbagent c4096: chat bcbd48 model=Qwen3.5-9B-4bit prompt=9994 cached=0 dropped=0 out=1 blank=0 ttft=8.57s wall=8.57s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7745 bytes=305299456 (now 15 entries, 4124.6 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=9047 bytes=347963392 why=bytes (now 14 entries, 3792.8 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8189 bytes=319848448 (now 15 entries, 4097.8 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=6122 bytes=252116992 why=bytes (now 14 entries, 3857.3 of 4096 MB)
+sbagent c4096: chat 77a2df model=Qwen3.5-9B-4bit prompt=8193 cached=0 dropped=0 out=1 blank=0 ttft=7.01s wall=7.01s decode=0.0tok/s outcome=ok
+sbagent c4096: chat a42717 model=Qwen3.5-9B-4bit prompt=6251 cached=0 dropped=0 out=1 blank=0 ttft=5.21s wall=5.21s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 8293bb model=Qwen3.5-9B-4bit prompt=2439 cached=0 dropped=0 out=1 blank=0 ttft=2.02s wall=2.02s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=6122 bytes=252116992 (now 15 entries, 4097.8 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=6463 bytes=263290880 why=bytes (now 14 entries, 3846.7 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6410 bytes=261554176 (now 15 entries, 4096.1 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=6742 bytes=272433152 why=bytes (now 14 entries, 3836.3 of 4096 MB)
+sbagent c4096: chat 06352c model=Qwen3.5-9B-4bit prompt=6414 cached=0 dropped=0 out=1 blank=0 ttft=5.46s wall=5.46s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7264 bytes=289538048 (now 15 entries, 4112.4 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=7050 bytes=282525696 why=bytes (now 14 entries, 3843.0 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7660 bytes=302514176 (now 15 entries, 4131.5 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=4407 bytes=195919872 why=bytes (now 14 entries, 3944.7 of 4096 MB)
+sbagent c4096: chat 1719bd model=Qwen3.5-9B-4bit prompt=7664 cached=0 dropped=0 out=1 blank=0 ttft=6.51s wall=6.51s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7933 bytes=311459840 (now 15 entries, 4241.7 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=6570 bytes=266797056 why=bytes (now 14 entries, 3987.2 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8211 bytes=320569344 (now 15 entries, 4293.0 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=6961 bytes=279609344 why=bytes (now 14 entries, 4026.3 of 4096 MB)
+sbagent c4096: chat 1f0b06 model=Qwen3.5-9B-4bit prompt=8215 cached=0 dropped=0 out=1 blank=0 ttft=7.01s wall=7.01s decode=0.0tok/s outcome=ok
+sbagent c4096: chat b7e45a model=Qwen3.5-9B-4bit prompt=3791 cached=0 dropped=0 out=1 blank=0 ttft=3.12s wall=3.12s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 5e4ad0 model=Qwen3.5-9B-4bit prompt=345 cached=0 dropped=0 out=1 blank=0 ttft=0.32s wall=0.32s decode=0.0tok/s outcome=ok
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6328 bytes=258867200 (now 15 entries, 4273.2 of 4096 MB)
+sbagent c4096: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=8457 bytes=328630272 why=bytes (now 14 entries, 3959.8 of 4096 MB)
+sbagent c4096: chat 943fa0 model=Qwen3.5-9B-4bit prompt=6332 cached=6122 dropped=0 out=1 blank=0 ttft=0.32s wall=0.32s decode=0.0tok/s outcome=ok
+sbagent c4096: chat b65c5b model=Qwen3.5-9B-4bit prompt=330 cached=0 dropped=0 out=1 blank=0 ttft=0.32s wall=0.32s decode=0.0tok/s outcome=ok
+sbagent c4096: chat ee32eb model=Qwen3.5-9B-4bit prompt=886 cached=0 dropped=0 out=1 blank=0 ttft=0.75s wall=0.75s decode=0.0tok/s outcome=ok
+sbagent c4096: chat 0a2aeb model=Qwen3.5-9B-4bit prompt=1148 cached=0 dropped=0 out=1 blank=0 ttft=0.95s wall=0.95s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: loaded Qwen3.5-9B-4bit in 2.0s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=4407 bytes=195919872 (now 1 entries, 186.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=4792 bytes=208535552 (now 2 entries, 385.7 of 4096 MB)
+sbagent c4096-snap: chat 724a9b model=Qwen3.5-9B-4bit prompt=4796 cached=0 dropped=0 out=1 blank=0 ttft=4.33s wall=4.33s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=1974 bytes=116195328 (now 3 entries, 496.5 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3730 bytes=173735936 (now 4 entries, 662.2 of 4096 MB)
+sbagent c4096-snap: chat 307892 model=Qwen3.5-9B-4bit prompt=3734 cached=0 dropped=0 out=1 blank=0 ttft=3.72s wall=3.72s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=8163 bytes=318996480 (now 5 entries, 966.4 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8644 bytes=334757888 (now 6 entries, 1285.7 of 4096 MB)
+sbagent c4096-snap: chat 10a1ea model=Qwen3.5-9B-4bit prompt=8648 cached=0 dropped=0 out=1 blank=0 ttft=7.63s wall=7.63s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2981 bytes=149192704 (now 7 entries, 1428.0 of 4096 MB)
+sbagent c4096-snap: chat 8b78ae model=Qwen3.5-9B-4bit prompt=2985 cached=1974 dropped=0 out=1 blank=0 ttft=1.30s wall=1.30s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=65 bytes=53641216 (now 8 entries, 1479.1 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3843 bytes=177438720 (now 9 entries, 1648.3 of 4096 MB)
+sbagent c4096-snap: chat 82e6f6 model=Qwen3.5-9B-4bit prompt=3847 cached=0 dropped=0 out=1 blank=0 ttft=3.62s wall=3.62s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=1908 bytes=114032640 (now 10 entries, 1757.1 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3665 bytes=171606016 (now 11 entries, 1920.8 of 4096 MB)
+sbagent c4096-snap: chat 7f6a40 model=Qwen3.5-9B-4bit prompt=3669 cached=0 dropped=0 out=1 blank=0 ttft=3.42s wall=3.42s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7745 bytes=305299456 (now 12 entries, 2211.9 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8186 bytes=319750144 (now 13 entries, 2516.8 of 4096 MB)
+sbagent c4096-snap: chat f56202 model=Qwen3.5-9B-4bit prompt=8190 cached=0 dropped=0 out=1 blank=0 ttft=7.18s wall=7.18s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=1898 bytes=113704960 (now 14 entries, 2625.3 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=4128 bytes=186777600 (now 15 entries, 2803.4 of 4096 MB)
+sbagent c4096-snap: chat 915c9b model=Qwen3.5-9B-4bit prompt=4132 cached=0 dropped=0 out=1 blank=0 ttft=3.89s wall=3.89s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3749 bytes=174358528 (now 16 entries, 2969.7 of 4096 MB)
+sbagent c4096-snap: chat 8032a8 model=Qwen3.5-9B-4bit prompt=3753 cached=1974 dropped=0 out=1 blank=0 ttft=2.18s wall=2.18s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=9338 bytes=357498880 (now 17 entries, 3310.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=9723 bytes=370114560 (now 18 entries, 3663.6 of 4096 MB)
+sbagent c4096-snap: chat cf1c66 model=Qwen3.5-9B-4bit prompt=9727 cached=0 dropped=0 out=1 blank=0 ttft=8.48s wall=8.48s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7933 bytes=311459840 (now 19 entries, 3960.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8221 bytes=320897024 (now 20 entries, 4266.7 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=4407 bytes=195919872 why=bytes (now 19 entries, 4079.8 of 4096 MB)
+sbagent c4096-snap: chat 301a7a model=Qwen3.5-9B-4bit prompt=8225 cached=0 dropped=0 out=1 blank=0 ttft=7.36s wall=7.36s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8538 bytes=331284480 (now 20 entries, 4395.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=4792 bytes=208535552 why=bytes (now 19 entries, 4196.9 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=3730 bytes=173735936 why=bytes (now 18 entries, 4031.2 of 4096 MB)
+sbagent c4096-snap: chat ab5258 model=Qwen3.5-9B-4bit prompt=8542 cached=8163 dropped=0 out=1 blank=0 ttft=0.72s wall=0.72s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3736 bytes=173932544 (now 19 entries, 4197.1 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8644 bytes=334757888 why=bytes (now 18 entries, 3877.8 of 4096 MB)
+sbagent c4096-snap: chat 4dcbfc model=Qwen3.5-9B-4bit prompt=3740 cached=1974 dropped=0 out=1 blank=0 ttft=2.06s wall=2.06s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2431 bytes=131170304 (now 19 entries, 4002.9 of 4096 MB)
+sbagent c4096-snap: chat f1c670 model=Qwen3.5-9B-4bit prompt=2435 cached=1974 dropped=0 out=1 blank=0 ttft=0.62s wall=0.62s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8249 bytes=321814528 (now 20 entries, 4309.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=2981 bytes=149192704 why=bytes (now 19 entries, 4167.5 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=65 bytes=53641216 why=bytes (now 18 entries, 4116.4 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=3843 bytes=177438720 why=bytes (now 17 entries, 3947.2 of 4096 MB)
+sbagent c4096-snap: chat 1827b5 model=Qwen3.5-9B-4bit prompt=8253 cached=7745 dropped=0 out=1 blank=0 ttft=0.92s wall=0.92s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2976 bytes=149028864 (now 18 entries, 4089.3 of 4096 MB)
+sbagent c4096-snap: chat 7e32b8 model=Qwen3.5-9B-4bit prompt=2980 cached=1908 dropped=0 out=1 blank=0 ttft=1.15s wall=1.15s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7264 bytes=289538048 (now 19 entries, 4365.4 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=3665 bytes=171606016 why=bytes (now 18 entries, 4201.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8186 bytes=319750144 why=bytes (now 17 entries, 3896.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7687 bytes=303398912 (now 18 entries, 4186.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=1898 bytes=113704960 why=bytes (now 17 entries, 4077.7 of 4096 MB)
+sbagent c4096-snap: chat fc858d model=Qwen3.5-9B-4bit prompt=7691 cached=0 dropped=0 out=1 blank=0 ttft=6.83s wall=6.83s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=4183 bytes=188579840 (now 18 entries, 4257.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=4128 bytes=186777600 why=bytes (now 17 entries, 4079.4 of 4096 MB)
+sbagent c4096-snap: chat ccbc4f model=Qwen3.5-9B-4bit prompt=4187 cached=1974 dropped=0 out=1 blank=0 ttft=2.10s wall=2.10s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=8285 bytes=322994176 (now 18 entries, 4387.5 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=3749 bytes=174358528 why=bytes (now 17 entries, 4221.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=9338 bytes=357498880 why=bytes (now 16 entries, 3880.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8697 bytes=336494592 (now 17 entries, 4201.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=9723 bytes=370114560 why=bytes (now 16 entries, 3848.2 of 4096 MB)
+sbagent c4096-snap: chat 015e0d model=Qwen3.5-9B-4bit prompt=8701 cached=0 dropped=0 out=1 blank=0 ttft=7.66s wall=7.66s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=65 bytes=53641216 (now 17 entries, 3899.3 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3614 bytes=169934848 (now 18 entries, 4061.4 of 4096 MB)
+sbagent c4096-snap: chat e7c04f model=Qwen3.5-9B-4bit prompt=3618 cached=0 dropped=0 out=1 blank=0 ttft=3.42s wall=3.42s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=1902 bytes=113836032 (now 19 entries, 4170.0 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7933 bytes=311459840 why=bytes (now 18 entries, 3872.9 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3092 bytes=152829952 (now 19 entries, 4018.7 of 4096 MB)
+sbagent c4096-snap: chat 690608 model=Qwen3.5-9B-4bit prompt=3096 cached=0 dropped=0 out=1 blank=0 ttft=3.06s wall=3.06s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=4500 bytes=198967296 (now 20 entries, 4208.4 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8221 bytes=320897024 why=bytes (now 19 entries, 3902.4 of 4096 MB)
+sbagent c4096-snap: chat 644a8e model=Qwen3.5-9B-4bit prompt=4504 cached=1974 dropped=0 out=1 blank=0 ttft=2.33s wall=2.33s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=9648 bytes=367656960 (now 20 entries, 4253.0 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8538 bytes=331284480 why=bytes (now 19 entries, 3937.1 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=10083 bytes=381911040 (now 20 entries, 4301.3 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=3736 bytes=173932544 why=bytes (now 19 entries, 4135.4 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=2431 bytes=131170304 why=bytes (now 18 entries, 4010.3 of 4096 MB)
+sbagent c4096-snap: chat 3effb3 model=Qwen3.5-9B-4bit prompt=10087 cached=0 dropped=0 out=1 blank=0 ttft=9.01s wall=9.01s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=5582 bytes=234422272 (now 19 entries, 4233.9 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8249 bytes=321814528 why=bytes (now 18 entries, 3927.0 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=5815 bytes=242057216 (now 19 entries, 4157.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=2976 bytes=149028864 why=bytes (now 18 entries, 4015.7 of 4096 MB)
+sbagent c4096-snap: chat a547db model=Qwen3.5-9B-4bit prompt=5819 cached=0 dropped=0 out=1 blank=0 ttft=4.99s wall=4.99s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6072 bytes=250478592 (now 19 entries, 4254.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7264 bytes=289538048 why=bytes (now 18 entries, 3978.5 of 4096 MB)
+sbagent c4096-snap: chat 4ef83f model=Qwen3.5-9B-4bit prompt=6076 cached=5582 dropped=0 out=1 blank=0 ttft=0.90s wall=0.90s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3349 bytes=161251328 (now 19 entries, 4132.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=7687 bytes=303398912 why=bytes (now 18 entries, 3842.9 of 4096 MB)
+sbagent c4096-snap: chat 018df9 model=Qwen3.5-9B-4bit prompt=3353 cached=1974 dropped=0 out=1 blank=0 ttft=1.77s wall=1.77s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7436 bytes=295174144 (now 19 entries, 4124.4 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=4183 bytes=188579840 why=bytes (now 18 entries, 3944.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7888 bytes=309985280 (now 19 entries, 4240.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=8285 bytes=322994176 why=bytes (now 18 entries, 3932.2 of 4096 MB)
+sbagent c4096-snap: chat 8fb480 model=Qwen3.5-9B-4bit prompt=7892 cached=0 dropped=0 out=1 blank=0 ttft=7.06s wall=7.06s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2735 bytes=141131776 (now 19 entries, 4066.8 of 4096 MB)
+sbagent c4096-snap: chat 0cb817 model=Qwen3.5-9B-4bit prompt=2739 cached=1908 dropped=0 out=1 blank=0 ttft=0.86s wall=0.86s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=9338 bytes=357498880 (now 20 entries, 4407.7 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8697 bytes=336494592 why=bytes (now 19 entries, 4086.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=9715 bytes=369852416 (now 20 entries, 4439.5 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=65 bytes=53641216 why=bytes (now 19 entries, 4388.3 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=3614 bytes=169934848 why=bytes (now 18 entries, 4226.3 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=1902 bytes=113836032 why=bytes (now 17 entries, 4117.7 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=3092 bytes=152829952 why=bytes (now 16 entries, 3972.0 of 4096 MB)
+sbagent c4096-snap: chat e63f8e model=Qwen3.5-9B-4bit prompt=9719 cached=0 dropped=0 out=1 blank=0 ttft=8.49s wall=8.49s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2639 bytes=137986048 (now 17 entries, 4103.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=4500 bytes=198967296 why=bytes (now 16 entries, 3913.8 of 4096 MB)
+sbagent c4096-snap: chat 2583e3 model=Qwen3.5-9B-4bit prompt=2643 cached=1974 dropped=0 out=1 blank=0 ttft=1.05s wall=1.05s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3603 bytes=169574400 (now 17 entries, 4075.5 of 4096 MB)
+sbagent c4096-snap: chat 7ca122 model=Qwen3.5-9B-4bit prompt=3607 cached=1974 dropped=0 out=1 blank=0 ttft=1.53s wall=1.53s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=4579 bytes=201555968 (now 18 entries, 4267.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=9648 bytes=367656960 why=bytes (now 17 entries, 3917.1 of 4096 MB)
+sbagent c4096-snap: chat 2244b2 model=Qwen3.5-9B-4bit prompt=4583 cached=1908 dropped=0 out=1 blank=0 ttft=2.93s wall=2.93s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=4407 bytes=195919872 (now 18 entries, 4104.0 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=8163 bytes=318996480 why=bytes (now 17 entries, 3799.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=4663 bytes=204308480 (now 18 entries, 3994.6 of 4096 MB)
+sbagent c4096-snap: chat 1cec1b model=Qwen3.5-9B-4bit prompt=4667 cached=0 dropped=0 out=1 blank=0 ttft=4.16s wall=4.16s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=1902 bytes=113836032 (now 19 entries, 4103.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=10083 bytes=381911040 why=bytes (now 18 entries, 3738.9 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=4506 bytes=199163904 (now 19 entries, 3928.9 of 4096 MB)
+sbagent c4096-snap: chat 4287ba model=Qwen3.5-9B-4bit prompt=4510 cached=0 dropped=0 out=1 blank=0 ttft=4.36s wall=4.36s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2986 bytes=149356544 (now 20 entries, 4071.3 of 4096 MB)
+sbagent c4096-snap: chat cfc122 model=Qwen3.5-9B-4bit prompt=2990 cached=1974 dropped=0 out=1 blank=0 ttft=1.17s wall=1.17s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=64 bytes=53608448 (now 21 entries, 4122.4 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7745 bytes=305299456 why=bytes (now 20 entries, 3831.3 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=900 bytes=81002496 (now 21 entries, 3908.5 of 4096 MB)
+sbagent c4096-snap: chat 273e8a model=Qwen3.5-9B-4bit prompt=904 cached=0 dropped=0 out=1 blank=0 ttft=1.32s wall=1.32s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=5323 bytes=225935360 (now 22 entries, 4124.0 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=5815 bytes=242057216 why=bytes (now 21 entries, 3893.2 of 4096 MB)
+sbagent c4096-snap: chat c02d32 model=Qwen3.5-9B-4bit prompt=5327 cached=1974 dropped=0 out=1 blank=0 ttft=3.05s wall=3.05s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=1898 bytes=113704960 (now 22 entries, 4001.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=4586 bytes=201785344 (now 23 entries, 4194.0 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=6072 bytes=250478592 why=bytes (now 22 entries, 3955.2 of 4096 MB)
+sbagent c4096-snap: chat cac083 model=Qwen3.5-9B-4bit prompt=4590 cached=0 dropped=0 out=1 blank=0 ttft=3.99s wall=3.99s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=77 bytes=54034432 (now 23 entries, 4006.7 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1900 bytes=113770496 (now 24 entries, 4115.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=3349 bytes=161251328 why=bytes (now 23 entries, 3961.4 of 4096 MB)
+sbagent c4096-snap: chat fee17e model=Qwen3.5-9B-4bit prompt=1904 cached=0 dropped=0 out=1 blank=0 ttft=1.95s wall=1.95s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=4867 bytes=210993152 (now 24 entries, 4162.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7436 bytes=295174144 why=bytes (now 23 entries, 3881.1 of 4096 MB)
+sbagent c4096-snap: chat a5fb80 model=Qwen3.5-9B-4bit prompt=4871 cached=1974 dropped=0 out=1 blank=0 ttft=3.01s wall=3.01s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7745 bytes=305299456 (now 24 entries, 4172.3 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=7888 bytes=309985280 why=bytes (now 23 entries, 3876.7 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8260 bytes=322174976 (now 24 entries, 4183.9 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=2735 bytes=141131776 why=bytes (now 23 entries, 4049.3 of 4096 MB)
+sbagent c4096-snap: chat dde179 model=Qwen3.5-9B-4bit prompt=8264 cached=0 dropped=0 out=1 blank=0 ttft=7.40s wall=7.40s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=60 bytes=53477376 (now 24 entries, 4100.3 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=9338 bytes=357498880 why=bytes (now 23 entries, 3759.4 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1230 bytes=91815936 (now 24 entries, 3846.9 of 4096 MB)
+sbagent c4096-snap: chat 6d5a16 model=Qwen3.5-9B-4bit prompt=1234 cached=0 dropped=0 out=1 blank=0 ttft=1.38s wall=1.38s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=65 bytes=53641216 (now 25 entries, 3898.1 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3472 bytes=165281792 (now 26 entries, 4055.7 of 4096 MB)
+sbagent c4096-snap: chat ae35eb model=Qwen3.5-9B-4bit prompt=3476 cached=0 dropped=0 out=1 blank=0 ttft=3.32s wall=3.32s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=38 bytes=52756480 (now 27 entries, 4106.0 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=9715 bytes=369852416 why=bytes (now 26 entries, 3753.3 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2211 bytes=123961344 (now 27 entries, 3871.5 of 4096 MB)
+sbagent c4096-snap: chat 233af7 model=Qwen3.5-9B-4bit prompt=2215 cached=0 dropped=0 out=1 blank=0 ttft=2.28s wall=2.28s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3140 bytes=154402816 (now 28 entries, 4018.8 of 4096 MB)
+sbagent c4096-snap: chat 73e255 model=Qwen3.5-9B-4bit prompt=3144 cached=65 dropped=0 out=1 blank=0 ttft=2.97s wall=2.97s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2856 bytes=145096704 (now 29 entries, 4157.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=2639 bytes=137986048 why=bytes (now 28 entries, 4025.6 of 4096 MB)
+sbagent c4096-snap: chat d3c06b model=Qwen3.5-9B-4bit prompt=2860 cached=60 dropped=0 out=1 blank=0 ttft=2.75s wall=2.75s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=38 bytes=52756480 (now 29 entries, 4075.9 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1947 bytes=115310592 (now 30 entries, 4185.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=3603 bytes=169574400 why=bytes (now 29 entries, 4024.1 of 4096 MB)
+sbagent c4096-snap: chat da20b7 model=Qwen3.5-9B-4bit prompt=1951 cached=0 dropped=0 out=1 blank=0 ttft=2.04s wall=2.04s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=5772 bytes=240648192 (now 30 entries, 4253.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=4579 bytes=201555968 why=bytes (now 29 entries, 4061.4 of 4096 MB)
+sbagent c4096-snap: chat e2a77d model=Qwen3.5-9B-4bit prompt=5776 cached=5582 dropped=0 out=1 blank=0 ttft=0.36s wall=0.36s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3363 bytes=161710080 (now 30 entries, 4215.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=4407 bytes=195919872 why=bytes (now 29 entries, 4028.8 of 4096 MB)
+sbagent c4096-snap: chat f8c49b model=Qwen3.5-9B-4bit prompt=3367 cached=1974 dropped=0 out=1 blank=0 ttft=1.39s wall=1.39s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=8163 bytes=318996480 (now 30 entries, 4333.0 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=4663 bytes=204308480 why=bytes (now 29 entries, 4138.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=1902 bytes=113836032 why=bytes (now 28 entries, 4029.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8448 bytes=328335360 (now 29 entries, 4342.7 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=4506 bytes=199163904 why=bytes (now 28 entries, 4152.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=2986 bytes=149356544 why=bytes (now 27 entries, 4010.3 of 4096 MB)
+sbagent c4096-snap: chat 310dc6 model=Qwen3.5-9B-4bit prompt=8452 cached=0 dropped=0 out=1 blank=0 ttft=7.37s wall=7.37s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=42 bytes=52887552 (now 28 entries, 4060.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2858 bytes=145162240 (now 29 entries, 4199.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=64 bytes=53608448 why=bytes (now 28 entries, 4148.1 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=900 bytes=81002496 why=bytes (now 27 entries, 4070.8 of 4096 MB)
+sbagent c4096-snap: chat cc7e88 model=Qwen3.5-9B-4bit prompt=2862 cached=0 dropped=0 out=1 blank=0 ttft=2.78s wall=2.78s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1900 bytes=113770496 (now 28 entries, 4179.3 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=5323 bytes=225935360 why=bytes (now 27 entries, 3963.9 of 4096 MB)
+sbagent c4096-snap: chat 4359e6 model=Qwen3.5-9B-4bit prompt=1904 cached=60 dropped=0 out=1 blank=0 ttft=1.90s wall=1.90s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2430 bytes=131137536 (now 28 entries, 4088.9 of 4096 MB)
+sbagent c4096-snap: chat 1220ce model=Qwen3.5-9B-4bit prompt=2434 cached=1974 dropped=0 out=1 blank=0 ttft=0.73s wall=0.73s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2526 bytes=134283264 (now 29 entries, 4217.0 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=1898 bytes=113704960 why=bytes (now 28 entries, 4108.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=4586 bytes=201785344 why=bytes (now 27 entries, 3916.1 of 4096 MB)
+sbagent c4096-snap: chat 4f395e model=Qwen3.5-9B-4bit prompt=2530 cached=38 dropped=0 out=1 blank=0 ttft=2.38s wall=2.38s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=6122 bytes=252116992 (now 28 entries, 4156.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=77 bytes=54034432 why=bytes (now 27 entries, 4105.0 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=1900 bytes=113770496 why=bytes (now 26 entries, 3996.5 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6203 bytes=254771200 (now 27 entries, 4239.5 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=4867 bytes=210993152 why=bytes (now 26 entries, 4038.3 of 4096 MB)
+sbagent c4096-snap: chat ef6f75 model=Qwen3.5-9B-4bit prompt=6207 cached=0 dropped=0 out=1 blank=0 ttft=5.21s wall=5.21s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1420 bytes=98041856 (now 27 entries, 4131.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7745 bytes=305299456 why=bytes (now 26 entries, 3840.6 of 4096 MB)
+sbagent c4096-snap: chat 175ab9 model=Qwen3.5-9B-4bit prompt=1424 cached=38 dropped=0 out=1 blank=0 ttft=1.54s wall=1.54s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=4389 bytes=195330048 (now 27 entries, 4026.9 of 4096 MB)
+sbagent c4096-snap: chat 5b37bb model=Qwen3.5-9B-4bit prompt=4393 cached=1908 dropped=0 out=1 blank=0 ttft=2.72s wall=2.72s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1622 bytes=104660992 (now 28 entries, 4126.7 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8260 bytes=322174976 why=bytes (now 27 entries, 3819.5 of 4096 MB)
+sbagent c4096-snap: chat f5e686 model=Qwen3.5-9B-4bit prompt=1626 cached=38 dropped=0 out=1 blank=0 ttft=1.57s wall=1.57s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3315 bytes=160137216 (now 28 entries, 3972.2 of 4096 MB)
+sbagent c4096-snap: chat 85aeef model=Qwen3.5-9B-4bit prompt=3319 cached=1974 dropped=0 out=1 blank=0 ttft=1.56s wall=1.56s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2316 bytes=127401984 (now 29 entries, 4093.7 of 4096 MB)
+sbagent c4096-snap: chat 6c1e62 model=Qwen3.5-9B-4bit prompt=2320 cached=65 dropped=0 out=1 blank=0 ttft=2.27s wall=2.27s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7917 bytes=310935552 (now 30 entries, 4390.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=1230 bytes=91815936 why=bytes (now 29 entries, 4302.7 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=3472 bytes=165281792 why=bytes (now 28 entries, 4145.0 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=2211 bytes=123961344 why=bytes (now 27 entries, 4026.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8250 bytes=321847296 (now 28 entries, 4333.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=3140 bytes=154402816 why=bytes (now 27 entries, 4186.5 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=2856 bytes=145096704 why=bytes (now 26 entries, 4048.1 of 4096 MB)
+sbagent c4096-snap: chat abe9cd model=Qwen3.5-9B-4bit prompt=8254 cached=0 dropped=0 out=1 blank=0 ttft=7.25s wall=7.25s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2915 bytes=147030016 (now 27 entries, 4188.3 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=1947 bytes=115310592 why=bytes (now 26 entries, 4078.4 of 4096 MB)
+sbagent c4096-snap: chat b64866 model=Qwen3.5-9B-4bit prompt=2919 cached=60 dropped=0 out=1 blank=0 ttft=2.78s wall=2.78s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=4407 bytes=195919872 (now 27 entries, 4265.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=5772 bytes=240648192 why=bytes (now 26 entries, 4035.7 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=4598 bytes=202178560 (now 27 entries, 4228.5 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=3363 bytes=161710080 why=bytes (now 26 entries, 4074.3 of 4096 MB)
+sbagent c4096-snap: chat e3b873 model=Qwen3.5-9B-4bit prompt=4602 cached=0 dropped=0 out=1 blank=0 ttft=4.36s wall=4.36s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7264 bytes=289538048 (now 27 entries, 4350.4 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=8163 bytes=318996480 why=bytes (now 26 entries, 4046.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7736 bytes=305004544 (now 27 entries, 4337.1 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8448 bytes=328335360 why=bytes (now 26 entries, 4024.0 of 4096 MB)
+sbagent c4096-snap: chat 2fd8e5 model=Qwen3.5-9B-4bit prompt=7740 cached=0 dropped=0 out=1 blank=0 ttft=6.89s wall=6.89s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=9648 bytes=367656960 (now 27 entries, 4374.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=42 bytes=52887552 why=bytes (now 26 entries, 4324.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=2858 bytes=145162240 why=bytes (now 25 entries, 4185.7 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=1900 bytes=113770496 why=bytes (now 24 entries, 4077.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=9819 bytes=373260288 (now 25 entries, 4433.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=2430 bytes=131137536 why=bytes (now 24 entries, 4308.1 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=2526 bytes=134283264 why=bytes (now 23 entries, 4180.1 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=6122 bytes=252116992 why=bytes (now 22 entries, 3939.6 of 4096 MB)
+sbagent c4096-snap: chat e40f3b model=Qwen3.5-9B-4bit prompt=9823 cached=0 dropped=0 out=1 blank=0 ttft=8.46s wall=8.46s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=8857 bytes=341737472 (now 23 entries, 4265.5 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=6203 bytes=254771200 why=bytes (now 22 entries, 4022.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=9047 bytes=347963392 (now 23 entries, 4354.4 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=1420 bytes=98041856 why=bytes (now 22 entries, 4260.9 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=4389 bytes=195330048 why=bytes (now 21 entries, 4074.6 of 4096 MB)
+sbagent c4096-snap: chat 145023 model=Qwen3.5-9B-4bit prompt=9051 cached=0 dropped=0 out=1 blank=0 ttft=7.80s wall=7.80s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3076 bytes=152305664 (now 22 entries, 4219.9 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=1622 bytes=104660992 why=bytes (now 21 entries, 4120.1 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=3315 bytes=160137216 why=bytes (now 20 entries, 3967.3 of 4096 MB)
+sbagent c4096-snap: chat 716e90 model=Qwen3.5-9B-4bit prompt=3080 cached=60 dropped=0 out=1 blank=0 ttft=2.87s wall=2.87s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2777 bytes=142508032 (now 21 entries, 4103.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=2316 bytes=127401984 why=bytes (now 20 entries, 3981.8 of 4096 MB)
+sbagent c4096-snap: chat 841ed2 model=Qwen3.5-9B-4bit prompt=2781 cached=1974 dropped=0 out=1 blank=0 ttft=1.10s wall=1.10s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=68 bytes=53739520 (now 21 entries, 4033.0 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2436 bytes=131334144 (now 22 entries, 4158.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7917 bytes=310935552 why=bytes (now 21 entries, 3861.7 of 4096 MB)
+sbagent c4096-snap: chat edead0 model=Qwen3.5-9B-4bit prompt=2440 cached=0 dropped=0 out=1 blank=0 ttft=2.46s wall=2.46s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=64 bytes=53608448 (now 22 entries, 3912.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2186 bytes=123142144 (now 23 entries, 4030.3 of 4096 MB)
+sbagent c4096-snap: chat 4ada1a model=Qwen3.5-9B-4bit prompt=2190 cached=0 dropped=0 out=1 blank=0 ttft=2.22s wall=2.22s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2633 bytes=137789440 (now 24 entries, 4161.7 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8250 bytes=321847296 why=bytes (now 23 entries, 3854.8 of 4096 MB)
+sbagent c4096-snap: chat 5870fa model=Qwen3.5-9B-4bit prompt=2637 cached=1974 dropped=0 out=1 blank=0 ttft=0.87s wall=0.87s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: chat cf84e4 model=Qwen3.5-9B-4bit prompt=1981 cached=0 dropped=0 out=1 blank=0 ttft=2.01s wall=2.01s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6088 bytes=251002880 (now 24 entries, 4094.1 of 4096 MB)
+sbagent c4096-snap: chat 41cb1f model=Qwen3.5-9B-4bit prompt=6092 cached=1974 dropped=0 out=1 blank=0 ttft=3.63s wall=3.63s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=42 bytes=52887552 (now 25 entries, 4144.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=2915 bytes=147030016 why=bytes (now 24 entries, 4004.3 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=377 bytes=63864832 (now 25 entries, 4065.2 of 4096 MB)
+sbagent c4096-snap: chat ebf7be model=Qwen3.5-9B-4bit prompt=381 cached=0 dropped=0 out=1 blank=0 ttft=0.69s wall=0.69s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2329 bytes=127827968 (now 26 entries, 4187.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=4407 bytes=195919872 why=bytes (now 25 entries, 4000.3 of 4096 MB)
+sbagent c4096-snap: chat 270e26 model=Qwen3.5-9B-4bit prompt=2333 cached=1974 dropped=0 out=1 blank=0 ttft=0.59s wall=0.59s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2802 bytes=143327232 (now 26 entries, 4137.0 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=5582 bytes=234422272 why=bytes (now 25 entries, 3913.4 of 4096 MB)
+sbagent c4096-snap: chat 83cc41 model=Qwen3.5-9B-4bit prompt=2806 cached=60 dropped=0 out=1 blank=0 ttft=2.72s wall=2.72s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=6122 bytes=252116992 (now 26 entries, 4153.9 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=4598 bytes=202178560 why=bytes (now 25 entries, 3961.1 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6463 bytes=263290880 (now 26 entries, 4212.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=7264 bytes=289538048 why=bytes (now 25 entries, 3936.0 of 4096 MB)
+sbagent c4096-snap: chat fc0d1d model=Qwen3.5-9B-4bit prompt=6467 cached=0 dropped=0 out=1 blank=0 ttft=5.78s wall=5.78s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=6742 bytes=272433152 (now 26 entries, 4195.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=7736 bytes=305004544 why=bytes (now 25 entries, 3905.0 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7050 bytes=282525696 (now 26 entries, 4174.4 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=9648 bytes=367656960 why=bytes (now 25 entries, 3823.8 of 4096 MB)
+sbagent c4096-snap: chat 03a64b model=Qwen3.5-9B-4bit prompt=7054 cached=0 dropped=0 out=1 blank=0 ttft=6.17s wall=6.17s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=6570 bytes=266797056 (now 26 entries, 4078.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6961 bytes=279609344 (now 27 entries, 4344.9 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=9819 bytes=373260288 why=bytes (now 26 entries, 3988.9 of 4096 MB)
+sbagent c4096-snap: chat 39508c model=Qwen3.5-9B-4bit prompt=6965 cached=0 dropped=0 out=1 blank=0 ttft=6.17s wall=6.17s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=8457 bytes=328630272 (now 27 entries, 4302.3 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=38 bytes=52756480 why=bytes (now 26 entries, 4252.0 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=8857 bytes=341737472 why=bytes (now 25 entries, 3926.1 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8929 bytes=344096768 (now 26 entries, 4254.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=9047 bytes=347963392 why=bytes (now 25 entries, 3922.4 of 4096 MB)
+sbagent c4096-snap: chat 739a34 model=Qwen3.5-9B-4bit prompt=8933 cached=0 dropped=0 out=1 blank=0 ttft=7.97s wall=7.97s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=4736 bytes=206700544 (now 26 entries, 4119.5 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=1908 bytes=114032640 why=bytes (now 25 entries, 4010.8 of 4096 MB)
+sbagent c4096-snap: chat 009eb1 model=Qwen3.5-9B-4bit prompt=4740 cached=1974 dropped=0 out=1 blank=0 ttft=2.60s wall=2.60s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6038 bytes=249364480 (now 26 entries, 4248.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=3076 bytes=152305664 why=bytes (now 25 entries, 4103.3 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=38 bytes=52756480 why=bytes (now 24 entries, 4053.0 of 4096 MB)
+sbagent c4096-snap: chat 72fce8 model=Qwen3.5-9B-4bit prompt=6042 cached=1974 dropped=0 out=1 blank=0 ttft=3.83s wall=3.83s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2453 bytes=131891200 (now 25 entries, 4178.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=2777 bytes=142508032 why=bytes (now 24 entries, 4042.9 of 4096 MB)
+sbagent c4096-snap: chat 75f613 model=Qwen3.5-9B-4bit prompt=2457 cached=1974 dropped=0 out=1 blank=0 ttft=0.74s wall=0.74s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=38 bytes=52756480 (now 25 entries, 4093.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3154 bytes=154861568 (now 26 entries, 4240.9 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=65 bytes=53641216 why=bytes (now 25 entries, 4189.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=68 bytes=53739520 why=bytes (now 24 entries, 4138.5 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=2436 bytes=131334144 why=bytes (now 23 entries, 4013.2 of 4096 MB)
+sbagent c4096-snap: chat 917677 model=Qwen3.5-9B-4bit prompt=3158 cached=0 dropped=0 out=1 blank=0 ttft=3.09s wall=3.09s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=64 bytes=53608448 (now 24 entries, 4064.4 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1234 bytes=91947008 (now 25 entries, 4152.1 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=64 bytes=53608448 why=bytes (now 24 entries, 4100.9 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=2186 bytes=123142144 why=bytes (now 23 entries, 3983.5 of 4096 MB)
+sbagent c4096-snap: chat 6e1953 model=Qwen3.5-9B-4bit prompt=1238 cached=0 dropped=0 out=1 blank=0 ttft=1.51s wall=1.51s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=38 bytes=52756480 (now 24 entries, 4033.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2609 bytes=137003008 (now 25 entries, 4164.5 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=2633 bytes=137789440 why=bytes (now 24 entries, 4033.1 of 4096 MB)
+sbagent c4096-snap: chat 973186 model=Qwen3.5-9B-4bit prompt=2613 cached=0 dropped=0 out=1 blank=0 ttft=2.57s wall=2.57s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=5101 bytes=218660864 (now 25 entries, 4241.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=6088 bytes=251002880 why=bytes (now 24 entries, 4002.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=5485 bytes=231243776 (now 25 entries, 4222.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=42 bytes=52887552 why=bytes (now 24 entries, 4172.3 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=377 bytes=63864832 why=bytes (now 23 entries, 4111.4 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=2329 bytes=127827968 why=bytes (now 22 entries, 3989.5 of 4096 MB)
+sbagent c4096-snap: chat a1008b model=Qwen3.5-9B-4bit prompt=5489 cached=0 dropped=0 out=1 blank=0 ttft=4.97s wall=4.97s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=9338 bytes=357498880 (now 23 entries, 4330.4 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=2802 bytes=143327232 why=bytes (now 22 entries, 4193.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=6122 bytes=252116992 why=bytes (now 21 entries, 3953.3 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=9990 bytes=378863616 (now 22 entries, 4314.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=6463 bytes=263290880 why=bytes (now 21 entries, 4063.5 of 4096 MB)
+sbagent c4096-snap: chat 3961c0 model=Qwen3.5-9B-4bit prompt=9994 cached=0 dropped=0 out=1 blank=0 ttft=9.00s wall=9.00s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7745 bytes=305299456 (now 22 entries, 4354.7 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=6742 bytes=272433152 why=bytes (now 21 entries, 4094.9 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8189 bytes=319848448 (now 22 entries, 4399.9 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=7050 bytes=282525696 why=bytes (now 21 entries, 4130.5 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=6570 bytes=266797056 why=bytes (now 20 entries, 3876.0 of 4096 MB)
+sbagent c4096-snap: chat 402d11 model=Qwen3.5-9B-4bit prompt=8193 cached=0 dropped=0 out=1 blank=0 ttft=7.16s wall=7.16s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=1898 bytes=113704960 (now 21 entries, 3984.5 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6247 bytes=256212992 (now 22 entries, 4228.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=6961 bytes=279609344 why=bytes (now 21 entries, 3962.2 of 4096 MB)
+sbagent c4096-snap: chat 8d0143 model=Qwen3.5-9B-4bit prompt=6251 cached=0 dropped=0 out=1 blank=0 ttft=5.74s wall=5.74s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=2435 bytes=131301376 (now 22 entries, 4087.4 of 4096 MB)
+sbagent c4096-snap: chat 90fdb3 model=Qwen3.5-9B-4bit prompt=2439 cached=1974 dropped=0 out=1 blank=0 ttft=0.74s wall=0.74s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=6122 bytes=252116992 (now 23 entries, 4327.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=8457 bytes=328630272 why=bytes (now 22 entries, 4014.4 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6410 bytes=261554176 (now 23 entries, 4263.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=8929 bytes=344096768 why=bytes (now 22 entries, 3935.7 of 4096 MB)
+sbagent c4096-snap: chat 1fe7b6 model=Qwen3.5-9B-4bit prompt=6414 cached=0 dropped=0 out=1 blank=0 ttft=5.48s wall=5.48s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7264 bytes=289538048 (now 23 entries, 4211.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=4736 bytes=206700544 why=bytes (now 22 entries, 4014.7 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7660 bytes=302514176 (now 23 entries, 4303.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=6038 bytes=249364480 why=bytes (now 22 entries, 4065.4 of 4096 MB)
+sbagent c4096-snap: chat b8b5f0 model=Qwen3.5-9B-4bit prompt=7664 cached=0 dropped=0 out=1 blank=0 ttft=6.83s wall=6.83s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=7933 bytes=311459840 (now 23 entries, 4362.4 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=2453 bytes=131891200 why=bytes (now 22 entries, 4236.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=38 bytes=52756480 why=bytes (now 21 entries, 4186.3 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=3154 bytes=154861568 why=bytes (now 20 entries, 4038.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=8211 bytes=320569344 (now 21 entries, 4344.3 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=64 bytes=53608448 why=bytes (now 20 entries, 4293.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=1234 bytes=91947008 why=bytes (now 19 entries, 4205.5 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=38 bytes=52756480 why=bytes (now 18 entries, 4155.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=2609 bytes=137003008 why=bytes (now 17 entries, 4024.6 of 4096 MB)
+sbagent c4096-snap: chat ea9cb4 model=Qwen3.5-9B-4bit prompt=8215 cached=0 dropped=0 out=1 blank=0 ttft=7.16s wall=7.16s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=1908 bytes=114032640 (now 18 entries, 4133.3 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=5101 bytes=218660864 why=bytes (now 17 entries, 3924.8 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3787 bytes=175603712 (now 18 entries, 4092.2 of 4096 MB)
+sbagent c4096-snap: chat 66d222 model=Qwen3.5-9B-4bit prompt=3791 cached=0 dropped=0 out=1 blank=0 ttft=3.61s wall=3.61s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=38 bytes=52756480 (now 19 entries, 4142.6 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=5485 bytes=231243776 why=bytes (now 18 entries, 3922.0 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=341 bytes=62685184 (now 19 entries, 3981.8 of 4096 MB)
+sbagent c4096-snap: chat 715f8f model=Qwen3.5-9B-4bit prompt=345 cached=0 dropped=0 out=1 blank=0 ttft=0.56s wall=0.56s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6328 bytes=258867200 (now 20 entries, 4228.7 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=9338 bytes=357498880 why=bytes (now 19 entries, 3887.8 of 4096 MB)
+sbagent c4096-snap: chat 1b553e model=Qwen3.5-9B-4bit prompt=6332 cached=6122 dropped=0 out=1 blank=0 ttft=0.42s wall=0.42s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=73 bytes=53903360 (now 20 entries, 3939.2 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=326 bytes=62193664 (now 21 entries, 3998.5 of 4096 MB)
+sbagent c4096-snap: chat 909975 model=Qwen3.5-9B-4bit prompt=330 cached=0 dropped=0 out=1 blank=0 ttft=0.52s wall=0.52s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=91 bytes=54493184 (now 22 entries, 4050.4 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=882 bytes=80412672 (now 23 entries, 4127.1 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=system tokens=60 bytes=53477376 why=bytes (now 22 entries, 4076.1 of 4096 MB)
+sbagent c4096-snap: chat fae247 model=Qwen3.5-9B-4bit prompt=886 cached=0 dropped=0 out=1 blank=0 ttft=0.97s wall=0.97s decode=0.0tok/s outcome=ok
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=38 bytes=52756480 (now 23 entries, 4126.4 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=9990 bytes=378863616 why=bytes (now 22 entries, 3765.1 of 4096 MB)
+sbagent c4096-snap: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1144 bytes=88997888 (now 23 entries, 3850.0 of 4096 MB)
+sbagent c4096-snap: chat 36b0a9 model=Qwen3.5-9B-4bit prompt=1148 cached=0 dropped=0 out=1 blank=0 ttft=1.24s wall=1.24s decode=0.0tok/s outcome=ok
+warm none r1: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 512 MB)
+warm none r1: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=881 bytes=80379904 (now 1 entries, 76.7 of 512 MB)
+warm none r1: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=999 bytes=84246528 (now 2 entries, 157.0 of 512 MB)
+warm none r1: chat 080781 model=Qwen3.5-9B-4bit prompt=1003 cached=0 dropped=0 out=182 blank=37 ttft=1.34s wall=3.10s decode=102.6tok/s outcome=ok
+warm none r1: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1017 bytes=84836352 (now 3 entries, 237.9 of 512 MB)
+warm none r1: chat 075b3b model=Qwen3.5-9B-4bit prompt=1021 cached=881 dropped=0 out=186 blank=38 ttft=0.19s wall=2.04s decode=99.6tok/s outcome=ok
+warm probe r1: loaded Qwen3.5-9B-4bit in 2.0s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 512 MB)
+warm probe r1: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=881 bytes=80379904 (now 1 entries, 76.7 of 512 MB)
+warm probe r1: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=891 bytes=80707584 (now 2 entries, 153.6 of 512 MB)
+warm probe r1: chat 3d6ddf model=Qwen3.5-9B-4bit prompt=895 cached=0 dropped=0 out=1 blank=0 ttft=1.06s wall=1.06s decode=0.0tok/s outcome=ok
+warm probe r1: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=999 bytes=84246528 (now 3 entries, 234.0 of 512 MB)
+warm probe r1: chat 1a0384 model=Qwen3.5-9B-4bit prompt=1003 cached=881 dropped=0 out=182 blank=37 ttft=0.54s wall=2.26s decode=105.2tok/s outcome=ok
+warm probe r1: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1017 bytes=84836352 (now 4 entries, 314.9 of 512 MB)
+warm probe r1: chat 792e31 model=Qwen3.5-9B-4bit prompt=1021 cached=881 dropped=0 out=184 blank=38 ttft=0.19s wall=1.77s decode=115.8tok/s outcome=ok
+warm probe-schema r1: loaded Qwen3.5-9B-4bit in 2.0s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 512 MB)
+warm probe-schema r1: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=881 bytes=80379904 (now 1 entries, 76.7 of 512 MB)
+warm probe-schema r1: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=891 bytes=80707584 (now 2 entries, 153.6 of 512 MB)
+warm probe-schema r1: chat b21c88 model=Qwen3.5-9B-4bit prompt=895 cached=0 dropped=0 out=1 blank=0 ttft=1.19s wall=1.19s decode=0.0tok/s outcome=ok
+warm probe-schema r1: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=999 bytes=84246528 (now 3 entries, 234.0 of 512 MB)
+warm probe-schema r1: chat fe2546 model=Qwen3.5-9B-4bit prompt=1003 cached=881 dropped=0 out=182 blank=37 ttft=0.16s wall=1.88s decode=105.1tok/s outcome=ok
+warm probe-schema r1: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1017 bytes=84836352 (now 4 entries, 314.9 of 512 MB)
+warm probe-schema r1: chat 95bfc4 model=Qwen3.5-9B-4bit prompt=1021 cached=881 dropped=0 out=184 blank=38 ttft=0.19s wall=1.77s decode=115.4tok/s outcome=ok
+warm none-gal r1: loaded Qwen3.5-9B-4bit in 2.0s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 512 MB)
+warm none-gal r1: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=881 bytes=80379904 (now 1 entries, 76.7 of 512 MB)
+warm none-gal r1: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=999 bytes=84246528 (now 2 entries, 157.0 of 512 MB)
+warm none-gal r1: chat fcd10d model=Qwen3.5-9B-4bit prompt=1003 cached=0 dropped=0 out=182 blank=37 ttft=0.92s wall=2.64s decode=105.2tok/s outcome=ok
+warm none-gal r1: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1017 bytes=84836352 (now 3 entries, 237.9 of 512 MB)
+warm none-gal r1: chat d1385d model=Qwen3.5-9B-4bit prompt=1021 cached=881 dropped=0 out=184 blank=38 ttft=0.19s wall=1.78s decode=114.9tok/s outcome=ok
+warm probe-gal r1: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 512 MB)
+warm probe-gal r1: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=881 bytes=80379904 (now 1 entries, 76.7 of 512 MB)
+warm probe-gal r1: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=891 bytes=80707584 (now 2 entries, 153.6 of 512 MB)
+warm probe-gal r1: chat dfbd74 model=Qwen3.5-9B-4bit prompt=895 cached=0 dropped=0 out=1 blank=0 ttft=0.81s wall=0.81s decode=0.0tok/s outcome=ok
+warm probe-gal r1: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=999 bytes=84246528 (now 3 entries, 234.0 of 512 MB)
+warm probe-gal r1: chat a4a120 model=Qwen3.5-9B-4bit prompt=1003 cached=881 dropped=0 out=182 blank=37 ttft=0.18s wall=1.90s decode=105.1tok/s outcome=ok
+warm probe-gal r1: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1017 bytes=84836352 (now 4 entries, 314.9 of 512 MB)
+warm probe-gal r1: chat 8af12c model=Qwen3.5-9B-4bit prompt=1021 cached=881 dropped=0 out=184 blank=38 ttft=0.19s wall=1.77s decode=115.8tok/s outcome=ok
+warm none r2: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 512 MB)
+warm none r2: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=881 bytes=80379904 (now 1 entries, 76.7 of 512 MB)
+warm none r2: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=999 bytes=84246528 (now 2 entries, 157.0 of 512 MB)
+warm none r2: chat a4b433 model=Qwen3.5-9B-4bit prompt=1003 cached=0 dropped=0 out=182 blank=37 ttft=1.29s wall=3.01s decode=105.2tok/s outcome=ok
+warm none r2: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1017 bytes=84836352 (now 3 entries, 237.9 of 512 MB)
+warm none r2: chat 4af4fa model=Qwen3.5-9B-4bit prompt=1021 cached=881 dropped=0 out=186 blank=38 ttft=0.19s wall=1.79s decode=115.1tok/s outcome=ok
+warm probe r2: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 512 MB)
+warm probe r2: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=881 bytes=80379904 (now 1 entries, 76.7 of 512 MB)
+warm probe r2: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=891 bytes=80707584 (now 2 entries, 153.6 of 512 MB)
+warm probe r2: chat faace4 model=Qwen3.5-9B-4bit prompt=895 cached=0 dropped=0 out=1 blank=0 ttft=0.81s wall=0.81s decode=0.0tok/s outcome=ok
+warm probe r2: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=999 bytes=84246528 (now 3 entries, 234.0 of 512 MB)
+warm probe r2: chat 40a3bf model=Qwen3.5-9B-4bit prompt=1003 cached=881 dropped=0 out=182 blank=37 ttft=0.55s wall=2.26s decode=105.4tok/s outcome=ok
+warm probe r2: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1017 bytes=84836352 (now 4 entries, 314.9 of 512 MB)
+warm probe r2: chat 6e61ac model=Qwen3.5-9B-4bit prompt=1021 cached=881 dropped=0 out=184 blank=38 ttft=0.19s wall=1.77s decode=115.7tok/s outcome=ok
+warm probe-schema r2: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 512 MB)
+warm probe-schema r2: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=881 bytes=80379904 (now 1 entries, 76.7 of 512 MB)
+warm probe-schema r2: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=891 bytes=80707584 (now 2 entries, 153.6 of 512 MB)
+warm probe-schema r2: chat f26aff model=Qwen3.5-9B-4bit prompt=895 cached=0 dropped=0 out=1 blank=0 ttft=1.19s wall=1.19s decode=0.0tok/s outcome=ok
+warm probe-schema r2: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=999 bytes=84246528 (now 3 entries, 234.0 of 512 MB)
+warm probe-schema r2: chat de89cf model=Qwen3.5-9B-4bit prompt=1003 cached=881 dropped=0 out=182 blank=37 ttft=0.16s wall=1.88s decode=105.2tok/s outcome=ok
+warm probe-schema r2: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1017 bytes=84836352 (now 4 entries, 314.9 of 512 MB)
+warm probe-schema r2: chat 86fa7a model=Qwen3.5-9B-4bit prompt=1021 cached=881 dropped=0 out=184 blank=38 ttft=0.19s wall=1.77s decode=115.7tok/s outcome=ok
+warm none-gal r2: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 512 MB)
+warm none-gal r2: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=881 bytes=80379904 (now 1 entries, 76.7 of 512 MB)
+warm none-gal r2: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=999 bytes=84246528 (now 2 entries, 157.0 of 512 MB)
+warm none-gal r2: chat a6b045 model=Qwen3.5-9B-4bit prompt=1003 cached=0 dropped=0 out=182 blank=37 ttft=0.92s wall=2.64s decode=105.4tok/s outcome=ok
+warm none-gal r2: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1017 bytes=84836352 (now 3 entries, 237.9 of 512 MB)
+warm none-gal r2: chat a80910 model=Qwen3.5-9B-4bit prompt=1021 cached=881 dropped=0 out=186 blank=38 ttft=0.19s wall=1.80s decode=115.0tok/s outcome=ok
+warm probe-gal r2: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 512 MB)
+warm probe-gal r2: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=881 bytes=80379904 (now 1 entries, 76.7 of 512 MB)
+warm probe-gal r2: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=891 bytes=80707584 (now 2 entries, 153.6 of 512 MB)
+warm probe-gal r2: chat 889285 model=Qwen3.5-9B-4bit prompt=895 cached=0 dropped=0 out=1 blank=0 ttft=0.81s wall=0.81s decode=0.0tok/s outcome=ok
+warm probe-gal r2: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=999 bytes=84246528 (now 3 entries, 234.0 of 512 MB)
+warm probe-gal r2: chat d90614 model=Qwen3.5-9B-4bit prompt=1003 cached=881 dropped=0 out=182 blank=37 ttft=0.18s wall=1.90s decode=105.3tok/s outcome=ok
+warm probe-gal r2: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1017 bytes=84836352 (now 4 entries, 314.9 of 512 MB)
+warm probe-gal r2: chat b2161c model=Qwen3.5-9B-4bit prompt=1021 cached=881 dropped=0 out=186 blank=38 ttft=0.19s wall=1.80s decode=114.7tok/s outcome=ok
+warm none r3: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 512 MB)
+warm none r3: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=881 bytes=80379904 (now 1 entries, 76.7 of 512 MB)
+warm none r3: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=999 bytes=84246528 (now 2 entries, 157.0 of 512 MB)
+warm none r3: chat d32942 model=Qwen3.5-9B-4bit prompt=1003 cached=0 dropped=0 out=182 blank=37 ttft=1.29s wall=3.01s decode=104.9tok/s outcome=ok
+warm none r3: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1017 bytes=84836352 (now 3 entries, 237.9 of 512 MB)
+warm none r3: chat 4868fa model=Qwen3.5-9B-4bit prompt=1021 cached=881 dropped=0 out=186 blank=38 ttft=0.19s wall=1.80s decode=114.9tok/s outcome=ok
+warm probe r3: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 512 MB)
+warm probe r3: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=881 bytes=80379904 (now 1 entries, 76.7 of 512 MB)
+warm probe r3: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=891 bytes=80707584 (now 2 entries, 153.6 of 512 MB)
+warm probe r3: chat 78e93c model=Qwen3.5-9B-4bit prompt=895 cached=0 dropped=0 out=1 blank=0 ttft=0.81s wall=0.81s decode=0.0tok/s outcome=ok
+warm probe r3: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=999 bytes=84246528 (now 3 entries, 234.0 of 512 MB)
+warm probe r3: chat 687da7 model=Qwen3.5-9B-4bit prompt=1003 cached=881 dropped=0 out=182 blank=37 ttft=0.54s wall=2.27s decode=105.2tok/s outcome=ok
+warm probe r3: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1017 bytes=84836352 (now 4 entries, 314.9 of 512 MB)
+warm probe r3: chat 718c43 model=Qwen3.5-9B-4bit prompt=1021 cached=881 dropped=0 out=186 blank=38 ttft=0.19s wall=1.80s decode=114.9tok/s outcome=ok
+warm probe-schema r3: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 512 MB)
+warm probe-schema r3: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=881 bytes=80379904 (now 1 entries, 76.7 of 512 MB)
+warm probe-schema r3: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=891 bytes=80707584 (now 2 entries, 153.6 of 512 MB)
+warm probe-schema r3: chat 171c1e model=Qwen3.5-9B-4bit prompt=895 cached=0 dropped=0 out=1 blank=0 ttft=1.19s wall=1.19s decode=0.0tok/s outcome=ok
+warm probe-schema r3: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=999 bytes=84246528 (now 3 entries, 234.0 of 512 MB)
+warm probe-schema r3: chat 86a071 model=Qwen3.5-9B-4bit prompt=1003 cached=881 dropped=0 out=182 blank=37 ttft=0.16s wall=1.88s decode=105.4tok/s outcome=ok
+warm probe-schema r3: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1017 bytes=84836352 (now 4 entries, 314.9 of 512 MB)
+warm probe-schema r3: chat 268f3b model=Qwen3.5-9B-4bit prompt=1021 cached=881 dropped=0 out=186 blank=38 ttft=0.19s wall=1.80s decode=114.7tok/s outcome=ok
+warm none-gal r3: loaded Qwen3.5-9B-4bit in 2.0s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 512 MB)
+warm none-gal r3: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=881 bytes=80379904 (now 1 entries, 76.7 of 512 MB)
+warm none-gal r3: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=999 bytes=84246528 (now 2 entries, 157.0 of 512 MB)
+warm none-gal r3: chat 24f9ee model=Qwen3.5-9B-4bit prompt=1003 cached=0 dropped=0 out=182 blank=37 ttft=0.92s wall=2.64s decode=105.2tok/s outcome=ok
+warm none-gal r3: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1017 bytes=84836352 (now 3 entries, 237.9 of 512 MB)
+warm none-gal r3: chat a209de model=Qwen3.5-9B-4bit prompt=1021 cached=881 dropped=0 out=184 blank=38 ttft=0.19s wall=1.78s decode=114.8tok/s outcome=ok
+warm probe-gal r3: loaded Qwen3.5-9B-4bit in 2.0s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 512 MB)
+warm probe-gal r3: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=881 bytes=80379904 (now 1 entries, 76.7 of 512 MB)
+warm probe-gal r3: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=891 bytes=80707584 (now 2 entries, 153.6 of 512 MB)
+warm probe-gal r3: chat ef885f model=Qwen3.5-9B-4bit prompt=895 cached=0 dropped=0 out=1 blank=0 ttft=0.81s wall=0.81s decode=0.0tok/s outcome=ok
+warm probe-gal r3: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=999 bytes=84246528 (now 3 entries, 234.0 of 512 MB)
+warm probe-gal r3: chat fa2b4b model=Qwen3.5-9B-4bit prompt=1003 cached=881 dropped=0 out=182 blank=37 ttft=0.18s wall=1.90s decode=105.1tok/s outcome=ok
+warm probe-gal r3: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1017 bytes=84836352 (now 4 entries, 314.9 of 512 MB)
+warm probe-gal r3: chat 9ee625 model=Qwen3.5-9B-4bit prompt=1021 cached=881 dropped=0 out=184 blank=38 ttft=0.19s wall=1.77s decode=115.6tok/s outcome=ok
+gen428: loaded Qwen3.5-9B-4bit in 1.0s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=21 bytes=52199424 (now 1 entries, 49.8 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=332 bytes=62390272 (now 2 entries, 109.3 of 512 MB)
+gen428: chat b2e984 model=Qwen3.5-9B-4bit prompt=336 cached=0 dropped=0 out=144 blank=0 ttft=0.36s wall=1.49s decode=126.1tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=299 bytes=61308928 (now 3 entries, 167.8 of 512 MB)
+gen428: chat e4b4f4 model=Qwen3.5-9B-4bit prompt=303 cached=21 dropped=0 out=250 blank=0 ttft=0.29s wall=2.26s decode=126.3tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=324 bytes=62128128 (now 4 entries, 227.0 of 512 MB)
+gen428: chat 43f570 model=Qwen3.5-9B-4bit prompt=328 cached=21 dropped=0 out=280 blank=0 ttft=0.32s wall=2.53s decode=126.2tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=344 bytes=62783488 (now 5 entries, 286.9 of 512 MB)
+gen428: chat a2400d model=Qwen3.5-9B-4bit prompt=348 cached=21 dropped=0 out=297 blank=0 ttft=0.33s wall=2.68s decode=126.1tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=317 bytes=61898752 (now 6 entries, 345.9 of 512 MB)
+gen428: chat 082e27 model=Qwen3.5-9B-4bit prompt=321 cached=21 dropped=0 out=271 blank=0 ttft=0.31s wall=2.45s decode=126.1tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=336 bytes=62521344 (now 7 entries, 405.5 of 512 MB)
+gen428: chat b66e3d model=Qwen3.5-9B-4bit prompt=340 cached=21 dropped=0 out=290 blank=0 ttft=0.31s wall=2.60s decode=126.0tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=314 bytes=61800448 (now 8 entries, 464.5 of 512 MB)
+gen428: chat 7b5e67 model=Qwen3.5-9B-4bit prompt=318 cached=21 dropped=0 out=268 blank=0 ttft=0.31s wall=2.43s decode=126.2tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=298 bytes=61276160 (now 9 entries, 522.9 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=332 bytes=62390272 why=bytes (now 8 entries, 463.4 of 512 MB)
+gen428: chat 12d135 model=Qwen3.5-9B-4bit prompt=302 cached=21 dropped=0 out=249 blank=0 ttft=0.29s wall=2.26s decode=126.3tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=329 bytes=62291968 (now 9 entries, 522.8 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=299 bytes=61308928 why=bytes (now 8 entries, 464.3 of 512 MB)
+gen428: chat 2d4fd0 model=Qwen3.5-9B-4bit prompt=333 cached=21 dropped=0 out=129 blank=0 ttft=0.32s wall=1.33s decode=126.0tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=297 bytes=61243392 (now 9 entries, 522.8 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=324 bytes=62128128 why=bytes (now 8 entries, 463.5 of 512 MB)
+gen428: chat 0cbe24 model=Qwen3.5-9B-4bit prompt=301 cached=21 dropped=0 out=242 blank=0 ttft=0.29s wall=2.20s decode=126.2tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=322 bytes=62062592 (now 9 entries, 522.7 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=344 bytes=62783488 why=bytes (now 8 entries, 462.8 of 512 MB)
+gen428: chat b96211 model=Qwen3.5-9B-4bit prompt=326 cached=21 dropped=0 out=284 blank=0 ttft=0.31s wall=2.56s decode=125.9tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=342 bytes=62717952 (now 9 entries, 522.6 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=317 bytes=61898752 why=bytes (now 8 entries, 463.6 of 512 MB)
+gen428: chat 832b63 model=Qwen3.5-9B-4bit prompt=346 cached=21 dropped=0 out=271 blank=0 ttft=0.34s wall=2.48s decode=126.2tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=316 bytes=61865984 (now 9 entries, 522.6 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=336 bytes=62521344 why=bytes (now 8 entries, 463.0 of 512 MB)
+gen428: chat fa3aeb model=Qwen3.5-9B-4bit prompt=320 cached=21 dropped=0 out=241 blank=0 ttft=0.31s wall=2.21s decode=126.1tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=334 bytes=62455808 (now 9 entries, 522.5 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=314 bytes=61800448 why=bytes (now 8 entries, 463.6 of 512 MB)
+gen428: chat c11a51 model=Qwen3.5-9B-4bit prompt=338 cached=21 dropped=0 out=273 blank=0 ttft=0.31s wall=2.47s decode=125.9tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=311 bytes=61702144 (now 9 entries, 522.4 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=298 bytes=61276160 why=bytes (now 8 entries, 464.0 of 512 MB)
+gen428: chat d5417e model=Qwen3.5-9B-4bit prompt=315 cached=21 dropped=0 out=153 blank=0 ttft=0.31s wall=1.52s decode=126.3tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=296 bytes=61210624 (now 9 entries, 522.4 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=329 bytes=62291968 why=bytes (now 8 entries, 463.0 of 512 MB)
+gen428: chat 17af4a model=Qwen3.5-9B-4bit prompt=300 cached=21 dropped=0 out=279 blank=0 ttft=0.29s wall=2.49s decode=126.2tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=858 bytes=79626240 (now 9 entries, 538.9 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=297 bytes=61243392 why=bytes (now 8 entries, 480.5 of 512 MB)
+gen428: chat 99fb77 model=Qwen3.5-9B-4bit prompt=862 cached=21 dropped=0 out=163 blank=0 ttft=0.74s wall=2.05s decode=124.4tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=902 bytes=81068032 (now 9 entries, 557.8 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=322 bytes=62062592 why=bytes (now 8 entries, 498.6 of 512 MB)
+gen428: chat 762754 model=Qwen3.5-9B-4bit prompt=906 cached=21 dropped=0 out=205 blank=0 ttft=0.77s wall=2.40s decode=124.9tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=820 bytes=78381056 (now 9 entries, 573.4 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=342 bytes=62717952 why=bytes (now 8 entries, 513.6 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=316 bytes=61865984 why=bytes (now 7 entries, 454.6 of 512 MB)
+gen428: chat c65ad8 model=Qwen3.5-9B-4bit prompt=824 cached=21 dropped=0 out=173 blank=0 ttft=0.69s wall=2.07s decode=124.6tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=792 bytes=77463552 (now 8 entries, 528.4 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=334 bytes=62455808 why=bytes (now 7 entries, 468.9 of 512 MB)
+gen428: chat 35bdfc model=Qwen3.5-9B-4bit prompt=796 cached=21 dropped=0 out=95 blank=0 ttft=0.69s wall=1.45s decode=124.6tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=860 bytes=79691776 (now 8 entries, 544.9 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=311 bytes=61702144 why=bytes (now 7 entries, 486.0 of 512 MB)
+gen428: chat 03870e model=Qwen3.5-9B-4bit prompt=864 cached=21 dropped=0 out=58 blank=0 ttft=0.74s wall=1.20s decode=124.3tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=895 bytes=80838656 (now 8 entries, 563.1 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=296 bytes=61210624 why=bytes (now 7 entries, 504.8 of 512 MB)
+gen428: chat 203d41 model=Qwen3.5-9B-4bit prompt=899 cached=21 dropped=0 out=140 blank=0 ttft=0.77s wall=1.88s decode=124.5tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1960 bytes=115736576 (now 8 entries, 615.1 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=858 bytes=79626240 why=bytes (now 7 entries, 539.2 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=902 bytes=81068032 why=bytes (now 6 entries, 461.9 of 512 MB)
+gen428: chat a1ef63 model=Qwen3.5-9B-4bit prompt=1964 cached=21 dropped=0 out=226 blank=0 ttft=1.62s wall=3.42s decode=124.5tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1031 bytes=85295104 (now 7 entries, 543.2 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=820 bytes=78381056 why=bytes (now 6 entries, 468.5 of 512 MB)
+gen428: chat ca6ac5 model=Qwen3.5-9B-4bit prompt=1035 cached=21 dropped=0 out=156 blank=0 ttft=0.87s wall=2.10s decode=125.5tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=592 bytes=70909952 (now 7 entries, 536.1 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=792 bytes=77463552 why=bytes (now 6 entries, 462.2 of 512 MB)
+gen428: chat 5483cb model=Qwen3.5-9B-4bit prompt=596 cached=21 dropped=0 out=195 blank=0 ttft=0.51s wall=2.06s decode=125.0tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=630 bytes=72155136 (now 7 entries, 531.0 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=860 bytes=79691776 why=bytes (now 6 entries, 455.0 of 512 MB)
+gen428: chat 6d1088 model=Qwen3.5-9B-4bit prompt=634 cached=21 dropped=0 out=276 blank=0 ttft=0.56s wall=2.76s decode=125.0tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=616 bytes=71696384 (now 7 entries, 523.4 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=895 bytes=80838656 why=bytes (now 6 entries, 446.3 of 512 MB)
+gen428: chat 63d855 model=Qwen3.5-9B-4bit prompt=620 cached=21 dropped=0 out=306 blank=0 ttft=0.54s wall=2.98s decode=124.9tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=573 bytes=70287360 (now 7 entries, 513.3 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=1960 bytes=115736576 why=bytes (now 6 entries, 403.0 of 512 MB)
+gen428: chat a1872d model=Qwen3.5-9B-4bit prompt=577 cached=21 dropped=0 out=270 blank=0 ttft=0.51s wall=2.66s decode=125.2tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=569 bytes=70156288 (now 7 entries, 469.9 of 512 MB)
+gen428: chat 6924d9 model=Qwen3.5-9B-4bit prompt=573 cached=21 dropped=0 out=120 blank=0 ttft=0.51s wall=1.46s decode=125.4tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=548 bytes=69468160 (now 8 entries, 536.1 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=1031 bytes=85295104 why=bytes (now 7 entries, 454.8 of 512 MB)
+gen428: chat c5329e model=Qwen3.5-9B-4bit prompt=552 cached=21 dropped=0 out=236 blank=0 ttft=0.49s wall=2.36s decode=125.3tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=610 bytes=71499776 (now 8 entries, 523.0 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=592 bytes=70909952 why=bytes (now 7 entries, 455.3 of 512 MB)
+gen428: chat 766e4d model=Qwen3.5-9B-4bit prompt=614 cached=21 dropped=0 out=232 blank=0 ttft=0.54s wall=2.39s decode=125.2tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=609 bytes=71467008 (now 8 entries, 523.5 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=630 bytes=72155136 why=bytes (now 7 entries, 454.7 of 512 MB)
+gen428: chat bbf3af model=Qwen3.5-9B-4bit prompt=613 cached=21 dropped=0 out=201 blank=0 ttft=0.54s wall=2.14s decode=125.0tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=841 bytes=79069184 (now 8 entries, 530.1 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=616 bytes=71696384 why=bytes (now 7 entries, 461.7 of 512 MB)
+gen428: chat 82bd98 model=Qwen3.5-9B-4bit prompt=845 cached=21 dropped=0 out=127 blank=0 ttft=0.71s wall=1.73s decode=124.5tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=885 bytes=80510976 (now 8 entries, 538.5 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=573 bytes=70287360 why=bytes (now 7 entries, 471.5 of 512 MB)
+gen428: chat b349d0 model=Qwen3.5-9B-4bit prompt=889 cached=21 dropped=0 out=126 blank=0 ttft=0.74s wall=1.75s decode=124.2tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=803 bytes=77824000 (now 8 entries, 545.7 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=569 bytes=70156288 why=bytes (now 7 entries, 478.8 of 512 MB)
+gen428: chat dcc64e model=Qwen3.5-9B-4bit prompt=807 cached=21 dropped=0 out=193 blank=0 ttft=0.69s wall=2.24s decode=124.4tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=775 bytes=76906496 (now 8 entries, 552.1 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=548 bytes=69468160 why=bytes (now 7 entries, 485.9 of 512 MB)
+gen428: chat 156153 model=Qwen3.5-9B-4bit prompt=779 cached=21 dropped=0 out=84 blank=0 ttft=0.67s wall=1.34s decode=124.2tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=843 bytes=79134720 (now 8 entries, 561.3 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=610 bytes=71499776 why=bytes (now 7 entries, 493.2 of 512 MB)
+gen428: chat 0aff47 model=Qwen3.5-9B-4bit prompt=847 cached=21 dropped=0 out=92 blank=0 ttft=0.71s wall=1.45s decode=124.5tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=878 bytes=80281600 (now 8 entries, 569.7 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=609 bytes=71467008 why=bytes (now 7 entries, 501.6 of 512 MB)
+gen428: chat 934221 model=Qwen3.5-9B-4bit prompt=882 cached=21 dropped=0 out=103 blank=0 ttft=0.75s wall=1.57s decode=124.4tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1943 bytes=115179520 (now 8 entries, 611.4 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=841 bytes=79069184 why=bytes (now 7 entries, 536.0 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=885 bytes=80510976 why=bytes (now 6 entries, 459.2 of 512 MB)
+gen428: chat 2f6829 model=Qwen3.5-9B-4bit prompt=1947 cached=21 dropped=0 out=210 blank=0 ttft=1.62s wall=3.29s decode=124.5tok/s outcome=ok
+gen428: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=1014 bytes=84738048 (now 7 entries, 540.0 of 512 MB)
+gen428: prefix cache Qwen3.5-9B-4bit: evicted kind=user tokens=803 bytes=77824000 why=bytes (now 6 entries, 465.8 of 512 MB)
+gen428: chat 5094ed model=Qwen3.5-9B-4bit prompt=1018 cached=21 dropped=0 out=86 blank=0 ttft=0.87s wall=1.54s decode=125.1tok/s outcome=ok
+forks snap-on(2) docend8k: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 8192 MB)
+forks snap-on(2) docend8k: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=137 bytes=56000512 (now 1 entries, 53.4 of 8192 MB)
+forks snap-on(2) docend8k: prefix cache Qwen3.5-9B-4bit: stored kind=step tokens=6281 bytes=257327104 (now 2 entries, 298.8 of 8192 MB)
+forks snap-on(2) docend8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7653 bytes=302284800 (now 3 entries, 587.1 of 8192 MB)
+forks snap-on(2) docend8k: chat 2a54de model=Qwen3.5-9B-4bit prompt=7657 cached=0 dropped=0 out=8 blank=0 ttft=6.46s wall=6.52s decode=130.8tok/s outcome=ok
+forks snap-on(2) docend8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7654 bytes=302317568 (now 4 entries, 875.4 of 8192 MB)
+forks snap-on(2) docend8k: chat 06e81f model=Qwen3.5-9B-4bit prompt=7658 cached=6281 dropped=0 out=8 blank=0 ttft=1.24s wall=1.30s decode=130.3tok/s outcome=ok
+forks snap-on(2) docend8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7650 bytes=302186496 (now 5 entries, 1163.6 of 8192 MB)
+forks snap-on(2) docend8k: chat 6375c3 model=Qwen3.5-9B-4bit prompt=7654 cached=6281 dropped=0 out=8 blank=0 ttft=1.24s wall=1.30s decode=129.7tok/s outcome=ok
+forks snap-on(2) docend8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7654 bytes=302317568 (now 6 entries, 1451.9 of 8192 MB)
+forks snap-on(2) docend8k: chat 38960c model=Qwen3.5-9B-4bit prompt=7658 cached=6281 dropped=0 out=8 blank=0 ttft=1.24s wall=1.30s decode=130.7tok/s outcome=ok
+forks snap-on(2) docend16k: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 8192 MB)
+forks snap-on(2) docend16k: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=137 bytes=56000512 (now 1 entries, 53.4 of 8192 MB)
+forks snap-on(2) docend16k: prefix cache Qwen3.5-9B-4bit: stored kind=step tokens=14473 bytes=525762560 (now 2 entries, 554.8 of 8192 MB)
+forks snap-on(2) docend16k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=15803 bytes=569344000 (now 3 entries, 1097.8 of 8192 MB)
+forks snap-on(2) docend16k: chat 0c9e0b model=Qwen3.5-9B-4bit prompt=15807 cached=0 dropped=0 out=8 blank=0 ttft=13.76s wall=13.82s decode=124.3tok/s outcome=ok
+forks snap-on(2) docend16k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=15804 bytes=569376768 (now 4 entries, 1640.8 of 8192 MB)
+forks snap-on(2) docend16k: chat affe15 model=Qwen3.5-9B-4bit prompt=15808 cached=14473 dropped=0 out=8 blank=0 ttft=1.32s wall=1.38s decode=124.9tok/s outcome=ok
+forks snap-on(2) docend16k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=15800 bytes=569245696 (now 5 entries, 2183.7 of 8192 MB)
+forks snap-on(2) docend16k: chat 450abd model=Qwen3.5-9B-4bit prompt=15804 cached=14473 dropped=0 out=8 blank=0 ttft=1.32s wall=1.38s decode=124.6tok/s outcome=ok
+forks snap-on(2) docend16k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=15804 bytes=569376768 (now 6 entries, 2726.7 of 8192 MB)
+forks snap-on(2) docend16k: chat 72048d model=Qwen3.5-9B-4bit prompt=15808 cached=14473 dropped=0 out=8 blank=0 ttft=1.32s wall=1.38s decode=124.8tok/s outcome=ok
+forks snap-on(2) mid8k: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 8192 MB)
+forks snap-on(2) mid8k: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=137 bytes=56000512 (now 1 entries, 53.4 of 8192 MB)
+forks snap-on(2) mid8k: prefix cache Qwen3.5-9B-4bit: stored kind=step tokens=6281 bytes=257327104 (now 2 entries, 298.8 of 8192 MB)
+forks snap-on(2) mid8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7653 bytes=302284800 (now 3 entries, 587.1 of 8192 MB)
+forks snap-on(2) mid8k: chat c6d547 model=Qwen3.5-9B-4bit prompt=7657 cached=0 dropped=0 out=8 blank=0 ttft=6.46s wall=6.52s decode=130.4tok/s outcome=ok
+forks snap-on(2) mid8k: prefix cache Qwen3.5-9B-4bit: stored kind=step tokens=6281 bytes=257327104 (now 4 entries, 832.5 of 8192 MB)
+forks snap-on(2) mid8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7561 bytes=299270144 (now 5 entries, 1117.9 of 8192 MB)
+forks snap-on(2) mid8k: chat 64daee model=Qwen3.5-9B-4bit prompt=7565 cached=137 dropped=0 out=8 blank=0 ttft=6.22s wall=6.28s decode=130.4tok/s outcome=ok
+forks snap-on(2) mid8k: prefix cache Qwen3.5-9B-4bit: stored kind=step tokens=6281 bytes=257327104 (now 6 entries, 1363.3 of 8192 MB)
+forks snap-on(2) mid8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7590 bytes=300220416 (now 7 entries, 1649.6 of 8192 MB)
+forks snap-on(2) mid8k: chat c20be1 model=Qwen3.5-9B-4bit prompt=7594 cached=137 dropped=0 out=8 blank=0 ttft=6.26s wall=6.31s decode=130.5tok/s outcome=ok
+forks snap-on(2) mid8k: prefix cache Qwen3.5-9B-4bit: stored kind=step tokens=6281 bytes=257327104 (now 8 entries, 1895.0 of 8192 MB)
+forks snap-on(2) mid8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7561 bytes=299270144 (now 9 entries, 2180.4 of 8192 MB)
+forks snap-on(2) mid8k: chat 0a830c model=Qwen3.5-9B-4bit prompt=7565 cached=137 dropped=0 out=8 blank=0 ttft=6.22s wall=6.28s decode=130.2tok/s outcome=ok
+forks snap-on(2) mid8k: prefix cache Qwen3.5-9B-4bit: stored kind=step tokens=6281 bytes=257327104 (now 10 entries, 2425.8 of 8192 MB)
+forks snap-on(2) mid8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=6440 bytes=262537216 (now 11 entries, 2676.2 of 8192 MB)
+forks snap-on(2) mid8k: chat ed1e1e model=Qwen3.5-9B-4bit prompt=6444 cached=137 dropped=0 out=8 blank=0 ttft=5.28s wall=5.33s decode=130.9tok/s outcome=ok
+forks snap-on(2) qfirst8k: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 8192 MB)
+forks snap-on(2) qfirst8k: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=137 bytes=56000512 (now 1 entries, 53.4 of 8192 MB)
+forks snap-on(2) qfirst8k: prefix cache Qwen3.5-9B-4bit: stored kind=step tokens=6281 bytes=257327104 (now 2 entries, 298.8 of 8192 MB)
+forks snap-on(2) qfirst8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7653 bytes=302284800 (now 3 entries, 587.1 of 8192 MB)
+forks snap-on(2) qfirst8k: chat 703fa8 model=Qwen3.5-9B-4bit prompt=7657 cached=0 dropped=0 out=8 blank=0 ttft=6.46s wall=6.52s decode=130.2tok/s outcome=ok
+forks snap-on(2) qfirst8k: prefix cache Qwen3.5-9B-4bit: stored kind=step tokens=6281 bytes=257327104 (now 4 entries, 832.5 of 8192 MB)
+forks snap-on(2) qfirst8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7654 bytes=302317568 (now 5 entries, 1120.8 of 8192 MB)
+forks snap-on(2) qfirst8k: chat 9c796c model=Qwen3.5-9B-4bit prompt=7658 cached=137 dropped=0 out=8 blank=0 ttft=6.31s wall=6.37s decode=130.4tok/s outcome=ok
+forks snap-on(2) qfirst8k: prefix cache Qwen3.5-9B-4bit: stored kind=step tokens=6281 bytes=257327104 (now 6 entries, 1366.2 of 8192 MB)
+forks snap-on(2) qfirst8k: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=7650 bytes=302186496 (now 7 entries, 1654.4 of 8192 MB)
+forks snap-on(2) qfirst8k: chat 9a7f15 model=Qwen3.5-9B-4bit prompt=7654 cached=137 dropped=0 out=8 blank=0 ttft=6.31s wall=6.36s decode=130.3tok/s outcome=ok

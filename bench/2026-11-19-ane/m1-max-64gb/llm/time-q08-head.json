@@ -1,0 +1,27 @@
+{
+ "package": "q08-head",
+ "machine": {
+  "chip": "Apple M1 Max",
+  "macos": "26.6"
+ },
+ "runtime": {
+  "probe": "只为量用时，不进引擎",
+  "n_layers": 24,
+  "hidden": 1024,
+  "vocab": 248320,
+  "layers": [],
+  "layer_types": [],
+  "head": true,
+  "kv_cap": 256,
+  "chunk": 8
+ },
+ "model": "Qwen3.5-0.8B-Base-4bit",
+ "calls": {
+  "head_b1": {
+   "load_secs": 3.2,
+   "ms": 16.9,
+   "p90": 17.59
+  }
+ },
+ "reps": 12
+}

@@ -1,0 +1,47 @@
+# 引擎包的运行环境，白名单：全部不带依赖装（tools/build_engine.py --lock），缺什么靠真跑发现再加。
+# 不让上游的依赖声明带东西进来：mlx-vlm 声明的 fastapi、uvicorn、aiohttp、datasets、opencv 这些我们都不用，也不想带。
+# torch 不带：xgrammar 导入时由 torch_stub.py 顶上。
+mlx==0.32.4
+mlx-metal==0.32.4
+mlx-lm==0.32.2
+mlx-vlm==0.7.11
+mlx-audio==0.6.3
+xgrammar==0.2.8
+apache-tvm-ffi==0.1.11
+transformers==5.22.1
+tokenizers==0.23.3
+huggingface_hub==2.4.0
+safetensors==0.8.0
+sentencepiece==0.2.2
+protobuf==7.36.2
+numpy==2.4.6
+scipy==1.17.1
+pillow==13.0.0
+soundfile==0.14.0
+cffi==2.1.1
+pycparser==3.12
+miniaudio==1.71
+pydantic==2.14.2
+pydantic_core==2.50.2
+annotated-types==0.8.0
+typing-inspection==0.4.4
+typing_extensions==4.16.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+PyYAML==6.0.3
+regex==2026.9.29
+tqdm==4.70.1
+packaging==26.3
+filelock==4.2.5
+fsspec==2026.7.0
+# huggingface_hub 导入时要 HTTP 客户端；引擎和工作进程都设了 HF_HUB_OFFLINE，不用它连网
+httpx2==2.16.0
+httpcore2==2.16.0
+h11==0.16.0
+anyio==4.15.1
+idna==3.20
+certifi==2026.10.23
+requests==2.34.2
+urllib3==2.8.0
+charset-normalizer==3.5.2
+truststore==0.10.5

@@ -1,0 +1,83 @@
+{
+ "machine": {
+  "chip": "Apple M3 Ultra",
+  "memory_gb": 256,
+  "macos": "26.4.1"
+ },
+ "plugin": "plugin",
+ "reps": 10,
+ "buckets": {
+  "embed_s128": {
+   "seq": 128,
+   "load_secs": 1.2,
+   "gpu_ms": 54.14,
+   "gpu_p90": 60.86,
+   "ane_ms": 15.83,
+   "ane_p90": 21.03,
+   "ratio": 0.29
+  },
+  "embed_s256": {
+   "seq": 256,
+   "load_secs": 1.1,
+   "gpu_ms": 84.5,
+   "gpu_p90": 94.85,
+   "ane_ms": 16.59,
+   "ane_p90": 21.34,
+   "ratio": 0.2
+  },
+  "embed_s512": {
+   "seq": 512,
+   "load_secs": 1.2,
+   "gpu_ms": 94.37,
+   "gpu_p90": 102.01,
+   "ane_ms": 30.6,
+   "ane_p90": 35.07,
+   "ratio": 0.32
+  },
+  "embed_s1024": {
+   "seq": 1024,
+   "load_secs": 1.1,
+   "gpu_ms": 166.22,
+   "gpu_p90": 186.09,
+   "ane_ms": 70.01,
+   "ane_p90": 73.16,
+   "ratio": 0.42
+  },
+  "embed_s2048": {
+   "seq": 2048,
+   "load_secs": 1.2,
+   "gpu_ms": 327.5,
+   "gpu_p90": 364.59,
+   "ane_ms": 184.06,
+   "ane_p90": 187.25,
+   "ratio": 0.56
+  }
+ },
+ "row": {
+  "Apple M3 Ultra": {
+   "use": [
+    "embed_s128",
+    "embed_s256",
+    "embed_s512",
+    "embed_s1024",
+    "embed_s2048"
+   ],
+   "ms": {
+    "embed_s128": 15.83,
+    "embed_s256": 16.59,
+    "embed_s512": 30.6,
+    "embed_s1024": 70.01,
+    "embed_s2048": 184.06
+   },
+   "gpu_ms": {
+    "embed_s128": 54.14,
+    "embed_s256": 84.5,
+    "embed_s512": 94.37,
+    "embed_s1024": 166.22,
+    "embed_s2048": 327.5
+   },
+   "k": 2.0,
+   "measured": "2026-12-03, macOS 26.4.1"
+  }
+ }
+}

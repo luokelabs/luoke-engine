@@ -1,0 +1,141 @@
+{
+ "model": "gemma-4-26b-a4b-it-8bit",
+ "machine": "M3 Ultra 256 GB，macOS 26.4.1",
+ "levels": "16",
+ "requests": 50,
+ "engines": {
+  "main": {
+   "runs": {
+    "chat-c8": {
+     "cmd": "pool0.sh serve --base-path eng-pool0-d83id7uz --model-dir Application Support/luoke-core/models --host 127.0.0.1 --port 56385 --memory-guard-gb 0",
+     "ready_seconds": 2.6,
+     "gpu_before": 90,
+     "rc": 0,
+     "seconds": 83,
+     "peak_gb": 35.81,
+     "mlx_active_gb": 34.19,
+     "mlx_pool_gb": 1.57,
+     "mlx_both_gb": 35.21
+    },
+    "chat-c16": {
+     "cmd": "pool0.sh serve --base-path eng-pool0-q_icwfps --model-dir Application Support/luoke-core/models --host 127.0.0.1 --port 56720 --memory-guard-gb 0",
+     "ready_seconds": 2.3,
+     "gpu_before": 90,
+     "rc": 0,
+     "seconds": 78,
+     "peak_gb": 37.51,
+     "mlx_active_gb": 35.71,
+     "mlx_pool_gb": 3.07,
+     "mlx_both_gb": 36.87
+    },
+    "chat-c32": {
+     "cmd": "pool0.sh serve --base-path eng-pool0-ap9j_ful --model-dir Application Support/luoke-core/models --host 127.0.0.1 --port 57029 --memory-guard-gb 0",
+     "ready_seconds": 2.3,
+     "gpu_before": 86,
+     "rc": 0,
+     "seconds": 82,
+     "peak_gb": 39.13,
+     "mlx_active_gb": 37.54,
+     "mlx_pool_gb": 4.44,
+     "mlx_both_gb": 38.53
+    },
+    "agent-c16": {
+     "cmd": "pool0.sh serve --base-path eng-pool0-0n3fwwvc --model-dir Application Support/luoke-core/models --host 127.0.0.1 --port 63217 --memory-guard-gb 0",
+     "ready_seconds": 2.2,
+     "gpu_before": 90,
+     "rc": 0,
+     "seconds": 134,
+     "peak_gb": 44.22,
+     "mlx_active_gb": 42.5,
+     "mlx_pool_gb": 5.17,
+     "mlx_both_gb": 43.53
+    }
+   }
+  },
+  "main-pool1024": {
+   "runs": {
+    "chat-c8": {
+     "cmd": "pool1024.sh serve --base-path eng-pool1024-4fciuf7z --model-dir Application Support/luoke-core/models --host 127.0.0.1 --port 57335 --memory-guard-gb 0",
+     "ready_seconds": 2.3,
+     "gpu_before": 84,
+     "rc": 0,
+     "seconds": 82,
+     "peak_gb": 35.32,
+     "mlx_active_gb": 34.14,
+     "mlx_pool_gb": 1.07,
+     "mlx_both_gb": 34.92
+    },
+    "chat-c16": {
+     "cmd": "pool1024.sh serve --base-path eng-pool1024-j3rqobe_ --model-dir Application Support/luoke-core/models --host 127.0.0.1 --port 57663 --memory-guard-gb 0",
+     "ready_seconds": 2.3,
+     "gpu_before": 84,
+     "rc": 0,
+     "seconds": 79,
+     "peak_gb": 37.27,
+     "mlx_active_gb": 35.85,
+     "mlx_pool_gb": 1.08,
+     "mlx_both_gb": 36.57
+    },
+    "chat-c32": {
+     "cmd": "pool1024.sh serve --base-path eng-pool1024-1e9vysuo --model-dir Application Support/luoke-core/models --host 127.0.0.1 --port 58026 --memory-guard-gb 0",
+     "ready_seconds": 2.3,
+     "gpu_before": 84,
+     "rc": 0,
+     "seconds": 81,
+     "peak_gb": 38.73,
+     "mlx_active_gb": 37.32,
+     "mlx_pool_gb": 1.09,
+     "mlx_both_gb": 38.08
+    }
+   }
+  },
+  "fix": {
+   "runs": {
+    "chat-c8": {
+     "cmd": "fix.sh serve --base-path eng-fix-dc5xl698 --model-dir Application Support/luoke-core/models --host 127.0.0.1 --port 58339 --memory-guard-gb 0",
+     "ready_seconds": 2.3,
+     "gpu_before": 92,
+     "rc": 0,
+     "seconds": 82,
+     "peak_gb": 35.4,
+     "mlx_active_gb": 34.04,
+     "mlx_pool_gb": 1.58,
+     "mlx_both_gb": 34.77
+    },
+    "chat-c16": {
+     "cmd": "fix.sh serve --base-path eng-fix-uiojnkfc --model-dir Application Support/luoke-core/models --host 127.0.0.1 --port 58663 --memory-guard-gb 0",
+     "ready_seconds": 2.3,
+     "gpu_before": 89,
+     "rc": 0,
+     "seconds": 80,
+     "peak_gb": 36.76,
+     "mlx_active_gb": 35.82,
+     "mlx_pool_gb": 1.32,
+     "mlx_both_gb": 36.36
+    },
+    "chat-c32": {
+     "cmd": "fix.sh serve --base-path eng-fix-g6a2d827 --model-dir Application Support/luoke-core/models --host 127.0.0.1 --port 58972 --memory-guard-gb 0",
+     "ready_seconds": 2.3,
+     "gpu_before": 89,
+     "rc": 0,
+     "seconds": 81,
+     "peak_gb": 38.61,
+     "mlx_active_gb": 37.17,
+     "mlx_pool_gb": 1.64,
+     "mlx_both_gb": 38.05
+    },
+    "agent-c16": {
+     "cmd": "fix.sh serve --base-path eng-fix-znpjqp97 --model-dir Application Support/luoke-core/models --host 127.0.0.1 --port 63605 --memory-guard-gb 0",
+     "ready_seconds": 2.3,
+     "gpu_before": 84,
+     "rc": 0,
+     "seconds": 134,
+     "peak_gb": 43.65,
+     "mlx_active_gb": 42.02,
+     "mlx_pool_gb": 1.91,
+     "mlx_both_gb": 43.08
+    }
+   }
+  }
+ }
+}

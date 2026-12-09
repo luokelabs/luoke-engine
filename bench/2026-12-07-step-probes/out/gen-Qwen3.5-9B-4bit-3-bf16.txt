@@ -1,0 +1,16 @@
+ for the invoice dated 2025-01-15 is overdue. Please make the payment as soon as possible. Thank you for your cooperation.
+
+Here are a few ways to improve and format this message, depending on the level of formality and the relationship you have with the customer.
+
+### Option 1: Professional & Direct (Recommended)
+This version is polite but clear, suitable for most business contexts.
+
+**Subject:** Payment Reminder: Invoice #[Invoice Number] (Due Date: 2025-01-15)
+
+**Dear [Customer Name],**
+
+We hope this email finds you well.
+
+We are writing to remind you that the payment for **Invoice #[Invoice Number]**, dated **2025-01-15**, is now overdue.
+
+Could you please arrange for the payment to be processed at your earliest convenience? If you have already sent the payment, please ignore this email and let us know

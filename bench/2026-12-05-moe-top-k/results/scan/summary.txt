@@ -1,0 +1,6 @@
+gemma26b-k8-1204 · posture · rules: recall 0.990  precision 0.704  F2 0.916  all right 39/80  high-severity missed 1/22  severity 1.000  verdict 0.170  false alarm on nothing-to-report 12/22  unreadable 0
+gemma26b-k8-1204 · process · rules: recall 0.919  precision 0.626  F2 0.841  all right 39/100  high-severity missed 0/14  severity 0.969  verdict 0.860  false alarm on nothing-to-report 17/20  unreadable 0
+gemma26b-k6-1204 · posture · rules: recall 1.000  precision 0.673  F2 0.912  all right 35/80  high-severity missed 0/22  severity 1.000  verdict 0.178  false alarm on nothing-to-report 12/22  unreadable 0
+gemma26b-k6-1204 · process · rules: recall 0.919  precision 0.600  F2 0.831  all right 38/100  high-severity missed 0/14  severity 0.969  verdict 0.868  false alarm on nothing-to-report 20/20  unreadable 0
+gemma26b-k4-1204 · posture · rules: recall 0.970  precision 0.560  F2 0.846  all right 24/80  high-severity missed 0/22  severity 1.000  verdict 0.265  false alarm on nothing-to-report 16/22  unreadable 0
+gemma26b-k4-1204 · process · rules: recall 0.863  precision 0.452  F2 0.730  all right 24/100  high-severity missed 0/14  severity 0.967  verdict 0.832  false alarm on nothing-to-report 19/20  unreadable 1

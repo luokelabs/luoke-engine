@@ -1,0 +1,1 @@
+loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 512 MB)

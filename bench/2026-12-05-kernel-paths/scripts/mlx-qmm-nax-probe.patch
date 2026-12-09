@@ -1,0 +1,23 @@
+--- a/mlx/backend/metal/quantized.cpp
++++ b/mlx/backend/metal/quantized.cpp
+@@ -1177,6 +1177,10 @@
+     metal::Device& d,
+     const Stream& s,
+     const std::string& mode) {
++  if (env::get_var("LUOKE_QMM_NAX_NO_SPLITK", 0) == 1 && metal::is_nax_available() &&
++      (K % 64 == 0) && (env::enable_tf32() || x.dtype() != float32)) {
++    return qmm(x, w, scales, biases, std::nullopt, out, true, group_size, bits, M, N, K, d, s, mode);
++  }
+   // Choose split_k to target ~512 threadgroups
+   int bm = 32, bn = 32;
+   int n_tiles = (N + bn - 1) / bn;
+@@ -1904,6 +1908,9 @@
+   int N = out.shape(-1);
+ 
+   int vector_limit = transpose_ ? get_qmv_batch_limit(K, N, d) : 4;
++  if (int e = env::get_var("LUOKE_QMV_LIMIT", 0); e > 0 && transpose_) {
++    vector_limit = e;
++  }
+   auto mode = quantization_mode_to_string(mode_);
+   // It is a matrix matrix product.
+   if (M >= vector_limit) {

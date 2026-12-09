@@ -1,0 +1,196 @@
+# 每个版本出一个 release：main 上 Sources/LuokeEngine/Version.swift 的版本还没有 v<版本> 的 release 时，
+# 在这个提交上编、测、打包，建 release（tag 由它打），挂上：
+#   luoke-engine-<版本>-macos-arm64.tar.gz   单独一个可执行文件加许可文件（着色器库嵌在里面）
+#   LuokeEngine-<版本>.app.zip               同一个文件套一层 .app
+#   各自的 .sha256
+# 都没有 Developer ID 签名（临时签名能跑）：螺壳打包时放进螺壳.app，跟着一起签名、公证。
+# 已经有 release 的版本什么都不做。要出新版本：在 PR 里改 engineVersion，合进 main。
+# 分三个 job：
+#   查：GitHub 托管的机器上读版本号、查有没有 release。发过了就到此为止，不开虚拟机。
+#   编：自托管的一次性 macOS 虚拟机里（标签 luoke-vm，模型和环境变量见 ci.yml 开头）编、测、打包，
+#       打出来的文件交给 GitHub 暂存（upload-artifact）。这个 job 的令牌只能读仓库。
+#   发：GitHub 托管的机器上取回暂存的文件、核哈希、建 release。只有这个 job 的令牌能写仓库；它不跑仓库里的脚本。
+# 令牌的权限只能按 job 给，同一个 job 里每一步都拿得到。所以跑仓库代码和第三方依赖的编、测、打包放在只读的 job 里，
+# 能写仓库的令牌只在发的 job 里。
+#   - 只在 main 上发（手动触发时也是）。
+#   - 每次是一台新的虚拟机，从干净的目录编；别的 job 留不下东西。checkout 不把令牌留给后面的 git。
+#   - 虚拟机里缺模型就不发（编之前就停下）：单元测试用的四个、契约测试用的底座，缺哪个都不发，不让测试跳过一大片还发出去。
+#   - 上一次发行没跑完，这一次排队等，不取消。
+name: 发行
+
+on:
+  push:
+    branches: [main]
+    paths: [Sources/LuokeEngine/Version.swift]   # 只在改了版本号的那次推送时跑；那一次没发成（缺模型、测试没过），修好以后手动触发
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    name: 这个版本发过没有
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      needed: ${{ steps.version.outputs.needed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: Sources/LuokeEngine/Version.swift
+          sparse-checkout-cone-mode: false
+      - name: 读版本号、查 release
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ver=$(sed -n 's/^public let engineVersion = "\(.*\)"$/\1/p' Sources/LuokeEngine/Version.swift)
+          echo "$ver" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "读不到版本号"; exit 1; }
+          echo "version=$ver" >> "$GITHUB_OUTPUT"
+          if gh release view "v$ver" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "v$ver 已经有 release，不用发"; echo "needed=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "v$ver 还没有 release"; echo "needed=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    name: 测试、打包
+    needs: check
+    if: needs.check.outputs.needed == 'yes'
+    runs-on: [self-hosted, luoke-vm]
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          clean: true
+          persist-credentials: false
+      - name: 模型（宿主机只读共享进虚拟机的目录，有哪个用哪个）
+        run: |
+          root="$(dirname "$HOME")/Shared/luoke-models"   # 所有用户共用的那个文件夹（和家目录同一层的 Shared）
+          use() {   # 目录在才设变量：设了变量、目录却不在，带模型的单元测试会失败而不是跳过
+            if [ -d "$root/$2" ]; then echo "$1=$root/$2" >> "$GITHUB_ENV"; echo "有 $2"; else echo "::notice::虚拟机里没有 $2"; fi
+          }
+          if [ -d "$root/Qwen3.5-9B-4bit" ]; then
+            { echo "LUOKE_CI_MODELS=$root"; echo "LUOKE_CI_MODEL=Qwen3.5-9B-4bit"; } >> "$GITHUB_ENV"
+          fi
+          use LUOKE_ENGINE_MODEL_DIR Qwen3.5-9B-4bit
+          use LUOKE_ENGINE_SCORE_MODEL_DIR Qwen3.5-0.8B-Base-4bit
+          use LUOKE_ENGINE_EMBED_MODEL_DIR embeddinggemma-2-bf16
+          use LUOKE_ENGINE_ASR_MODEL_DIR Qwen3-ASR-1.7B-8bit
+          use LUOKE_ENGINE_MOE_MODEL_DIR gemma-4-26b-a4b-it-8bit
+          use LUOKE_ENGINE_REF Qwen3.5-9B-4bit-ref
+          use LUOKE_ENGINE_MEDIA_REF embeddinggemma-2-media-ref
+      - name: 模型都在
+        run: |
+          missing=""
+          for v in LUOKE_ENGINE_MODEL_DIR LUOKE_ENGINE_SCORE_MODEL_DIR LUOKE_ENGINE_EMBED_MODEL_DIR LUOKE_ENGINE_ASR_MODEL_DIR LUOKE_CI_MODELS; do
+            [ -n "${!v:-}" ] || missing="$missing $v"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::虚拟机里缺模型，没设的变量：$missing（见「模型」那一步）：不发 release"; exit 1
+          fi
+          echo "模型都在"
+      - name: 编、单元测试
+        run: |
+          rm -rf .build .build-lab
+          tools/build.sh
+          tools/test.sh
+      - name: 打包
+        run: |
+          ver=$VERSION
+          rm -rf "$RUNNER_TEMP/out" "$RUNNER_TEMP/assets" && mkdir -p "$RUNNER_TEMP/out" "$RUNNER_TEMP/assets"
+          tools/package.sh "$RUNNER_TEMP/out"
+          flat="luoke-engine-$ver-macos-arm64"
+          [ "$("$RUNNER_TEMP/out/$flat/luoke-engine" --version)" = "$ver" ]
+          tar -C "$RUNNER_TEMP/out" -czf "$RUNNER_TEMP/assets/$flat.tar.gz" "$flat"
+          ditto -c -k --keepParent "$RUNNER_TEMP/out/LuokeEngine.app" "$RUNNER_TEMP/assets/LuokeEngine-$ver.app.zip"
+          cd "$RUNNER_TEMP/assets" && for f in "$flat.tar.gz" "LuokeEngine-$ver.app.zip"; do shasum -a 256 "$f" > "$f.sha256"; done
+          ls -l
+      - name: 契约测试（对着打出来的那个文件）
+        run: |
+          if [ -z "${LUOKE_CI_MODELS:-}" ] || [ ! -d "$LUOKE_CI_MODELS/${LUOKE_CI_MODEL:-}" ]; then
+            echo "::error::虚拟机里没有契约测试用的底座模型：不发 release"; exit 1
+          fi
+          BIN="$RUNNER_TEMP/out/luoke-engine-$VERSION-macos-arm64/luoke-engine"
+          cd contract
+          LUOKE_ENGINE_BIN="$BIN" LUOKE_ENGINE_MODELS="$LUOKE_CI_MODELS" LUOKE_ENGINE_MODEL="$LUOKE_CI_MODEL" \
+            python3 -m unittest discover -s . -p 'test_*.py'
+      - name: 交给发的 job
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-assets
+          path: ${{ runner.temp }}/assets/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: 发行
+    needs: [check, build]
+    if: needs.check.outputs.needed == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write        # 建 release、打 tag
+      pull-requests: read    # 说明里列 PR 的标题（gh pr view）
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7   # 只为说明里的 git log 拿提交历史，不跑仓库里的脚本
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 取回打好的文件
+        uses: actions/download-artifact@v8
+        with:
+          name: release-assets
+          path: ${{ runner.temp }}/assets
+      - name: 核文件和哈希
+        run: |
+          ver=$VERSION
+          cd "$RUNNER_TEMP/assets"
+          ls -l
+          for f in "luoke-engine-$ver-macos-arm64.tar.gz" "LuokeEngine-$ver.app.zip"; do
+            if [ ! -f "$f" ] || [ ! -f "$f.sha256" ]; then echo "::error::少了 $f 或 $f.sha256"; exit 1; fi
+            sha256sum -c "$f.sha256"
+          done
+      - name: 发行
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ver=$VERSION
+          base=$(gh release list -R "$GITHUB_REPOSITORY" --limit 50 --json tagName -q '.[].tagName' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1 || true)
+          {
+            echo "螺壳引擎 $ver（\`${GITHUB_SHA:0:7}\`）。"
+            echo
+            echo "- \`luoke-engine-$ver-macos-arm64.tar.gz\`：一个可执行文件 \`luoke-engine\` 加许可文件。着色器库嵌在里面，拷到哪儿都能跑，也可以放进别的 .app 的 \`Contents/Helpers/\`。"
+            echo "- \`LuokeEngine-$ver.app.zip\`：同一个文件套一层 .app。"
+            echo
+            echo "都没有 Developer ID 签名（临时签名）：螺壳打包时放进螺壳.app，跟着一起签名、公证。"
+            if [ -n "$base" ]; then
+              echo; echo "${base#v} 以来："
+              git log --first-parent --reverse --format=%s "$base..$GITHUB_SHA" \
+                | sed -n -E -e 's/^Merge pull request #([0-9]+) .*/\1/p' -e t -e 's/.* \(#([0-9]+)\)$/\1/p' | while read -r pr; do
+                title=$(gh pr view "$pr" -R "$GITHUB_REPOSITORY" --json title -q .title 2>/dev/null || true)
+                [ -n "$title" ] && echo "- $title（#$pr）"
+              done
+            fi
+          } > "$RUNNER_TEMP/notes.md"
+          gh release create "v$ver" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "luoke-engine $ver" --notes-file "$RUNNER_TEMP/notes.md" \
+            "$RUNNER_TEMP/assets"/*.tar.gz "$RUNNER_TEMP/assets"/*.zip "$RUNNER_TEMP/assets"/*.sha256

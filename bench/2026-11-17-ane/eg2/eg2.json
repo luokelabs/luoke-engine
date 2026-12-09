@@ -1,0 +1,592 @@
+{
+ "machine": "M3 Ultra 256 GB, macOS 26 (Core ML, CPU_AND_NE; product policy is macOS 27+)",
+ "inputs": "the synthetic multimodal reference cases (mm-ref.py): 10 images at budgets 70/280/560, 5 audio clips; preprocessing stored, so ANE and MLX timings exclude decode/resize/features",
+ "cases": [
+  {
+   "name": "png-768x768",
+   "kind": "image",
+   "size": 280,
+   "media_rows": 256,
+   "text_seq_bucket": 512,
+   "ane_ms": {
+    "tower": 353.77,
+    "text": 25.39,
+    "total": 379.01
+   },
+   "gpu_mlx_ms": {
+    "tower": 92.78,
+    "text_est": 15.21,
+    "total": 107.99
+   },
+   "gpu_engine_ms_incl_decode": 143.42,
+   "ane_over_gpu_total": 3.51,
+   "cos_vs_mlx": {
+    "ane": 0.999856,
+    "torch_fp32": 0.999914
+   },
+   "tower_rows_cos": {
+    "ane_vs_fp32_min": 0.997668,
+    "ane_vs_fp32_mean": 0.999866,
+    "mlx_vs_fp32_min": 0.960214,
+    "mlx_vs_fp32_mean": 0.999234
+   }
+  },
+  {
+   "name": "png-1000x600",
+   "kind": "image",
+   "size": 280,
+   "media_rows": 252,
+   "text_seq_bucket": 256,
+   "ane_ms": {
+    "tower": 350.6,
+    "text": 10.96,
+    "total": 361.58
+   },
+   "gpu_mlx_ms": {
+    "tower": 92.88,
+    "text_est": 14.06,
+    "total": 106.95
+   },
+   "gpu_engine_ms_incl_decode": 150.27,
+   "ane_over_gpu_total": 3.38,
+   "cos_vs_mlx": {
+    "ane": 0.999944,
+    "torch_fp32": 0.999956
+   },
+   "tower_rows_cos": {
+    "ane_vs_fp32_min": 0.994311,
+    "ane_vs_fp32_mean": 0.99986,
+    "mlx_vs_fp32_min": 0.981387,
+    "mlx_vs_fp32_mean": 0.999431
+   }
+  },
+  {
+   "name": "png-333x517",
+   "kind": "image",
+   "size": 280,
+   "media_rows": 260,
+   "text_seq_bucket": 512,
+   "ane_ms": {
+    "tower": 348.01,
+    "text": 25.43,
+    "total": 373.48
+   },
+   "gpu_mlx_ms": {
+    "tower": 92.83,
+    "text_est": 15.36,
+    "total": 108.19
+   },
+   "gpu_engine_ms_incl_decode": 137.22,
+   "ane_over_gpu_total": 3.45,
+   "cos_vs_mlx": {
+    "ane": 0.999896,
+    "torch_fp32": 0.999916
+   },
+   "tower_rows_cos": {
+    "ane_vs_fp32_min": 0.995686,
+    "ane_vs_fp32_mean": 0.999811,
+    "mlx_vs_fp32_min": 0.984473,
+    "mlx_vs_fp32_mean": 0.999528
+   }
+  },
+  {
+   "name": "png-64x48",
+   "kind": "image",
+   "size": 280,
+   "media_rows": 266,
+   "text_seq_bucket": 512,
+   "ane_ms": {
+    "tower": 348.22,
+    "text": 25.35,
+    "total": 373.56
+   },
+   "gpu_mlx_ms": {
+    "tower": 92.88,
+    "text_est": 15.68,
+    "total": 108.56
+   },
+   "gpu_engine_ms_incl_decode": 132.81,
+   "ane_over_gpu_total": 3.44,
+   "cos_vs_mlx": {
+    "ane": 0.999947,
+    "torch_fp32": 0.999963
+   },
+   "tower_rows_cos": {
+    "ane_vs_fp32_min": 0.997357,
+    "ane_vs_fp32_mean": 0.999917,
+    "mlx_vs_fp32_min": 0.997066,
+    "mlx_vs_fp32_mean": 0.999823
+   }
+  },
+  {
+   "name": "png-gray-640x480",
+   "kind": "image",
+   "size": 280,
+   "media_rows": 266,
+   "text_seq_bucket": 512,
+   "ane_ms": {
+    "tower": 352.28,
+    "text": 25.27,
+    "total": 377.48
+   },
+   "gpu_mlx_ms": {
+    "tower": 92.98,
+    "text_est": 15.44,
+    "total": 108.42
+   },
+   "gpu_engine_ms_incl_decode": 136.2,
+   "ane_over_gpu_total": 3.48,
+   "cos_vs_mlx": {
+    "ane": 0.999919,
+    "torch_fp32": 0.999922
+   },
+   "tower_rows_cos": {
+    "ane_vs_fp32_min": 0.991319,
+    "ane_vs_fp32_mean": 0.999818,
+    "mlx_vs_fp32_min": 0.946945,
+    "mlx_vs_fp32_mean": 0.999191
+   }
+  },
+  {
+   "name": "png-rgba-500x500",
+   "kind": "image",
+   "size": 280,
+   "media_rows": 256,
+   "text_seq_bucket": 512,
+   "ane_ms": {
+    "tower": 351.27,
+    "text": 25.45,
+    "total": 378.27
+   },
+   "gpu_mlx_ms": {
+    "tower": 92.94,
+    "text_est": 15.48,
+    "total": 108.43
+   },
+   "gpu_engine_ms_incl_decode": 138.63,
+   "ane_over_gpu_total": 3.49,
+   "cos_vs_mlx": {
+    "ane": 0.999867,
+    "torch_fp32": 0.999935
+   },
+   "tower_rows_cos": {
+    "ane_vs_fp32_min": 0.996687,
+    "ane_vs_fp32_mean": 0.999845,
+    "mlx_vs_fp32_min": 0.98998,
+    "mlx_vs_fp32_mean": 0.999566
+   }
+  },
+  {
+   "name": "png-2000x300",
+   "kind": "image",
+   "size": 280,
+   "media_rows": 258,
+   "text_seq_bucket": 512,
+   "ane_ms": {
+    "tower": 350.46,
+    "text": 25.39,
+    "total": 375.95
+   },
+   "gpu_mlx_ms": {
+    "tower": 92.96,
+    "text_est": 15.07,
+    "total": 108.03
+   },
+   "gpu_engine_ms_incl_decode": 143.88,
+   "ane_over_gpu_total": 3.48,
+   "cos_vs_mlx": {
+    "ane": 0.99992,
+    "torch_fp32": 0.999935
+   },
+   "tower_rows_cos": {
+    "ane_vs_fp32_min": 0.997702,
+    "ane_vs_fp32_mean": 0.999845,
+    "mlx_vs_fp32_min": 0.992496,
+    "mlx_vs_fp32_mean": 0.999496
+   }
+  },
+  {
+   "name": "jpeg-1280x720",
+   "kind": "image",
+   "size": 280,
+   "media_rows": 264,
+   "text_seq_bucket": 512,
+   "ane_ms": {
+    "tower": 348.28,
+    "text": 25.3,
+    "total": 373.59
+   },
+   "gpu_mlx_ms": {
+    "tower": 92.97,
+    "text_est": 15.58,
+    "total": 108.54
+   },
+   "gpu_engine_ms_incl_decode": 143.92,
+   "ane_over_gpu_total": 3.44,
+   "cos_vs_mlx": {
+    "ane": 0.999907,
+    "torch_fp32": 0.999936
+   },
+   "tower_rows_cos": {
+    "ane_vs_fp32_min": 0.991289,
+    "ane_vs_fp32_mean": 0.999809,
+    "mlx_vs_fp32_min": 0.97829,
+    "mlx_vs_fp32_mean": 0.99941
+   }
+  },
+  {
+   "name": "png-1000x600-b70",
+   "kind": "image",
+   "size": 70,
+   "media_rows": 60,
+   "text_seq_bucket": 128,
+   "ane_ms": {
+    "tower": 32.11,
+    "text": 5.34,
+    "total": 37.46
+   },
+   "gpu_mlx_ms": {
+    "tower": 25.75,
+    "text_est": 9.24,
+    "total": 34.99
+   },
+   "gpu_engine_ms_incl_decode": 58.04,
+   "ane_over_gpu_total": 1.07,
+   "cos_vs_mlx": {
+    "ane": 0.999926,
+    "torch_fp32": 0.999956
+   },
+   "tower_rows_cos": {
+    "ane_vs_fp32_min": 0.99952,
+    "ane_vs_fp32_mean": 0.999909,
+    "mlx_vs_fp32_min": 0.996578,
+    "mlx_vs_fp32_mean": 0.999663
+   }
+  },
+  {
+   "name": "png-1600x1200-b560",
+   "kind": "image",
+   "size": 560,
+   "media_rows": 540,
+   "text_seq_bucket": 1024,
+   "ane_ms": {
+    "tower": 1530.56,
+    "text": 64.06,
+    "total": 1595.68
+   },
+   "gpu_mlx_ms": {
+    "tower": 224.46,
+    "text_est": 22.94,
+    "total": 247.39
+   },
+   "gpu_engine_ms_incl_decode": 322.04,
+   "ane_over_gpu_total": 6.45,
+   "cos_vs_mlx": {
+    "ane": 0.999915,
+    "torch_fp32": 0.999954
+   },
+   "tower_rows_cos": {
+    "ane_vs_fp32_min": 0.995174,
+    "ane_vs_fp32_mean": 0.999845,
+    "mlx_vs_fp32_min": 0.990075,
+    "mlx_vs_fp32_mean": 0.99955
+   }
+  },
+  {
+   "name": "say-en",
+   "kind": "audio",
+   "size": 512,
+   "media_rows": 53,
+   "text_seq_bucket": 128,
+   "ane_ms": {
+    "tower": 12.53,
+    "text": 5.22,
+    "total": 17.73
+   },
+   "gpu_mlx_ms": {
+    "tower": 17.55,
+    "text_est": 9.37,
+    "total": 26.92
+   },
+   "gpu_engine_ms_incl_decode": 35.53,
+   "ane_over_gpu_total": 0.66,
+   "cos_vs_mlx": {
+    "ane": 0.999939,
+    "torch_fp32": 0.999969
+   },
+   "tower_rows_cos": {
+    "ane_vs_fp32_min": 0.999969,
+    "ane_vs_fp32_mean": 0.999991,
+    "mlx_vs_fp32_min": 0.999998,
+    "mlx_vs_fp32_mean": 1.0
+   }
+  },
+  {
+   "name": "say-zh",
+   "kind": "audio",
+   "size": 512,
+   "media_rows": 103,
+   "text_seq_bucket": 128,
+   "ane_ms": {
+    "tower": 12.53,
+    "text": 5.3,
+    "total": 17.85
+   },
+   "gpu_mlx_ms": {
+    "tower": 20.17,
+    "text_est": 11.0,
+    "total": 31.16
+   },
+   "gpu_engine_ms_incl_decode": 43.04,
+   "ane_over_gpu_total": 0.57,
+   "cos_vs_mlx": {
+    "ane": 0.999948,
+    "torch_fp32": 0.999978
+   },
+   "tower_rows_cos": {
+    "ane_vs_fp32_min": 0.999974,
+    "ane_vs_fp32_mean": 0.999989,
+    "mlx_vs_fp32_min": 0.999999,
+    "mlx_vs_fp32_mean": 1.0
+   }
+  },
+  {
+   "name": "tone-1s",
+   "kind": "audio",
+   "size": 128,
+   "media_rows": 25,
+   "text_seq_bucket": 128,
+   "ane_ms": {
+    "tower": 6.23,
+    "text": 5.18,
+    "total": 11.39
+   },
+   "gpu_mlx_ms": {
+    "tower": 17.22,
+    "text_est": 9.38,
+    "total": 26.6
+   },
+   "gpu_engine_ms_incl_decode": 25.41,
+   "ane_over_gpu_total": 0.43,
+   "cos_vs_mlx": {
+    "ane": 0.998657,
+    "torch_fp32": 0.999953
+   },
+   "tower_rows_cos": {
+    "ane_vs_fp32_min": 0.980361,
+    "ane_vs_fp32_mean": 0.99859,
+    "mlx_vs_fp32_min": 0.999975,
+    "mlx_vs_fp32_mean": 0.999998
+   }
+  },
+  {
+   "name": "tone-0.3s",
+   "kind": "audio",
+   "size": 128,
+   "media_rows": 8,
+   "text_seq_bucket": 128,
+   "ane_ms": {
+    "tower": 6.19,
+    "text": 5.16,
+    "total": 11.36
+   },
+   "gpu_mlx_ms": {
+    "tower": 15.58,
+    "text_est": 5.61,
+    "total": 21.19
+   },
+   "gpu_engine_ms_incl_decode": 20.61,
+   "ane_over_gpu_total": 0.54,
+   "cos_vs_mlx": {
+    "ane": 0.999041,
+    "torch_fp32": 0.999931
+   },
+   "tower_rows_cos": {
+    "ane_vs_fp32_min": 0.985792,
+    "ane_vs_fp32_mean": 0.998208,
+    "mlx_vs_fp32_min": 0.999984,
+    "mlx_vs_fp32_mean": 0.999998
+   }
+  },
+  {
+   "name": "tone-44k-stereo",
+   "kind": "audio",
+   "size": 512,
+   "media_rows": 50,
+   "text_seq_bucket": 128,
+   "ane_ms": {
+    "tower": 12.55,
+    "text": 5.2,
+    "total": 17.74
+   },
+   "gpu_mlx_ms": {
+    "tower": 17.18,
+    "text_est": 9.59,
+    "total": 26.77
+   },
+   "gpu_engine_ms_incl_decode": 41.4,
+   "ane_over_gpu_total": 0.66,
+   "cos_vs_mlx": {
+    "ane": 0.999806,
+    "torch_fp32": 0.999895
+   },
+   "tower_rows_cos": {
+    "ane_vs_fp32_min": 0.995948,
+    "ane_vs_fp32_mean": 0.999853,
+    "mlx_vs_fp32_min": 0.999896,
+    "mlx_vs_fp32_mean": 0.999997
+   }
+  }
+ ],
+ "text_part_engine": {
+  "gpu": {
+   "short": {
+    "n": 32,
+    "chars_mean": 73,
+    "ms": 44.95,
+    "per_sec": 711.9,
+    "path": "builtin"
+   },
+   "medium": {
+    "n": 32,
+    "chars_mean": 201,
+    "ms": 90.76,
+    "per_sec": 352.6,
+    "path": "builtin"
+   },
+   "long": {
+    "n": 32,
+    "chars_mean": 10557,
+    "ms": 3397.87,
+    "per_sec": 9.4,
+    "path": "builtin"
+   }
+  },
+  "ane": {
+   "short": {
+    "n": 32,
+    "chars_mean": 73,
+    "ms": 45.56,
+    "per_sec": 702.4,
+    "path": "ane-embeddinggemma2@1.0.0"
+   },
+   "medium": {
+    "n": 32,
+    "chars_mean": 201,
+    "ms": 176.3,
+    "per_sec": 181.5,
+    "path": "ane-embeddinggemma2@1.0.0"
+   },
+   "long": {
+    "n": 32,
+    "chars_mean": 10557,
+    "ms": 5776.7,
+    "per_sec": 5.5,
+    "path": "ane-embeddinggemma2@1.0.0"
+   }
+  },
+  "ane_plugin_loaded_secs": 168.4,
+  "gpu_ready_secs": 4.4
+ },
+ "placement": {
+  "vision_b70": {
+   "ane_cost_share": 1.0,
+   "ops": {
+    "none": 11120,
+    "ane": 14217
+   },
+   "not_on_ane": {},
+   "convert_secs": 108.0
+  },
+  "vision_b280": {
+   "ane_cost_share": 1.0,
+   "ops": {
+    "none": 18892,
+    "ane": 20909
+   },
+   "not_on_ane": {},
+   "convert_secs": 283.3
+  },
+  "vision_b560": {
+   "ane_cost_share": 1.0,
+   "ops": {
+    "none": 28440,
+    "ane": 29553
+   },
+   "not_on_ane": {},
+   "convert_secs": 920.5
+  },
+  "audio_f128": {
+   "ane_cost_share": 1.0,
+   "ops": {
+    "ane": 3774,
+    "none": 4240
+   },
+   "not_on_ane": {},
+   "convert_secs": 32.8
+  },
+  "audio_f512": {
+   "ane_cost_share": 1.0,
+   "ops": {
+    "ane": 3774,
+    "none": 4240
+   },
+   "not_on_ane": {},
+   "convert_secs": 177.0
+  },
+  "audio_f1120": {
+   "ane_cost_share": 1.0,
+   "ops": {
+    "ane": 3774,
+    "none": 4240
+   },
+   "not_on_ane": {},
+   "convert_secs": 38.6
+  }
+ },
+ "compiled_bytes": {
+  "vision": 323010909,
+  "audio": 592319159
+ },
+ "load_secs": {
+  "first_load_incl_compile": {
+   "audio_512": 18.2,
+   "audio_128": 32.6,
+   "embed_s128": 156.3,
+   "vision_280": 208.7,
+   "vision_70": 72.0,
+   "vision_560": 554.2,
+   "embed_s512": 50.3,
+   "embed_s256": 25.5,
+   "embed_s1024": 48.7
+  },
+  "cached": {
+   "vision_280": 2.4,
+   "vision_70": 1.5,
+   "vision_560": 1.5,
+   "audio_512": 0.3,
+   "audio_128": 0.3,
+   "embed_s512": 1.0,
+   "embed_s256": 1.0,
+   "embed_s128": 1.0,
+   "embed_s1024": 1.0
+  },
+  "first_load_note": "measured 11:13-11:30 while a release build and other jobs ran (load 6-8)"
+ },
+ "uptime": [
+  "2026-11-17 12:12:27 ane 12:12  up 40 days,  4:28, 13 users, load averages: 2.53 2.61 3.08",
+  "    other: 88892 20:52:56 omlx-server                 ",
+  "2026-11-17 12:13:20 mlx 12:13  up 40 days,  4:29, 13 users, load averages: 3.75 2.90 3.16",
+  "    other: 88892 20:53:49 omlx-server                 ",
+  "2026-11-17 12:13:47 swift-gpu 12:13  up 40 days,  4:30, 13 users, load averages: 4.10 3.05 3.20",
+  "    other: 88892 20:54:16 omlx-server                 ",
+  "2026-11-17 12:14:38 swift-ane 12:14  up 40 days,  4:30, 13 users, load averages: 3.39 3.03 3.19",
+  "    other: 88892 20:55:07 omlx-server                 ",
+  "2026-11-17 12:15:04 end 12:15  up 40 days,  4:31, 13 users, load averages: 3.70 3.13 3.22",
+  "    other: 88892 20:55:33 omlx-server                 ",
+  "2026-11-17 12:15:34 swift-ane-2 12:15  up 40 days,  4:31, 13 users, load averages: 2.79 2.97 3.15",
+  "    other: 88892 20:56:03 omlx-server                 ",
+  "2026-11-17 12:19:05 end-2 12:19  up 40 days,  4:35, 13 users, load averages: 5.33 3.87 3.49",
+  "    other: 88892 20:59:34 omlx-server                 "
+ ]
+}

@@ -1,0 +1,7 @@
+# 神经引擎、CPU 那几项（Core ML）。和这次转换用的版本一样；torch 只因为转换脚本在模块里定义了 torch 的模块才要装。
+coremltools==9.0
+torch==2.7.0
+numpy
+safetensors
+transformers==5.22.1
+tokenizers

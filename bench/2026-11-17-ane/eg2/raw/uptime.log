@@ -1,0 +1,14 @@
+2026-11-17 12:12:27 ane 12:12  up 40 days,  4:28, 13 users, load averages: 2.53 2.61 3.08
+    other: 88892 20:52:56 omlx-server                 
+2026-11-17 12:13:20 mlx 12:13  up 40 days,  4:29, 13 users, load averages: 3.75 2.90 3.16
+    other: 88892 20:53:49 omlx-server                 
+2026-11-17 12:13:47 swift-gpu 12:13  up 40 days,  4:30, 13 users, load averages: 4.10 3.05 3.20
+    other: 88892 20:54:16 omlx-server                 
+2026-11-17 12:14:38 swift-ane 12:14  up 40 days,  4:30, 13 users, load averages: 3.39 3.03 3.19
+    other: 88892 20:55:07 omlx-server                 
+2026-11-17 12:15:04 end 12:15  up 40 days,  4:31, 13 users, load averages: 3.70 3.13 3.22
+    other: 88892 20:55:33 omlx-server                 
+2026-11-17 12:15:34 swift-ane-2 12:15  up 40 days,  4:31, 13 users, load averages: 2.79 2.97 3.15
+    other: 88892 20:56:03 omlx-server                 
+2026-11-17 12:19:05 end-2 12:19  up 40 days,  4:35, 13 users, load averages: 5.33 3.87 3.49
+    other: 88892 20:59:34 omlx-server                 

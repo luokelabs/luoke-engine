@@ -1,0 +1,154 @@
+{
+ "cases": [
+  {
+   "name": "png-768x768",
+   "kind": "image",
+   "size": 280,
+   "rows": 256,
+   "text_seq": 512,
+   "tower_ms": 351.14,
+   "text_ms": 26.18,
+   "total_ms": 377.14
+  },
+  {
+   "name": "png-1000x600",
+   "kind": "image",
+   "size": 280,
+   "rows": 252,
+   "text_seq": 256,
+   "tower_ms": 349.88,
+   "text_ms": 11.86,
+   "total_ms": 362.06
+  },
+  {
+   "name": "png-333x517",
+   "kind": "image",
+   "size": 280,
+   "rows": 260,
+   "text_seq": 512,
+   "tower_ms": 351.05,
+   "text_ms": 28.84,
+   "total_ms": 379.89
+  },
+  {
+   "name": "png-64x48",
+   "kind": "image",
+   "size": 280,
+   "rows": 266,
+   "text_seq": 512,
+   "tower_ms": 349.85,
+   "text_ms": 25.78,
+   "total_ms": 376.94
+  },
+  {
+   "name": "png-gray-640x480",
+   "kind": "image",
+   "size": 280,
+   "rows": 266,
+   "text_seq": 512,
+   "tower_ms": 348.89,
+   "text_ms": 26.06,
+   "total_ms": 374.75
+  },
+  {
+   "name": "png-rgba-500x500",
+   "kind": "image",
+   "size": 280,
+   "rows": 256,
+   "text_seq": 512,
+   "tower_ms": 351.07,
+   "text_ms": 26.2,
+   "total_ms": 377.27
+  },
+  {
+   "name": "png-2000x300",
+   "kind": "image",
+   "size": 280,
+   "rows": 258,
+   "text_seq": 512,
+   "tower_ms": 351.69,
+   "text_ms": 26.23,
+   "total_ms": 377.73
+  },
+  {
+   "name": "jpeg-1280x720",
+   "kind": "image",
+   "size": 280,
+   "rows": 264,
+   "text_seq": 512,
+   "tower_ms": 349.82,
+   "text_ms": 25.97,
+   "total_ms": 376.98
+  },
+  {
+   "name": "png-1000x600-b70",
+   "kind": "image",
+   "size": 70,
+   "rows": 60,
+   "text_seq": 128,
+   "tower_ms": 32.32,
+   "text_ms": 5.53,
+   "total_ms": 37.9
+  },
+  {
+   "name": "say-en",
+   "kind": "audio",
+   "size": 512,
+   "rows": 53,
+   "text_seq": 128,
+   "tower_ms": 12.74,
+   "text_ms": 5.64,
+   "total_ms": 18.38
+  },
+  {
+   "name": "say-zh",
+   "kind": "audio",
+   "size": 512,
+   "rows": 103,
+   "text_seq": 128,
+   "tower_ms": 12.68,
+   "text_ms": 5.76,
+   "total_ms": 18.46
+  },
+  {
+   "name": "tone-1s",
+   "kind": "audio",
+   "size": 128,
+   "rows": 25,
+   "text_seq": 128,
+   "tower_ms": 6.37,
+   "text_ms": 5.5,
+   "total_ms": 11.88
+  },
+  {
+   "name": "tone-0.3s",
+   "kind": "audio",
+   "size": 128,
+   "rows": 8,
+   "text_seq": 128,
+   "tower_ms": 6.4,
+   "text_ms": 5.47,
+   "total_ms": 11.87
+  },
+  {
+   "name": "tone-44k-stereo",
+   "kind": "audio",
+   "size": 512,
+   "rows": 50,
+   "text_seq": 128,
+   "tower_ms": 12.74,
+   "text_ms": 5.62,
+   "total_ms": 18.36
+  }
+ ],
+ "load_secs": {
+  "vision_280": 2.1,
+  "vision_70": 0.9,
+  "audio_512": 0.2,
+  "audio_128": 0.2,
+  "embed_s512": 1.2,
+  "embed_s256": 1.1,
+  "embed_s128": 1.1
+ },
+ "reps": 7
+}

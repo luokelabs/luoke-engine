@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>神经引擎试验</title>
+<style>
+:root {
+  color-scheme: light;
+  --surface: #fcfcfb; --surface-2: #f3f2ef; --border: #e2e0db;
+  --text: #0b0b0b; --text-2: #52514e; --text-3: #75736e;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300; --s7: #6250d6; --s8: #e34948;
+  --good: #0ca30c; --bad: #d03b3b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --surface: #1a1a19; --surface-2: #232321; --border: #383835;
+    --text: #f0efec; --text-2: #c3c2b7; --text-3: #9a998f;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9; --s8: #e66767;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #1a1a19; --surface-2: #232321; --border: #383835;
+  --text: #f0efec; --text-2: #c3c2b7; --text-3: #9a998f;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9; --s8: #e66767;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--text);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 28px; line-height: 1.3; margin: 0 0 6px; }
+h2 { font-size: 21px; margin: 44px 0 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+h3 { font-size: 17px; margin: 28px 0 8px; }
+p, li { color: var(--text); }
+.sub { color: var(--text-2); margin: 0 0 20px; }
+.note { color: var(--text-3); font-size: 13px; font-weight: 400; line-height: 1.4; }
+.box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
+.box ul { margin: 6px 0; padding-left: 20px; }
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: right; vertical-align: top; white-space: nowrap; }
+th[scope=row] { text-align: left; white-space: normal; min-width: 200px; font-weight: 600; }
+td.wrap { white-space: normal; min-width: 96px; }
+thead th { color: var(--text-2); font-weight: 600; font-size: 13px; text-align: right; }
+thead th:first-child { text-align: left; }
+.chart { width: 100%; min-width: 540px; height: auto; display: block; margin: 8px 0 4px; }
+.chart .lab { fill: var(--text-2); font-size: 13px; }
+.chart .val { fill: var(--text); font-size: 13px; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.chart .hit { fill: transparent; }
+.chart .bar-row:hover .hit { fill: var(--surface-2); }
+.chart .s1 { fill: var(--s1); } .chart .s2 { fill: var(--s2); } .chart .s3 { fill: var(--s3); } .chart .s4 { fill: var(--s4); }
+.chart .s5 { fill: var(--s5); } .chart .s6 { fill: var(--s6); } .chart .s7 { fill: var(--s7); } .chart .s8 { fill: var(--s8); }
+.chart .ref { stroke: var(--text-3); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .reflab { fill: var(--text-3); font-size: 12px; }
+.cap { color: var(--text-3); font-size: 13px; margin: 0 0 16px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; background: var(--surface-2); padding: 1px 4px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+<h1>把模型放到神经引擎上：语音转写和 EmbeddingGemma 2</h1>
+<p class="sub">M3 Ultra 256 GB · macOS 26.4.1 · 2026-11-17 · 引擎 main 起的实验分支 <code>claude/ane-media-asr</code>（PR #82）</p>
+
+<div class="box"><strong>结论</strong><ul>
+<li><strong>两个「听声音」的部分放神经引擎是净赚。</strong>转写模型的声音编码器在神经引擎上 12.8 毫秒，MLX 在 GPU 上 23 毫秒，写出来的字不变；EmbeddingGemma 2 的声音编码器整条快 1.5–2.3 倍，向量对得上（说话的余弦 0.99994 以上）。编码器放神经引擎、解码器留在 GPU，估算每条转写快 8%，GPU 少干 19% 的活。</li>
+<li><strong>转写整个放神经引擎能跑、字基本一样，但在这台机器上慢 4 倍</strong>：每条中位 527 对 124 毫秒（仍比说话快 9 倍），字错误率 4.94% 对 4.78%。慢全在出字：每个字 43 对 5.3 毫秒，神经引擎搬权重每秒只有约 40 GB。</li>
+<li><strong>图片放神经引擎不划算</strong>：只有最小的预算（70）和 GPU 持平，280 慢 3.5 倍、560 慢 6.5 倍（注意力随块数平方涨）。文字部分短的持平，中、长的慢近一倍。</li>
+<li><strong>CPU</strong>：同一个 Core ML 包只用 CPU，转写一条 0.8 秒，能当后备；MLX 放 CPU 不能用（8 位矩阵乘单线程，一条要几分钟）。</li>
+<li><strong>都只在 M3 Ultra（GPU 很大）上量，功耗没量。</strong>神经引擎真正的好处是省电、不占 GPU，在 GPU 小的 16 GB 基础款上才显出来；那里还没量。</li>
+</ul></div>
+
+<h2>语音转写：Qwen3-ASR-1.7B</h2>
+<p>340 条真人语音（luoke-bench 的语音集：AISHELL 150 条、Common Voice 100 条、中英混说 50 条、功能句 40 条），共 28 分钟，每条中位 4.8 秒、最长 10.5 秒；其中 300 条有参考答案。模型是 32、128 GB 档用的 Qwen3-ASR-1.7B（MLX 8 位）。几种跑法依次跑，不同时跑。</p>
+<p class="note">量的时候机器上没有别的重活（1 分钟负载 2–3.5）。神经引擎、Core ML 那几行是 Python 里跑整条转写（特征、提示词、取最大的字都在 Python），MLX 那两行是引擎自己的转写工作进程。</p>
+
+<h3 id="lat-title">每条用时（中位）</h3>
+<p class="cap">悬停看实时率（用时 ÷ 语音长度）和条数。CPU · MLX 一条要几分钟，放进图里别的条都看不见，只列在下面的表里。</p>
+<div class="scroll"><svg class="chart" viewBox="0 0 640 176" role="img" aria-labelledby="lat-title" preserveAspectRatio="xMinYMin meet"><g class="bar-row"><title>GPU · MLX（现在的做法）：124 ms；实时率 0.0264；340 条</title><rect class="hit" x="0" y="0" width="640" height="30"/><text class="lab" x="220" y="20.0" text-anchor="end">GPU · MLX（现在的做法）</text><rect class="bar s1" x="230" y="3" width="43.1" height="24" rx="4"/><text class="val" x="281.1" y="20.0">124 ms</text></g><g class="bar-row"><title>神经引擎听 + GPU·MLX 写（估算）：114 ms；编码器放神经引擎、解码器留在 MLX GPU：按两边量到的数逐条拼的，没真接</title><rect class="hit" x="0" y="34" width="640" height="30"/><text class="lab" x="220" y="54.0" text-anchor="end">神经引擎听 + GPU·MLX 写（估算）</text><rect class="bar s5" x="230" y="37" width="39.6" height="24" rx="4"/><text class="val" x="277.6" y="54.0">114 ms</text></g><g class="bar-row"><title>神经引擎 · Core ML：527 ms；实时率 0.1072；340 条</title><rect class="hit" x="0" y="68" width="640" height="30"/><text class="lab" x="220" y="88.0" text-anchor="end">神经引擎 · Core ML</text><rect class="bar s2" x="230" y="71" width="183.9" height="24" rx="4"/><text class="val" x="421.9" y="88.0">527 ms</text></g><g class="bar-row"><title>GPU · Core ML：946 ms；实时率 0.2025；340 条</title><rect class="hit" x="0" y="102" width="640" height="30"/><text class="lab" x="220" y="122.0" text-anchor="end">GPU · Core ML</text><rect class="bar s3" x="230" y="105" width="330.0" height="24" rx="4"/><text class="val" x="568.0" y="122.0">946 ms</text></g><g class="bar-row"><title>CPU · Core ML：777 ms；实时率 0.1543；40 条</title><rect class="hit" x="0" y="136" width="640" height="30"/><text class="lab" x="220" y="156.0" text-anchor="end">CPU · Core ML</text><rect class="bar s4" x="230" y="139" width="271.1" height="24" rx="4"/><text class="val" x="509.1" y="156.0">777 ms</text></g></svg></div>
+
+<h3 id="tok-title">出一个字要多久（中位）</h3>
+<div class="scroll"><svg class="chart" viewBox="0 0 640 142" role="img" aria-labelledby="tok-title" preserveAspectRatio="xMinYMin meet"><g class="bar-row"><title>GPU · MLX（现在的做法）：5.3 ms</title><rect class="hit" x="0" y="0" width="640" height="30"/><text class="lab" x="220" y="20.0" text-anchor="end">GPU · MLX（现在的做法）</text><rect class="bar s1" x="230" y="3" width="23.8" height="24" rx="4"/><text class="val" x="261.8" y="20.0">5.3 ms</text></g><g class="bar-row"><title>神经引擎 · Core ML：43 ms</title><rect class="hit" x="0" y="34" width="640" height="30"/><text class="lab" x="220" y="54.0" text-anchor="end">神经引擎 · Core ML</text><rect class="bar s2" x="230" y="37" width="191.1" height="24" rx="4"/><text class="val" x="429.1" y="54.0">43 ms</text></g><g class="bar-row"><title>GPU · Core ML：74 ms</title><rect class="hit" x="0" y="68" width="640" height="30"/><text class="lab" x="220" y="88.0" text-anchor="end">GPU · Core ML</text><rect class="bar s3" x="230" y="71" width="330.0" height="24" rx="4"/><text class="val" x="568.0" y="88.0">74 ms</text></g><g class="bar-row"><title>CPU · Core ML：63 ms</title><rect class="hit" x="0" y="102" width="640" height="30"/><text class="lab" x="220" y="122.0" text-anchor="end">CPU · Core ML</text><rect class="bar s4" x="230" y="105" width="280.1" height="24" rx="4"/><text class="val" x="518.1" y="122.0">63 ms</text></g></svg></div>
+
+<h3>完整的数</h3>
+<div class="scroll"><table>
+<thead><tr><th>跑法</th><th>条数</th><th>字错误率</th><th>和 GPU·MLX 字相同</th><th>每条 中位</th><th>每条 p90</th><th>实时率</th><th>听声音</th><th>读提示</th><th>每个字</th><th>加载（编译缓存住以后）</th></tr></thead>
+<tbody>
+<tr><th scope='row'>GPU · MLX（现在的做法）<div class='note'>luoke-engine transcribe-worker，8 位权重</div></th><td>340</td><td>4.78%</td><td>340/340<div class='note'>标点也同：340/340</div></td><td>124 ms</td><td>206 ms</td><td>0.026</td><td>23 ms</td><td>36 ms</td><td>5.3 ms</td><td class='wrap'>—</td></tr>
+<tr><th scope='row'>神经引擎 · Core ML<div class='note'>编码器 + 解码器都在神经引擎上</div></th><td>340</td><td>4.94%</td><td>314/340<div class='note'>标点也同：300/340</div></td><td>527 ms</td><td>822 ms</td><td>0.107</td><td>13 ms</td><td>54 ms</td><td>43 ms</td><td class='wrap'>编码器 0.3 s + 解码器 1.8 s</td></tr>
+<tr><th scope='row'>GPU · Core ML<div class='note'>同一份 Core ML 包放 GPU</div></th><td>340</td><td>4.68%</td><td>330/340<div class='note'>标点也同：324/340</div></td><td>946 ms</td><td>1.85 s</td><td>0.203</td><td>36 ms</td><td>119 ms</td><td>74 ms</td><td class='wrap'>编码器 0.3 s + 解码器 2.1 s</td></tr>
+<tr><th scope='row'>CPU · Core ML<div class='note'>同一份 Core ML 包只用 CPU（多线程）</div></th><td>40</td><td>—</td><td>39/40<div class='note'>标点也同：39/40</div></td><td>777 ms</td><td>1.07 s</td><td>0.154</td><td>34 ms</td><td>110 ms</td><td>63 ms</td><td class='wrap'>编码器 0.2 s + 解码器 1.6 s</td></tr>
+<tr><th scope='row'>CPU · MLX<div class='note'>引擎 --device-cpu（8 位矩阵乘是单线程的）</div></th><td>5</td><td>—</td><td>5/5<div class='note'>标点也同：5/5</div></td><td>563 s</td><td>787 s</td><td>145</td><td>151 ms</td><td>500 s</td><td>9.10 s</td><td class='wrap'>—</td></tr>
+</tbody></table></div>
+<p class="cap">字错误率按去掉标点、空白算，只算有参考答案的 300 条；CPU 两行只跑了前面几条，字错误率不能和别的行比，不列。「听声音」「读提示」是每条的中位；「每个字」是出字阶段的中位。加载是神经引擎的编译已经被系统缓存住以后的数；第一次为神经引擎编译要编码器 21 秒、解码器 235 秒。</p>
+
+<h3>只量一次调用（不经 Python 的转写流程）</h3>
+<p class="cap">固定的输入连着调 30 次（CPU 5 次）取中位，用来把 Python 自己的开销和芯片上的计算分开：神经引擎整条转写里每个字 42.7 毫秒，这里 40.9 毫秒，差的 2 毫秒是 Python 的。</p>
+<div class="scroll"><table>
+<thead><tr><th>同一个 Core ML 包</th><th>神经引擎</th><th>CPU</th></tr></thead>
+<tbody>
+<tr><th scope='row'>编码器：一个 8 秒的窗口</th><td>13 ms</td><td>32 ms</td></tr>
+<tr><th scope='row'>解码器：读提示，一次 128 个位置</th><td>43 ms</td><td>123 ms</td></tr>
+<tr><th scope='row'>解码器：出一个字（4 段 + 输出层）</th><td>41 ms</td><td>63 ms</td></tr>
+</tbody></table></div>
+
+<h3>转换时碰到的</h3>
+<ul><li><strong>声音编码器整个在神经引擎上</strong>（按计算量 100%），一个 8 秒的窗口一次调用 12.5 毫秒，比 MLX 在 GPU 上还快。数值上和原样算比，余弦中位 0.99、个别位置低到 0.57（同一个包在 CPU 上是 0.9997，差在神经引擎自己的近似运算），但接上同一个解码器以后，前 30 条写出的字全部相同，其中 2 条标点不同。</li><li><strong>解码器 28 层放在一张图里，神经引擎的编译器整个不接</strong>（3.3 万个算子，全部退回 CPU，光算放置就 29 分钟）。切成 4 段、每段 7 层，就 100% 在神经引擎上；输出层单独一段，98.7%。</li><li><strong>权重格式</strong>：按 64 个一组的 8 位（和 MLX 一样的分组）神经引擎不接、整张图退回 CPU；按通道 8 位、16 位都可以。所以神经引擎用的是先还原、再按通道重新量化的权重，和 GPU 上的不是同一份数。</li><li><strong>出一个字 41 毫秒，卡在搬权重</strong>：每段 7 层 8.5 毫秒、输出层 6.5 毫秒；一次读 128 个位置是 43 毫秒，和出 1 个字差不多。每段约 350 MB 权重 8.5 毫秒，折合每秒约 40 GB，这大概就是神经引擎读内存的上限。MLX 在 GPU 上出一个字 5.3 毫秒。</li><li><strong>字的差别</strong>：神经引擎和 GPU 字不同的 26 条都是近音字的取舍（的/地、现在/现代、美的/美帝），有的神经引擎对、有的 GPU 对。同一份 8 位权重放 GPU（Core ML）只有 10 条不同，所以多出来的差别主要来自神经引擎的算术。</li><li><strong>第一次加载要为神经引擎编译</strong>：编码器 21 秒、解码器 235 秒；系统缓存住以后 2 秒。</li><li><strong>同一个 Core ML 包放 GPU 很慢</strong>：图是照神经引擎的习惯写的（1×1 卷积、按头拆开），不代表 GPU 的水平；GPU 的数看 MLX 那一行。</li><li><strong>MLX 放 CPU</strong>：8 位矩阵乘只用一个核，一条要 8–13 分钟；其中听声音那步（16 位，走 Accelerate）只要 150 毫秒。只跑了 5 条，字都和 GPU 一样。</li><li><strong>编码器放神经引擎、解码器留在 MLX GPU</strong>（按两边量到的数拼的估算，没真接）：每条中位从 124 降到约 114 毫秒，GPU 少干 19% 的活。</li></ul>
+
+<h2>EmbeddingGemma 2：图片、声音（文字部分重新量）</h2>
+<p>图片编码器（Gemma 4 的视觉部分，16 层）和声音编码器（Gemma 4 的 Conformer，12 层）转成 Core ML 上神经引擎，后面接现成的文字部分插件
+（ane-embeddinggemma2-1.0.0），整条在神经引擎上算出向量；和 MLX（GPU）算的比。输入是多模态的合成参照例子（10 张图、5 段声音），
+两边都不含解码图片、缩放、算声音特征。每个例子量 7 次取中位；量的时候 1 分钟负载 2.5–5.3，机器上没有别的重活。</p>
+<h3 id="eg2-title">神经引擎用时是 GPU 的几倍（整条：编码器 + 文字部分）</h3>
+<p class="cap">1 以下是神经引擎快。同一档的几个例子取中间的那个。悬停看两边的毫秒数。</p>
+<div class="scroll"><svg class="chart" viewBox="0 0 640 192" role="img" aria-labelledby="eg2-title" preserveAspectRatio="xMinYMin meet"><line class="ref" x1="281.2" x2="281.2" y1="0" y2="176"/><text class="reflab" x="281.2" y="189" text-anchor="middle">一样快</text><g class="bar-row"><title>图片，预算 70（630 块）：1.07×；神经引擎 37 ms，GPU 35 ms；1 个例子</title><rect class="hit" x="0" y="0" width="640" height="30"/><text class="lab" x="220" y="20.0" text-anchor="end">图片，预算 70（630 块）</text><rect class="bar s2" x="230" y="3" width="54.8" height="24" rx="4"/><text class="val" x="292.8" y="20.0">1.07×</text></g><g class="bar-row"><title>图片，预算 280（2520 块）：3.46×；神经引擎 375 ms，GPU 108 ms；8 个例子</title><rect class="hit" x="0" y="34" width="640" height="30"/><text class="lab" x="220" y="54.0" text-anchor="end">图片，预算 280（2520 块）</text><rect class="bar s2" x="230" y="37" width="177.0" height="24" rx="4"/><text class="val" x="415.0" y="54.0">3.46×</text></g><g class="bar-row"><title>图片，预算 560（5040 块）：6.45×；神经引擎 1.60 s，GPU 247 ms；1 个例子</title><rect class="hit" x="0" y="68" width="640" height="30"/><text class="lab" x="220" y="88.0" text-anchor="end">图片，预算 560（5040 块）</text><rect class="bar s2" x="230" y="71" width="330.0" height="24" rx="4"/><text class="val" x="568.0" y="88.0">6.45×</text></g><g class="bar-row"><title>声音，短（0.3–1 秒）：0.48×；神经引擎 11 ms，GPU 24 ms；2 个例子</title><rect class="hit" x="0" y="102" width="640" height="30"/><text class="lab" x="220" y="122.0" text-anchor="end">声音，短（0.3–1 秒）</text><rect class="bar s2" x="230" y="105" width="24.4" height="24" rx="4"/><text class="val" x="287.2" y="122.0">0.48×</text></g><g class="bar-row"><title>声音，2–4 秒：0.66×；神经引擎 18 ms，GPU 27 ms；3 个例子</title><rect class="hit" x="0" y="136" width="640" height="30"/><text class="lab" x="220" y="156.0" text-anchor="end">声音，2–4 秒</text><rect class="bar s2" x="230" y="139" width="33.7" height="24" rx="4"/><text class="val" x="287.2" y="156.0">0.66×</text></g></svg></div>
+<div class="scroll"><table>
+<thead><tr><th>输入</th><th>神经引擎 编码器</th><th>神经引擎 整条</th><th>GPU 编码器</th><th>GPU 整条</th><th>倍数</th><th>余弦（最低）</th><th>引擎 GPU 含解码</th></tr></thead>
+<tbody><tr><th scope='row'>图片，预算 70（630 块）<div class='note'>1 个例子</div></th><td>32 ms</td><td>37 ms</td><td>26 ms</td><td>35 ms</td><td><strong>1.07×</strong></td><td>0.99993</td><td>58 ms</td></tr><tr><th scope='row'>图片，预算 280（2520 块）<div class='note'>8 个例子</div></th><td>351 ms</td><td>375 ms</td><td>93 ms</td><td>108 ms</td><td><strong>3.46×</strong></td><td>0.99986</td><td>141 ms</td></tr><tr><th scope='row'>图片，预算 560（5040 块）<div class='note'>1 个例子</div></th><td>1.53 s</td><td>1.60 s</td><td>224 ms</td><td>247 ms</td><td><strong>6.45×</strong></td><td>0.99991</td><td>322 ms</td></tr><tr><th scope='row'>声音，短（0.3–1 秒）<div class='note'>2 个例子</div></th><td>6.2 ms</td><td>11 ms</td><td>16 ms</td><td>24 ms</td><td><strong>0.48×</strong></td><td>0.99866</td><td>23 ms</td></tr><tr><th scope='row'>声音，2–4 秒<div class='note'>3 个例子</div></th><td>13 ms</td><td>18 ms</td><td>18 ms</td><td>27 ms</td><td><strong>0.66×</strong></td><td>0.99981</td><td>41 ms</td></tr></tbody></table></div>
+<p class="cap">余弦是神经引擎算出的向量和 MLX 的比（这一档里最低的一个）。最后一列是引擎现在的 embed-worker 在 GPU 上的整条用时，含解码、缩放、算特征，给个量级。</p>
+<h3>文字部分：引擎里现成的插件和 GPU 比（32 条一批）</h3>
+<div class="scroll"><table>
+<thead><tr><th>文字</th><th>GPU 条/秒</th><th>神经引擎 条/秒</th><th>GPU 快几倍</th></tr></thead>
+<tbody><tr><th scope='row'>短（平均 73 字）</th><td>711.9</td><td>702.4</td><td><strong>1.01×</strong></td></tr><tr><th scope='row'>中（平均 201 字）</th><td>352.6</td><td>181.5</td><td><strong>1.94×</strong></td></tr><tr><th scope='row'>长（截到 2048 个 token）</th><td>9.4</td><td>5.5</td><td><strong>1.71×</strong></td></tr></tbody></table></div>
+<h3>转换时碰到的</h3>
+<ul>
+<li>图片 3 档（70、280、560）、声音 3 档（128、512、1120 帧）共 6 个函数，按计算量 100% 在神经引擎上，没有落到 CPU 的算子。包的大小：图片 323 MB、声音 592 MB（16 位）。</li>
+<li>图片、声音的特征直接填进文字部分插件的输入（插件在图里自己从输入算逐层的那部分），引擎的 Swift 代码没改。</li>
+<li>对得上：torch（fp32）改写和 MLX 的 15 个例子余弦都 ≥ 0.99989；神经引擎上图片 ≥ 0.99986、说话 ≥ 0.99994。合成的纯音差一些（0.99866–0.99981），换档一样、fp32 不差，是 16 位在这种输入上的误差，没再往下查。</li>
+<li>图片 560 那档的函数在算放置时，神经引擎编译器报过一次错；之后能加载、结果对，稳定在 1.5 秒，但没确认它实际跑在哪块芯片上。</li>
+<li>第一次加载要为神经引擎编译：图片 72 / 209 / 554 秒（70 / 280 / 560），声音 18–33 秒，文字部分插件各档加起来 168 秒；系统缓存住以后 0.3–2.4 秒。头一次的数是在机器上有别的重活时量的。</li>
+<li>引擎的 embed-worker 在插件加载完之前就报「就绪」，这段时间的请求悄悄走 GPU；计时脚本等所有函数都加载好再量。</li>
+</ul>
+
+<h2>没做的、下一步</h2>
+<ul>
+<li><strong>功耗</strong>：要 sudo 跑 powermetrics，按规矩没碰。神经引擎最大的卖点就在这儿，这是最大的空白。</li>
+<li><strong>只在 M3 Ultra 上量</strong>：GPU 很大，神经引擎显得慢。16 GB 的基础款 GPU 小，那里的转写模型是 Qwen3-ASR-0.6B，这次没转。</li>
+<li><strong>引擎里都没接</strong>：转写的神经引擎版、图片和声音的编码器都是 Python + Core ML 量的。要用得在 Swift 里加适配器（输入的拼法照 <code>tools/ane/qwen3_asr.py</code>、<code>embeddinggemma2_media.py</code>）。产品里神经引擎只在 macOS 27 起用，这次是 macOS 26 加实验室包的开关。</li>
+<li><strong>「编码器神经引擎 + 解码器 MLX GPU」是估算</strong>，按两边量到的数逐条拼的，没真接。</li>
+<li><strong>转写的解码器还能再试</strong>：K/V 用 Core ML 的状态存（现在每个字把整份 K/V 传一遍）、段数更少、4/6 位查表；但卡在搬权重上，在这台机器上很难追上 GPU。</li>
+<li>图片预算 1120 没转；声音 1120 帧那档转了但没有那么长的例子，没核、没量。</li>
+<li>第一次为神经引擎编译很慢（转写解码器 4 分钟、图片 560 档 9 分钟），产品里要在空闲时先编。</li>
+</ul>
+
+<h2>代码和原始记录</h2>
+<ul><li>分支 <code>claude/ane-media-asr</code>，本 PR。</li>
+<li>转写：<code>tools/ane/qwen3_asr.py</code>（权重还原、按神经引擎的写法重写、转换、Python 里跑整条、单次调用计时），<code>tools/ane/coreml_build.py</code>（转换、放置、多函数包）；<code>bench/2026-11-17-ane/run_asr_bench.sh</code>、<code>asr_compare.py</code>、<code>asr/</code>（汇总和逐条用时，不带转写文字）。</li>
+<li>EmbeddingGemma 2：<code>tools/ane/embeddinggemma2_media.py</code>（图片、声音编码器的改写、转换、核对、计时）、<code>embeddinggemma2_mlx_bench.py</code>、<code>embed_worker_bench.py</code>；<code>bench/2026-11-17-ane/eg2/</code>（README、eg2.json、原始记录）。</li>
+<li>引擎：实验室包才有的 <code>transcribe-worker --device-cpu</code>，答复里带各阶段用时；顺手修了干净目录里编实验室包找不到着色器源码的问题。</li>
+<li>这一页由 <code>bench/2026-11-17-ane/make_report.py</code> 从上面的结果文件生成。</li></ul>
+</main>
+</body>
+</html>

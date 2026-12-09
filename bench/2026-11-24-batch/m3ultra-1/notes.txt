@@ -1,0 +1,15 @@
+14:45:26 机器：Apple M3 Ultra，256 GB，macOS 26.4.1；m3ultra
+14:45:26 bench 开始（load1 2.2, GPU 0%）
+14:45:35 bench 结束，退出码 0（load1 2.2, GPU 99%）
+14:45:35 profile-batch 开始（load1 2.2, GPU 0%）
+14:46:33 profile-batch 结束，退出码 0（load1 2.8, GPU 87%）
+14:46:33 profile-marks4 开始（load1 2.8, GPU 0%）
+14:49:23 profile-marks4 结束，退出码 0（load1 1.9, GPU 98%）
+14:49:25 replay-plain 开始（load1 1.9, GPU 95%）
+15:01:43 replay-plain 结束，退出码 0（load1 2.3, GPU 99%）
+15:01:43 plain：日志里 out=43514 blank=9468（21.8%）
+15:01:45 replay-draft16 开始（load1 2.3, GPU 42%）
+15:03:31 replay-draft16 结束，退出码 0（load1 9.6, GPU 98%）
+15:03:31 draft16：日志里 out=17639 blank=3830（21.7%）
+15:03:31 draft16：停下草稿、并进批 6 次
+15:03:31 都跑完了

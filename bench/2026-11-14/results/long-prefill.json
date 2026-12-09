@@ -1,0 +1,132 @@
+{
+ "date": "2026-11-14",
+ "engine_commit": "cdac869",
+ "omlx": "0.7.2 (started with --no-cache --no-hf-cache)",
+ "python_reference": "luoke_engine/server.py at the same commit, mlx 0.32.4, mlx-lm 0.32.2",
+ "method": "the three engines started side by side and asked in rotation; every prompt is new text (a fresh number at the start), max_tokens 1, 3 rounds",
+ "machine": "M3 Ultra 256 GB, macOS 26.4.1",
+ "models": [
+  {
+   "model": "gemma-4-26b-a4b-it-8bit",
+   "prompt_tokens": {
+    "1k": 1143,
+    "4k": 4473,
+    "16k": 17793
+   },
+   "seconds_to_first_token": {
+    "oMLX": {
+     "1k": [
+      1.956,
+      0.601,
+      0.601
+     ],
+     "4k": [
+      2.451,
+      2.423,
+      2.417
+     ],
+     "16k": [
+      10.717,
+      10.493,
+      10.442
+     ]
+    },
+    "Python": {
+     "1k": [
+      0.905,
+      0.901,
+      0.862
+     ],
+     "4k": [
+      2.853,
+      2.461,
+      2.716
+     ],
+     "16k": [
+      10.888,
+      10.964,
+      10.886
+     ]
+    },
+    "Swift": {
+     "1k": [
+      1.379,
+      0.568,
+      0.583
+     ],
+     "4k": [
+      2.535,
+      2.39,
+      2.435
+     ],
+     "16k": [
+      10.537,
+      10.513,
+      10.572
+     ]
+    }
+   }
+  },
+  {
+   "model": "Qwen3.5-9B-4bit",
+   "prompt_tokens": {
+    "1k": 930,
+    "4k": 3630,
+    "16k": 14430
+   },
+   "seconds_to_first_token": {
+    "oMLX": {
+     "1k": [
+      1.623,
+      0.858,
+      0.849
+     ],
+     "4k": [
+      3.042,
+      3.08,
+      3.028
+     ],
+     "16k": [
+      12.731,
+      12.713,
+      12.714
+     ]
+    },
+    "Python": {
+     "1k": [
+      0.934,
+      1.09,
+      1.082
+     ],
+     "4k": [
+      3.286,
+      3.238,
+      3.288
+     ],
+     "16k": [
+      13.437,
+      13.376,
+      13.346
+     ]
+    },
+    "Swift": {
+     "1k": [
+      0.81,
+      0.809,
+      0.846
+     ],
+     "4k": [
+      3.147,
+      3.161,
+      3.118
+     ],
+     "16k": [
+      12.911,
+      12.932,
+      12.961
+     ]
+    }
+   }
+  }
+ ]
+}

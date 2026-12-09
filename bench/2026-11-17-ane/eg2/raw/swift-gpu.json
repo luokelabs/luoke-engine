@@ -1,0 +1,132 @@
+{
+ "backend": "gpu",
+ "ready": {
+  "ready": true,
+  "dims": 768,
+  "module": "swift",
+  "media": false,
+  "backend": "mlx",
+  "lab": true,
+  "cache_limit_mb": 512,
+  "active_mb": 516,
+  "cache_mb": 5,
+  "peak_mb": 522
+ },
+ "ready_secs": 4.4,
+ "text": {
+  "short": {
+   "n": 32,
+   "chars_mean": 73,
+   "ms": 44.95,
+   "per_sec": 711.9,
+   "path": "builtin"
+  },
+  "medium": {
+   "n": 32,
+   "chars_mean": 201,
+   "ms": 90.76,
+   "per_sec": 352.6,
+   "path": "builtin"
+  },
+  "long": {
+   "n": 32,
+   "chars_mean": 10557,
+   "ms": 3397.87,
+   "per_sec": 9.4,
+   "path": "builtin"
+  }
+ },
+ "media_ready_secs": 1.6,
+ "media": [
+  {
+   "name": "png-768x768",
+   "kind": "image",
+   "ms": 143.42,
+   "error": null
+  },
+  {
+   "name": "png-1000x600",
+   "kind": "image",
+   "ms": 150.27,
+   "error": null
+  },
+  {
+   "name": "png-333x517",
+   "kind": "image",
+   "ms": 137.22,
+   "error": null
+  },
+  {
+   "name": "png-64x48",
+   "kind": "image",
+   "ms": 132.81,
+   "error": null
+  },
+  {
+   "name": "png-gray-640x480",
+   "kind": "image",
+   "ms": 136.2,
+   "error": null
+  },
+  {
+   "name": "png-rgba-500x500",
+   "kind": "image",
+   "ms": 138.63,
+   "error": null
+  },
+  {
+   "name": "png-2000x300",
+   "kind": "image",
+   "ms": 143.88,
+   "error": null
+  },
+  {
+   "name": "jpeg-1280x720",
+   "kind": "image",
+   "ms": 143.92,
+   "error": null
+  },
+  {
+   "name": "png-1000x600-b70",
+   "kind": "image",
+   "ms": 58.04,
+   "error": null
+  },
+  {
+   "name": "png-1600x1200-b560",
+   "kind": "image",
+   "ms": 322.04,
+   "error": null
+  },
+  {
+   "name": "say-en",
+   "kind": "audio",
+   "ms": 35.53,
+   "error": null
+  },
+  {
+   "name": "say-zh",
+   "kind": "audio",
+   "ms": 43.04,
+   "error": null
+  },
+  {
+   "name": "tone-1s",
+   "kind": "audio",
+   "ms": 25.41,
+   "error": null
+  },
+  {
+   "name": "tone-0.3s",
+   "kind": "audio",
+   "ms": 20.61,
+   "error": null
+  },
+  {
+   "name": "tone-44k-stereo",
+   "kind": "audio",
+   "ms": 41.4,
+   "error": null
+  }
+ ]
+}

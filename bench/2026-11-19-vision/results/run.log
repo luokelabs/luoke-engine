@@ -1,0 +1,110 @@
+== q640（280）--q-block 640
+build exit 0 302s
+02:47:03 放置 vision_b280：{"ops": {"none": 18892, "ane": 20909}, "cost_share": {"none": 0.0, "ane": 1.0}, "not_on_ane": {}}（218 s）
+02:47:04 编译好 <工作目录>/pk-q640/model.mlmodelc（310 MB）
+check exit 0 197s（含头一次加载）
+{'vision_280': 147.9, 'embed_s512': 24.0, 'embed_s256': 21.2}
+png-768x768 0.999856 0.997668
+png-1000x600 0.999944 0.994311
+png-333x517 0.999896 0.995686
+png-64x48 0.999947 0.997357
+png-gray-640x480 0.999919 0.991319
+png-rgba-500x500 0.999867 0.996687
+png-2000x300 0.99992 0.997702
+jpeg-1280x720 0.999907 0.991289
+bench exit 0
+png-768x768 {'tower_ms': 350.63, 'text_ms': 25.96, 'total_ms': 376.01}
+png-1000x600 {'tower_ms': 350.84, 'text_ms': 11.38, 'total_ms': 362.3}
+png-333x517 {'tower_ms': 348.89, 'text_ms': 26.07, 'total_ms': 374.96}
+png-64x48 {'tower_ms': 348.81, 'text_ms': 25.89, 'total_ms': 374.87}
+png-gray-640x480 {'tower_ms': 351.02, 'text_ms': 26.0, 'total_ms': 376.91}
+png-rgba-500x500 {'tower_ms': 350.92, 'text_ms': 25.83, 'total_ms': 376.82}
+png-2000x300 {'tower_ms': 349.78, 'text_ms': 26.08, 'total_ms': 376.72}
+jpeg-1280x720 {'tower_ms': 349.0, 'text_ms': 25.82, 'total_ms': 374.92}
+== q320（280）--q-block 320
+build exit 0 498s
+02:59:50 放置 vision_b280：{"ops": {"none": 28440, "ane": 29553}, "cost_share": {"none": 0.0, "ane": 1.0}, "not_on_ane": {}}（368 s）
+02:59:53 编译好 <工作目录>/pk-q320/model.mlmodelc（313 MB）
+check exit 0 233s（含头一次加载）
+{'vision_280': 228.2, 'embed_s512': 0.9, 'embed_s256': 0.9}
+png-768x768 0.999856 0.997668
+png-1000x600 0.999944 0.994311
+png-333x517 0.999896 0.995686
+png-64x48 0.999947 0.997357
+png-gray-640x480 0.999919 0.991319
+png-rgba-500x500 0.999867 0.996687
+png-2000x300 0.99992 0.997702
+jpeg-1280x720 0.999907 0.991289
+bench exit 0
+png-768x768 {'tower_ms': 255.39, 'text_ms': 26.02, 'total_ms': 281.46}
+png-1000x600 {'tower_ms': 255.08, 'text_ms': 11.4, 'total_ms': 266.52}
+png-333x517 {'tower_ms': 253.33, 'text_ms': 25.98, 'total_ms': 279.09}
+png-64x48 {'tower_ms': 253.4, 'text_ms': 25.94, 'total_ms': 279.5}
+png-gray-640x480 {'tower_ms': 253.09, 'text_ms': 26.12, 'total_ms': 279.22}
+png-rgba-500x500 {'tower_ms': 254.72, 'text_ms': 25.9, 'total_ms': 280.45}
+png-2000x300 {'tower_ms': 255.22, 'text_ms': 25.94, 'total_ms': 281.58}
+jpeg-1280x720 {'tower_ms': 255.55, 'text_ms': 27.56, 'total_ms': 282.04}
+== q160（280）--q-block 160
+build exit 0 1117s
+03:22:46 放置 vision_b280：{"ops": {"none": 47536, "ane": 46841}, "cost_share": {"none": 0.0, "ane": 1.0}, "not_on_ane": {}}（884 s）
+03:22:49 编译好 <工作目录>/pk-q160/model.mlmodelc（319 MB）
+check exit 0 550s（含头一次加载）
+{'vision_280': 545.9, 'embed_s512': 0.9, 'embed_s256': 0.9}
+png-768x768 0.999856 0.997668
+png-1000x600 0.999944 0.994311
+png-333x517 0.999896 0.995686
+png-64x48 0.999947 0.997357
+png-gray-640x480 0.999919 0.991319
+png-rgba-500x500 0.999867 0.996687
+png-2000x300 0.99992 0.997702
+jpeg-1280x720 0.999907 0.991289
+bench exit 0
+png-768x768 {'tower_ms': 246.29, 'text_ms': 25.8, 'total_ms': 272.3}
+png-1000x600 {'tower_ms': 246.0, 'text_ms': 11.25, 'total_ms': 257.32}
+png-333x517 {'tower_ms': 244.49, 'text_ms': 25.68, 'total_ms': 271.42}
+png-64x48 {'tower_ms': 244.22, 'text_ms': 25.76, 'total_ms': 270.08}
+png-gray-640x480 {'tower_ms': 244.29, 'text_ms': 25.71, 'total_ms': 270.12}
+png-rgba-500x500 {'tower_ms': 244.24, 'text_ms': 25.75, 'total_ms': 269.86}
+png-2000x300 {'tower_ms': 244.96, 'text_ms': 25.67, 'total_ms': 272.01}
+jpeg-1280x720 {'tower_ms': 245.23, 'text_ms': 25.87, 'total_ms': 271.09}
+== q640k（280）--q-block 640 --key-mask
+build exit 0 299s
+03:37:25 放置 vision_b280：{"ops": {"none": 18880, "ane": 20905}, "cost_share": {"none": 0.0, "ane": 1.0}, "not_on_ane": {}}（217 s）
+03:37:26 编译好 <工作目录>/pk-q640k/model.mlmodelc（310 MB）
+check exit 0 151s（含头一次加载）
+{'vision_280': 145.6, 'embed_s512': 0.9, 'embed_s256': 0.9}
+png-768x768 0.999856 0.997668
+png-1000x600 0.999944 0.994311
+png-333x517 0.999896 0.995686
+png-64x48 0.999947 0.997357
+png-gray-640x480 0.999919 0.991319
+png-rgba-500x500 0.999867 0.996687
+png-2000x300 0.99992 0.997702
+jpeg-1280x720 0.999907 0.991289
+bench exit 0
+png-768x768 {'tower_ms': 347.81, 'text_ms': 26.05, 'total_ms': 374.8}
+png-1000x600 {'tower_ms': 347.64, 'text_ms': 11.36, 'total_ms': 359.0}
+png-333x517 {'tower_ms': 347.43, 'text_ms': 25.76, 'total_ms': 373.2}
+png-64x48 {'tower_ms': 347.25, 'text_ms': 25.76, 'total_ms': 373.02}
+png-gray-640x480 {'tower_ms': 347.34, 'text_ms': 25.71, 'total_ms': 373.05}
+png-rgba-500x500 {'tower_ms': 347.52, 'text_ms': 25.79, 'total_ms': 373.31}
+png-2000x300 {'tower_ms': 347.41, 'text_ms': 25.84, 'total_ms': 373.34}
+jpeg-1280x720 {'tower_ms': 347.55, 'text_ms': 26.07, 'total_ms': 375.96}
+== b560-q640（560）--q-block 640
+build exit 0 694s
+03:54:44 放置 vision_b560：{"ops": {"none": 28440, "ane": 29553}, "cost_share": {"none": 0.0, "ane": 1.0}, "not_on_ane": {}}（559 s）
+03:54:46 编译好 <工作目录>/pk-b560-q640/model.mlmodelc（313 MB）
+check exit 0 462s（含头一次加载）
+{'vision_560': 421.0, 'embed_s1024': 38.6}
+png-1600x1200-b560 0.999915 0.995174
+bench exit 0
+png-1600x1200-b560 {'tower_ms': 1531.36, 'text_ms': 65.23, 'total_ms': 1596.51}
+== b560-q320（560）--q-block 320
+build exit 0 1628s
+04:29:53 放置 vision_b560：{"ops": {"none": 47536, "ane": 46841}, "cost_share": {"none": 0.0, "ane": 1.0}, "not_on_ane": {}}（1391 s）
+04:29:56 编译好 <工作目录>/pk-b560-q320/model.mlmodelc（319 MB）
+check exit 0 1049s（含头一次加载）
+{'vision_560': 1045.7, 'embed_s1024': 0.9}
+png-1600x1200-b560 0.999915 0.995174
+bench exit 0
+png-1600x1200-b560 {'tower_ms': 1537.76, 'text_ms': 64.45, 'total_ms': 1602.08}

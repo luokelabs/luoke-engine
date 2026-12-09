@@ -1,0 +1,256 @@
+{
+ "functions": {
+  "vision_b70": {
+   "inputs": [
+    {
+     "name": "pixels",
+     "shape": [
+      1,
+      768,
+      1,
+      630
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "place",
+     "shape": [
+      1,
+      768,
+      1,
+      630
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "cos",
+     "shape": [
+      1,
+      64,
+      1,
+      630
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "sin",
+     "shape": [
+      1,
+      64,
+      1,
+      630
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "mask",
+     "shape": [
+      1,
+      630,
+      1,
+      630
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "pool",
+     "shape": [
+      1,
+      70,
+      1,
+      630
+     ],
+     "dtype": "fp16"
+    }
+   ],
+   "outputs": [
+    "features"
+   ],
+   "convert_secs": 108.0,
+   "op": "vision",
+   "budget": 70,
+   "patches": 630,
+   "q_block": 0,
+   "placement": {
+    "ops": {
+     "none": 11120,
+     "ane": 14217
+    },
+    "cost_share": {
+     "none": 0.0,
+     "ane": 1.0
+    },
+    "not_on_ane": {}
+   }
+  },
+  "vision_b280": {
+   "inputs": [
+    {
+     "name": "pixels",
+     "shape": [
+      1,
+      768,
+      1,
+      2520
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "place",
+     "shape": [
+      1,
+      768,
+      1,
+      2520
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "cos",
+     "shape": [
+      1,
+      64,
+      1,
+      2520
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "sin",
+     "shape": [
+      1,
+      64,
+      1,
+      2520
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "mask",
+     "shape": [
+      1,
+      2520,
+      1,
+      2520
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "pool",
+     "shape": [
+      1,
+      280,
+      1,
+      2520
+     ],
+     "dtype": "fp16"
+    }
+   ],
+   "outputs": [
+    "features"
+   ],
+   "convert_secs": 283.3,
+   "op": "vision",
+   "budget": 280,
+   "patches": 2520,
+   "q_block": 640,
+   "placement": {
+    "ops": {
+     "none": 18892,
+     "ane": 20909
+    },
+    "cost_share": {
+     "none": 0.0,
+     "ane": 1.0
+    },
+    "not_on_ane": {}
+   }
+  },
+  "vision_b560": {
+   "inputs": [
+    {
+     "name": "pixels",
+     "shape": [
+      1,
+      768,
+      1,
+      5040
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "place",
+     "shape": [
+      1,
+      768,
+      1,
+      5040
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "cos",
+     "shape": [
+      1,
+      64,
+      1,
+      5040
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "sin",
+     "shape": [
+      1,
+      64,
+      1,
+      5040
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "mask",
+     "shape": [
+      1,
+      5040,
+      1,
+      5040
+     ],
+     "dtype": "fp16"
+    },
+    {
+     "name": "pool",
+     "shape": [
+      1,
+      560,
+      1,
+      5040
+     ],
+     "dtype": "fp16"
+    }
+   ],
+   "outputs": [
+    "features"
+   ],
+   "convert_secs": 920.5,
+   "op": "vision",
+   "budget": 560,
+   "patches": 5040,
+   "q_block": 640,
+   "placement": {
+    "ops": {
+     "none": 28440,
+     "ane": 29553
+    },
+    "cost_share": {
+     "none": 0.0,
+     "ane": 1.0
+    },
+    "not_on_ane": {}
+   }
+  }
+ },
+ "int8_block": 0,
+ "compiled_bytes": 323010909,
+ "single_function": false
+}

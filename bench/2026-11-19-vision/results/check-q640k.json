@@ -1,0 +1,113 @@
+{
+ "cases": [
+  {
+   "name": "png-768x768",
+   "kind": "image",
+   "tower_ms": 364.69,
+   "text_ms": 956.52,
+   "slots": 256,
+   "rows": 256,
+   "size": 280,
+   "text_seq": 512,
+   "cos_vs_mlx": 0.999856,
+   "tower_cos_min": 0.997668,
+   "tower_cos_mean": 0.999866
+  },
+  {
+   "name": "png-1000x600",
+   "kind": "image",
+   "tower_ms": 349.41,
+   "text_ms": 938.44,
+   "slots": 252,
+   "rows": 252,
+   "size": 280,
+   "text_seq": 256,
+   "cos_vs_mlx": 0.999944,
+   "tower_cos_min": 0.994311,
+   "tower_cos_mean": 0.99986
+  },
+  {
+   "name": "png-333x517",
+   "kind": "image",
+   "tower_ms": 349.65,
+   "text_ms": 26.11,
+   "slots": 260,
+   "rows": 260,
+   "size": 280,
+   "text_seq": 512,
+   "cos_vs_mlx": 0.999896,
+   "tower_cos_min": 0.995686,
+   "tower_cos_mean": 0.999811
+  },
+  {
+   "name": "png-64x48",
+   "kind": "image",
+   "tower_ms": 349.16,
+   "text_ms": 25.85,
+   "slots": 266,
+   "rows": 266,
+   "size": 280,
+   "text_seq": 512,
+   "cos_vs_mlx": 0.999947,
+   "tower_cos_min": 0.997357,
+   "tower_cos_mean": 0.999917
+  },
+  {
+   "name": "png-gray-640x480",
+   "kind": "image",
+   "tower_ms": 347.36,
+   "text_ms": 25.73,
+   "slots": 266,
+   "rows": 266,
+   "size": 280,
+   "text_seq": 512,
+   "cos_vs_mlx": 0.999919,
+   "tower_cos_min": 0.991319,
+   "tower_cos_mean": 0.999818
+  },
+  {
+   "name": "png-rgba-500x500",
+   "kind": "image",
+   "tower_ms": 349.24,
+   "text_ms": 25.82,
+   "slots": 256,
+   "rows": 256,
+   "size": 280,
+   "text_seq": 512,
+   "cos_vs_mlx": 0.999867,
+   "tower_cos_min": 0.996687,
+   "tower_cos_mean": 0.999845
+  },
+  {
+   "name": "png-2000x300",
+   "kind": "image",
+   "tower_ms": 349.33,
+   "text_ms": 28.75,
+   "slots": 258,
+   "rows": 258,
+   "size": 280,
+   "text_seq": 512,
+   "cos_vs_mlx": 0.99992,
+   "tower_cos_min": 0.997702,
+   "tower_cos_mean": 0.999845
+  },
+  {
+   "name": "jpeg-1280x720",
+   "kind": "image",
+   "tower_ms": 349.83,
+   "text_ms": 26.0,
+   "slots": 264,
+   "rows": 264,
+   "size": 280,
+   "text_seq": 512,
+   "cos_vs_mlx": 0.999907,
+   "tower_cos_min": 0.991289,
+   "tower_cos_mean": 0.999809
+  }
+ ],
+ "load_secs": {
+  "vision_280": 145.6,
+  "embed_s512": 0.9,
+  "embed_s256": 0.9
+ }
+}

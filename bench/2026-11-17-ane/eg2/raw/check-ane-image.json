@@ -1,0 +1,143 @@
+{
+ "cases": [
+  {
+   "name": "png-768x768",
+   "kind": "image",
+   "tower_ms": 209042.22,
+   "text_ms": 50365.92,
+   "slots": 256,
+   "rows": 256,
+   "size": 280,
+   "text_seq": 512,
+   "cos_vs_mlx": 0.999856,
+   "tower_cos_min": 0.997668,
+   "tower_cos_mean": 0.999866
+  },
+  {
+   "name": "png-1000x600",
+   "kind": "image",
+   "tower_ms": 370.86,
+   "text_ms": 25509.96,
+   "slots": 252,
+   "rows": 252,
+   "size": 280,
+   "text_seq": 256,
+   "cos_vs_mlx": 0.999944,
+   "tower_cos_min": 0.994311,
+   "tower_cos_mean": 0.99986
+  },
+  {
+   "name": "png-333x517",
+   "kind": "image",
+   "tower_ms": 377.17,
+   "text_ms": 31.18,
+   "slots": 260,
+   "rows": 260,
+   "size": 280,
+   "text_seq": 512,
+   "cos_vs_mlx": 0.999896,
+   "tower_cos_min": 0.995686,
+   "tower_cos_mean": 0.999811
+  },
+  {
+   "name": "png-64x48",
+   "kind": "image",
+   "tower_ms": 370.16,
+   "text_ms": 25.89,
+   "slots": 266,
+   "rows": 266,
+   "size": 280,
+   "text_seq": 512,
+   "cos_vs_mlx": 0.999947,
+   "tower_cos_min": 0.997357,
+   "tower_cos_mean": 0.999917
+  },
+  {
+   "name": "png-gray-640x480",
+   "kind": "image",
+   "tower_ms": 369.06,
+   "text_ms": 26.47,
+   "slots": 266,
+   "rows": 266,
+   "size": 280,
+   "text_seq": 512,
+   "cos_vs_mlx": 0.999919,
+   "tower_cos_min": 0.991319,
+   "tower_cos_mean": 0.999818
+  },
+  {
+   "name": "png-rgba-500x500",
+   "kind": "image",
+   "tower_ms": 373.13,
+   "text_ms": 26.43,
+   "slots": 256,
+   "rows": 256,
+   "size": 280,
+   "text_seq": 512,
+   "cos_vs_mlx": 0.999867,
+   "tower_cos_min": 0.996687,
+   "tower_cos_mean": 0.999845
+  },
+  {
+   "name": "png-2000x300",
+   "kind": "image",
+   "tower_ms": 371.5,
+   "text_ms": 26.67,
+   "slots": 258,
+   "rows": 258,
+   "size": 280,
+   "text_seq": 512,
+   "cos_vs_mlx": 0.99992,
+   "tower_cos_min": 0.997702,
+   "tower_cos_mean": 0.999845
+  },
+  {
+   "name": "jpeg-1280x720",
+   "kind": "image",
+   "tower_ms": 351.64,
+   "text_ms": 25.69,
+   "slots": 264,
+   "rows": 264,
+   "size": 280,
+   "text_seq": 512,
+   "cos_vs_mlx": 0.999907,
+   "tower_cos_min": 0.991289,
+   "tower_cos_mean": 0.999809
+  },
+  {
+   "name": "png-1000x600-b70",
+   "kind": "image",
+   "tower_ms": 72010.75,
+   "text_ms": 156344.68,
+   "slots": 60,
+   "rows": 60,
+   "size": 70,
+   "text_seq": 128,
+   "cos_vs_mlx": 0.999926,
+   "tower_cos_min": 0.99952,
+   "tower_cos_mean": 0.999909
+  },
+  {
+   "name": "png-1600x1200-b560",
+   "kind": "image",
+   "tower_ms": 555774.28,
+   "text_ms": 48796.33,
+   "slots": 540,
+   "rows": 540,
+   "size": 560,
+   "text_seq": 1024,
+   "cos_vs_mlx": 0.999915,
+   "tower_cos_min": 0.995174,
+   "tower_cos_mean": 0.999845
+  }
+ ],
+ "load_secs": {
+  "vision_280": 208.7,
+  "vision_70": 72.0,
+  "vision_560": 554.2,
+  "embed_s512": 50.3,
+  "embed_s256": 25.5,
+  "embed_s128": 156.3,
+  "embed_s1024": 48.7
+ }
+}

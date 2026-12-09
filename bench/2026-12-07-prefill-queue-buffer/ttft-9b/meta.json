@@ -1,0 +1,81 @@
+{
+ "label": "main-747a0c6",
+ "note": "",
+ "model": "Qwen3.5-9B-4bit",
+ "serve_args": "",
+ "engine_version": "0.1.4",
+ "engine_sha256": "1d001be5a5f46923a20bff22caf6b33aa2a7773f3b2e6237651a8540475c7a79",
+ "machine": "arm64",
+ "macos": "26.4.1",
+ "started": "2026-12-07 22:01:53",
+ "load_start": [
+  2.3798828125,
+  2.72119140625,
+  2.89453125
+ ],
+ "args": {
+  "model": "Qwen3.5-9B-4bit",
+  "label": "main-747a0c6",
+  "note": "",
+  "serve_args": "",
+  "scenarios": [
+   "burst",
+   "closed",
+   "prefill"
+  ],
+  "concurrency": [
+   1,
+   4,
+   8,
+   16
+  ],
+  "bursts": 6,
+  "stall_decoders": [
+   1,
+   4
+  ],
+  "long_tokens": 8192,
+  "cutin_after": 1.0,
+  "prefill_lengths": [
+   128,
+   256,
+   512,
+   1024,
+   2048,
+   4096
+  ],
+  "rounds": 3,
+  "closed_requests": 24,
+  "system_tokens": 600,
+  "user_tokens": 250,
+  "short_max_tokens": 64,
+  "decoder_max_tokens": 6000,
+  "mixed_clients": 16,
+  "mixed_long": 4,
+  "mixed_long_requests": 2,
+  "mixed_long_max_tokens": 16,
+  "open_decoders": 8,
+  "open_seconds": 48.0,
+  "open_short_rate": 1.0,
+  "seed": 20261202
+ },
+ "serve_command": [
+  "serve",
+  "--base-path",
+  "--model-dir",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "64628",
+  "--memory-guard-gb",
+  "0",
+  "--max-concurrent-requests",
+  "16"
+ ],
+ "finished": "2026-12-07 22:08:17",
+ "load_end": [
+  3.93701171875,
+  3.64306640625,
+  3.27880859375
+ ]
+}

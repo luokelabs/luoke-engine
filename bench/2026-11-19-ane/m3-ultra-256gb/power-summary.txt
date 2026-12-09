@@ -1,0 +1,35 @@
+idle:asr-gpu@Qwen3-ASR-1.7B-8bit 15.06 s 0 条 3.22 W 
+asr-gpu@Qwen3-ASR-1.7B-8bit:utt 40.23 s 340 条 76.12 W 多用 8.626 J/条
+idle:asr-ane@Qwen3-ASR-1.7B-8bit 15.06 s 0 条 2.23 W 
+asr-ane@Qwen3-ASR-1.7B-8bit:utt 184.28 s 340 条 21.96 W 多用 10.697 J/条
+idle:asr-cpu@Qwen3-ASR-1.7B-8bit 15.06 s 0 条 2.07 W 
+asr-cpu@Qwen3-ASR-1.7B-8bit:utt 29.88 s 40 条 31.5 W 多用 21.986 J/条
+idle:asr-gpu@Qwen3-ASR-0.6B-8bit 15.06 s 0 条 2.32 W 
+asr-gpu@Qwen3-ASR-0.6B-8bit:utt 28.16 s 340 条 48.37 W 多用 3.814 J/条
+idle:asr-ane@Qwen3-ASR-0.6B-8bit 15.06 s 0 条 5.96 W 
+asr-ane@Qwen3-ASR-0.6B-8bit:utt 109.09 s 340 条 20.53 W 多用 4.675 J/条
+idle:asr-cpu@Qwen3-ASR-0.6B-8bit 15.06 s 0 条 2.39 W 
+asr-cpu@Qwen3-ASR-0.6B-8bit:utt 14.39 s 40 条 28.15 W 多用 9.270 J/条
+idle:eg2-check 15.06 s 0 条 2.1 W 
+idle:eg2-media-ane 15.06 s 0 条 2.2 W 
+eg2-media-ane:image-280 20.26 s 72 条 15.6 W 多用 3.770 J/条
+eg2-media-ane:image-70 20.02 s 529 条 18.02 W 多用 0.598 J/条
+eg2-media-ane:audio-512 20.01 s 1120 条 16.78 W 多用 0.260 J/条
+eg2-media-ane:audio-128 20.01 s 1744 条 19.28 W 多用 0.196 J/条
+idle:eg2-media-gpu 15.05 s 0 条 2.25 W 
+eg2-media-gpu:image-280 20.1 s 185 条 101.41 W 多用 10.772 J/条
+eg2-media-gpu:image-70 20.0 s 531 条 70.6 W 多用 2.574 J/条
+eg2-media-gpu:audio-512 20.01 s 736 条 57.68 W 多用 1.507 J/条
+eg2-media-gpu:audio-128 20.01 s 902 条 46.52 W 多用 0.982 J/条
+idle:eg2-text-gpu 15.06 s 0 条 3.19 W 
+eg2-text-gpu:text-short 20.02 s 13664 条 61.1 W 多用 0.085 J/条
+eg2-text-gpu:text-medium 20.03 s 7232 条 73.56 W 多用 0.195 J/条
+eg2-text-gpu:text-long 22.68 s 256 条 119.86 W 多用 10.337 J/条
+idle:eg2-text-ane 15.06 s 0 条 2.55 W 
+eg2-text-ane:text-short 20.02 s 13312 条 20.19 W 多用 0.027 J/条
+eg2-text-ane:text-medium 20.09 s 3392 条 19.88 W 多用 0.103 J/条
+eg2-text-ane:text-long 22.68 s 128 条 15.32 W 多用 2.263 J/条
+idle:score-gpu 15.05 s 0 条 2.43 W 
+score-gpu:score-session 20.71 s 1513 条 57.42 W 多用 0.753 J/条
+idle:score-ane 15.06 s 0 条 2.3 W 
+score-ane:score-session 20.17 s 267 条 19.14 W 多用 1.272 J/条

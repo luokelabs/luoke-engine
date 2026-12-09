@@ -1,0 +1,59 @@
+{
+ "Apple M3 Ultra": {
+  "use": [
+   "embed_s128",
+   "embed_s256",
+   "embed_s512",
+   "embed_s1024",
+   "embed_s2048"
+  ],
+  "ane_ms": {
+   "embed_s128": 15.83,
+   "embed_s256": 16.59,
+   "embed_s512": 30.6,
+   "embed_s1024": 70.01,
+   "embed_s2048": 184.06
+  },
+  "gpu_ms": {
+   "embed_s128": 54.14,
+   "embed_s256": 84.5,
+   "embed_s512": 94.37,
+   "embed_s1024": 166.22,
+   "embed_s2048": 327.5
+  },
+  "k": 2.0,
+  "measured": "2026-12-03, macOS 26.4.1（gpu_ms 是 GPU 被别的任务占满时量的，偏大）"
+ },
+ "Apple M6": {
+  "use": [
+   "embed_s128",
+   "embed_s256",
+   "embed_s512",
+   "embed_s1024",
+   "embed_s2048"
+  ],
+  "ane_ms": {
+   "embed_s128": 37.97,
+   "embed_s256": 39.74,
+   "embed_s512": 47.55,
+   "embed_s1024": 65.51,
+   "embed_s2048": 109.12
+  },
+  "gpu_ms": {
+   "embed_s128": 39.2,
+   "embed_s256": 41.67,
+   "embed_s512": 49.25,
+   "embed_s1024": 70.05,
+   "embed_s2048": 134.95
+  },
+  "k": 2.0,
+  "measured": "2026-12-03, macOS 27.0.1"
+ },
+ "default": {
+  "use": [
+   "embed_s128",
+   "embed_s256"
+  ],
+  "measured": "没量的芯片：只用最短的两档"
+ }
+}

@@ -1,0 +1,19 @@
+ 9:25  up 58 days,  1:41, 15 users, load averages: 4.84 5.17 4.83
+09:25:41 round 1 k8
+09:28:08 exit 0
+ 9:28  up 58 days,  1:44, 15 users, load averages: 3.12 4.27 4.51
+09:28:08 round 1 k6
+09:30:26 exit 0
+ 9:30  up 58 days,  1:46, 15 users, load averages: 2.55 3.56 4.18
+09:30:26 round 1 k4
+09:32:38 exit 0
+ 9:32  up 58 days,  1:48, 15 users, load averages: 2.34 3.15 3.93
+09:32:38 round 2 k8
+09:35:02 exit 0
+ 9:35  up 58 days,  1:51, 15 users, load averages: 2.48 2.93 3.72
+09:35:02 round 2 k6
+09:37:20 exit 0
+ 9:37  up 58 days,  1:53, 15 users, load averages: 2.67 3.04 3.65
+09:37:20 round 2 k4
+09:39:31 exit 0
+ 9:39  up 58 days,  1:55, 15 users, load averages: 2.27 2.74 3.44

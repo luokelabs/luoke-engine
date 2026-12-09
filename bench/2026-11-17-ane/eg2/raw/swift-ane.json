@@ -1,0 +1,41 @@
+{
+ "backend": "ane",
+ "ready": {
+  "ready": true,
+  "dims": 768,
+  "module": "swift",
+  "media": false,
+  "backend": "ane",
+  "ane": "ok",
+  "lab": true,
+  "cache_limit_mb": 512,
+  "active_mb": 0,
+  "cache_mb": 0,
+  "peak_mb": 0
+ },
+ "ready_secs": 1.6,
+ "ane_loaded_secs": 168.4,
+ "text": {
+  "short": {
+   "n": 32,
+   "chars_mean": 73,
+   "ms": 45.56,
+   "per_sec": 702.4,
+   "path": "ane-embeddinggemma2@1.0.0"
+  },
+  "medium": {
+   "n": 32,
+   "chars_mean": 201,
+   "ms": 176.3,
+   "per_sec": 181.5,
+   "path": "ane-embeddinggemma2@1.0.0"
+  },
+  "long": {
+   "n": 32,
+   "chars_mean": 10557,
+   "ms": 5776.7,
+   "per_sec": 5.5,
+   "path": "ane-embeddinggemma2@1.0.0"
+  }
+ }
+}

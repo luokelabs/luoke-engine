@@ -1,0 +1,167 @@
+{
+ "cases": [
+  {
+   "name": "png-768x768",
+   "kind": "image",
+   "tower_ms": 151080.08,
+   "text_ms": 29291.46,
+   "slots": 256,
+   "rows": 256,
+   "size": 280,
+   "text_seq": 512,
+   "cos_vs_mlx": 0.999856
+  },
+  {
+   "name": "png-1000x600",
+   "kind": "image",
+   "tower_ms": 368.05,
+   "text_ms": 21020.98,
+   "slots": 252,
+   "rows": 252,
+   "size": 280,
+   "text_seq": 256,
+   "cos_vs_mlx": 0.999944
+  },
+  {
+   "name": "png-333x517",
+   "kind": "image",
+   "tower_ms": 358.92,
+   "text_ms": 29.88,
+   "slots": 260,
+   "rows": 260,
+   "size": 280,
+   "text_seq": 512,
+   "cos_vs_mlx": 0.999896
+  },
+  {
+   "name": "png-64x48",
+   "kind": "image",
+   "tower_ms": 350.1,
+   "text_ms": 25.93,
+   "slots": 266,
+   "rows": 266,
+   "size": 280,
+   "text_seq": 512,
+   "cos_vs_mlx": 0.999947
+  },
+  {
+   "name": "png-gray-640x480",
+   "kind": "image",
+   "tower_ms": 350.51,
+   "text_ms": 25.51,
+   "slots": 266,
+   "rows": 266,
+   "size": 280,
+   "text_seq": 512,
+   "cos_vs_mlx": 0.999919
+  },
+  {
+   "name": "png-rgba-500x500",
+   "kind": "image",
+   "tower_ms": 350.31,
+   "text_ms": 25.69,
+   "slots": 256,
+   "rows": 256,
+   "size": 280,
+   "text_seq": 512,
+   "cos_vs_mlx": 0.999867
+  },
+  {
+   "name": "png-2000x300",
+   "kind": "image",
+   "tower_ms": 351.02,
+   "text_ms": 25.94,
+   "slots": 258,
+   "rows": 258,
+   "size": 280,
+   "text_seq": 512,
+   "cos_vs_mlx": 0.99992
+  },
+  {
+   "name": "jpeg-1280x720",
+   "kind": "image",
+   "tower_ms": 349.7,
+   "text_ms": 25.62,
+   "slots": 264,
+   "rows": 264,
+   "size": 280,
+   "text_seq": 512,
+   "cos_vs_mlx": 0.999907
+  },
+  {
+   "name": "png-1000x600-b70",
+   "kind": "image",
+   "tower_ms": 48876.22,
+   "text_ms": 19921.57,
+   "slots": 60,
+   "rows": 60,
+   "size": 70,
+   "text_seq": 128,
+   "cos_vs_mlx": 0.999926
+  },
+  {
+   "name": "say-en",
+   "kind": "audio",
+   "tower_ms": 13704.23,
+   "text_ms": 8.96,
+   "slots": 53,
+   "rows": 53,
+   "size": 512,
+   "text_seq": 128,
+   "cos_vs_mlx": 0.999939
+  },
+  {
+   "name": "say-zh",
+   "kind": "audio",
+   "tower_ms": 13.23,
+   "text_ms": 5.29,
+   "slots": 103,
+   "rows": 103,
+   "size": 512,
+   "text_seq": 128,
+   "cos_vs_mlx": 0.999948
+  },
+  {
+   "name": "tone-1s",
+   "kind": "audio",
+   "tower_ms": 10619.61,
+   "text_ms": 9.1,
+   "slots": 25,
+   "rows": 25,
+   "size": 128,
+   "text_seq": 128,
+   "cos_vs_mlx": 0.998657
+  },
+  {
+   "name": "tone-0.3s",
+   "kind": "audio",
+   "tower_ms": 6.24,
+   "text_ms": 5.27,
+   "slots": 8,
+   "rows": 8,
+   "size": 128,
+   "text_seq": 128,
+   "cos_vs_mlx": 0.999041
+  },
+  {
+   "name": "tone-44k-stereo",
+   "kind": "audio",
+   "tower_ms": 21.06,
+   "text_ms": 5.38,
+   "slots": 50,
+   "rows": 50,
+   "size": 512,
+   "text_seq": 128,
+   "cos_vs_mlx": 0.999806
+  }
+ ],
+ "load_secs": {
+  "vision_280": 150.7,
+  "vision_70": 48.8,
+  "audio_512": 13.7,
+  "audio_128": 10.6,
+  "embed_s512": 29.3,
+  "embed_s256": 21.0,
+  "embed_s128": 19.9
+ }
+}

@@ -1,0 +1,70 @@
+{"label": "idle:asr-gpu@Qwen3-ASR-1.7B-8bit", "phase": "start", "t": 1795033259.714858}
+{"label": "idle:asr-gpu@Qwen3-ASR-1.7B-8bit", "phase": "end", "t": 1795033274.774444, "items": 0}
+{"label": "asr-gpu@Qwen3-ASR-1.7B-8bit:utt", "phase": "start", "t": 1795033277.978622}
+{"label": "asr-gpu@Qwen3-ASR-1.7B-8bit:utt", "phase": "end", "t": 1795033318.2072341, "items": 340}
+{"label": "idle:asr-ane@Qwen3-ASR-1.7B-8bit", "phase": "start", "t": 1795033321.4663382}
+{"label": "idle:asr-ane@Qwen3-ASR-1.7B-8bit", "phase": "end", "t": 1795033336.52647, "items": 0}
+{"label": "asr-ane@Qwen3-ASR-1.7B-8bit:utt", "phase": "start", "t": 1795033577.20704}
+{"label": "asr-ane@Qwen3-ASR-1.7B-8bit:utt", "phase": "end", "t": 1795033761.482504, "items": 340}
+{"label": "idle:asr-cpu@Qwen3-ASR-1.7B-8bit", "phase": "start", "t": 1795033765.214561}
+{"label": "idle:asr-cpu@Qwen3-ASR-1.7B-8bit", "phase": "end", "t": 1795033780.275054, "items": 0}
+{"label": "asr-cpu@Qwen3-ASR-1.7B-8bit:utt", "phase": "start", "t": 1795033803.4014652}
+{"label": "asr-cpu@Qwen3-ASR-1.7B-8bit:utt", "phase": "end", "t": 1795033833.283902, "items": 40}
+{"label": "idle:asr-gpu@Qwen3-ASR-0.6B-8bit", "phase": "start", "t": 1795033850.818121}
+{"label": "idle:asr-gpu@Qwen3-ASR-0.6B-8bit", "phase": "end", "t": 1795033865.881152, "items": 0}
+{"label": "asr-gpu@Qwen3-ASR-0.6B-8bit:utt", "phase": "start", "t": 1795033866.490861}
+{"label": "asr-gpu@Qwen3-ASR-0.6B-8bit:utt", "phase": "end", "t": 1795033894.655715, "items": 340}
+{"label": "idle:asr-ane@Qwen3-ASR-0.6B-8bit", "phase": "start", "t": 1795033897.926906}
+{"label": "idle:asr-ane@Qwen3-ASR-0.6B-8bit", "phase": "end", "t": 1795033912.985885, "items": 0}
+{"label": "asr-ane@Qwen3-ASR-0.6B-8bit:utt", "phase": "start", "t": 1795034064.917749}
+{"label": "asr-ane@Qwen3-ASR-0.6B-8bit:utt", "phase": "end", "t": 1795034174.003905, "items": 340}
+{"label": "idle:asr-cpu@Qwen3-ASR-0.6B-8bit", "phase": "start", "t": 1795034177.6188412}
+{"label": "idle:asr-cpu@Qwen3-ASR-0.6B-8bit", "phase": "end", "t": 1795034192.674043, "items": 0}
+{"label": "asr-cpu@Qwen3-ASR-0.6B-8bit:utt", "phase": "start", "t": 1795034211.1200159}
+{"label": "asr-cpu@Qwen3-ASR-0.6B-8bit:utt", "phase": "end", "t": 1795034225.512054, "items": 40}
+{"label": "idle:eg2-check", "phase": "start", "t": 1795034241.120526}
+{"label": "idle:eg2-check", "phase": "end", "t": 1795034256.176096, "items": 0}
+{"label": "idle:eg2-media-ane", "phase": "start", "t": 1795034629.905542}
+{"label": "idle:eg2-media-ane", "phase": "end", "t": 1795034644.97043, "items": 0}
+{"label": "eg2-media-ane:image-280", "phase": "start", "t": 1795034672.820829}
+{"label": "eg2-media-ane:image-280", "phase": "end", "t": 1795034693.0853472, "items": 72, "steps": 72}
+{"label": "eg2-media-ane:image-70", "phase": "start", "t": 1795034693.085542}
+{"label": "eg2-media-ane:image-70", "phase": "end", "t": 1795034713.100828, "items": 529, "steps": 529}
+{"label": "eg2-media-ane:audio-512", "phase": "start", "t": 1795034713.102221}
+{"label": "eg2-media-ane:audio-512", "phase": "end", "t": 1795034733.116531, "items": 1120, "steps": 1120}
+{"label": "eg2-media-ane:audio-128", "phase": "start", "t": 1795034733.1167428}
+{"label": "eg2-media-ane:audio-128", "phase": "end", "t": 1795034753.126903, "items": 1744, "steps": 1744}
+{"label": "idle:eg2-media-gpu", "phase": "start", "t": 1795034756.7020102}
+{"label": "idle:eg2-media-gpu", "phase": "end", "t": 1795034771.754407, "items": 0}
+{"label": "eg2-media-gpu:image-280", "phase": "start", "t": 1795034797.024062}
+{"label": "eg2-media-gpu:image-280", "phase": "end", "t": 1795034817.121547, "items": 185, "steps": 185}
+{"label": "eg2-media-gpu:image-70", "phase": "start", "t": 1795034817.1217742}
+{"label": "eg2-media-gpu:image-70", "phase": "end", "t": 1795034837.122654, "items": 531, "steps": 531}
+{"label": "eg2-media-gpu:audio-512", "phase": "start", "t": 1795034837.1229482}
+{"label": "eg2-media-gpu:audio-512", "phase": "end", "t": 1795034857.1300852, "items": 736, "steps": 736}
+{"label": "eg2-media-gpu:audio-128", "phase": "start", "t": 1795034857.130283}
+{"label": "eg2-media-gpu:audio-128", "phase": "end", "t": 1795034877.1364942, "items": 902, "steps": 902}
+{"label": "idle:eg2-text-gpu", "phase": "start", "t": 1795034880.465599}
+{"label": "idle:eg2-text-gpu", "phase": "end", "t": 1795034895.52801, "items": 0}
+{"label": "eg2-text-gpu:text-short", "phase": "start", "t": 1795034899.456606}
+{"label": "eg2-text-gpu:text-short", "phase": "end", "t": 1795034919.471937, "items": 13664, "steps": 427}
+{"label": "eg2-text-gpu:text-medium", "phase": "start", "t": 1795034920.1666272}
+{"label": "eg2-text-gpu:text-medium", "phase": "end", "t": 1795034940.2009149, "items": 7232, "steps": 226}
+{"label": "eg2-text-gpu:text-long", "phase": "start", "t": 1795034959.9564412}
+{"label": "eg2-text-gpu:text-long", "phase": "end", "t": 1795034982.6381881, "items": 256, "steps": 8}
+{"label": "idle:eg2-text-ane", "phase": "start", "t": 1795034985.982604}
+{"label": "idle:eg2-text-ane", "phase": "end", "t": 1795035001.045439, "items": 0}
+{"label": "eg2-text-ane:text-short", "phase": "start", "t": 1795035009.14221}
+{"label": "eg2-text-ane:text-short", "phase": "end", "t": 1795035029.158666, "items": 13312, "steps": 416}
+{"label": "eg2-text-ane:text-medium", "phase": "start", "t": 1795035030.484554}
+{"label": "eg2-text-ane:text-medium", "phase": "end", "t": 1795035050.5780768, "items": 3392, "steps": 106}
+{"label": "eg2-text-ane:text-long", "phase": "start", "t": 1795035090.244839}
+{"label": "eg2-text-ane:text-long", "phase": "end", "t": 1795035112.9291232, "items": 128, "steps": 4}
+{"label": "idle:score-gpu", "phase": "start", "t": 1795035116.2498271}
+{"label": "idle:score-gpu", "phase": "end", "t": 1795035131.298538, "items": 0}
+{"label": "score-gpu:score-session", "phase": "start", "t": 1795035138.803126}
+{"label": "score-gpu:score-session", "phase": "end", "t": 1795035159.514973, "items": 1513, "steps": 17}
+{"label": "idle:score-ane", "phase": "start", "t": 1795035162.737586}
+{"label": "idle:score-ane", "phase": "end", "t": 1795035177.800549, "items": 0}
+{"label": "score-ane:score-session", "phase": "start", "t": 1795035743.236989}
+{"label": "score-ane:score-session", "phase": "end", "t": 1795035763.410107, "items": 267, "steps": 3}

@@ -1,0 +1,145 @@
+base3-c4096 tools: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 4096 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, grammar lazy, grammar cache unbounded, small-batch kernel off, connections ≤512, open files 2048
+base3-c4096 tools: loaded Qwen3.5-9B-4bit in 2.8s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 4096 MB)
+base3-c4096 tools: chat 0d59a7 model=Qwen3.5-9B-4bit prompt=1080 cached=0 dropped=0 out=16 blank=0 ttft=0.96s wall=1.26s decode=50.4tok/s outcome=ok
+base3-c4096 tools: chat a9a838 model=Qwen3.5-9B-4bit prompt=1264 cached=0 dropped=0 out=16 blank=0 ttft=1.14s wall=1.29s decode=102.0tok/s outcome=ok
+base3-c4096 tools: chat 77c886 model=Qwen3.5-9B-4bit prompt=1421 cached=0 dropped=0 out=16 blank=0 ttft=1.41s wall=1.56s decode=99.1tok/s outcome=ok
+base3-c4096 tools: chat 5f11bb model=Qwen3.5-9B-4bit prompt=1596 cached=0 dropped=0 out=16 blank=0 ttft=1.40s wall=1.74s decode=44.2tok/s outcome=ok
+base3-c4096 tools: chat 8eff4d model=Qwen3.5-9B-4bit prompt=1781 cached=0 dropped=0 out=16 blank=0 ttft=1.55s wall=1.70s decode=102.3tok/s outcome=ok
+base3-c4096 tools: chat 40970e model=Qwen3.5-9B-4bit prompt=1959 cached=0 dropped=0 out=16 blank=0 ttft=1.71s wall=2.04s decode=44.8tok/s outcome=ok
+base3-c4096 tools: chat d55b05 model=Qwen3.5-9B-4bit prompt=2088 cached=0 dropped=0 out=16 blank=0 ttft=1.83s wall=1.99s decode=95.9tok/s outcome=ok
+base3-c4096 tools: chat 731059 model=Qwen3.5-9B-4bit prompt=3740 cached=0 dropped=0 out=16 blank=0 ttft=3.38s wall=3.54s decode=92.7tok/s outcome=ok
+base3-c4096 tools: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=806 bytes=77922304 (now 1 entries, 74.3 of 4096 MB)
+base3-c4096 tools: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3747 bytes=174292992 (now 2 entries, 240.5 of 4096 MB)
+base3-c4096 tools: chat faa991 model=Qwen3.5-9B-4bit prompt=3751 cached=0 dropped=0 out=16 blank=0 ttft=3.54s wall=3.85s decode=47.8tok/s outcome=ok
+base3-c4096 chat: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 4096 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, grammar lazy, grammar cache unbounded, small-batch kernel off, connections ≤512, open files 2048
+base3-c4096 chat: loaded Qwen3.5-9B-4bit in 2.7s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 4096 MB)
+base3-c4096 chat: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=137 bytes=56000512 (now 1 entries, 53.4 of 4096 MB)
+base3-c4096 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3014 bytes=150274048 (now 2 entries, 196.7 of 4096 MB)
+base3-c4096 chat: chat 91facc model=Qwen3.5-9B-4bit prompt=3018 cached=0 dropped=0 out=16 blank=0 ttft=2.85s wall=3.00s decode=101.8tok/s outcome=ok
+base3-c4096 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3082 bytes=152502272 (now 3 entries, 342.2 of 4096 MB)
+base3-c4096 chat: chat 737834 model=Qwen3.5-9B-4bit prompt=3086 cached=3014 dropped=0 out=16 blank=0 ttft=0.33s wall=0.52s decode=82.0tok/s outcome=ok
+base3-c4096 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3147 bytes=154632192 (now 4 entries, 489.6 of 4096 MB)
+base3-c4096 chat: chat a38358 model=Qwen3.5-9B-4bit prompt=3151 cached=3082 dropped=0 out=16 blank=0 ttft=0.19s wall=0.43s decode=63.0tok/s outcome=ok
+base3-c4096 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3216 bytes=156893184 (now 5 entries, 639.2 of 4096 MB)
+base3-c4096 chat: chat fe36e4 model=Qwen3.5-9B-4bit prompt=3220 cached=3147 dropped=0 out=16 blank=0 ttft=0.27s wall=0.42s decode=100.4tok/s outcome=ok
+base3-c4096 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3284 bytes=159121408 (now 6 entries, 791.0 of 4096 MB)
+base3-c4096 chat: chat 420ac5 model=Qwen3.5-9B-4bit prompt=3288 cached=3216 dropped=0 out=16 blank=0 ttft=0.23s wall=0.56s decode=45.7tok/s outcome=ok
+base3-c4096 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3350 bytes=161284096 (now 7 entries, 944.8 of 4096 MB)
+base3-c4096 chat: chat d47d48 model=Qwen3.5-9B-4bit prompt=3354 cached=3284 dropped=0 out=16 blank=0 ttft=0.20s wall=0.40s decode=75.9tok/s outcome=ok
+base3-c4096 doc: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 4096 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, grammar lazy, grammar cache unbounded, small-batch kernel off, connections ≤512, open files 2048
+base3-c4096 doc: loaded Qwen3.5-9B-4bit in 2.8s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 4096 MB)
+base3-c4096 doc: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=137 bytes=56000512 (now 1 entries, 53.4 of 4096 MB)
+base3-c4096 doc: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3496 bytes=166068224 (now 2 entries, 211.8 of 4096 MB)
+base3-c4096 doc: chat a2515e model=Qwen3.5-9B-4bit prompt=3500 cached=0 dropped=0 out=16 blank=0 ttft=3.28s wall=3.42s decode=102.3tok/s outcome=ok
+base3-c4096 doc: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3497 bytes=166100992 (now 3 entries, 370.2 of 4096 MB)
+base3-c4096 doc: chat 4c4f72 model=Qwen3.5-9B-4bit prompt=3501 cached=137 dropped=0 out=16 blank=0 ttft=3.10s wall=3.25s decode=101.8tok/s outcome=ok
+base3-c4096 doc: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3493 bytes=165969920 (now 4 entries, 528.5 of 4096 MB)
+base3-c4096 doc: chat a7f779 model=Qwen3.5-9B-4bit prompt=3497 cached=137 dropped=0 out=16 blank=0 ttft=3.11s wall=3.26s decode=101.2tok/s outcome=ok
+base3-c4096 doc: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3497 bytes=166100992 (now 5 entries, 686.9 of 4096 MB)
+base3-c4096 doc: chat 957b48 model=Qwen3.5-9B-4bit prompt=3501 cached=137 dropped=0 out=16 blank=0 ttft=3.11s wall=3.26s decode=101.8tok/s outcome=ok
+base3-c4096 agent: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 4096 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, grammar lazy, grammar cache unbounded, small-batch kernel off, connections ≤512, open files 2048
+base3-c4096 agent: loaded Qwen3.5-9B-4bit in 2.2s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 4096 MB)
+base3-c4096 agent: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=806 bytes=77922304 (now 1 entries, 74.3 of 4096 MB)
+base3-c4096 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=865 bytes=79855616 (now 2 entries, 150.5 of 4096 MB)
+base3-c4096 agent: chat 5fdc18 model=Qwen3.5-9B-4bit prompt=869 cached=0 dropped=0 out=16 blank=0 ttft=0.79s wall=0.91s decode=128.3tok/s outcome=ok
+base3-c4096 agent: chat b3b8ae model=Qwen3.5-9B-4bit prompt=1080 cached=865 dropped=0 out=16 blank=0 ttft=0.23s wall=0.35s decode=129.2tok/s outcome=ok
+base3-c4096 agent: chat 6511c7 model=Qwen3.5-9B-4bit prompt=1264 cached=865 dropped=0 out=16 blank=0 ttft=0.38s wall=0.49s decode=129.1tok/s outcome=ok
+base3-c4096 agent: chat d713ce model=Qwen3.5-9B-4bit prompt=1421 cached=865 dropped=0 out=16 blank=0 ttft=0.50s wall=0.62s decode=128.8tok/s outcome=ok
+base3-c4096 agent: chat b55f06 model=Qwen3.5-9B-4bit prompt=1596 cached=865 dropped=0 out=16 blank=0 ttft=0.64s wall=0.75s decode=128.5tok/s outcome=ok
+base3-c4096 agent: chat 4f02cc model=Qwen3.5-9B-4bit prompt=1781 cached=865 dropped=0 out=16 blank=0 ttft=0.79s wall=0.91s decode=128.7tok/s outcome=ok
+base3-c4096 agent: chat c0742b model=Qwen3.5-9B-4bit prompt=1959 cached=865 dropped=0 out=16 blank=0 ttft=0.94s wall=1.06s decode=128.6tok/s outcome=ok
+base3-c4096 agent: chat 8d6aae model=Qwen3.5-9B-4bit prompt=2088 cached=865 dropped=0 out=16 blank=0 ttft=1.05s wall=1.17s decode=128.8tok/s outcome=ok
+base3-c4096 agent: chat d00595 model=Qwen3.5-9B-4bit prompt=3740 cached=865 dropped=0 out=16 blank=0 ttft=2.41s wall=2.52s decode=127.5tok/s outcome=ok
+base3-c4096 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3747 bytes=174292992 (now 3 entries, 316.7 of 4096 MB)
+base3-c4096 agent: chat 6169c7 model=Qwen3.5-9B-4bit prompt=3751 cached=865 dropped=0 out=16 blank=0 ttft=2.47s wall=2.59s decode=127.4tok/s outcome=ok
+base3-c1024 tools: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 1024 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, grammar lazy, grammar cache unbounded, small-batch kernel off, connections ≤512, open files 2048
+base3-c1024 tools: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 1024 MB)
+base3-c1024 tools: chat 9e3268 model=Qwen3.5-9B-4bit prompt=1080 cached=0 dropped=0 out=16 blank=0 ttft=0.91s wall=1.03s decode=129.2tok/s outcome=ok
+base3-c1024 tools: chat b36eb6 model=Qwen3.5-9B-4bit prompt=1264 cached=0 dropped=0 out=16 blank=0 ttft=1.06s wall=1.17s decode=129.2tok/s outcome=ok
+base3-c1024 tools: chat 13fbc2 model=Qwen3.5-9B-4bit prompt=1421 cached=0 dropped=0 out=16 blank=0 ttft=1.20s wall=1.32s decode=128.6tok/s outcome=ok
+base3-c1024 tools: chat fee784 model=Qwen3.5-9B-4bit prompt=1596 cached=0 dropped=0 out=16 blank=0 ttft=1.33s wall=1.45s decode=129.0tok/s outcome=ok
+base3-c1024 tools: chat c9c5ec model=Qwen3.5-9B-4bit prompt=1781 cached=0 dropped=0 out=16 blank=0 ttft=1.47s wall=1.59s decode=128.4tok/s outcome=ok
+base3-c1024 tools: chat 68dfdb model=Qwen3.5-9B-4bit prompt=1959 cached=0 dropped=0 out=16 blank=0 ttft=1.63s wall=1.75s decode=128.8tok/s outcome=ok
+base3-c1024 tools: chat bccae8 model=Qwen3.5-9B-4bit prompt=2088 cached=0 dropped=0 out=16 blank=0 ttft=1.74s wall=1.86s decode=128.7tok/s outcome=ok
+base3-c1024 tools: chat ae407a model=Qwen3.5-9B-4bit prompt=3740 cached=0 dropped=0 out=16 blank=0 ttft=3.07s wall=3.19s decode=127.3tok/s outcome=ok
+base3-c1024 tools: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=806 bytes=77922304 (now 1 entries, 74.3 of 1024 MB)
+base3-c1024 tools: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3747 bytes=174292992 (now 2 entries, 240.5 of 1024 MB)
+base3-c1024 tools: chat aa3ba1 model=Qwen3.5-9B-4bit prompt=3751 cached=0 dropped=0 out=16 blank=0 ttft=3.21s wall=3.33s decode=127.4tok/s outcome=ok
+base3-c1024 chat: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 1024 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, grammar lazy, grammar cache unbounded, small-batch kernel off, connections ≤512, open files 2048
+base3-c1024 chat: loaded Qwen3.5-9B-4bit in 2.2s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 1024 MB)
+base3-c1024 chat: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=137 bytes=56000512 (now 1 entries, 53.4 of 1024 MB)
+base3-c1024 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3014 bytes=150274048 (now 2 entries, 196.7 of 1024 MB)
+base3-c1024 chat: chat f4b49c model=Qwen3.5-9B-4bit prompt=3018 cached=0 dropped=0 out=16 blank=0 ttft=2.55s wall=2.67s decode=127.5tok/s outcome=ok
+base3-c1024 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3082 bytes=152502272 (now 3 entries, 342.2 of 1024 MB)
+base3-c1024 chat: chat c70242 model=Qwen3.5-9B-4bit prompt=3086 cached=3014 dropped=0 out=16 blank=0 ttft=0.16s wall=0.28s decode=127.3tok/s outcome=ok
+base3-c1024 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3147 bytes=154632192 (now 4 entries, 489.6 of 1024 MB)
+base3-c1024 chat: chat db9161 model=Qwen3.5-9B-4bit prompt=3151 cached=3082 dropped=0 out=16 blank=0 ttft=0.17s wall=0.29s decode=123.2tok/s outcome=ok
+base3-c1024 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3216 bytes=156893184 (now 5 entries, 639.2 of 1024 MB)
+base3-c1024 chat: chat a124c0 model=Qwen3.5-9B-4bit prompt=3220 cached=3147 dropped=0 out=16 blank=0 ttft=0.18s wall=0.29s decode=127.9tok/s outcome=ok
+base3-c1024 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3284 bytes=159121408 (now 6 entries, 791.0 of 1024 MB)
+base3-c1024 chat: chat d32a3c model=Qwen3.5-9B-4bit prompt=3288 cached=3216 dropped=0 out=16 blank=0 ttft=0.17s wall=0.29s decode=127.7tok/s outcome=ok
+base3-c1024 chat: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3350 bytes=161284096 (now 7 entries, 944.8 of 1024 MB)
+base3-c1024 chat: chat 58e8b2 model=Qwen3.5-9B-4bit prompt=3354 cached=3284 dropped=0 out=16 blank=0 ttft=0.17s wall=0.29s decode=127.4tok/s outcome=ok
+base3-c1024 doc: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 1024 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, grammar lazy, grammar cache unbounded, small-batch kernel off, connections ≤512, open files 2048
+base3-c1024 doc: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 1024 MB)
+base3-c1024 doc: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=137 bytes=56000512 (now 1 entries, 53.4 of 1024 MB)
+base3-c1024 doc: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3496 bytes=166068224 (now 2 entries, 211.8 of 1024 MB)
+base3-c1024 doc: chat 54b118 model=Qwen3.5-9B-4bit prompt=3500 cached=0 dropped=0 out=16 blank=0 ttft=2.96s wall=3.08s decode=127.5tok/s outcome=ok
+base3-c1024 doc: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3497 bytes=166100992 (now 3 entries, 370.2 of 1024 MB)
+base3-c1024 doc: chat ad11ac model=Qwen3.5-9B-4bit prompt=3501 cached=137 dropped=0 out=16 blank=0 ttft=3.14s wall=3.29s decode=104.0tok/s outcome=ok
+base3-c1024 doc: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3493 bytes=165969920 (now 4 entries, 528.5 of 1024 MB)
+base3-c1024 doc: chat 44383d model=Qwen3.5-9B-4bit prompt=3497 cached=137 dropped=0 out=16 blank=0 ttft=2.94s wall=3.09s decode=104.3tok/s outcome=ok
+base3-c1024 doc: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3497 bytes=166100992 (now 5 entries, 686.9 of 1024 MB)
+base3-c1024 doc: chat e3b2a9 model=Qwen3.5-9B-4bit prompt=3501 cached=137 dropped=0 out=16 blank=0 ttft=2.94s wall=3.08s decode=103.9tok/s outcome=ok
+base3-c1024 agent: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 1024 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, grammar lazy, grammar cache unbounded, small-batch kernel off, connections ≤512, open files 2048
+base3-c1024 agent: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 1024 MB)
+base3-c1024 agent: prefix cache Qwen3.5-9B-4bit: stored kind=system tokens=806 bytes=77922304 (now 1 entries, 74.3 of 1024 MB)
+base3-c1024 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=865 bytes=79855616 (now 2 entries, 150.5 of 1024 MB)
+base3-c1024 agent: chat f46dca model=Qwen3.5-9B-4bit prompt=869 cached=0 dropped=0 out=16 blank=0 ttft=0.80s wall=0.91s decode=128.0tok/s outcome=ok
+base3-c1024 agent: chat 0e0c52 model=Qwen3.5-9B-4bit prompt=1080 cached=865 dropped=0 out=16 blank=0 ttft=0.23s wall=0.34s decode=129.1tok/s outcome=ok
+base3-c1024 agent: chat cb95bd model=Qwen3.5-9B-4bit prompt=1264 cached=865 dropped=0 out=16 blank=0 ttft=0.38s wall=0.49s decode=128.9tok/s outcome=ok
+base3-c1024 agent: chat f74426 model=Qwen3.5-9B-4bit prompt=1421 cached=865 dropped=0 out=16 blank=0 ttft=0.50s wall=0.62s decode=128.7tok/s outcome=ok
+base3-c1024 agent: chat b5370c model=Qwen3.5-9B-4bit prompt=1596 cached=865 dropped=0 out=16 blank=0 ttft=0.64s wall=0.76s decode=128.5tok/s outcome=ok
+base3-c1024 agent: chat 54e0c9 model=Qwen3.5-9B-4bit prompt=1781 cached=865 dropped=0 out=16 blank=0 ttft=0.79s wall=0.90s decode=128.6tok/s outcome=ok
+base3-c1024 agent: chat ee359e model=Qwen3.5-9B-4bit prompt=1959 cached=865 dropped=0 out=16 blank=0 ttft=0.94s wall=1.06s decode=128.3tok/s outcome=ok
+base3-c1024 agent: chat 8d1cc9 model=Qwen3.5-9B-4bit prompt=2088 cached=865 dropped=0 out=16 blank=0 ttft=1.05s wall=1.17s decode=128.6tok/s outcome=ok
+base3-c1024 agent: chat 0fae2f model=Qwen3.5-9B-4bit prompt=3740 cached=865 dropped=0 out=16 blank=0 ttft=2.40s wall=2.52s decode=127.3tok/s outcome=ok
+base3-c1024 agent: prefix cache Qwen3.5-9B-4bit: stored kind=user tokens=3747 bytes=174292992 (now 3 entries, 316.7 of 1024 MB)
+base3-c1024 agent: chat 26f5cc model=Qwen3.5-9B-4bit prompt=3751 cached=865 dropped=0 out=16 blank=0 ttft=2.47s wall=2.59s decode=127.0tok/s outcome=ok
+base3-c0 tools: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 0 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, grammar lazy, grammar cache unbounded, small-batch kernel off, connections ≤512, open files 2048
+base3-c0 tools: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 0 MB)
+base3-c0 tools: chat 5ac5c6 model=Qwen3.5-9B-4bit prompt=1080 cached=0 dropped=0 out=16 blank=0 ttft=0.91s wall=1.03s decode=129.1tok/s outcome=ok
+base3-c0 tools: chat 4a28fb model=Qwen3.5-9B-4bit prompt=1264 cached=0 dropped=0 out=16 blank=0 ttft=1.05s wall=1.17s decode=129.3tok/s outcome=ok
+base3-c0 tools: chat d61d34 model=Qwen3.5-9B-4bit prompt=1421 cached=0 dropped=0 out=16 blank=0 ttft=1.20s wall=1.31s decode=128.7tok/s outcome=ok
+base3-c0 tools: chat 6d8962 model=Qwen3.5-9B-4bit prompt=1596 cached=0 dropped=0 out=16 blank=0 ttft=1.33s wall=1.44s decode=127.4tok/s outcome=ok
+base3-c0 tools: chat 109007 model=Qwen3.5-9B-4bit prompt=1781 cached=0 dropped=0 out=16 blank=0 ttft=1.47s wall=1.59s decode=128.2tok/s outcome=ok
+base3-c0 tools: chat c1121d model=Qwen3.5-9B-4bit prompt=1959 cached=0 dropped=0 out=16 blank=0 ttft=1.63s wall=1.74s decode=128.7tok/s outcome=ok
+base3-c0 tools: chat 86d809 model=Qwen3.5-9B-4bit prompt=2088 cached=0 dropped=0 out=16 blank=0 ttft=1.74s wall=1.85s decode=128.7tok/s outcome=ok
+base3-c0 tools: chat 003087 model=Qwen3.5-9B-4bit prompt=3740 cached=0 dropped=0 out=16 blank=0 ttft=3.07s wall=3.19s decode=127.1tok/s outcome=ok
+base3-c0 tools: chat 2bee0b model=Qwen3.5-9B-4bit prompt=3751 cached=0 dropped=0 out=16 blank=0 ttft=3.20s wall=3.32s decode=127.2tok/s outcome=ok
+base3-c0 chat: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 0 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, grammar lazy, grammar cache unbounded, small-batch kernel off, connections ≤512, open files 2048
+base3-c0 chat: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 0 MB)
+base3-c0 chat: chat f5e4b2 model=Qwen3.5-9B-4bit prompt=3018 cached=0 dropped=0 out=16 blank=0 ttft=2.80s wall=2.97s decode=89.9tok/s outcome=ok
+base3-c0 chat: chat c02286 model=Qwen3.5-9B-4bit prompt=3086 cached=0 dropped=0 out=16 blank=0 ttft=2.83s wall=2.98s decode=99.4tok/s outcome=ok
+base3-c0 chat: chat 6becd8 model=Qwen3.5-9B-4bit prompt=3151 cached=0 dropped=0 out=16 blank=0 ttft=2.86s wall=3.01s decode=101.3tok/s outcome=ok
+base3-c0 chat: chat 85473b model=Qwen3.5-9B-4bit prompt=3220 cached=0 dropped=0 out=16 blank=0 ttft=2.92s wall=3.07s decode=94.9tok/s outcome=ok
+base3-c0 chat: chat d00f4d model=Qwen3.5-9B-4bit prompt=3288 cached=0 dropped=0 out=16 blank=0 ttft=2.98s wall=3.15s decode=89.6tok/s outcome=ok
+base3-c0 chat: chat e12e74 model=Qwen3.5-9B-4bit prompt=3354 cached=0 dropped=0 out=16 blank=0 ttft=3.04s wall=3.20s decode=97.6tok/s outcome=ok
+base3-c0 doc: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 0 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, grammar lazy, grammar cache unbounded, small-batch kernel off, connections ≤512, open files 2048
+base3-c0 doc: loaded Qwen3.5-9B-4bit in 2.2s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 0 MB)
+base3-c0 doc: chat 4e1b64 model=Qwen3.5-9B-4bit prompt=3500 cached=0 dropped=0 out=16 blank=0 ttft=2.95s wall=3.07s decode=127.8tok/s outcome=ok
+base3-c0 doc: chat 0bbbae model=Qwen3.5-9B-4bit prompt=3501 cached=0 dropped=0 out=16 blank=0 ttft=2.95s wall=3.07s decode=127.3tok/s outcome=ok
+base3-c0 doc: chat acc8c9 model=Qwen3.5-9B-4bit prompt=3497 cached=0 dropped=0 out=16 blank=0 ttft=2.95s wall=3.06s decode=127.5tok/s outcome=ok
+base3-c0 doc: chat 5c5944 model=Qwen3.5-9B-4bit prompt=3501 cached=0 dropped=0 out=16 blank=0 ttft=2.95s wall=3.06s decode=127.6tok/s outcome=ok
+base3-c0 agent: luoke-engine 0.1.4 on 127.0.0.1:18472, models in <models>, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 0 MB, image cache 128 MB, wired limit set 222 GB, mlx cache default, batch calibration off, drafts ≤16, draft calibration on, json default, grammar lazy, grammar cache unbounded, small-batch kernel off, connections ≤512, open files 2048
+base3-c0 agent: loaded Qwen3.5-9B-4bit in 2.1s (5.54 GB, active 4.69 GB, batch ≤8, prefill step 2048, prefix cache 0 MB)
+base3-c0 agent: chat d91a4b model=Qwen3.5-9B-4bit prompt=869 cached=0 dropped=0 out=16 blank=0 ttft=0.79s wall=0.90s decode=127.9tok/s outcome=ok
+base3-c0 agent: chat b7cc71 model=Qwen3.5-9B-4bit prompt=1080 cached=0 dropped=0 out=16 blank=0 ttft=0.91s wall=1.02s decode=129.1tok/s outcome=ok
+base3-c0 agent: chat 19eab4 model=Qwen3.5-9B-4bit prompt=1264 cached=0 dropped=0 out=16 blank=0 ttft=1.06s wall=1.17s decode=128.9tok/s outcome=ok
+base3-c0 agent: chat ee134a model=Qwen3.5-9B-4bit prompt=1421 cached=0 dropped=0 out=16 blank=0 ttft=1.20s wall=1.31s decode=128.5tok/s outcome=ok
+base3-c0 agent: chat 0b9b8c model=Qwen3.5-9B-4bit prompt=1596 cached=0 dropped=0 out=16 blank=0 ttft=1.32s wall=1.44s decode=128.6tok/s outcome=ok
+base3-c0 agent: chat 3ee2f5 model=Qwen3.5-9B-4bit prompt=1781 cached=0 dropped=0 out=16 blank=0 ttft=1.48s wall=1.59s decode=128.0tok/s outcome=ok
+base3-c0 agent: chat 2c1ef3 model=Qwen3.5-9B-4bit prompt=1959 cached=0 dropped=0 out=16 blank=0 ttft=1.62s wall=1.74s decode=128.6tok/s outcome=ok
+base3-c0 agent: chat 9a6f9d model=Qwen3.5-9B-4bit prompt=2088 cached=0 dropped=0 out=16 blank=0 ttft=1.73s wall=1.85s decode=128.6tok/s outcome=ok
+base3-c0 agent: chat c3902a model=Qwen3.5-9B-4bit prompt=3740 cached=0 dropped=0 out=16 blank=0 ttft=3.28s wall=3.43s decode=100.6tok/s outcome=ok
+base3-c0 agent: chat 065fe4 model=Qwen3.5-9B-4bit prompt=3751 cached=0 dropped=0 out=16 blank=0 ttft=3.38s wall=3.54s decode=96.0tok/s outcome=ok

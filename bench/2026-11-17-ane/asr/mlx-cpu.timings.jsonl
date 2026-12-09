@@ -1,0 +1,5 @@
+{"i": 0, "audio_secs": 3.67, "ms": 545863.61, "timing": {"encode_ms": 151.31, "prefill_ms": 481898.77, "decode_ms": 63811.03, "prompt_tokens": 66, "tokens": 7}, "same_chars_as_gpu": true}
+{"i": 1, "audio_secs": 5.27, "ms": 708732.64, "timing": {"encode_ms": 175.82, "prefill_ms": 626660.62, "decode_ms": 81893.85, "prompt_tokens": 87, "tokens": 9}, "same_chars_as_gpu": true}
+{"i": 2, "audio_secs": 3.03, "ms": 481997.91, "timing": {"encode_ms": 127.44, "prefill_ms": 418791.21, "decode_ms": 63077.2, "prompt_tokens": 58, "tokens": 7}, "same_chars_as_gpu": true}
+{"i": 3, "audio_secs": 3.88, "ms": 562627.78, "timing": {"encode_ms": 128.32, "prefill_ms": 499975.4, "decode_ms": 62522.05, "prompt_tokens": 68, "tokens": 7}, "same_chars_as_gpu": true}
+{"i": 4, "audio_secs": 5.69, "ms": 787092.5, "timing": {"encode_ms": 171.28, "prefill_ms": 674833.5, "decode_ms": 112084.67, "prompt_tokens": 92, "tokens": 12}, "same_chars_as_gpu": true}

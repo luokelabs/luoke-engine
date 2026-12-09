@@ -1,0 +1,86 @@
+== off
+166 tokens in 165 passes, 0/0 drafted tokens accepted, reach 0.90/0.81/0.66/0.43 at 1/2/4/8
+170 tokens in 44 passes, 125/135 drafted tokens accepted, reach 0.94/0.93/0.88/0.43 at 1/2/4/8
+169 tokens in 38 passes, 130/133 drafted tokens accepted, reach 0.98/0.97/0.93/0.43 at 1/2/4/8
+170 tokens in 35 passes, 134/135 drafted tokens accepted, reach 0.99/0.99/0.97/0.43 at 1/2/4/8
+149 tokens in 71 passes, 77/99 drafted tokens accepted, reach 0.93/0.90/0.85/0.43 at 1/2/4/8
+147 tokens in 75 passes, 71/81 drafted tokens accepted, reach 0.92/0.90/0.85/0.43 at 1/2/4/8
+149 tokens in 70 passes, 78/99 drafted tokens accepted, reach 0.87/0.83/0.82/0.43 at 1/2/4/8
+132 tokens in 58 passes, 73/84 drafted tokens accepted, reach 0.89/0.86/0.83/0.43 at 1/2/4/8
+171 tokens in 111 passes, 59/145 drafted tokens accepted, reach 0.73/0.57/0.57/0.29 at 1/2/4/8
+157 tokens in 88 passes, 68/94 drafted tokens accepted, reach 0.81/0.67/0.60/0.29 at 1/2/4/8
+151 tokens in 75 passes, 75/107 drafted tokens accepted, reach 0.77/0.71/0.64/0.29 at 1/2/4/8
+159 tokens in 78 passes, 80/116 drafted tokens accepted, reach 0.78/0.72/0.65/0.29 at 1/2/4/8
+145 tokens in 74 passes, 70/153 drafted tokens accepted, reach 0.80/0.64/0.57/0.19 at 1/2/4/8
+140 tokens in 56 passes, 83/105 drafted tokens accepted, reach 0.88/0.77/0.64/0.19 at 1/2/4/8
+143 tokens in 68 passes, 74/93 drafted tokens accepted, reach 0.88/0.80/0.71/0.19 at 1/2/4/8
+149 tokens in 72 passes, 76/100 drafted tokens accepted, reach 0.84/0.83/0.73/0.19 at 1/2/4/8
+144 tokens in 67 passes, 76/94 drafted tokens accepted, reach 0.87/0.84/0.77/0.19 at 1/2/4/8
+138 tokens in 69 passes, 68/80 drafted tokens accepted, reach 0.89/0.88/0.81/0.19 at 1/2/4/8
+stopped after 2 passes, 3/4 drafted tokens accepted; joining the batch
+stopped after 2 passes, 3/4 drafted tokens accepted; joining the batch
+stopped after 2 passes, 3/4 drafted tokens accepted; joining the batch
+stopped after 2 passes, 4/4 drafted tokens accepted; joining the batch
+170 tokens in 99 passes, 70/99 drafted tokens accepted, reach 0.83/0.81/0.72/0.19 at 1/2/4/8
+170 tokens in 39 passes, 130/131 drafted tokens accepted, reach 0.94/0.93/0.89/0.19 at 1/2/4/8
+154 tokens in 74 passes, 79/111 drafted tokens accepted, reach 0.87/0.82/0.79/0.19 at 1/2/4/8
+147 tokens in 75 passes, 71/81 drafted tokens accepted, reach 0.89/0.86/0.81/0.19 at 1/2/4/8
+149 tokens in 72 passes, 76/101 drafted tokens accepted, reach 0.84/0.79/0.77/0.19 at 1/2/4/8
+132 tokens in 58 passes, 73/84 drafted tokens accepted, reach 0.87/0.84/0.81/0.19 at 1/2/4/8
+171 tokens in 111 passes, 59/125 drafted tokens accepted, reach 0.75/0.57/0.56/0.19 at 1/2/4/8
+157 tokens in 88 passes, 68/94 drafted tokens accepted, reach 0.82/0.67/0.59/0.19 at 1/2/4/8
+151 tokens in 75 passes, 75/107 drafted tokens accepted, reach 0.78/0.71/0.64/0.19 at 1/2/4/8
+159 tokens in 78 passes, 80/116 drafted tokens accepted, reach 0.78/0.72/0.65/0.19 at 1/2/4/8
+145 tokens in 74 passes, 70/113 drafted tokens accepted, reach 0.80/0.64/0.57/0.24 at 1/2/4/8
+140 tokens in 56 passes, 83/105 drafted tokens accepted, reach 0.88/0.77/0.64/0.24 at 1/2/4/8
+143 tokens in 68 passes, 74/93 drafted tokens accepted, reach 0.88/0.80/0.71/0.24 at 1/2/4/8
+149 tokens in 72 passes, 76/112 drafted tokens accepted, reach 0.84/0.83/0.73/0.23 at 1/2/4/8
+144 tokens in 67 passes, 76/94 drafted tokens accepted, reach 0.87/0.84/0.77/0.23 at 1/2/4/8
+138 tokens in 69 passes, 68/80 drafted tokens accepted, reach 0.89/0.88/0.81/0.23 at 1/2/4/8
+stopped after 2 passes, 3/4 drafted tokens accepted; joining the batch
+stopped after 2 passes, 3/4 drafted tokens accepted; joining the batch
+stopped after 2 passes, 3/4 drafted tokens accepted; joining the batch
+stopped after 2 passes, 4/4 drafted tokens accepted; joining the batch
+== on
+166 tokens in 165 passes, 0/0 drafted tokens accepted, reach 0.90/0.81/0.66/0.43 at 1/2/4/8
+169 tokens in 31 passes, 137/152 drafted tokens accepted, reach 0.91/0.89/0.87/0.43 at 1/2/4/8
+170 tokens in 25 passes, 144/149 drafted tokens accepted, reach 0.95/0.95/0.91/0.43 at 1/2/4/8
+170 tokens in 23 passes, 146/147 drafted tokens accepted, reach 0.98/0.97/0.95/0.43 at 1/2/4/8
+154 tokens in 70 passes, 83/131 drafted tokens accepted, reach 0.88/0.86/0.83/0.43 at 1/2/4/8
+143 tokens in 65 passes, 77/101 drafted tokens accepted, reach 0.88/0.87/0.81/0.54 at 1/2/4/8
+164 tokens in 81 passes, 82/127 drafted tokens accepted, reach 0.80/0.77/0.73/0.54 at 1/2/4/8
+132 tokens in 51 passes, 80/90 drafted tokens accepted, reach 0.85/0.83/0.78/0.54 at 1/2/4/8
+171 tokens in 107 passes, 63/157 drafted tokens accepted, reach 0.82/0.62/0.54/0.53 at 1/2/4/8
+158 tokens in 83 passes, 74/126 drafted tokens accepted, reach 0.85/0.68/0.55/0.41 at 1/2/4/8
+151 tokens in 69 passes, 81/127 drafted tokens accepted, reach 0.76/0.68/0.59/0.41 at 1/2/4/8
+159 tokens in 72 passes, 86/161 drafted tokens accepted, reach 0.74/0.65/0.58/0.39 at 1/2/4/8
+143 tokens in 71 passes, 71/182 drafted tokens accepted, reach 0.76/0.58/0.52/0.36 at 1/2/4/8
+140 tokens in 56 passes, 83/121 drafted tokens accepted, reach 0.87/0.74/0.62/0.34 at 1/2/4/8
+143 tokens in 67 passes, 75/93 drafted tokens accepted, reach 0.87/0.81/0.69/0.34 at 1/2/4/8
+149 tokens in 72 passes, 76/112 drafted tokens accepted, reach 0.84/0.83/0.73/0.32 at 1/2/4/8
+144 tokens in 67 passes, 76/94 drafted tokens accepted, reach 0.87/0.84/0.77/0.32 at 1/2/4/8
+138 tokens in 69 passes, 68/80 drafted tokens accepted, reach 0.89/0.88/0.81/0.32 at 1/2/4/8
+stopped after 2 passes, 3/4 drafted tokens accepted; joining the batch
+stopped after 2 passes, 3/4 drafted tokens accepted; joining the batch
+stopped after 2 passes, 3/4 drafted tokens accepted; joining the batch
+stopped after 2 passes, 4/4 drafted tokens accepted; joining the batch
+170 tokens in 99 passes, 70/99 drafted tokens accepted, reach 0.83/0.81/0.72/0.32 at 1/2/4/8
+170 tokens in 39 passes, 130/131 drafted tokens accepted, reach 0.94/0.93/0.89/0.32 at 1/2/4/8
+154 tokens in 74 passes, 79/111 drafted tokens accepted, reach 0.87/0.82/0.78/0.32 at 1/2/4/8
+147 tokens in 75 passes, 71/81 drafted tokens accepted, reach 0.89/0.86/0.81/0.32 at 1/2/4/8
+149 tokens in 72 passes, 76/101 drafted tokens accepted, reach 0.84/0.79/0.77/0.32 at 1/2/4/8
+132 tokens in 58 passes, 73/84 drafted tokens accepted, reach 0.87/0.84/0.81/0.32 at 1/2/4/8
+171 tokens in 109 passes, 61/147 drafted tokens accepted, reach 0.74/0.56/0.52/0.32 at 1/2/4/8
+157 tokens in 88 passes, 68/94 drafted tokens accepted, reach 0.82/0.67/0.57/0.32 at 1/2/4/8
+151 tokens in 74 passes, 76/106 drafted tokens accepted, reach 0.79/0.70/0.63/0.32 at 1/2/4/8
+159 tokens in 76 passes, 82/117 drafted tokens accepted, reach 0.79/0.71/0.63/0.35 at 1/2/4/8
+143 tokens in 72 passes, 70/154 drafted tokens accepted, reach 0.81/0.62/0.56/0.30 at 1/2/4/8
+140 tokens in 56 passes, 83/119 drafted tokens accepted, reach 0.88/0.76/0.64/0.29 at 1/2/4/8
+143 tokens in 68 passes, 74/93 drafted tokens accepted, reach 0.88/0.80/0.70/0.29 at 1/2/4/8
+149 tokens in 72 passes, 76/112 drafted tokens accepted, reach 0.84/0.82/0.73/0.28 at 1/2/4/8
+144 tokens in 67 passes, 76/94 drafted tokens accepted, reach 0.87/0.84/0.77/0.28 at 1/2/4/8
+138 tokens in 69 passes, 68/80 drafted tokens accepted, reach 0.89/0.87/0.81/0.28 at 1/2/4/8
+stopped after 2 passes, 3/4 drafted tokens accepted; joining the batch
+stopped after 2 passes, 3/4 drafted tokens accepted; joining the batch
+stopped after 2 passes, 3/4 drafted tokens accepted; joining the batch
+stopped after 2 passes, 4/4 drafted tokens accepted; joining the batch

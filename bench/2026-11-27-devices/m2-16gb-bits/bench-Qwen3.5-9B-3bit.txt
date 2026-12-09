@@ -1,0 +1,15 @@
+螺壳引擎 0.1.0
+机器：Apple M2，16 GB，macOS 26.4.1
+CPU 读内存的带宽（实测，4 个线程顺序读 1.1 GB）：66 GB/s
+GPU 读内存的带宽（实测，对 1.1 GB 的数组求和）：96 GB/s
+模型：Qwen3.5-9B-3bit，权重文件 4.83 GB，出字时每个 token 读 3.47 GB，加载 3.8 秒
+提示词 1024 个 token，出 128 个 token，贪心，单条，3 遍取中位数：
+  读提示    138 token/秒
+  首字      7.44 秒
+  出字      23.3 token/秒（各遍：23.8、23.3、23.3）
+  内存峰值  5.03 GB（MLX 自己记的）
+出字的上限（推算：GPU 带宽 ÷ 每个 token 读的字节数）：27.6 token/秒；实测是它的 85%
+  带宽占了大头，但没到顶：读权重和每一步的固定开销都还有余量。
+
+把下面这一行贴回来：
+{"ceiling":{"applies":true,"decode_tokens_per_second":27.6,"how":"estimated: GPU bandwidth divided by bytes read per token (layers and output head; not the input embedding table, not unloaded weights)","used_fraction":0.85},"engine":"0.1.0","gpu_bandwidth":{"block_gb":1.07,"gb_per_second":95.8,"how":"measured: GPU sums one array"},"machine":{"chip":"Apple M2","cores":8,"low_power_mode":false,"macos":"26.4.1","memory_gb":16,"model":"Mac14,3","on_battery":false,"performance_cores":4,"thermal_state":"nominal"},"memory_bandwidth":{"block_gb":1.07,"gb_per_second":65.7,"how":"measured: sequential read, performance cores","threads":4},"model":{"load_seconds":3.8,"name":"Qwen3.5-9B-3bit","read_per_token_gb":3.47,"weights_gb":4.83},"result":{"decode_tokens_per_second":23.3,"decode_tokens_per_second_runs":[23.8,23.3,23.3],"first_token_seconds":7.438,"peak_memory_gb":5.03,"prefill_tokens_per_second":137.7},"run":{"decoding":"greedy, one request","output_tokens":128,"prompt_tokens":1024,"runs":3}}

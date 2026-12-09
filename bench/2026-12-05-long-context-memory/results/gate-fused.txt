@@ -1,0 +1,9 @@
+samples 跑完，86 秒
+real 跑完，77 秒
+rewrite 跑完，135 秒
+引擎：基线 luoke-engine 0.1.4，sha256 04105e12e8e8ae21d568bebb9948a07ac5bcf2e9204e3518d9132ed2972eb589，参数 --json-compact | 这次 luoke-engine 0.1.4，sha256 04105e12e8e8ae21d568bebb9948a07ac5bcf2e9204e3518d9132ed2972eb589，参数 --json-compact --force-fused-attention
+samples  基线 计分 45/49 action 48/49 观察 21/23，80 秒 | 这次 计分 45/49 action 48/49 观察 20/23，83 秒 | 判断字段不同 6/72 封
+         观察题从对变错：official-code-2
+real     基线 观察 61/72，75 秒 | 这次 观察 61/72，76 秒 | 判断字段不同 4/72 封
+rewrite  基线 观察 80/106，135 秒 | 这次 观察 82/106，133 秒 | 判断字段不同 10/106 封
+门禁：过

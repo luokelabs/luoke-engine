@@ -1,0 +1,16 @@
+docend8k 1 tokens 7657 system end 137 shared with an earlier request 0 last 2048 boundary before that 0
+docend8k 2 tokens 7658 system end 137 shared with an earlier request 7641 last 2048 boundary before that 6281
+docend8k 3 tokens 7654 system end 137 shared with an earlier request 7641 last 2048 boundary before that 6281
+docend8k 4 tokens 7658 system end 137 shared with an earlier request 7641 last 2048 boundary before that 6281
+docend16k 1 tokens 15807 system end 137 shared with an earlier request 0 last 2048 boundary before that 0
+docend16k 2 tokens 15808 system end 137 shared with an earlier request 15791 last 2048 boundary before that 14473
+docend16k 3 tokens 15804 system end 137 shared with an earlier request 15791 last 2048 boundary before that 14473
+docend16k 4 tokens 15808 system end 137 shared with an earlier request 15791 last 2048 boundary before that 14473
+mid8k 0 tokens 7657 system end 137 shared with an earlier request 0 last 2048 boundary before that 0
+mid8k 1 tokens 7565 system end 137 shared with an earlier request 1759 last 2048 boundary before that 137
+mid8k 2 tokens 7594 system end 137 shared with an earlier request 3261 last 2048 boundary before that 2185
+mid8k 3 tokens 7565 system end 137 shared with an earlier request 4839 last 2048 boundary before that 4233
+mid8k 4 tokens 6444 system end 137 shared with an earlier request 5980 last 2048 boundary before that 4233
+qfirst8k 1 tokens 7657 system end 137 shared with an earlier request 0 last 2048 boundary before that 0
+qfirst8k 2 tokens 7658 system end 137 shared with an earlier request 139 last 2048 boundary before that 137
+qfirst8k 3 tokens 7654 system end 137 shared with an earlier request 139 last 2048 boundary before that 137

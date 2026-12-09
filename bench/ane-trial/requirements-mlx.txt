@@ -1,0 +1,5 @@
+# EmbeddingGemma 2 图片、声音在 GPU 上的对照（MLX）。和这次量的时候一样的版本。
+mlx==0.32.4
+mlx-vlm==0.7.8
+numpy
+safetensors

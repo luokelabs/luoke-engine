@@ -1,0 +1,63 @@
+luoke-engine
+
+This product includes software developed by Apple Inc.:
+
+  The Metal source of the gated delta kernel in
+  Sources/LuokeEngine/Models/GatedDelta.swift is taken from mlx-lm
+  (mlx_lm/models/gated_delta.py), Copyright © 2025 Apple Inc.,
+  released under the MIT License:
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+This product includes software developed by the DLPack contributors:
+
+  Sources/CXGrammarShim/vendor/dlpack/dlpack.h is a copy of
+  include/dlpack/dlpack.h from https://github.com/dmlc/dlpack
+  (commit bbd2f4d), Copyright (c) 2017 by Contributors, released under
+  the Apache License, Version 2.0.
+
+Sources/LuokeEngine/Models/EmbeddingGemma2.swift is a Swift port of the text
+encoder in mlx-vlm (mlx_vlm/models/embedding_gemma2/language.py and
+embedding_gemma2.py, https://github.com/Blaizzy/mlx-vlm), Copyright (c) 2025
+Prince Canuma, released under the MIT License (same terms as above).
+
+Sources/LuokeEngine/Models/Qwen3ASR.swift is a Swift port of the Qwen3-ASR
+model in mlx-audio (mlx_audio/stt/models/qwen3_asr/qwen3_asr.py,
+https://github.com/Blaizzy/mlx-audio), Copyright (c) Prince Canuma, released
+under the MIT License (same terms as above).
+
+Sources/LuokeEngine/Models/EmbeddingGemma2Vision.swift and
+EmbeddingGemma2Audio.swift are Swift ports of the Gemma 4 vision and audio
+encoders in mlx-vlm (mlx_vlm/models/gemma4/vision.py, audio.py), and
+Sources/LuokeEngine/Media/AudioInput.swift follows its audio feature
+extractor; Copyright (c) 2025 Prince Canuma, MIT License (same terms as above).
+
+Sources/LuokeEngine/Media/ImageResize.swift reimplements the bicubic resampling
+of Pillow (src/libImaging/Resample.c) so that resized pixels match it exactly.
+Pillow is Copyright (c) 1997-2011 by Secret Labs AB, Copyright (c) 1995-2011 by
+Fredrik Lundh and contributors, Copyright (c) 2010 by Jeffrey A. Clark and
+contributors, and is licensed under the MIT-CMU License:
+
+  Permission to use, copy, modify and distribute this software and its
+  documentation for any purpose and without fee is hereby granted, provided
+  that the above copyright notice appears in all copies, and that both that
+  copyright notice and this permission notice appear in supporting
+  documentation, and that the name of Secret Labs AB or the author not be used
+  in advertising or publicity pertaining to distribution of the software
+  without specific, written prior permission.

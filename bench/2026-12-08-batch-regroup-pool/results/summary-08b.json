@@ -1,0 +1,60 @@
+{
+ "model": "Qwen3.5-0.8B-bf16",
+ "machine": "M3 Ultra 256 GB，macOS 26.4.1",
+ "levels": "8,32",
+ "requests": 100,
+ "engines": {
+  "main": {
+   "runs": {
+    "chat-c8": {
+     "cmd": "pool0.sh serve --base-path eng-pool0-qno0iabh --model-dir models-sb --host 127.0.0.1 --port 62556 --memory-guard-gb 0",
+     "ready_seconds": 1.4,
+     "gpu_before": 0,
+     "rc": 0,
+     "seconds": 18,
+     "peak_gb": 5.14,
+     "mlx_active_gb": 4.06,
+     "mlx_pool_gb": 1.48,
+     "mlx_both_gb": 4.79
+    },
+    "chat-c32": {
+     "cmd": "pool0.sh serve --base-path eng-pool0-l9c0e91q --model-dir models-sb --host 127.0.0.1 --port 62718 --memory-guard-gb 0",
+     "ready_seconds": 1.2,
+     "gpu_before": 83,
+     "rc": 0,
+     "seconds": 18,
+     "peak_gb": 8.91,
+     "mlx_active_gb": 4.74,
+     "mlx_pool_gb": 4.99,
+     "mlx_both_gb": 8.03
+    }
+   }
+  },
+  "fix": {
+   "runs": {
+    "chat-c8": {
+     "cmd": "fix.sh serve --base-path eng-fix-89dikbwa --model-dir models-sb --host 127.0.0.1 --port 62881 --memory-guard-gb 0",
+     "ready_seconds": 1.2,
+     "gpu_before": 71,
+     "rc": 0,
+     "seconds": 18,
+     "peak_gb": 5.17,
+     "mlx_active_gb": 4.02,
+     "mlx_pool_gb": 1.26,
+     "mlx_both_gb": 4.28
+    },
+    "chat-c32": {
+     "cmd": "fix.sh serve --base-path eng-fix-78kuh7xb --model-dir models-sb --host 127.0.0.1 --port 63046 --memory-guard-gb 0",
+     "ready_seconds": 1.2,
+     "gpu_before": 82,
+     "rc": 0,
+     "seconds": 19,
+     "peak_gb": 5.86,
+     "mlx_active_gb": 4.87,
+     "mlx_pool_gb": 1.09,
+     "mlx_both_gb": 5.36
+    }
+   }
+  }
+ }
+}

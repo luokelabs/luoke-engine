@@ -1,0 +1,4 @@
+09:39:31 scan
+09:53:20 scan exit 0
+ 9:53  up 58 days,  2:09, 15 users, load averages: 2.81 2.68 2.88
+09:53:20 done

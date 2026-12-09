@@ -1,0 +1,197 @@
+# 每个 PR 推了新提交、每次合进 main：编、自检、跑单元测试、对着编出来的引擎跑契约测试，最后只编一遍实验室包（LUOKE_LAB）。
+# 跑在自托管的一次性 macOS 虚拟机里（标签 luoke-vm，和扫描、agent 的一样）：一个 job 一台新的虚拟机，里面没有任何凭据，
+# 跑完就删；出版占着虚拟机时排队等。镜像里要有 Xcode 和它的 Metal 工具链。
+# 模型不在仓库里，也不在工作流里下载：宿主机把模型目录只读共享进虚拟机，固定在所有用户共用的文件夹下的 luoke-models/。
+# 「模型」那一步看哪些目录在，在的才设对应的环境变量（这一步之后的各步都看得到）：
+#   LUOKE_ENGINE_MODEL_DIR（Qwen3.5-9B-4bit）、LUOKE_ENGINE_SCORE_MODEL_DIR（Qwen3.5-0.8B-Base-4bit）、
+#   LUOKE_ENGINE_EMBED_MODEL_DIR（embeddinggemma-2-bf16）、LUOKE_ENGINE_ASR_MODEL_DIR（Qwen3-ASR-1.7B-8bit）：没有的那几组单元测试自己跳过
+#   LUOKE_ENGINE_MOE_MODEL_DIR（gemma-4-26b-a4b-it-8bit）：Gemma 4 专家混合的那一种，约 28 GB，虚拟机内存要够；
+#   没有时 StepAttentionTests、BenchCommandTests 里用它的两个测试跳过
+#   LUOKE_ENGINE_REF（Qwen3.5-9B-4bit-ref）：逐层对照数据，和模型放在一起。在宿主机上用 Python 版导出：
+#     python3 tools/export_reference.py --model <共享的模型目录>/Qwen3.5-9B-4bit --out <共享的模型目录>/Qwen3.5-9B-4bit-ref
+#   出来的是 meta.json 和 ref.safetensors；导出用的 mlx 要和引擎编进去的 MLX（Package.resolved 里的 mlx-swift）对得上，不然逐位比不上。
+#   要和 Qwen3.5-9B-4bit 一起在才跑：ReferenceTests（每一层、logits、分词、生成和 mlx-lm 逐位一样）、DecodeBatchTests 里真模型那个；
+#   没有时这些跳过
+#   LUOKE_ENGINE_MEDIA_REF（embeddinggemma-2-media-ref）：图片、声音嵌入的对照数据（bench/ane-trial/make_mm_cases.py 生成的那个目录，
+#   合成数据），和模型放在一起；没有时 EmbedMediaTests 里和参考实现比的 6 个测试跳过
+#   LUOKE_CI_MODELS、LUOKE_CI_MODEL：契约测试用的底座模型（Qwen3.5-9B-4bit）；没有就不跑契约测试，输出里有一条警告
+# 缺模型只在 PR 上放过。合进 main 的那次，上面五个目录缺哪个都算失败（最后一步；前面的照跑，能跑的结果都看得到）：
+# 不然共享目录没挂上时一大半测试跳过，main 照样是绿的。
+# 契约测试之后还有几步不要模型的检查，也在这台虚拟机里跑（和别的步骤一样：草稿、合了或关了的 PR、外面来的 PR 不跑）：
+#   Python 测试（tools/test_plugin_*.py、luoke_engine/test_messages.py）、ruff（只查 F，pyflakes 那一类）、shellcheck tools/*.sh。
+#   ruff、shellcheck 装在 $RUNNER_TEMP 下的 venv 里，版本钉在「检查用的工具」那一步；不改 PATH，别的步骤用的 python3 不变。
+# 虚拟机少，下面两种情况不占虚拟机（「要不要跑」那个 job 在 GitHub 的机器上先判，几秒钟；不跑时测试那个 job 是跳过）：
+#   1. 改动只在 docs/、bench/、最上层的 *.md、LICENSE、NOTICE、.gitignore 里：上面各步都读不到这些文件。
+#   2. 合进 main 的那次，树和某个 PR 上整轮测过的树一样（PR 测的是它和当时的 main 合起来的样子，合之前 main 没再动就是这棵）：
+#      PR 那轮从头到尾都过、五个模型目录都在时，最后传一个名字里带树哈希的空产物 ci-passed-<树>，留 14 天；
+#      main 上找到这个产物就不再跑。缺模型的那轮不传，所以 main 上「模型都在」的要求没有放松。
+#   判不出来的都照跑：一次推了不止一个提交、查产物的接口不通、文件名认不出。
+name: 测试
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, closed]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# 虚拟机少（一台机器同时最多两台，几个仓库和出版共用），不白跑：
+# - PR 推了新提交，就取消这个 PR 还在跑的那次，只测最新的。
+# - PR 合了或关了（closed）也触发一次：它和这个 PR 在同一组，把还排着、还在跑的那次取消掉；job 自己跳过，不占虚拟机。
+# - 草稿 PR 不跑，转成正式（ready_for_review）时跑。
+# - main 上所有推送一组：在跑的不取消，排着的只留最新的一个（同一组里排着的会被新来的替掉）。一口气合进好几个时，
+#   中间的提交没有自己的一轮，结果看它后面最近的那一轮。
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  scope:
+    name: 要不要跑
+    if: >-
+      github.event_name == 'push' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       github.event.action != 'closed' && !github.event.pull_request.draft)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read          # 查 ci-passed-<树> 这个产物在不在
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+      tree: ${{ steps.decide.outputs.tree }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2       # 要和前一个提交比：PR 上是合出来的那个提交和当时的 main，main 上是这次合进来的和之前的
+      - name: 看改了什么
+        id: decide
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tree="$(git rev-parse 'HEAD^{tree}')"
+          base="$(git rev-parse 'HEAD^1')"
+          run=false; why="改动只在文档和记录里"
+          if [ "$EVENT" = push ] && [ "$BEFORE" != "$base" ]; then
+            run=true; why="这次推送不止一个提交"
+          else
+            # --no-renames：从源码挪进 docs/ 的文件，删掉的那一头也要列出来
+            while IFS= read -r f; do
+              case "$f" in
+                docs/*|bench/*|LICENSE|NOTICE|.gitignore) ;;
+                */*) run=true; why="改了 $f"; break ;;
+                *.md) ;;
+                *) run=true; why="改了 $f"; break ;;
+              esac
+            done < <(git -c core.quotepath=off diff --no-renames --name-only "$base" HEAD)
+          fi
+          if [ "$run" = true ] && [ "$EVENT" = push ]; then
+            n="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=ci-passed-$tree" \
+                   -q '[.artifacts[] | select(.expired | not)] | length' || echo 0)"
+            if [ "${n:-0}" -gt 0 ]; then run=false; why="这棵树在 PR 上整轮测过（ci-passed-$tree）"; fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "tree=$tree" >> "$GITHUB_OUTPUT"
+          if [ "$run" = true ]; then echo "跑：$why"; else echo "::notice::不跑：$why"; fi
+
+  test:
+    name: 编、单元测试、契约测试
+    needs: scope
+    if: needs.scope.outputs.run == 'true'
+    runs-on: [self-hosted, luoke-vm-bulk]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 工具链
+        run: |
+          sw_vers
+          xcodebuild -version
+          swift --version
+      - name: 模型（宿主机只读共享进虚拟机的目录，有哪个用哪个）
+        run: |
+          root="$(dirname "$HOME")/Shared/luoke-models"   # 所有用户共用的那个文件夹（和家目录同一层的 Shared）
+          use() {   # 目录在才设变量：设了变量、目录却不在，带模型的单元测试会失败而不是跳过
+            if [ -d "$root/$2" ]; then echo "$1=$root/$2" >> "$GITHUB_ENV"; echo "有 $2"; else echo "::notice::虚拟机里没有 $2"; fi
+          }
+          if [ -d "$root/Qwen3.5-9B-4bit" ]; then
+            { echo "LUOKE_CI_MODELS=$root"; echo "LUOKE_CI_MODEL=Qwen3.5-9B-4bit"; } >> "$GITHUB_ENV"
+          fi
+          use LUOKE_ENGINE_MODEL_DIR Qwen3.5-9B-4bit
+          use LUOKE_ENGINE_SCORE_MODEL_DIR Qwen3.5-0.8B-Base-4bit
+          use LUOKE_ENGINE_EMBED_MODEL_DIR embeddinggemma-2-bf16
+          use LUOKE_ENGINE_ASR_MODEL_DIR Qwen3-ASR-1.7B-8bit
+          use LUOKE_ENGINE_MOE_MODEL_DIR gemma-4-26b-a4b-it-8bit
+          use LUOKE_ENGINE_REF Qwen3.5-9B-4bit-ref
+          use LUOKE_ENGINE_MEDIA_REF embeddinggemma-2-media-ref
+      - name: 编
+        run: tools/build.sh
+      - name: 自检（GPU 上算对）
+        run: '"$(swift build -c release --show-bin-path)/luoke-engine" selftest'
+      - name: 单元测试
+        run: tools/test.sh
+      - name: 契约测试
+        run: |
+          if [ -z "${LUOKE_CI_MODELS:-}" ] || [ ! -d "$LUOKE_CI_MODELS/${LUOKE_CI_MODEL:-}" ]; then
+            echo "::warning::虚拟机里没有契约测试用的底座模型，契约测试没跑"; exit 0
+          fi
+          BIN="$(swift build -c release --show-bin-path)/luoke-engine"
+          cd contract
+          LUOKE_ENGINE_BIN="$BIN" LUOKE_ENGINE_MODELS="$LUOKE_CI_MODELS" LUOKE_ENGINE_MODEL="$LUOKE_CI_MODEL" \
+            python3 -m unittest discover -s . -p 'test_*.py'
+      - name: 检查用的工具（ruff、shellcheck）
+        run: |
+          python3 --version
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q ruff==0.17.6 shellcheck-py==0.11.0.1
+      - name: Python 测试（不要模型）
+        run: |
+          python3 -m unittest discover -s tools -p 'test_plugin_*.py' -v
+          python3 -m unittest discover -s luoke_engine -v
+      - name: ruff
+        run: '"$RUNNER_TEMP/venv/bin/ruff" check --select F tools contract luoke_engine'
+      - name: shellcheck
+        run: '"$RUNNER_TEMP/venv/bin/shellcheck" tools/*.sh'
+      - name: 模型都在（只查合进 main 的那次）
+        if: github.event_name == 'push'
+        run: |
+          missing=""
+          for v in LUOKE_ENGINE_MODEL_DIR LUOKE_ENGINE_SCORE_MODEL_DIR LUOKE_ENGINE_EMBED_MODEL_DIR LUOKE_ENGINE_ASR_MODEL_DIR LUOKE_CI_MODELS; do
+            [ -n "${!v:-}" ] || missing="$missing $v"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::虚拟机里缺模型，没设的变量：$missing（见「模型」那一步）。带这些模型的测试跳过了，main 上算失败"; exit 1
+          fi
+          echo "模型都在"
+      - name: 实验室包能编（只编，不打包、不跑）
+        # 只在实验室包里有的代码（#if LUOKE_LAB：Lab.swift、Plugin.swift 不钉清单哈希也加载）别的步骤都编不到，放着会烂。
+        # 用 debug、就在 .build 里编：单元测试刚编过 debug，C/C++ 的部分（MLX、xgrammar）原样用，只重编 Swift，也不另编着色器库。
+        # 放在最后：它把 .build 里 debug 的产物换成了实验室的，前面的步骤都已经用完了。
+        run: swift build -Xswiftc -DLUOKE_LAB
+      - name: 这棵树整轮测过（合进 main 时树一样就不再跑）
+        if: github.event_name == 'pull_request'
+        run: |
+          for v in LUOKE_ENGINE_MODEL_DIR LUOKE_ENGINE_SCORE_MODEL_DIR LUOKE_ENGINE_EMBED_MODEL_DIR LUOKE_ENGINE_ASR_MODEL_DIR LUOKE_CI_MODELS; do
+            [ -n "${!v:-}" ] || { echo "::notice::缺模型（$v），这一轮不算测全，不记"; exit 0; }
+          done
+          echo "${{ needs.scope.outputs.tree }}" > "$RUNNER_TEMP/ci-passed"
+          echo "LUOKE_CI_PASSED=1" >> "$GITHUB_ENV"
+      - name: 传 ci-passed-<树>
+        if: env.LUOKE_CI_PASSED == '1'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ci-passed-${{ needs.scope.outputs.tree }}
+          path: ${{ runner.temp }}/ci-passed
+          if-no-files-found: error
+          retention-days: 14

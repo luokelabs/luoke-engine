@@ -1,0 +1,1 @@
+{"chip": "Apple M3 Ultra", "model": "Mac15,14", "memory_gb": 256, "macos": "26.4.1", "build": "25E253", "cpu_p": 20, "cpu_e": 8, "gpu_cores": 60, "on_battery": false, "bundle": {"commit": "3b925db103af029296aa15317fcd031cf15f61c5", "created": "2026-11-17 13:11", "prepared_on": {"chip": "Apple M3 Ultra", "macos": "26.4.1"}}}

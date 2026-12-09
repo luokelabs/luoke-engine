@@ -1,0 +1,1 @@
+{"backends":[{"name":"mlx","version":"0.1.0"}],"models":[{"id":"Qwen3.5-9B-4bit","weight_bytes":5950221072}],"memory":{"ceiling_bytes":null,"cache_bytes":51822600,"peak_bytes":8560447456,"active_bytes":6501207144},"version":"0.1.0","object":"status"}

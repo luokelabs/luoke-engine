@@ -1,0 +1,39 @@
+{
+ "backend": "gpu",
+ "ready": {
+  "ready": true,
+  "dims": 768,
+  "module": "swift",
+  "media": false,
+  "backend": "mlx",
+  "lab": true,
+  "cache_limit_mb": 512,
+  "active_mb": 516,
+  "cache_mb": 9,
+  "peak_mb": 525
+ },
+ "ready_secs": 5.6,
+ "text": {
+  "short": {
+   "n": 32,
+   "chars_mean": 73,
+   "ms": 86.06,
+   "per_sec": 371.8,
+   "path": "builtin"
+  },
+  "medium": {
+   "n": 32,
+   "chars_mean": 201,
+   "ms": 221.59,
+   "per_sec": 144.4,
+   "path": "builtin"
+  },
+  "long": {
+   "n": 32,
+   "chars_mean": 10557,
+   "ms": 8399.6,
+   "per_sec": 3.8,
+   "path": "builtin"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+date: 2026-12-05 08:57:34
+ProductName:		macOS
+ProductVersion:		26.4.1
+BuildVersion:		25E253
+Apple M3 Ultra
+274877906944
+ 8:57  up 58 days,  1:13, 15 users, load averages: 2.80 4.25 4.92
+engine: 41735a9
+8457f454de15be8c2b6c3f16e486712da866f0eb0b2d2ad3071a0e2ea9b31733
+ 9:01  up 58 days,  1:17, 15 users, load averages: 2.81 3.50 4.43

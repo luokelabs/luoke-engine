@@ -1,0 +1,6 @@
+conversations: 24  requests per conversation: {3: 17, 4: 7}
+tool calls per request: {0: 24, 1: 55}  tools called: {'search_mail': 24, 'read_mail': 24, 'draft_reply': 6, 'create_reminder': 1}
+tool call: 55 requests, tokens out median 28 min 25 max 112, prompt tokens median 760, draft keys 2 (incl. none)
+final answer: 24 requests, tokens out median 38.0 min 15 max 82, prompt tokens median 934.0, draft keys 1 (incl. none)
+free-text reply: 24 requests, tokens out median 49.5 min 18 max 107, prompt tokens median 187.0, draft keys 1
+records with no draft key (no system checkpoint): 55

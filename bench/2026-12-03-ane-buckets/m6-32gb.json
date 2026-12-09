@@ -1,0 +1,83 @@
+{
+ "machine": {
+  "chip": "Apple M6",
+  "memory_gb": 32,
+  "macos": "27.0.1"
+ },
+ "plugin": "plugin",
+ "reps": 10,
+ "buckets": {
+  "embed_s128": {
+   "seq": 128,
+   "load_secs": 203.0,
+   "gpu_ms": 39.2,
+   "gpu_p90": 40.69,
+   "ane_ms": 37.97,
+   "ane_p90": 39.63,
+   "ratio": 0.97
+  },
+  "embed_s256": {
+   "seq": 256,
+   "load_secs": 156.0,
+   "gpu_ms": 41.67,
+   "gpu_p90": 42.55,
+   "ane_ms": 39.74,
+   "ane_p90": 45.35,
+   "ratio": 0.95
+  },
+  "embed_s512": {
+   "seq": 512,
+   "load_secs": 134.2,
+   "gpu_ms": 49.25,
+   "gpu_p90": 49.5,
+   "ane_ms": 47.55,
+   "ane_p90": 47.68,
+   "ratio": 0.97
+  },
+  "embed_s1024": {
+   "seq": 1024,
+   "load_secs": 127.6,
+   "gpu_ms": 70.05,
+   "gpu_p90": 70.46,
+   "ane_ms": 65.51,
+   "ane_p90": 67.73,
+   "ratio": 0.94
+  },
+  "embed_s2048": {
+   "seq": 2048,
+   "load_secs": 194.8,
+   "gpu_ms": 134.95,
+   "gpu_p90": 135.24,
+   "ane_ms": 109.12,
+   "ane_p90": 109.64,
+   "ratio": 0.81
+  }
+ },
+ "row": {
+  "Apple M6": {
+   "use": [
+    "embed_s128",
+    "embed_s256",
+    "embed_s512",
+    "embed_s1024",
+    "embed_s2048"
+   ],
+   "ms": {
+    "embed_s128": 37.97,
+    "embed_s256": 39.74,
+    "embed_s512": 47.55,
+    "embed_s1024": 65.51,
+    "embed_s2048": 109.12
+   },
+   "gpu_ms": {
+    "embed_s128": 39.2,
+    "embed_s256": 41.67,
+    "embed_s512": 49.25,
+    "embed_s1024": 70.05,
+    "embed_s2048": 134.95
+   },
+   "k": 2.0,
+   "measured": "2026-12-03, macOS 27.0.1"
+  }
+ }
+}

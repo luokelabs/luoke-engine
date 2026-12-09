@@ -1,0 +1,12 @@
+prefix snapshots 工具调用: prompt 836, cached 368 (expected 368), differing arrays 0
+prefix snapshots off 工具调用: cached 368, differing arrays 62, same tokens true
+prefix snapshots 工具调用: prompt 1588, cached 832 (expected 832), differing arrays 0
+prefix snapshots off 工具调用: cached 0, differing arrays 0, same tokens true
+prefix snapshots 工具调用: prompt 2628, cached 1584 (expected 1584), differing arrays 0
+prefix snapshots off 工具调用: cached 0, differing arrays 0, same tokens true
+prefix snapshots 多轮对话: prompt 1821, cached 1788 (expected 1788), differing arrays 0
+prefix snapshots off 多轮对话: cached 1788, differing arrays 63, same tokens true
+prefix snapshots 同一篇长文换个问题: prompt 2514, cached 2397 (expected 2397), differing arrays 0
+prefix snapshots off 同一篇长文换个问题: cached 349, differing arrays 0, same tokens true
+780:Test Case '-[LuokeEngineTests.PrefixSnapshotTests testResumingIsBitIdenticalOnTheRealModel]' started.
+781:Test Case '-[LuokeEngineTests.PrefixSnapshotTests testResumingIsBitIdenticalOnTheRealModel]' passed (47.138 seconds).

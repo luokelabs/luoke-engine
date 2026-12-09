@@ -1,0 +1,36 @@
+{"mode": "idle", "at": "2026-12-05 08:36:49", "setting": "keep-warm 0", "rep": 0, "idle_s": 0, "ttft": 0.2163, "prompt_tokens": 1052, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:36:51", "setting": "keep-warm 0", "rep": 0, "idle_s": 2, "ttft": 0.243, "prompt_tokens": 1021, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:36:56", "setting": "keep-warm 0", "rep": 0, "idle_s": 5, "ttft": 0.2875, "prompt_tokens": 1016, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:37:07", "setting": "keep-warm 0", "rep": 0, "idle_s": 10, "ttft": 0.2959, "prompt_tokens": 1031, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:37:07", "setting": "keep-warm 0", "rep": 1, "idle_s": 0, "ttft": 0.1912, "prompt_tokens": 1041, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:37:09", "setting": "keep-warm 0", "rep": 1, "idle_s": 2, "ttft": 0.2922, "prompt_tokens": 1024, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:37:15", "setting": "keep-warm 0", "rep": 1, "idle_s": 5, "ttft": 0.2928, "prompt_tokens": 1023, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:37:25", "setting": "keep-warm 0", "rep": 1, "idle_s": 10, "ttft": 0.2819, "prompt_tokens": 1019, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:37:25", "setting": "keep-warm 0", "rep": 2, "idle_s": 0, "ttft": 0.1913, "prompt_tokens": 1020, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:37:28", "setting": "keep-warm 0", "rep": 2, "idle_s": 2, "ttft": 0.2681, "prompt_tokens": 1007, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:37:33", "setting": "keep-warm 0", "rep": 2, "idle_s": 5, "ttft": 0.2872, "prompt_tokens": 1016, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:37:43", "setting": "keep-warm 0", "rep": 2, "idle_s": 10, "ttft": 0.2862, "prompt_tokens": 1018, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:37:48", "setting": "keep-warm 0 + MLX residency refresh 1 s", "rep": 0, "idle_s": 0, "ttft": 0.2181, "prompt_tokens": 1052, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:37:50", "setting": "keep-warm 0 + MLX residency refresh 1 s", "rep": 0, "idle_s": 2, "ttft": 0.2452, "prompt_tokens": 1021, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:37:56", "setting": "keep-warm 0 + MLX residency refresh 1 s", "rep": 0, "idle_s": 5, "ttft": 0.232, "prompt_tokens": 1016, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:38:06", "setting": "keep-warm 0 + MLX residency refresh 1 s", "rep": 0, "idle_s": 10, "ttft": 0.2431, "prompt_tokens": 1031, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:38:06", "setting": "keep-warm 0 + MLX residency refresh 1 s", "rep": 1, "idle_s": 0, "ttft": 0.1935, "prompt_tokens": 1041, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:38:08", "setting": "keep-warm 0 + MLX residency refresh 1 s", "rep": 1, "idle_s": 2, "ttft": 0.2363, "prompt_tokens": 1024, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:38:14", "setting": "keep-warm 0 + MLX residency refresh 1 s", "rep": 1, "idle_s": 5, "ttft": 0.2416, "prompt_tokens": 1023, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:38:24", "setting": "keep-warm 0 + MLX residency refresh 1 s", "rep": 1, "idle_s": 10, "ttft": 0.2391, "prompt_tokens": 1019, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:38:24", "setting": "keep-warm 0 + MLX residency refresh 1 s", "rep": 2, "idle_s": 0, "ttft": 0.1914, "prompt_tokens": 1020, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:38:27", "setting": "keep-warm 0 + MLX residency refresh 1 s", "rep": 2, "idle_s": 2, "ttft": 0.2198, "prompt_tokens": 1007, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:38:32", "setting": "keep-warm 0 + MLX residency refresh 1 s", "rep": 2, "idle_s": 5, "ttft": 0.2358, "prompt_tokens": 1016, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:38:42", "setting": "keep-warm 0 + MLX residency refresh 1 s", "rep": 2, "idle_s": 10, "ttft": 0.2564, "prompt_tokens": 1018, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:38:47", "setting": "keep-warm 2 (default)", "rep": 0, "idle_s": 0, "ttft": 0.2157, "prompt_tokens": 1052, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:38:49", "setting": "keep-warm 2 (default)", "rep": 0, "idle_s": 2, "ttft": 0.2364, "prompt_tokens": 1021, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:38:55", "setting": "keep-warm 2 (default)", "rep": 0, "idle_s": 5, "ttft": 0.2325, "prompt_tokens": 1016, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:39:05", "setting": "keep-warm 2 (default)", "rep": 0, "idle_s": 10, "ttft": 0.2865, "prompt_tokens": 1031, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:39:05", "setting": "keep-warm 2 (default)", "rep": 1, "idle_s": 0, "ttft": 0.195, "prompt_tokens": 1041, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:39:07", "setting": "keep-warm 2 (default)", "rep": 1, "idle_s": 2, "ttft": 0.2283, "prompt_tokens": 1024, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:39:13", "setting": "keep-warm 2 (default)", "rep": 1, "idle_s": 5, "ttft": 0.2434, "prompt_tokens": 1023, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:39:23", "setting": "keep-warm 2 (default)", "rep": 1, "idle_s": 10, "ttft": 0.2338, "prompt_tokens": 1019, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:39:23", "setting": "keep-warm 2 (default)", "rep": 2, "idle_s": 0, "ttft": 0.1921, "prompt_tokens": 1020, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:39:25", "setting": "keep-warm 2 (default)", "rep": 2, "idle_s": 2, "ttft": 0.2615, "prompt_tokens": 1007, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:39:31", "setting": "keep-warm 2 (default)", "rep": 2, "idle_s": 5, "ttft": 0.2401, "prompt_tokens": 1016, "cached_tokens": 881, "ok": true}
+{"mode": "idle", "at": "2026-12-05 08:39:41", "setting": "keep-warm 2 (default)", "rep": 2, "idle_s": 10, "ttft": 0.2448, "prompt_tokens": 1018, "cached_tokens": 881, "ok": true}

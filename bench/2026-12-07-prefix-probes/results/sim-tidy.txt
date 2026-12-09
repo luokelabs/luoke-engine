@@ -1,0 +1,11 @@
+columns: ['id', 'cat', 'src', 'want', 'note']
+items 60 answer tokens 492 mean 8.2
+n1-K2 forwards saved 0.445 accept 0.745 | time saved M3 Ultra 0.303 | time saved M2 16 GB 0.224
+n1-K4 forwards saved 0.535 accept 0.604 | time saved M3 Ultra 0.311 | time saved M2 16 GB 0.122
+n1-K8 forwards saved 0.553 accept 0.430 | time saved M3 Ultra 0.202 | time saved M2 16 GB -0.311
+n2-K2 forwards saved 0.386 accept 0.782 | time saved M3 Ultra 0.272 | time saved M2 16 GB 0.208
+n2-K4 forwards saved 0.455 accept 0.651 | time saved M3 Ultra 0.279 | time saved M2 16 GB 0.130
+n2-K8 forwards saved 0.474 accept 0.449 | time saved M3 Ultra 0.187 | time saved M2 16 GB -0.217
+n3-K2 forwards saved 0.335 accept 0.772 | time saved M3 Ultra 0.234 | time saved M2 16 GB 0.178
+n3-K4 forwards saved 0.392 accept 0.632 | time saved M3 Ultra 0.237 | time saved M2 16 GB 0.107
+n3-K8 forwards saved 0.411 accept 0.423 | time saved M3 Ultra 0.149 | time saved M2 16 GB -0.221

@@ -1,0 +1,8 @@
+samples 跑完，153 秒
+real 跑完，113 秒
+rewrite 跑完，221 秒
+引擎：基线 luoke-engine 0.1.4，sha256 f1db2fe584e92124cc43f6cf161cfaae830b382f8b843a059a004f6e5bd5eb57 | 这次 luoke-engine 0.1.4，sha256 f1db2fe584e92124cc43f6cf161cfaae830b382f8b843a059a004f6e5bd5eb57
+samples  基线 计分 48/49 action 48/49 观察 23/23，149 秒 | 这次 计分 48/49 action 48/49 观察 23/23，149 秒 | 判断字段不同 0/72 封
+real     基线 观察 69/72，112 秒 | 这次 观察 69/72，112 秒 | 判断字段不同 0/72 封
+rewrite  基线 观察 99/106，215 秒 | 这次 观察 99/106，215 秒 | 判断字段不同 0/106 封
+门禁：过
