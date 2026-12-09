@@ -8,11 +8,15 @@ import MLXNN
 /// 普通注意力层另有一个小的打分头，上下文长了只看打分最高的那些块（每块 `indexerRatio` 个 token）；
 /// 个别线性注意力层前面加一项按前几个 token 查表得来的表示（n-gram 表）；前馈是专家混合。
 ///
-/// 这一版只做文字：不并批。
+/// 这一版只做文字。几条请求并成一批一起出字（`merge`、`extract`）默认关，`serve --qwen4-batching` 打开。
 public struct Qwen4: LanguageModel {
     /// n-gram 表整个读进内存（`serve --ngram-table-in-memory`）。默认不读：表留在硬盘上，用到哪几行读哪几行（`DiskRows`），
     /// 取出来的值相同，常驻内存少一张表那么多（Qwen4-35B-A3B 是 12.8 GB）。建模型时看这个开关
     nonisolated(unsafe) static var keepsTableInMemory = false
+
+    /// 几条在出字的请求并成一批（`serve --qwen4-batching`）。默认不并：几条轮流各走一步，每条和单独来时逐字相同。
+    /// 并批的答复和单独来时不同（半精度下一次乘几行和乘一行舍入不同，docs/optimizations/qwen4-batching.md），分开以后的质量还没评
+    nonisolated(unsafe) static var batches = false
 
     /// 量专家用得有多集中时用（测试里设）：每层路由挑完专家叫一次，给挑中的编号 [B, L, K]，一次前向里按层的先后叫。平时是 nil
     nonisolated(unsafe) static var onRoute: ((MLXArray) -> Void)?
@@ -430,10 +434,10 @@ public struct Qwen4: LanguageModel {
 
         /// 打分头：存下这几个位置的 key，凑满的块算出块的 key，给每个位置挑块。
         /// 一步一个位置、块数还没超过每次能看的块数时不用挑（都看），返回 nil。
-        func select(_ x: MLXArray, state: SparseState?, past: Int) -> Selection? {
-            let (B, L) = (x.dim(0), x.dim(1))
+        /// `projected` 是打分头的投影 [B, L, 头数 + 1, 宽度]：前几份是各个头的 query，最后一份是 key。
+        func select(_ projected: MLXArray, state: SparseState?, past: Int) -> Selection? {
+            let (B, L) = (projected.dim(0), projected.dim(1))
             let (heads, d, ratio, topK) = (config.indexerHeads, config.indexerHeadDim, config.indexerRatio, config.blockTopK)
-            let projected = indexProjection(x).reshaped([B, L, heads + 1, d])
             let fresh = projected[0..., 0..., heads]                                          // [B, L, d]
             let keys = state?.indexKeys.map { concatenated([$0, fresh], axis: 1) } ?? fresh
             state?.indexKeys = keys
@@ -492,21 +496,44 @@ public struct Qwen4: LanguageModel {
             return which(complete .> Int32(topK), chosen .|| tail, causal).expandedDimensions(axis: 1)
         }
 
-        func callAsFunction(_ x: MLXArray, state: SparseState?) -> MLXArray {
+        func callAsFunction(_ x: MLXArray, state: AnyObject?) -> MLXArray {
             let b = config.base
             let (B, L) = (x.dim(0), x.dim(1))
-            let past = state?.kv.offset ?? 0
-            let selection = select(x, state: state, past: past)
-            Profiler.mark("attn.select", selection?.blocks ?? x)
-
+            let projected = indexProjection(x).reshaped([B, L, config.indexerHeads + 1, config.indexerHeadDim])
             let parts = split(q(x).reshaped([B, L, b.attentionHeads, -1]), parts: 2, axis: -1)
             let gate = parts[1].reshaped([B, L, -1])
-            let queries = rope(qNorm(parts[0]).transposed(0, 2, 1, 3), offset: past)
-            var keys = rope(kNorm(k(x).reshaped([B, L, b.keyValueHeads, -1])).transposed(0, 2, 1, 3), offset: past)
-            var values = v(x).reshaped([B, L, b.keyValueHeads, -1]).transposed(0, 2, 1, 3)
+            let queries = qNorm(parts[0]).transposed(0, 2, 1, 3)
+            let keys = kNorm(k(x).reshaped([B, L, b.keyValueHeads, -1])).transposed(0, 2, 1, 3)
+            let values = v(x).reshaped([B, L, b.keyValueHeads, -1]).transposed(0, 2, 1, 3)
+            let out: MLXArray
+            if let batch = state as? RowStates {
+                // 并成一批：投影是一起算的；挑块、位置编码、注意力这几步各行用各自的缓存分开算（各行的前文长短不一，
+                // 有的还都看、有的已经只看挑中的块），每行走的路和它单独走时一样
+                out = concatenated((0 ..< B).map { i in
+                    attend(projected[i ..< i + 1], queries[i ..< i + 1], keys[i ..< i + 1], values[i ..< i + 1], state: batch.rows[i] as? SparseState)
+                }, axis: 0)
+            } else {
+                out = attend(projected, queries, keys, values, state: state as? SparseState)
+            }
+            Profiler.mark("attn.sdpa", out)
+            let y = o(out.transposed(0, 2, 1, 3).reshaped([B, L, -1]) * sigmoid(gate))
+            Profiler.mark("attn.o_proj", y)
+            return y
+        }
+
+        /// 挑块、位置编码、接上缓存、注意力。
+        func attend(_ projected: MLXArray, _ queries: MLXArray, _ keys: MLXArray, _ values: MLXArray, state: SparseState?) -> MLXArray {
+            let (B, L) = (queries.dim(0), queries.dim(2))
+            let past = state?.kv.offset ?? 0
+            let selection = select(projected, state: state, past: past)
+            Profiler.mark("attn.select", selection?.blocks ?? projected)
+
+            let queries = rope(queries, offset: past)
+            var keys = rope(keys, offset: past)
+            var values = values
             if let state { (keys, values) = state.kv.append(keys: keys, values: values) }
 
-            let scale = Float(1 / Double(b.headDim).squareRoot())
+            let scale = Float(1 / Double(config.base.headDim).squareRoot())
             let out: MLXArray
             if let s = selection, B == 1, L == 1 {
                 // 一步一个位置：把挑中的块和零头的 key、value 取出来，只在它们上面算
@@ -522,10 +549,7 @@ public struct Qwen4: LanguageModel {
             } else {
                 out = MLXFast.scaledDotProductAttention(queries: queries, keys: keys, values: values, scale: scale, mask: L > 1 ? .causal : .none)
             }
-            Profiler.mark("attn.sdpa", out)
-            let y = o(out.transposed(0, 2, 1, 3).reshaped([B, L, -1]) * sigmoid(gate))
-            Profiler.mark("attn.o_proj", y)
-            return y
+            return out
         }
     }
 
@@ -685,6 +709,22 @@ public struct Qwen4: LanguageModel {
         func clone() -> AnyObject { copy(linear.clone()) { $0[.ellipsis] } }
         func stored() -> AnyObject { copy(linear.stored()) { contiguous($0) } }
         func repeated(_ n: Int) -> AnyObject { copy(linear.repeated(n), { MLX.repeated($0, count: n, axis: 0) }, rows: n) }
+
+        /// 几条各自的状态摞成一批（`linear` 是它们的线性注意力状态摞好的）：卷积状态沿批的方向接起来，前文一行一份。
+        /// 有哪一条还没算过（没有卷积状态、前文）就摞不了，返回 nil。
+        static func stacked(_ rows: [TableState], linear: Qwen35.LinearAttentionState) -> TableState? {
+            guard let first = rows.first, rows.allSatisfy({ $0.conv?.dim(0) == 1 && $0.history?.count == 1 }) else { return nil }
+            let c = first.copy(linear) { _ in concatenated(rows.map { $0.conv! }, axis: 0) }
+            c.history = rows.map { $0.history![0] }
+            return c
+        }
+
+        /// 从摞好的一批里取出第 i 行（`linear` 是那一行的线性注意力状态）。
+        func row(_ i: Int, linear: Qwen35.LinearAttentionState) -> TableState {
+            let c = copy(linear) { $0[i ..< i + 1] }
+            c.history = history.map { [$0[i]] }
+            return c
+        }
         var isTrimmable: Bool { false }
         func trim(_ n: Int) { preconditionFailure("线性注意力的状态截不短") }
         static let savedKind = "linear-table"
@@ -811,7 +851,7 @@ public struct Qwen4: LanguageModel {
             let (mixed, weights) = beforeMixer(h)
             let branch: MLXArray
             switch mixer {
-            case .attention(let m): branch = m(mixed, state: state as? SparseState)
+            case .attention(let m): branch = m(mixed, state: state)
             case .linear(let m): branch = m(mixed, state: (state as? TableState)?.linear ?? state as? Qwen35.LinearAttentionState)
             }
             h = GatedResidual.add(branch, to: h, weights: weights!)
@@ -847,6 +887,63 @@ public struct Qwen4: LanguageModel {
             throw WeightsError.shape("embed_tokens 是 \(embedding.count)×\(embedding.dims)，config 里是 \(config.base.vocabularySize)×\(config.hiddenSize)")
         }
         try head?.expect(root.path("lm_head"), inputs: config.hiddenSize, outputs: config.base.vocabularySize)
+    }
+
+    public var supportsBatching: Bool { Qwen4.batches }
+
+    /// 几条线性注意力层的状态摞成一批：大小和前文的长短无关，沿批的方向接起来。有哪一条还没算过就摞不了。
+    private func stacked(_ rows: [Qwen35.LinearAttentionState]) -> Qwen35.LinearAttentionState? {
+        guard let first = rows.first, rows.allSatisfy({ $0.conv != nil && $0.memory != nil }) else { return nil }
+        let m = first.empty()
+        m.conv = concatenated(rows.map { $0.conv! }, axis: 0)
+        m.memory = concatenated(rows.map { $0.memory! }, axis: 0)
+        return m
+    }
+
+    private func row(_ i: Int, of l: Qwen35.LinearAttentionState) -> Qwen35.LinearAttentionState {
+        let c = l.empty()
+        c.conv = l.conv.map { $0[i ..< i + 1] }
+        c.memory = l.memory.map { $0[i ..< i + 1] }
+        return c
+    }
+
+    /// 注意力层各行的状态原样留着（`RowStates`），各算各的；线性注意力层的状态摞起来；带 n-gram 表的层另带表这一项的卷积状态
+    /// 和各行前文留的那几个 token。有哪一条的状态不是这个模型读过提示词以后的样子，返回 nil（那一条照旧自己走）。
+    public func merge(_ states: [ModelState]) -> ModelState? {
+        guard !states.isEmpty, states.allSatisfy({ $0.layers.count == config.base.layers }) else { return nil }
+        var layers: [AnyObject] = []
+        for i in 0 ..< config.base.layers {
+            let rows = states.map { $0.layers[i] }
+            if !config.base.isLinear(i) {
+                guard rows.allSatisfy({ $0 is SparseState }) else { return nil }
+                layers.append(RowStates(rows))
+            } else if config.tableLayers.contains(i) {
+                let tables = rows.compactMap { $0 as? TableState }
+                guard tables.count == rows.count, let linear = stacked(tables.map { $0.linear }),
+                      let merged = TableState.stacked(tables, linear: linear) else { return nil }
+                layers.append(merged)
+            } else {
+                let linears = rows.compactMap { $0 as? Qwen35.LinearAttentionState }
+                guard linears.count == rows.count, let merged = stacked(linears) else { return nil }
+                layers.append(merged)
+            }
+        }
+        return ModelState(layers: layers)
+    }
+
+    public func extract(_ state: ModelState, row: Int) -> ModelState {
+        var length = 0
+        let layers: [AnyObject] = state.layers.map { layer in
+            if let rows = layer as? RowStates {
+                length = (rows.rows[row] as? SparseState)?.kv.offset ?? length
+                return rows.rows[row]
+            }
+            if let table = layer as? TableState { return table.row(row, linear: self.row(row, of: table.linear)) }
+            return self.row(row, of: layer as! Qwen35.LinearAttentionState)
+        }
+        let out = ModelState(layers: layers)
+        out.offset = length
+        return out
     }
 
     public func makeState() -> ModelState {

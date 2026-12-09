@@ -56,6 +56,7 @@
 | 线性注意力的卷积状态另拷一份，不拽着一段的整段输入 | 做了，默认关（`--copy-conv-state`） | 9B 读 3.2 万个 token：读提示词当中在用的少 0.6–0.7 GB，`peak_bytes` 9.78 → 9.08 GB，进程实占最高少约 1 GB；不慢，逐位相同 | [conv-state-copy.md](conv-state-copy.md) |
 | Qwen4 的 n-gram 表留在硬盘上，用到哪几行读哪几行 | 做了，默认开（`--ngram-table-in-memory` 改回读进内存） | Qwen4-35B-A3B：加载完 `active_bytes` 27.46 → 15.53 GiB，出字不变（约 49 token/秒），33 / 192 个 token 的提示词首字多 0.09 / 0.13 秒；逐位相同 | [qwen4-ngram-table-on-disk.md](qwen4-ngram-table-on-disk.md) |
 | Qwen4 的专家按需读，每层只留一部分在内存里 | 量过，现在不做 | Qwen4-35B-A3B，6.5 万个杂的 token：每层留一半（128 个，省 7.3 GB）每个 token 还要读 3.8 个专家、5.3 MB；留 192 个只省 3.6 GB。32 GB 的机器不缺这一块 | [qwen4-experts-on-demand.md](qwen4-experts-on-demand.md) |
+| Qwen4 几条请求并成一批出字 | 做了，默认关（`--qwen4-batching`） | Qwen4-35B-A3B，M3 Ultra 256 GB，开着时：同时 2 / 4 / 8 条合计 49 → 83 / 132 / 199 token/秒；并批的答复和单独发的不逐字相同（256 个 token 的答复从第 2–137 个字起分开），只有一行的批逐位相同 | [qwen4-batching.md](qwen4-batching.md) |
 | 逐算子剖析（9B、0.8B、gemma-4-26B） | 做了两轮，第二轮改了量法（`luoke-engine profile`） | 9B 三分之二在量化矩阵乘上、已经贴着带宽；余地在小算子上 | [profiling.md](profiling.md) |
 | 一次前向喂几个 token 的代价 | 量了（M3 Ultra） | 多喂不是白喂：9B 喂 8 个是喂 1 个的 2.7 倍；小内存的真机没量 | [multi-token-pass.md](multi-token-pass.md) |
 | 模型自带的多 token 预测头当草稿（Qwen3.5） | 量过，不做（接进 `serve` 的代码在分支 `claude/mtp-serve`） | 前向少两到三成，但 M3 Ultra 上一条一条发时每种请求都更慢（分拣 +3%，短回复 +17%，长文出字 -23%），8 条一起发时不变：草稿那条路每次前向要等、猜错整次重喂、头自己的一步 | [mtp-head.md](mtp-head.md) |

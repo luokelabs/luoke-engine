@@ -23,6 +23,8 @@ public struct ServeOptions: Equatable {
     public var copyConvState = false
     /// Qwen4 的 n-gram 表整个读进内存（`Qwen4.keepsTableInMemory`）。默认留在硬盘上按行读
     public var ngramTableInMemory = false
+    /// Qwen4 几条在出字的请求并成一批（`Qwen4.batches`）。默认关：并批的答复和单独来时不同，质量还没评
+    public var qwen4Batching = false
     /// 带 JSON 约束的请求拿同一个任务（系统提示和 Schema 都一样）前几条答复当草稿，一次前向最多核几个 token（契约 §6）。
     /// 默认 16（和螺壳起引擎时给的一样），0 是不用，最多 64。
     public var draftTokens = 16
@@ -126,6 +128,7 @@ public struct ServeOptions: Equatable {
             case "--prefix-disk-mb": prefixDiskMB = try int(a)
             case "--copy-conv-state": copyConvState = true
             case "--ngram-table-in-memory": ngramTableInMemory = true
+            case "--qwen4-batching": qwen4Batching = true
             case "--prefill-step-size": prefillStepSize = try int(a)
             case "--prefill-slice-tokens": prefillSliceTokens = try int(a)
             case "--prefill-slice-ms": prefillSliceMS = try int(a)

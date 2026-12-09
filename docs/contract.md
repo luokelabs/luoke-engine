@@ -12,7 +12,7 @@ v1 照主控现在的用法写，主控不用改就能换引擎。为了和 oMLX
              [--max-concurrent-requests N] [--prefix-cache-mb 512] [--prefix-disk-mb 0] [--draft-tokens 16]
              [--force-fused-attention]
              [--prefill-step-size 2048] [--prefill-slice-tokens 512] [--prefill-slice-ms 0] [--keep-warm-seconds 2] [--kv-cache-bits 16] [--max-context-tokens 0]
-             [--copy-conv-state] [--reserve-attention-cache] [--ngram-table-in-memory]
+             [--copy-conv-state] [--reserve-attention-cache] [--ngram-table-in-memory] [--qwen4-batching]
              [--max-image-tokens 1280] [--max-request-image-tokens 8192] [--image-cache-mb 128]
              [--mlx-cache-mb 0] [--memory-guard-working-set 0] [--json-compact] [--small-batch-kernel | --no-small-batch-kernel] [--gemma-fuse-norm] [--calibrate-batch] [--no-calibrate-drafts]
              [--grammar-at-load] [--grammar-cache-mb N]
@@ -29,6 +29,7 @@ v1 照主控现在的用法写，主控不用改就能换引擎。为了和 oMLX
 - `--prefill-slice-ms N`：分几次算时一次算几层改照时长定：照这个模型上量到的各层用时，挑估下来不超过 N 毫秒的层数（至少一层），在出字的请求一次约等这么久；估下来一整段超过 N 毫秒的段就分（不长于 `--prefill-slice-tokens` 的也分），不超过的不分。模型加载以后还没量过时照 `--prefill-slice-tokens` 折。0（默认）是照 token 数折。`--prefill-slice-tokens 0` 时不起作用。调小了旁边出字的停得短，长提示词的首字跟着晚（两次之间多走几步出字）。太小会适得其反：M3 Ultra 上 9B 给 125 毫秒时，一直有短请求来的那种负载第二轮里短请求的首字有 14 条超过 3 秒（最长 24 秒），长提示词有 3 条到 35–41 秒，第一轮没有，原因没查（`docs/optimizations/prefill-timed-slices.md`）：这种负载下 125 太小，量到停得稳的是 250。分几次算和一次算完逐位相同。
 - `--copy-conv-state`：Qwen3.5 的线性注意力层一次读多个 token 时，卷积要留的最后 3 步输入另拷一小块存进状态，不再是这一段整段输入的切片。不拷时这一段的整段输入（9B 一段 2048 个 token 时 24 层共 0.81 GB）跟着状态留着，直到下一次前向换掉状态。默认关；开不开状态和答复都逐位相同。M3 Ultra 上 9B 读 3.2 万个 token 时 `peak_bytes` 少 0.7 GB（`docs/optimizations/conv-state-copy.md`）。别的模型上不起作用。
 - `--ngram-table-in-memory`：Qwen4 的 n-gram 表整个读进内存。默认不读：表留在硬盘上，每个 token 用到哪几行读哪几行，取出来的值相同，常驻内存少一张表那么多（Qwen4-35B-A3B 是 12.8 GB）。别的模型没有这张表，开不开一样。
+- `--qwen4-batching`：Qwen4 几条在出字的请求并成一批（§5）。默认不并：几条轮流各走一步，每条的答复和单独来时相同。打开以后同时几条时合计出字更快，但每条的答复和单独来时不同（§5）。别的模型不看这个开关。
 - `--kv-cache-bits 8`：注意力缓存里随前文变长的那部分存成 8 位整数，这部分内存省一半；答复不保证和默认（16）逐字相同，Qwen3.5 上每个 token 还会慢一到两成（`docs/optimizations/kv-cache-quantization.md`）。只认 8 和 16。落盘的前缀缓存两种存法各用各的。
 - `--reserve-attention-cache`：预填充开始时把注意力缓存按提示词的长度一次留够，读提示词当中不再每段加长一次（加长时新旧两块同在，换下来的旧的那块进 MLX 的缓冲池、到这一段末尾才还）；出字时缓存照旧每 256 个 token 加长一次，换下来的旧缓冲区等用过它的那一步算完就还给系统（不还的话长上下文里一直出字，缓冲池每 256 个 token 多攒一份整个缓存，到请求结束才放）。默认关；开不开算出来的都逐位相同。M3 Ultra 上 9B 读 13.5 万个 token 时进程实占少 4.3 GB，`/v1/status` 的 `peak_bytes` 基本不变（省的是 `cache_bytes`），读提示词当中 `active_bytes` 一开始就是整块缓存的大小（`docs/optimizations/attention-cache-reserve.md`）。开着时预填充的内存推算（`G`）把一次留下、还空着的那部分当作不再涨的算。
 - `--max-image-tokens N`：对话里一张图片最多占 N 个 token（默认 1280，约 130 万像素；至少 16），大了就把图缩小；模型自己的上限更小时用模型的。视觉编码器的用时和内存随它涨得很快（4096 个 token 的一张图在 M 系列的机器上要几十秒），调大以前先量。
@@ -194,7 +195,7 @@ v1 照主控现在的用法写，主控不用改就能换引擎。为了和 oMLX
 
 - 同一个模型的请求一起解码，最多 `N` 条，多的排队；每一轮只走一条的预填充。分着算时长的那条停在层与层之间，短的也在这时读，所以几条可以同时读到一半。
 - 预填充一段长于 `--prefill-slice-tokens` 时按层分几次算，两次之间别的请求（哪个模型的都算）在出字的各出一个 token：长提示词进来时，它们不再一停就是一整段。提示词剩下的不长于 `--prefill-slice-tokens` 的请求先预填充，长的那条停在层与层之间等它：长提示词读到一半来的短请求不用等它读完。长的那条连着让了 8 轮就先走它一次（一次约合 `--prefill-slice-tokens` 个 token），再接着让短的先走：一直有短请求来时它也照样往前读。一次算几层照时长定（`--prefill-slice-ms` 开着）时还多一个条件，哪个先到算哪个：从它上次走过以后，让给短请求的那几步预填充加起来用的时间到了 `--prefill-slice-ms` 的 2 倍，也先走它一次；不然一次越短，一直有短请求来时它读得越慢。分段的位置不变，每一层算的也和一次算完时一样，所以分几次算和一次算完逐位相同（单元测试核读完提示词时的状态）；一次算几层照时长定（`--prefill-slice-ms`）时也一样，只是分的位置随量到的快慢变。这不是说答案和一条一条来时逐字一样：短的先读会换并批的伙伴（见下一条），草稿开着时同一条发两遍也不保证逐字一样（§6）。带图片的请求不分。
-- 批着跑和单条跑用同一套算法，温度 0 时答案通常一样。不保证逐字一样：底层的量化矩阵乘按一次算几行选不同的核，半精度下偶尔差最后一位，个别 token 会不同。
+- 批着跑和单条跑用同一套算法，温度 0 时答案通常一样。不保证逐字一样：底层的量化矩阵乘按一次算几行选不同的核，半精度下偶尔差最后一位，个别 token 会不同。Qwen4 默认不并批，同时来的每一条和单独来时相同；打开 `--qwen4-batching` 以后才并，这时在 Qwen4-35B-A3B 上差得多：量到 2、4、8 条一起来时，每一条 256 个 token 的答复都在开头 2–137 个字以后和单独来时分开（`docs/optimizations/qwen4-batching.md`）。
 - 一条出错或取消，别的不受影响。
 
 ## 6. 前缀缓存

@@ -95,6 +95,12 @@ final class ServeOptionsTests: XCTestCase {
         XCTAssertTrue(try ServeOptions(arguments: base + ["--ngram-table-in-memory"]).ngramTableInMemory)
     }
 
+    /// Qwen4 并批：默认关，给了开关才开
+    func testQwen4Batching() throws {
+        XCTAssertFalse(try ServeOptions(arguments: base).qwen4Batching)
+        XCTAssertTrue(try ServeOptions(arguments: base + ["--qwen4-batching"]).qwen4Batching)
+    }
+
     /// 线性注意力的卷积状态另拷一份：默认关，给了开关就开
     func testCopyConvState() throws {
         XCTAssertFalse(try ServeOptions(arguments: base).copyConvState)

@@ -247,6 +247,7 @@ public final class Engine {
         prefillSliceSeconds = prefillSlice > 0 ? Double(max(0, options.prefillSliceMS)) / 1000 : 0
         Qwen35.copiesConvState = options.copyConvState
         Qwen4.keepsTableInMemory = options.ngramTableInMemory
+        Qwen4.batches = options.qwen4Batching
         draftTokens = min(64, max(0, options.draftTokens))
         jsonCompact = options.jsonCompact
         SmallBatchMatmul.enabled = options.usesSmallBatchKernel
