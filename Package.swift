@@ -13,7 +13,7 @@ let package = Package(
         .package(url: "https://github.com/huggingface/swift-transformers", exact: "1.4.0"),
         .package(url: "https://github.com/mlc-ai/xgrammar", exact: "0.2.9"),
         // 下面两个本来就由 swift-transformers 带进来；这里直接用到，所以写明
-        .package(url: "https://github.com/huggingface/swift-jinja.git", exact: "3.2.1"),
+        .package(url: "https://github.com/huggingface/swift-jinja.git", exact: "3.3.0"),
         .package(url: "https://github.com/apple/swift-collections.git", exact: "1.7.7"),
     ],
     targets: [
