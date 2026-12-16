@@ -9,7 +9,7 @@ let package = Package(
         .library(name: "LuokeEngine", targets: ["LuokeEngine"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/ml-explore/mlx-swift", exact: "0.33.0"),
+        .package(url: "https://github.com/ml-explore/mlx-swift", exact: "0.33.1"),
         .package(url: "https://github.com/huggingface/swift-transformers", exact: "1.4.0"),
         .package(url: "https://github.com/mlc-ai/xgrammar", exact: "0.2.9"),
         // 下面两个本来就由 swift-transformers 带进来；这里直接用到，所以写明
