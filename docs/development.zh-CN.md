@@ -33,8 +33,10 @@ GitHub 上，碰了 `rt/`、`contract/`、`tools/`、`luoke_engine/` 的 PR 和�
 
   ```
   LUOKE_ENGINE_BIN=rt/target/release/luoke-engine LUOKE_ENGINE_MODELS=<模型目录> LUOKE_ENGINE_MODEL=<模型> \
-      python3 -m unittest discover -s contract -v
+      python3 contract/run.py
   ```
+
+  跑完列出每条用了多久。加 `--fast` 只跑快的（PR 上这样跑）：一条要十秒以上的那十几条（`@harness.slow`）留到合进 main 以后和发版时跑。
 
   每个引擎都多带几个 `serve` 开关时用 `LUOKE_ENGINE_SERVE_ARGS`（比如专家映射着用：`LUOKE_ENGINE_SERVE_ARGS="--qwen4-experts-dir <目录>"`）。
 - **单元测试**：`rt/src` 里各模块自己的（`tools/rt_build.sh --check`）。模型本身算得对不对由 mlx-rt 自己的测试管。

@@ -165,7 +165,7 @@ jobs:
           cd contract
           LUOKE_ENGINE_BIN="$BIN" LUOKE_ENGINE_MODELS="$LUOKE_CI_MODELS" LUOKE_ENGINE_MODEL="$MODEL" \
             LUOKE_ENGINE_SERVE_ARGS="--qwen4-experts-dir '$experts' --qwen4-experts-gb 4" \
-            python3 -m unittest discover -s . -p 'test_*.py'
+            python3 run.py        # 全跑（不加 --fast），跑完列出每条用了多久
       - name: 交给发的 job
         uses: actions/upload-artifact@v7
         with:

@@ -1346,7 +1346,7 @@ pub fn gui_session() -> bool {
 /// AppKit 的那一层：一个菜单栏图标，下面的菜单每秒照 [`view`] 的结果改。
 #[allow(non_snake_case)]
 pub mod ui {
-    use std::cell::RefCell;
+    use std::cell::{Cell, RefCell};
     use std::sync::atomic::{AtomicBool, Ordering};
     use std::sync::{Arc, Mutex};
 
@@ -1424,6 +1424,8 @@ pub mod ui {
         pages: [Retained<NSStackView>; TABS],
         /// 各页现在画着的；还没画过是 None
         drawn: RefCell<[Option<Sheet>; TABS]>,
+        /// 正在让一个框把填的交出来（[`Handler::settle_field`]）：这当中不再让它交第二回
+        settling: Cell<bool>,
         downloads: Arc<Downloads>,
         quit: Retained<NSMenuItem>,
         menu: Retained<NSMenu>,
@@ -1481,6 +1483,11 @@ pub mod ui {
                 let pressed = ivars.drawn.borrow().get(page).and_then(Option::as_ref).and_then(|sheet| {
                     panel::presses(&sheet.items).into_iter().nth(index)
                 });
+                // 端口的框里填了一半、没按回车就去按别的（比如「重启引擎」）：先让那个框把填的交出来。它交的时候会再进这个
+                // 方法一次（那一次按的是端口），这里手上什么都没借着；交完了再做这一次按的事，「重启引擎」用上的就是刚填的端口
+                if !matches!(pressed, Some(Press::Port)) {
+                    self.settle_field();
+                }
                 let base = &ivars.target.base;
                 let mut noted = Ok(());
                 match pressed {
@@ -1682,7 +1689,26 @@ pub mod ui {
 
     impl Handler {
         /// 画设置窗口的各页。一页里只有字和进度变了就原位改；别的变了、换了文字就重画那一页，窗口的大小跟着在看的那一页走。
+        /// 让设置窗口里正在填的框把填的交出来（没有哪个框在填就什么都不发生）。它交的时候会进 `press:`、接着画窗口，
+        /// 那里面不再让它交第二回。
+        fn settle_field(&self) {
+            let settling = &self.ivars().settling;
+            if !settling.replace(true) {
+                self.ivars().window.makeFirstResponder(None);
+                settling.set(false);
+            }
+        }
+
         fn draw_panel(&self, mtm: MainThreadMarker) {
+            self.draw_panel_pass(mtm, true);
+        }
+
+        /// 画设置窗口的各页。`settle`：有哪一页要整页重画时，先让正在填的框把填的交出来，再从头画一遍。
+        ///
+        /// 整页重画会把那一页的控件从窗口里拿掉；框正填着的时候被拿掉，AppKit 当场让它交（发它的动作，进 `press:`）。
+        /// 那时这里还借着 `drawn`，`press:` 再借就是程序中止。所以在借之前让它交：它那一次 `press:` 自己会把窗口画好，
+        /// 这里手上算好的各页已经是旧的，丢掉重来（第二遍不再让谁交，不会转圈）。
+        fn draw_panel_pass(&self, mtm: MainThreadMarker, settle: bool) {
             let ivars = self.ivars();
             let base = &ivars.target.base;
             let state = ivars.shared.lock().unwrap().clone();
@@ -1707,6 +1733,17 @@ pub mod ui {
             ];
             let selected = ivars.tabs.selectedTabViewItemIndex().max(0) as usize;
             let target: &AnyObject = self;
+            if settle {
+                let rebuilt = ivars.drawn.borrow().iter().zip(&described).any(|(sheet, items)| {
+                    !sheet
+                        .as_ref()
+                        .is_some_and(|sheet| sheet.lang == lang() && panel::shape(&sheet.items) == panel::shape(items))
+                });
+                if rebuilt {
+                    self.settle_field();
+                    return self.draw_panel_pass(mtm, false);
+                }
+            }
             let mut drawn = ivars.drawn.borrow_mut();
             for (index, items) in described.into_iter().enumerate() {
                 let same =
@@ -2065,6 +2102,7 @@ pub mod ui {
                 controllers,
                 pages,
                 drawn: RefCell::new(std::array::from_fn(|_| None)),
+                settling: Cell::new(false),
                 downloads,
                 quit,
                 menu: menu.clone(),

@@ -7,6 +7,7 @@
 可选：
     LUOKE_ENGINE_GUARD_GB  内存上限，默认 0（不设）
     LUOKE_ENGINE_SERVE_ARGS  每个引擎的 serve 都多带的参数（照 shell 的写法分开），如 "--json-compact"
+    LUOKE_ENGINE_FAST      设成 1 只跑快的：标了 @harness.slow 的（一条要十秒以上的那些）不跑
 
 引擎只在 127.0.0.1 的随机端口上起，用完按自己起的 PID 结束。
 """
@@ -22,6 +23,7 @@ import socket
 import subprocess
 import tempfile
 import time
+import unittest
 import urllib.parse
 import base64
 import struct
@@ -44,6 +46,9 @@ def kept_experts_bytes() -> int:
         gb = float(SERVE_ARGS[SERVE_ARGS.index("--qwen4-experts-gb") + 1])
     return int(gb * 2 ** 30)
 READY = bool(BIN and MODELS and MODEL)
+# 只跑快的那些（LUOKE_ENGINE_FAST=1）：标了 @slow 的不跑。PR 上这样跑，发版时全跑（contract/run.py）
+FAST = os.environ.get("LUOKE_ENGINE_FAST", "") not in ("", "0")
+slow = unittest.skipIf(FAST, "慢的留到发版时跑（LUOKE_ENGINE_FAST）")
 SKIP = "要设 LUOKE_ENGINE_BIN、LUOKE_ENGINE_MODELS、LUOKE_ENGINE_MODEL"
 
 

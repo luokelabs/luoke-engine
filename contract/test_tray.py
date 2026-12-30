@@ -194,6 +194,7 @@ class TrayStateTest(unittest.TestCase):
         if len(answer) >= 4:
             self.assertNotIn(answer, text)
 
+    @harness.slow
     def test_03_the_key_is_read_again_each_time(self):
         self.state(lambda s: s["status"].endswith("无生成"))
         settings = os.path.join(self.e.base, "settings.json")
@@ -210,6 +211,7 @@ class TrayStateTest(unittest.TestCase):
         s = self.state(lambda s: s["status"].endswith("无生成"))
         self.assertEqual(s["status"], "● 引擎运行中 · 无生成")
 
+    @harness.slow
     def test_04_a_request_in_progress_is_listed_before_it_ends(self):
         self.e.load()
         out = {}
@@ -271,6 +273,7 @@ class TrayStateTest(unittest.TestCase):
         st, m, _ = self.e.get("/v1/metrics")
         self.assertEqual((m["running"], m["active"], len(m["requests"])), (0, [], 1))
 
+    @harness.slow
     def test_06_a_silent_engine_is_not_shown_as_generating(self):
         """serve 子进程停住不答（SIGSTOP）十几秒：托盘不再写停住前的「生成中」，继续以后回来。"""
         if without_tray(self.e):
@@ -307,6 +310,7 @@ class TrayStateTest(unittest.TestCase):
             t.join(LONG_WAIT)
         self.assertEqual(out.get("status"), 200, out.get("error"))
 
+    @harness.slow
     def test_07_silent_without_numbers_shows_no_old_numbers(self):
         """密钥对不上（手上没有能画的数）以后子进程又停住不答：只说没有应答，不拿更早的数出来；密钥改回、继续以后回来。"""
         self.e.load()
@@ -372,6 +376,7 @@ class TrayStateTest(unittest.TestCase):
         # 调工具的也算完成
         self.assertTrue(any(row.startswith("完成 1 ·") for row in s["details"]), s["details"])
 
+    @harness.slow
     def test_09_reading_probabilities_shows_while_it_is_being_done(self):
         self.e.load()
         # 提示词要长到读它比关着菜单时问一次的间隔（5 秒）久，才看得到它在做
@@ -471,6 +476,7 @@ class TrayStateTest(unittest.TestCase):
         except ValueError:
             self.fail("读到了不完整的状态文件：%r" % text[:200])
 
+    @harness.slow
     def test_15_two_instances_on_one_path_do_not_break_the_file_and_one_leaving_leaves_the_others(self):
         """两个真的看护进程给了同一个路径。跑出来的是这两个进程实际的先后，不是每一种交错。"""
         a = self.e
@@ -611,6 +617,7 @@ class StopWhileGeneratingTest(unittest.TestCase):
         self.assertIn("result=cancelled", log)
         self.assertNotIn("still busy", log)
 
+    @harness.slow
     def test_03_a_request_stuck_writing_to_a_peer_that_does_not_read_does_not_hold_the_stop(self):
         """对端发了请求就不收：引擎写满以后停在写上（最长 30 秒）。这时让它停，不用等到写的时限。"""
         import socket

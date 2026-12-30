@@ -218,6 +218,7 @@ class LimitsTest(Base):
         self.assertEqual(len(body), 4096)
         self.assertEqual(self.e.post("/admin/api/login", body, key=None)[0], 401)
 
+    @harness.slow
     def test_04_idle_connection_is_closed(self):
         self.skip_on_reference()
         out, secs = self.raw(b"", wait=30)
@@ -401,6 +402,7 @@ class CancelTest(Base):
     """§4 取消：对端关掉连接。一次只跑一条，这样没停的话下一条要等它跑完"""
     extra = ["--max-concurrent-requests", "1"]
 
+    @harness.slow
     def test_closing_the_connection_stops_the_request(self):
         long = [{"role": "user", "content": "写一篇两千字的文章，介绍杭州的历史。"}]
         t0 = time.time()
@@ -423,6 +425,7 @@ class CancelTest(Base):
         self.assertEqual(st, 200)
         self.assertLess(secs, max(3.0, full_secs / 2), f"取消以后下一条等了 {secs:.1f}s（整条要 {full_secs:.1f}s），像是没停")
 
+    @harness.slow
     def test_closing_the_connection_while_the_prompt_is_read_stops_the_request(self):
         # 提示词长到要读好几秒，只出一个 token：用时几乎都在读提示词上
         def long(mark):
@@ -481,6 +484,7 @@ class ConcurrencyTest(Base):
         same = sum(g == s for g, s in zip(got, single))
         self.assertGreaterEqual(same, len(single) // 2, f"{same}/{len(single)} 条和单条跑一样：{got} | {single}")
 
+    @harness.slow
     def test_qwen4_without_batching_answers_as_alone(self):
         if "qwen4" not in harness.MODEL.lower():
             self.skipTest("只有 Qwen4 看 --no-qwen4-batching")
@@ -691,6 +695,7 @@ class ContextLimitFromRequestTest(Base):
     """§4：启动时没定上限，用请求里的 max_context_tokens"""
     talk = staticmethod(ContextLimitTest.talk)
 
+    @harness.slow
     def test_request_sets_the_limit_when_the_server_has_none(self):
         st, got = self.e.chat(messages=self.talk(30), max_tokens=4)
         self.assertEqual(st, 200)
@@ -917,6 +922,7 @@ class PrefixDiskTest(unittest.TestCase):
 class UnloadStalledTest(Base):
     """§3：答复写不出去（对端不收）的请求不拖住卸载"""
 
+    @harness.slow
     def test_unload_answers_while_a_peer_does_not_read_and_the_request_is_not_cut(self):
         st, obj, _ = self.e.get("/v1/status")
         if st == 404:
@@ -1262,6 +1268,7 @@ class RevocationsTest(Base):
         self.assertEqual(self.start_with(json.dumps({"schema": 1, "backends": {b["name"]: [b["version"]]}})), 3)
         self.assertEqual(self.start_with(json.dumps({"schema": 1, "backends": {b["name"]: ["*"]}})), 3)
 
+    @harness.slow
     def test_03_unlisted_versions_start(self):
         v = self.status["version"]
         text = json.dumps({"schema": 1, "engine_versions": [v + ".1"], "backends": {"other": ["*"], "mlx": ["0.0.0"]}, "signature": None})
@@ -1398,6 +1405,7 @@ class DraftTokensTest(unittest.TestCase):
         finally:
             e.stop()
 
+    @harness.slow
     def test_02_tasks_do_not_share_drafts(self):
         e = self.start(["--draft-tokens", "16"])
         try:
@@ -1427,6 +1435,7 @@ class DraftTokensTest(unittest.TestCase):
         finally:
             e.stop()
 
+    @harness.slow
     def test_03_on_by_default_and_off_with_zero(self):
         # 不带参数：默认就用草稿（同一个任务的第二条有草稿可喂），加载时量了每次带几个
         e = self.start([])

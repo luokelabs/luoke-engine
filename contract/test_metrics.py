@@ -11,7 +11,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import test_contract as contract  # noqa: E402
-from harness import MODEL, payload  # noqa: E402
+from harness import MODEL, payload, slow  # noqa: E402
 
 
 class MetricsTest(contract.Base):
@@ -159,6 +159,7 @@ class MetricsTest(contract.Base):
         self.assertGreater(warm["cached_tokens"], 0, warm)
         self.assertEqual(cancelled(again)["cached_tokens"], warm["cached_tokens"])
 
+    @slow
     def test_07_a_cancelled_decision_tells_what_its_first_question_took_from_the_cache(self):
         """读概率的请求第一道题读到一半被取消：从缓存接上的照实记，没接上的记 0。"""
         line = "周五下午三点开家长会，请回复是否参加；本周六上午九点到十二点停水，请提前储水。"

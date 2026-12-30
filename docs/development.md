@@ -35,8 +35,10 @@ To measure your own machine and report back: `luoke-engine bench --model-dir <mo
 
   ```
   LUOKE_ENGINE_BIN=rt/target/release/luoke-engine LUOKE_ENGINE_MODELS=<model directory> LUOKE_ENGINE_MODEL=<model> \
-      python3 -m unittest discover -s contract -v
+      python3 contract/run.py
   ```
+
+  It ends with a list of how long each test took. `--fast` runs only the quick ones, which is what pull requests do: the tests marked `@harness.slow` (the dozen or so that take ten seconds or more each) are left for main and for releases.
 
   `LUOKE_ENGINE_SERVE_ARGS` adds `serve` flags to every engine the tests start (for memory-mapped experts: `LUOKE_ENGINE_SERVE_ARGS="--qwen4-experts-dir <directory>"`).
 - **Unit tests.** Each module under `rt/src` has its own (`tools/rt_build.sh --check`). Whether the models compute correctly is covered by mlx-rt's own tests.

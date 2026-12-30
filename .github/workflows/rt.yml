@@ -60,12 +60,42 @@ defaults:
     shell: bash
 
 jobs:
-  rt:
-    name: 检查、编、单元测试、契约测试、打包
+  # 升版本号的那次推送，发行工作流（release.yml）会在同一个提交上编一遍、把契约测试全跑一遍：这里不再跑第二遍，
+  # 两边同时跑还互相拖慢。认法和 release.yml 一样：这次推送改了 rt/Cargo.toml 里的版本号，而且这个版本还没有 release。
+  gate:
+    name: 这一次要不要跑
     if: >-
       github.event_name == 'push' ||
       (github.event.pull_request.head.repo.full_name == github.repository &&
        github.event.action != 'closed' && !github.event.pull_request.draft)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: 发行工作流是不是会测这个提交
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=yes
+          if [ "$GITHUB_EVENT_NAME" = push ] && git diff HEAD~1 HEAD -- rt/Cargo.toml | grep -q '^+version = '; then
+            ver=$(awk '/^\[/ {section = $0} section == "[package]" && /^version = / {gsub(/"/, "", $3); print $3; exit}' rt/Cargo.toml)
+            if ! gh release view "v$ver" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              echo "这次推送把版本升到了 $ver，还没有 release：发行工作流在这个提交上编、测，这里不跑"
+              run=no
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+  rt:
+    name: 检查、编、单元测试、契约测试、打包
+    needs: gate
+    if: needs.gate.outputs.run == 'yes'
     runs-on: [self-hosted, luoke-vm-bulk]
     timeout-minutes: 90
     env:
@@ -87,6 +117,7 @@ jobs:
           python3 -m unittest discover -s tools -p 'test_plugin_*.py' -v
           python3 -m unittest discover -s luoke_engine -v
           python3 -m unittest discover -s contract -p 'test_parity_modes.py'   # 对拍脚本自己的判法，不起引擎
+          python3 -m unittest discover -s contract -p 'test_run.py'            # 报用时的那几段字，不起引擎
       - name: ruff
         run: '"$RUNNER_TEMP/venv/bin/ruff" check --select F tools contract luoke_engine'
       - name: shellcheck
@@ -154,10 +185,12 @@ jobs:
           # 留用的专家照默认的 4 GB（--qwen4-experts-gb）。/v1/status 报的权重不含留在文件里的专家，引擎的预算把留用的上限整个算作占着的：
           # 设内存上限的那几条测试自己把这一笔加上（contract/harness.py 的 kept_experts_bytes，从这里的参数读）
           mkdir -p "$experts"
+          # PR 上只跑快的：一条要十秒以上的那十几条（@harness.slow）留到合进 main 以后和发版时跑。跑完列出每条用了多久
+          fast=; [ "$GITHUB_EVENT_NAME" != pull_request ] || fast=--fast
           cd contract
           LUOKE_ENGINE_BIN="$GITHUB_WORKSPACE/rt/target/release/luoke-engine" LUOKE_ENGINE_MODELS="$root" LUOKE_ENGINE_MODEL="$model" \
             LUOKE_ENGINE_SERVE_ARGS="--qwen4-experts-dir '$experts' --qwen4-experts-gb 4" \
-            python3 -m unittest discover -s . -p 'test_*.py'
+            python3 run.py $fast
       - name: 打包能出（不发、不留）
         run: |
           tools/package.sh "$RUNNER_TEMP/rt-out"
