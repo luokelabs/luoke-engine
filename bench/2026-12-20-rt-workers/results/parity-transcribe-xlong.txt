@@ -1,0 +1,4 @@
+ok   差 0.000000      0 /     0 ms  {"op": "ping"}
+ok   差 0.000000  83260 / 80449 ms  transcribe {'language': 'English', 'max_tokens': 8192} → "On Monday, we met the suppliers, and on Tuesday, we sent the revised schedule to everyone. The warehouse confirmed deli
+ok   差 0.000000  10339 /  9930 ms  transcribe {'max_tokens': 300} → "On Monday, we met the suppliers, and on Tuesday, we sent the revised schedule to everyone. The warehouse confirmed deli
+3 条，0 条不过，数字最大差 0.000000，退出码 (0, 0)

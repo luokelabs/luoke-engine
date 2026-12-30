@@ -1,0 +1,63 @@
+{
+ "cell": "ballast-e2-b4p5",
+ "date": "2026-12-22 20:23:17",
+ "chip": "Apple M2",
+ "mem_bytes": "17179869184",
+ "macos": "26.4.1",
+ "experts_gb": 2.0,
+ "guard_gb": 0.0,
+ "label": "b4p5",
+ "system_before": {
+  "swap_mb": 3352.75,
+  "level": 1,
+  "pageouts": 348551,
+  "pageins": 4084115924,
+  "swapouts": 696318,
+  "swapins": 154217,
+  "sys_wired": 1545355264,
+  "sys_free": 4166025216,
+  "sys_file": 8812675072,
+  "sys_compressed": 675086336,
+  "sys_anon": 1680146432
+ },
+ "loadavg_before": [
+  2.32,
+  2.12,
+  2.07
+ ],
+ "ballast_pid": 97486,
+ "cmd": [
+  "<root>/bin/luoke-engine",
+  "serve",
+  "--base-path",
+  "<root>/base-95f02cb2",
+  "--model-dir",
+  "<root>/models",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "62175",
+  "--memory-guard-gb",
+  "0",
+  "--prefix-disk-mb",
+  "0",
+  "--qwen4-experts-dir",
+  "<root>/experts",
+  "--qwen4-experts-gb",
+  "2"
+ ],
+ "engine_version": "0.1.7",
+ "system_after": {
+  "swap_mb": 3441.69,
+  "level": 1,
+  "pageouts": 349214,
+  "pageins": 4094025676,
+  "swapouts": 703034,
+  "swapins": 154929,
+  "sys_wired": 1526530048,
+  "sys_free": 4770070528,
+  "sys_file": 4558749696,
+  "sys_compressed": 1110982656,
+  "sys_anon": 5043716096
+ }
+}

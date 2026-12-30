@@ -1,0 +1,23 @@
+2026-12-22 18:16:53 hog-e4-a1 retry: another user's job: [['other', 43263, 23.8, 143, 'python']]
+2026-12-22 18:22:44 hog-e4-a2 retry: another user's job: [['other', 46057, 64.7, 463, 'python']]
+2026-12-22 18:29:01 hog-e4-a3 retry: another user's job: [['other', 48923, 98.9, 1118, 'python']]
+2026-12-22 18:34:38 hog-e4-a4 retry: another user's job: [['other', 51572, 93.2, 610, 'python']]
+2026-12-22 18:40:50 hog-e4-a5 retry: another user's job: [['other', 54045, 100.0, 1276, 'python']]
+2026-12-22 18:47:05 hog-e4-a6 retry: not run
+2026-12-22 18:55:26 hog-e4-b1 retry: not run
+2026-12-22 19:01:41 hog-e4-b2 retry: not run
+2026-12-22 19:07:58 hog-e4-b3 retry: not run
+2026-12-22 19:22:05 hog-e4-c1 retry: another user's job: [['other', 71064, 11.9, 41, 'python']]
+2026-12-22 19:30:14 hog-e4-c2 ok: decode 37.9 against 40.2, swap +0 MB, level 2
+2026-12-22 19:35:19 hog-e4-d1 ok: decode 38.0 against 40.2, swap +0 MB, level 1
+2026-12-22 19:41:09 hog-e8-d1 ok: decode 38.7 against 34.7, swap +0 MB, level 1
+2026-12-22 19:46:00 hog-e12-d1 ok: decode 39.1 against 40.7, swap +0 MB, level 1
+2026-12-22 19:52:41 hog-e16-d1 trip: no decode | decode None against 49.4, swap +0 MB, level 1
+2026-12-22 19:57:05 hog-e12-e1 ok: decode 39.3 against 40.7, swap +0 MB, level 1
+2026-12-22 20:01:43 hog-e8-e1 ok: decode 38.9 against 40.2, swap +0 MB, level 1
+2026-12-22 20:06:22 hog-e4-e1 ok: decode 38.2 against 40.2, swap +0 MB, level 1
+2026-12-22 20:06:22 ladder finished without a trip
+2026-12-22 20:11:31 hog-e8-f1 ok: decode 38.4 against 40.2, swap +0 MB, level 1
+2026-12-22 20:16:24 hog-e4-f1 ok: decode 37.9 against 40.2, swap +0 MB, level 1
+2026-12-22 20:22:32 hog-e12-f1 ok: decode 38.2 against 40.7, swap +0 MB, level 1
+2026-12-22 20:22:32 ladder finished without a trip

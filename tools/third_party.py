@@ -1,24 +1,19 @@
 #!/usr/bin/env python3
-"""引擎包里带的第三方 Swift 包的清单和许可全文。打包时由 tools/package.sh 调。
+"""第三方代码的清单和许可全文里共用的那几样：认许可（license_name）、抄文件头里的许可（header）、
+找包里又带着的别人的许可文件（inside）、写两个文件（write）。打包时由 tools/rt_third_party.py 用，自己不单独跑。
 
-    python3 tools/third_party.py <构建目录> <输出目录>
-
-读 Package.resolved 里钉的每个包，到 <构建目录>/checkouts/<包> 里找它的许可文件，写两个文件：
+写的两个文件：
   THIRD-PARTY-PACKAGES.txt   每行「名字 版本: 许可」（和主控出版时给 Python 包写的那份一个写法）；
                              包里又带着别人代码的，缩进列出那些许可文件
   THIRD-PARTY-LICENSES.txt   各包的许可全文（NOTICE、包里带的代码的许可和致谢一起）
-许可只写在源码文件开头的那几份（EMBEDDED 那张表：picojson、small_vector、threadpool、pocketfft、Metal 核里的两个），
-从文件头把版权声明和许可那段抄进全文，清单里一样缩进列出。
-哪个包找不到许可文件、认不出是什么许可，表里的文件不在、文件头的许可和表里写的对不上，就不出包。只用标准库。
+只用标准库。
 """
 from __future__ import annotations
 
-import glob
-import json
 import os
-import sys
 
-HEADER = "# 引擎包（LuokeEngine.app）里编进去的第三方 Swift 包：名字 版本: 许可（来自各包源码里的许可文件；版本是 Package.resolved 钉的）\n"
+# 清单第一行的说明，由调用的脚本定（tools/rt_third_party.py）
+HEADER = ""
 
 
 def license_name(text: str) -> str | None:
@@ -35,18 +30,6 @@ def license_name(text: str) -> str | None:
     if "Redistribution and use in source and binary forms" in t:
         return "BSD-3-Clause" if "Neither the name" in t else "BSD-2-Clause"
     return None
-
-
-# 许可只写在源码文件开头、没有单独许可文件的第三方代码（编进二进制或着色器库里的）：包、包内路径、许可、文件头里的一句（从它所在的那段注释抄）。
-# 升级依赖以后这些文件挪了、文件头变了，打包会停下，到时照新的改这张表。
-EMBEDDED = [
-    ("mlx-swift", "Source/Cmlx/mlx/mlx/small_vector.h", "BSD-3-Clause", "the V8 project authors"),
-    ("mlx-swift", "Source/Cmlx/mlx/mlx/threadpool.h", "Zlib", "Jakob Progsch"),
-    ("mlx-swift", "Source/Cmlx/mlx/mlx/3rdparty/pocketfft.h", "BSD-3-Clause", "Max-Planck-Society"),
-    ("mlx-swift", "Source/Cmlx/mlx/mlx/backend/metal/kernels/expm1f.h", "BSD-2-Clause", "Norbert Juffa"),
-    ("mlx-swift", "Source/Cmlx/mlx/mlx/backend/metal/kernels/cexpf.h", "Apache-2.0", "NVIDIA Corporation"),
-    ("xgrammar", "3rdparty/picojson/picojson.h", "BSD-2-Clause", "Kazuho Oku"),
-]
 
 
 def header(path: str, anchor: str) -> str:
@@ -70,59 +53,11 @@ def header(path: str, anchor: str) -> str:
     return "\n".join(lines[a:b + 1])
 
 
-def embedded(name: str, root: str) -> list:
-    out = []
-    for package, rel, want, anchor in EMBEDDED:
-        if package != name:
-            continue
-        full = os.path.join(root, rel)
-        if not os.path.isfile(full):
-            raise ValueError(f"{name}/{rel} 不在（依赖升级后挪了？改 tools/third_party.py 的 EMBEDDED）")
-        text = header(full, anchor)
-        got = license_name(text)
-        if got != want:
-            raise ValueError(f"{name}/{rel}：文件头的许可认出来是 {got}，表里写的是 {want}")
-        out.append({"path": rel, "license": want, "text": text})
-    return out
-
-
-def collect(resolved: str, checkouts: str) -> list:
-    with open(resolved, encoding="utf-8") as f:
-        pins = json.load(f)["pins"]
-    rows = []
-    for pin in sorted(pins, key=lambda p: p["identity"]):
-        folder = os.path.basename(pin["location"].rstrip("/"))
-        folder = folder[:-4] if folder.endswith(".git") else folder
-        root = os.path.join(checkouts, folder)
-        if not os.path.isdir(root):
-            raise ValueError(f"{pin['identity']}：{root} 不在（先 swift build）")
-        files = sorted(p for pattern in ("LICENSE*", "LICENCE*", "COPYING*") for p in glob.glob(os.path.join(root, pattern)) if os.path.isfile(p))
-        if not files:
-            raise ValueError(f"{pin['identity']}：找不到许可文件")
-        with open(files[0], encoding="utf-8", errors="replace") as f:
-            text = f.read()
-        name = license_name(text)
-        if name is None:
-            raise ValueError(f"{pin['identity']}：认不出 {os.path.basename(files[0])} 是什么许可")
-        notice = ""
-        for p in sorted(glob.glob(os.path.join(root, "NOTICE*"))):
-            if os.path.isfile(p):
-                with open(p, encoding="utf-8", errors="replace") as f:
-                    notice += f.read()
-        state = pin["state"]
-        rows.append({"name": pin["identity"], "version": state.get("version") or state["revision"][:12], "license": name,
-                     "url": pin["location"], "text": text, "notice": notice, "inside": inside(root, files[0]) + embedded(folder, root)})
-    missing = {p for p, _, _, _ in EMBEDDED} - {os.path.basename(pin["location"].rstrip("/")).removesuffix(".git") for pin in pins}
-    if missing:
-        raise ValueError(f"EMBEDDED 里的包不在 Package.resolved 里：{sorted(missing)}")
-    return rows
-
-
 SKIP = ("test", "example", "docs", "node_modules", "benchmark", ".git")
 
 
 def inside(root: str, top: str) -> list:
-    """包自己又带着别人的代码（mlx-swift 里的 mlx、fmt、json、metal-cpp 这类）：子目录里的许可文件和致谢。"""
+    """包自己又带着别人的代码（mlx-rt-sys 里的 MLX、mlx-c 这类）：子目录里的许可文件和致谢。"""
     out = []
     for base, dirs, names in os.walk(root):
         dirs[:] = sorted(d for d in dirs if not any(k in d.lower() for k in SKIP))
@@ -144,7 +79,8 @@ def write(rows: list, out: str) -> None:
     with open(os.path.join(out, "THIRD-PARTY-PACKAGES.txt"), "w", encoding="utf-8") as f:
         f.write(HEADER)
         for r in rows:
-            f.write(f"{r['name']} {r['version']}: {r['license']}\n")
+            note = f"（{r['note']}）" if r.get("note") else ""       # rt 的清单用：包里没带许可文件、全文是补的那些
+            f.write(f"{r['name']} {r['version']}: {r['license']}{note}\n")
             for x in r["inside"]:
                 f.write(f"  {r['name']}/{x['path']}: {x['license']}\n")
     with open(os.path.join(out, "THIRD-PARTY-LICENSES.txt"), "w", encoding="utf-8") as f:
@@ -154,19 +90,3 @@ def write(rows: list, out: str) -> None:
                 f.write("-" * 30 + " NOTICE " + "-" * 30 + "\n\n" + r["notice"].rstrip() + "\n\n")
             for x in r["inside"]:
                 f.write("-" * 20 + f" {r['name']}/{x['path']} ({x['license']}) " + "-" * 20 + "\n\n" + x["text"].rstrip() + "\n\n")
-
-
-def main() -> None:
-    if len(sys.argv) != 3:
-        sys.exit(__doc__)
-    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-    try:
-        rows = collect(os.path.join(here, "Package.resolved"), os.path.join(sys.argv[1], "checkouts"))
-    except ValueError as e:
-        sys.exit(str(e))
-    write(rows, sys.argv[2])
-    print(f"{len(rows)} 个第三方包")
-
-
-if __name__ == "__main__":
-    main()

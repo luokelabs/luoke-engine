@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" font-family="-apple-system, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif">
+<rect width="900" height="430" fill="#ffffff"/>
+<text x="24" y="30" font-size="16" font-weight="600" fill="#191919">多轮对话里每条请求要重新算多少提示词（M6 32 GB）</text>
+<text x="24" y="50" font-size="12" fill="#666666">提示词的 token 数减去从前缀缓存接上的；第 1 条没有可接的，不画。缓存上限除注明的都是 512 MB</text>
+<text x="24.0" y="86.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600">带工具的对话（8 轮工具调用，再问一次）</text>
+<text x="24.0" y="106.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">要重新算的 token 数</text>
+<line x1="70.0" y1="350.0" x2="410.0" y2="350.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="62.0" y="354.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="70.0" y1="292.5" x2="410.0" y2="292.5" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="62.0" y="296.5" font-size="11" fill="#666666" text-anchor="end" font-weight="400">500</text>
+<line x1="70.0" y1="235.0" x2="410.0" y2="235.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="62.0" y="239.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">1000</text>
+<line x1="70.0" y1="177.5" x2="410.0" y2="177.5" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="62.0" y="181.5" font-size="11" fill="#666666" text-anchor="end" font-weight="400">1500</text>
+<line x1="70.0" y1="120.0" x2="410.0" y2="120.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="62.0" y="124.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">2000</text>
+<text x="70.0" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2</text>
+<text x="112.5" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">3</text>
+<text x="155.0" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">4</text>
+<text x="197.5" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">5</text>
+<text x="240.0" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">6</text>
+<text x="282.5" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">7</text>
+<text x="325.0" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">8</text>
+<text x="367.5" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">9</text>
+<text x="410.0" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<text x="240.0" y="388.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">第几条请求</text>
+<path d="M70.0,326.1 L112.5,331.1 L155.0,334.2 L197.5,332.2 L240.0,331.0 L282.5,311.1 L325.0,337.5 L367.5,148.1 L410.0,142.9" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="70.0" cy="326.1" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="112.5" cy="331.1" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="155.0" cy="334.2" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="197.5" cy="332.2" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="240.0" cy="331.0" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="282.5" cy="311.1" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="282.5" y="302.1" font-size="11" fill="#191919" text-anchor="middle" font-weight="400">338</text>
+<circle cx="325.0" cy="337.5" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="367.5" cy="148.1" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="410.0" cy="142.9" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="410.0" y="133.9" font-size="11" fill="#191919" text-anchor="middle" font-weight="400">1801</text>
+<path d="M70.0,326.1 L112.5,329.2 L155.0,332.3 L197.5,330.2 L240.0,329.1 L282.5,329.9 L325.0,335.5 L367.5,160.4 L410.0,344.6" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<circle cx="70.0" cy="326.1" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="112.5" cy="329.2" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="155.0" cy="332.3" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="197.5" cy="330.2" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="240.0" cy="329.1" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="282.5" cy="329.9" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="325.0" cy="335.5" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="367.5" cy="160.4" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="410.0" cy="344.6" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M70.0,326.1 L112.5,327.6 L155.0,332.2 L197.5,327.3 L240.0,328.7 L282.5,327.2 L325.0,335.1 L367.5,160.4 L410.0,342.9" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="70.0" cy="326.1" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="112.5" cy="327.6" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="155.0" cy="332.2" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="197.5" cy="327.3" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="240.0" cy="328.7" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="282.5" cy="327.2" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="325.0" cy="335.1" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="367.5" cy="160.4" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="410.0" cy="342.9" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="464.0" y="86.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600">多轮对话（3 千 token 的材料，追问 5 次）</text>
+<text x="464.0" y="106.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">要重新算的 token 数</text>
+<line x1="510.0" y1="350.0" x2="850.0" y2="350.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="502.0" y="354.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="510.0" y1="273.3" x2="850.0" y2="273.3" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="502.0" y="277.3" font-size="11" fill="#666666" text-anchor="end" font-weight="400">50</text>
+<line x1="510.0" y1="196.7" x2="850.0" y2="196.7" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="502.0" y="200.7" font-size="11" fill="#666666" text-anchor="end" font-weight="400">100</text>
+<line x1="510.0" y1="120.0" x2="850.0" y2="120.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="502.0" y="124.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">150</text>
+<text x="510.0" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2</text>
+<text x="595.0" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">3</text>
+<text x="680.0" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">4</text>
+<text x="765.0" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">5</text>
+<text x="850.0" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">6</text>
+<text x="680.0" y="388.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">第几条请求</text>
+<path d="M510.0,239.6 L595.0,244.2 L680.0,135.3 L765.0,239.6 L850.0,135.3" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="510.0" cy="239.6" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="595.0" cy="244.2" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="680.0" cy="135.3" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="680.0" y="126.3" font-size="11" fill="#191919" text-anchor="middle" font-weight="400">140</text>
+<circle cx="765.0" cy="239.6" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="850.0" cy="135.3" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="850.0" y="126.3" font-size="11" fill="#191919" text-anchor="middle" font-weight="400">140</text>
+<path d="M510.0,239.6 L595.0,244.2 L680.0,238.1 L765.0,239.6 L850.0,242.7" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<circle cx="510.0" cy="239.6" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="595.0" cy="244.2" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="680.0" cy="238.1" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="765.0" cy="239.6" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="850.0" cy="242.7" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M510.0,210.5 L595.0,205.9 L680.0,195.1 L765.0,235.0 L850.0,228.9" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="510.0" cy="210.5" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="595.0" cy="205.9" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="680.0" cy="195.1" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="765.0" cy="235.0" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="850.0" cy="228.9" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="24.0" y1="412.0" x2="46.0" y2="412.0" stroke="#257de0" stroke-width="2"/>
+<text x="52.0" y="416.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Swift 版 默认</text>
+<line x1="164.5" y1="412.0" x2="186.5" y2="412.0" stroke="#257de0" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="192.5" y="416.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Swift 版 改一项设置（左：提示词结束处也存；右：缓存上限 4 GB）</text>
+<line x1="615.0" y1="412.0" x2="637.0" y2="412.0" stroke="#f47230" stroke-width="2"/>
+<text x="643.0" y="416.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">rt 版</text>
+</svg>

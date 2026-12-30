@@ -1,0 +1,1 @@
+load model=Qwen4-35B-A3B-oQ3e-mtp mtp=true images=true weight_bytes=3965354476

@@ -1,0 +1,61 @@
+{
+ "cell": "ballast-e4-b4p5",
+ "ballast": {
+  "fill_s": 12.0,
+  "after_fill": {
+   "swap_mb": 3441.69,
+   "level": 1,
+   "pageouts": 349214,
+   "pageins": 4094047205,
+   "swapouts": 703034,
+   "swapins": 155145,
+   "sys_wired": 1523630080,
+   "sys_free": 4088168448,
+   "sys_file": 4992663552,
+   "sys_compressed": 726597632,
+   "sys_anon": 5920047104
+  },
+  "fp_gib": 4.453,
+  "fp_end_gib": 4.453,
+  "rss_end_gib": 4.195
+ },
+ "load": {
+  "listening_s": 0.061,
+  "load_call_s": 2.006,
+  "load_status": 200,
+  "first_token_s": 4.824,
+  "first_request": {
+   "error": null,
+   "ttft": 2.757142958000003,
+   "total": 2.757229707999997,
+   "prompt_tokens": 26
+  },
+  "disk_read_gb": 6.364,
+  "fp_after_load_gib": 3.323
+ },
+ "peak": {
+  "lifetime_max_gib": 4.8,
+  "lifetime_max_gb": 5.154,
+  "sampled_fp_gib": 4.703,
+  "rss_gib": 1.669,
+  "max_level": 2,
+  "max_swap_mb": 3706.69,
+  "sys_wired_max_gib": 7.452,
+  "by_phase_gib": {
+   "load": 3.254,
+   "warmup": 3.655,
+   "idle": 3.843,
+   "decode": 3.765,
+   "prefill-4096": 4.703
+  }
+ },
+ "tripped": null,
+ "engine_exit": 0,
+ "swap_mb": {
+  "before": 3441.69,
+  "after": 3698.69
+ },
+ "pageouts": 652,
+ "swapouts": 16960,
+ "sys_wired_before_gib": 1.409
+}

@@ -1,0 +1,342 @@
+{
+ "arm": "on16",
+ "workload": "mail",
+ "flags": [
+  "--qwen4-mtp"
+ ],
+ "requests": [
+  {
+   "index": 0,
+   "prompt_tokens": 1041,
+   "cached_tokens": 0,
+   "completion_tokens": 141,
+   "ttft": 5.246,
+   "decode_seconds": 3.04,
+   "total_seconds": 8.288,
+   "decode_tps": 46.05,
+   "answer_sha256": "d2cde4d752072b78",
+   "answer_chars": 370
+  },
+  {
+   "index": 1,
+   "prompt_tokens": 1041,
+   "cached_tokens": 1039,
+   "completion_tokens": 139,
+   "ttft": 0.115,
+   "decode_seconds": 1.717,
+   "total_seconds": 1.868,
+   "decode_tps": 80.39,
+   "answer_sha256": "03a0437406f0b6b0",
+   "answer_chars": 367
+  },
+  {
+   "index": 2,
+   "prompt_tokens": 1036,
+   "cached_tokens": 894,
+   "completion_tokens": 189,
+   "ttft": 0.537,
+   "decode_seconds": 4.122,
+   "total_seconds": 4.701,
+   "decode_tps": 45.61,
+   "answer_sha256": "e103afbdfc9d2752",
+   "answer_chars": 429
+  },
+  {
+   "index": 3,
+   "prompt_tokens": 1014,
+   "cached_tokens": 894,
+   "completion_tokens": 104,
+   "ttft": 0.562,
+   "decode_seconds": 2.187,
+   "total_seconds": 2.781,
+   "decode_tps": 47.09,
+   "answer_sha256": "43c3ab543c45af09",
+   "answer_chars": 321
+  },
+  {
+   "index": 4,
+   "prompt_tokens": 1047,
+   "cached_tokens": 894,
+   "completion_tokens": 136,
+   "ttft": 0.517,
+   "decode_seconds": 2.392,
+   "total_seconds": 2.91,
+   "decode_tps": 56.44,
+   "answer_sha256": "e36db59771438f0e",
+   "answer_chars": 367
+  },
+  {
+   "index": 5,
+   "prompt_tokens": 1028,
+   "cached_tokens": 894,
+   "completion_tokens": 106,
+   "ttft": 0.495,
+   "decode_seconds": 1.952,
+   "total_seconds": 2.447,
+   "decode_tps": 53.79,
+   "answer_sha256": "4aa803260d0c321f",
+   "answer_chars": 339
+  },
+  {
+   "index": 6,
+   "prompt_tokens": 1063,
+   "cached_tokens": 894,
+   "completion_tokens": 134,
+   "ttft": 0.562,
+   "decode_seconds": 2.578,
+   "total_seconds": 3.172,
+   "decode_tps": 51.59,
+   "answer_sha256": "93e9d0bee83cf016",
+   "answer_chars": 342
+  },
+  {
+   "index": 7,
+   "prompt_tokens": 1032,
+   "cached_tokens": 894,
+   "completion_tokens": 128,
+   "ttft": 0.476,
+   "decode_seconds": 2.593,
+   "total_seconds": 3.07,
+   "decode_tps": 48.97,
+   "answer_sha256": "74019afe19bea0e9",
+   "answer_chars": 361
+  },
+  {
+   "index": 8,
+   "prompt_tokens": 1027,
+   "cached_tokens": 894,
+   "completion_tokens": 112,
+   "ttft": 0.459,
+   "decode_seconds": 1.796,
+   "total_seconds": 2.256,
+   "decode_tps": 61.8,
+   "answer_sha256": "ac6afb6dcc299dc9",
+   "answer_chars": 322
+  },
+  {
+   "index": 9,
+   "prompt_tokens": 1042,
+   "cached_tokens": 894,
+   "completion_tokens": 123,
+   "ttft": 0.501,
+   "decode_seconds": 1.994,
+   "total_seconds": 2.495,
+   "decode_tps": 61.2,
+   "answer_sha256": "1055d60173cf1bfb",
+   "answer_chars": 366
+  },
+  {
+   "index": 10,
+   "prompt_tokens": 1052,
+   "cached_tokens": 894,
+   "completion_tokens": 131,
+   "ttft": 0.575,
+   "decode_seconds": 2.68,
+   "total_seconds": 3.256,
+   "decode_tps": 48.52,
+   "answer_sha256": "323a7952d2bc9d9b",
+   "answer_chars": 354
+  },
+  {
+   "index": 11,
+   "prompt_tokens": 1035,
+   "cached_tokens": 894,
+   "completion_tokens": 119,
+   "ttft": 0.492,
+   "decode_seconds": 2.197,
+   "total_seconds": 2.689,
+   "decode_tps": 53.71,
+   "answer_sha256": "ec24dc4fb6cea96d",
+   "answer_chars": 330
+  }
+ ],
+ "load_seconds": 5.55,
+ "footprint_after_load": [
+  17621365912,
+  17915474712
+ ],
+ "footprint_end": [
+  18213025088,
+  19174372624
+ ],
+ "mtp_lines": [
+  [
+   24,
+   14,
+   9,
+   14,
+   0,
+   51
+  ],
+  [
+   141,
+   75,
+   65,
+   75,
+   0,
+   1179
+  ],
+  [
+   139,
+   29,
+   3,
+   6,
+   1039,
+   139
+  ],
+  [
+   189,
+   98,
+   76,
+   84,
+   894,
+   329
+  ],
+  [
+   104,
+   39,
+   20,
+   26,
+   894,
+   222
+  ],
+  [
+   136,
+   56,
+   26,
+   37,
+   894,
+   286
+  ],
+  [
+   106,
+   42,
+   13,
+   30,
+   894,
+   237
+  ],
+  [
+   134,
+   61,
+   42,
+   47,
+   894,
+   301
+  ],
+  [
+   128,
+   54,
+   30,
+   36,
+   894,
+   260
+  ],
+  [
+   112,
+   41,
+   19,
+   21,
+   894,
+   241
+  ],
+  [
+   123,
+   46,
+   20,
+   24,
+   894,
+   266
+  ],
+  [
+   131,
+   60,
+   30,
+   39,
+   894,
+   286
+  ],
+  [
+   119,
+   50,
+   19,
+   27,
+   894,
+   255
+  ]
+ ],
+ "draft_lines": [
+  [
+   141,
+   75,
+   65,
+   75
+  ],
+  [
+   139,
+   29,
+   109,
+   139
+  ],
+  [
+   189,
+   98,
+   90,
+   166
+  ],
+  [
+   104,
+   39,
+   64,
+   92
+  ],
+  [
+   136,
+   56,
+   79,
+   119
+  ],
+  [
+   106,
+   42,
+   63,
+   93
+  ],
+  [
+   134,
+   61,
+   72,
+   115
+  ],
+  [
+   128,
+   54,
+   73,
+   157
+  ],
+  [
+   112,
+   41,
+   70,
+   102
+  ],
+  [
+   123,
+   46,
+   76,
+   111
+  ],
+  [
+   131,
+   60,
+   70,
+   128
+  ],
+  [
+   119,
+   50,
+   68,
+   111
+  ]
+ ]
+}

@@ -1,0 +1,12 @@
+case,texts,rt_ane_ms,swift_ane_ms,rt_gpu_ms,swift_gpu_ms,rt_ane_path,swift_ane_path
+one_short,1,5.58,5.36,4.78,5.47,ane-embeddinggemma2@1.0.1-dev1,ane-embeddinggemma2@1.0.1-dev1
+short_x16,16,23.34,23.05,17.84,17.95,ane-embeddinggemma2@1.0.1-dev1,ane-embeddinggemma2@1.0.1-dev1
+short_x32,32,40.35,40.92,35.43,35.88,ane-embeddinggemma2@1.0.1-dev1,ane-embeddinggemma2@1.0.1-dev1
+fill_128,1,5.54,7.08,7.93,9.53,ane-embeddinggemma2@1.0.1-dev1,ane-embeddinggemma2@1.0.1-dev1
+fill_256,1,9.7,11.92,11.51,13.59,ane-embeddinggemma2@1.0.1-dev1,ane-embeddinggemma2@1.0.1-dev1
+fill_512,1,18.15,22.5,20.76,23.53,ane-embeddinggemma2@1.0.1-dev1,ane-embeddinggemma2@1.0.1-dev1
+fill_1024,1,35.47,44.63,42.0,48.62,ane-embeddinggemma2@1.0.1-dev1,ane-embeddinggemma2@1.0.1-dev1
+fill_2048,1,79.21,97.8,114.1,123.29,ane-embeddinggemma2@1.0.1-dev1,ane-embeddinggemma2@1.0.1-dev1
+medium_x8,8,44.32,43.25,24.01,23.01,ane-embeddinggemma2@1.0.1-dev1,ane-embeddinggemma2@1.0.1-dev1
+mixed_x12,12,90.65,95.35,677.51,648.32,ane-embeddinggemma2@1.0.1-dev1,ane-embeddinggemma2@1.0.1-dev1
+over_2048,1,323.28,353.16,326.29,330.29,builtin,builtin

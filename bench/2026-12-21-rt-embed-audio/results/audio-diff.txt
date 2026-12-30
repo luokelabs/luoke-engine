@@ -1,0 +1,41 @@
+ready: reference audio=None, new audio=True
+ 1.0 2.00 s 16000 Hz 1 ch int16       difference 0.001829 dot 0.999824 
+ 2.0 2.00 s 44100 Hz 1 ch int16       difference 0.001350 dot 0.999933 
+ 3.0 2.00 s 48000 Hz 1 ch int16       difference 0.001729 dot 0.999858 
+ 4.0 2.00 s 8000 Hz 1 ch int16        difference 0.001701 dot 0.999929 
+ 5.0 2.00 s 22050 Hz 1 ch int16       difference 0.001494 dot 0.999956 
+ 6.0 5.00 s 16000 Hz 1 ch int16       difference 0.002317 dot 0.999839 
+ 7.0 5.00 s 44100 Hz 2 ch int16       difference 0.001990 dot 0.999891 
+ 8.0 1.00 s 16000 Hz 1 ch int16       difference 0.001488 dot 0.999947 
+ 9.0 3.00 s 24000 Hz 1 ch int24       difference 0.002469 dot 0.999758 
+10.0 3.00 s 48000 Hz 1 ch float32     difference 0.002021 dot 0.999881 
+11.0 3.00 s 16000 Hz 1 ch int8        difference 0.001441 dot 0.999953 
+12.0 11.00 s 16000 Hz 1 ch int16      difference 0.001655 dot 0.999911 
+13.0 0.20 s 16000 Hz 1 ch int16       difference 0.001286 dot 0.999971 
+14.0 audio (no header)                difference 0.000751 dot 0.999991 
+15.0 audio (no header)                difference 0.000870 dot 0.999948 
+16.0 audio (no header)                difference 0.000871 dot 0.999952 
+17.0 audio (no header)                difference 0.000742 dot 0.999908 
+18.0 2.00 s 16000 Hz 1 ch int16       difference 0.001750 dot 0.999914 
+18.1 2.00 s 44100 Hz 1 ch int16       difference 0.001678 dot 0.999939 
+19.0 5.00 s 16000 Hz 1 ch int16       difference 0.002317 dot 0.999839 {'audio_batch': 3}
+19.1 1.00 s 16000 Hz 1 ch int16       difference 0.001358 dot 0.999978 {'audio_batch': 3}
+19.2 2.00 s 8000 Hz 1 ch int16        difference 0.001615 dot 0.999889 {'audio_batch': 3}
+20.0 1.00 s 16000 Hz 1 ch int16       difference 0.001358 dot 0.999978 
+20.1 text                             difference 0.000060 dot 0.999981 
+20.2 5.00 s 16000 Hz 1 ch int16       difference 0.002317 dot 0.999839 
+21.0 5.00 s 16000 Hz 1 ch int16       difference 0.002317 dot 0.999839 {'audio_batch': 1}
+21.1 1.00 s 16000 Hz 1 ch int16       difference 0.001488 dot 0.999947 {'audio_batch': 1}
+21.2 2.00 s 8000 Hz 1 ch int16        difference 0.001701 dot 0.999929 {'audio_batch': 1}
+22.0 5.00 s 16000 Hz 1 ch int16       errors audio_too_long / audio_too_long {'max_audio_secs': 3}
+22.1 2.00 s 16000 Hz 1 ch int16       difference 0.001829 dot 0.999824 {'max_audio_secs': 3}
+22.2 audio (no header)                errors audio_unreadable / audio_unreadable {'max_audio_secs': 3}
+22.3 audio (no header)                errors audio_unreadable / audio_unreadable {'max_audio_secs': 3}
+22.4 0.50 s 44101 Hz 1 ch int16       errors audio_unreadable / audio_unreadable {'max_audio_secs': 3}
+22.5 0.50 s 3000 Hz 1 ch int16        errors audio_unreadable / audio_unreadable {'max_audio_secs': 3}
+22.6 0.00 s 16000 Hz 1 ch int16       errors embed_failed / embed_failed {'max_audio_secs': 3}
+22.7 0.01 s 16000 Hz 1 ch int16       errors embed_failed / embed_failed {'max_audio_secs': 3}
+22.8 audio (no header)                errors audio_unreadable / audio_unreadable {'max_audio_secs': 3}
+22.9 audio (no header)                errors audio_unreadable / audio_unreadable {'max_audio_secs': 3}
+23.0 11.00 s 16000 Hz 1 ch int16      difference 0.001655 dot 0.999911 {'max_audio_secs': 0}
+sounds with a vector from both: 29, within 0.001: 4, largest difference 0.002469; entries with the same error: 9, answered differently: 0

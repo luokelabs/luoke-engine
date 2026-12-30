@@ -1,0 +1,57 @@
+{
+ "arm": "off0",
+ "workload": "plain",
+ "flags": [
+  "--draft-tokens",
+  "0"
+ ],
+ "requests": [
+  {
+   "index": 0,
+   "prompt_tokens": 61,
+   "cached_tokens": 0,
+   "completion_tokens": 512,
+   "ttft": 0.437,
+   "decode_seconds": 14.415,
+   "total_seconds": 14.852,
+   "decode_tps": 35.45,
+   "answer_sha256": "d95ac2c4331abed6",
+   "answer_chars": 686
+  },
+  {
+   "index": 1,
+   "prompt_tokens": 58,
+   "cached_tokens": 0,
+   "completion_tokens": 512,
+   "ttft": 0.41,
+   "decode_seconds": 14.24,
+   "total_seconds": 14.651,
+   "decode_tps": 35.88,
+   "answer_sha256": "392e21734a273d94",
+   "answer_chars": 894
+  },
+  {
+   "index": 2,
+   "prompt_tokens": 62,
+   "cached_tokens": 0,
+   "completion_tokens": 512,
+   "ttft": 0.43,
+   "decode_seconds": 14.176,
+   "total_seconds": 14.606,
+   "decode_tps": 36.05,
+   "answer_sha256": "0e7a6ff7f8294292",
+   "answer_chars": 2463
+  }
+ ],
+ "load_seconds": 2.92,
+ "footprint_after_load": [
+  17009898120,
+  17009930888
+ ],
+ "footprint_end": [
+  17524716264,
+  17562874624
+ ],
+ "mtp_lines": [],
+ "draft_lines": []
+}

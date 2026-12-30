@@ -1,0 +1,7 @@
+parity-transcribe-long.txt 里两条不过的请求（697.6 秒的英文，给和不给语言，max_tokens 4096），把两边的文字逐个字符比：
+
+请求 1（不给语言）：Swift 版 14,615 个字符，rt/ 15,623 个字符，前 14,615 个字符相同。
+请求 2（English）：  Swift 版 14,615 个字符，rt/ 15,623 个字符，前 14,615 个字符相同。
+
+两边都以同一句话结尾（"…call the carrier, and let me know if anything changes."）。声音里那段话重复了 15 遍：
+rt/ 的文字里 15 遍都有，Swift 版的到第 14 遍说完为止。Swift 版为什么少一遍没查。

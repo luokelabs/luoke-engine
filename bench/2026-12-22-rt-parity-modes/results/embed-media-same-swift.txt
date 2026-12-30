@@ -1,0 +1,12 @@
+ok   差 0.000000      0 /     0 ms  {"op": "ping"}
+ok   差 0.000000     12 /     7 ms  {"op": "embed_inputs", "inputs": [{"text": "title: none | text: a red and blue checkerboar
+ok   差 0.000000   1591 /  1605 ms  {"op": "embed_inputs", "inputs": [{"image": "iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIAAADTED8xA
+ok   差 0.000000    437 /   402 ms  {"op": "embed_inputs", "inputs": [{"image": "iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAIAAAC6s0uzA
+ok   差 0.000000   1121 /  1059 ms  {"op": "embed_inputs", "inputs": [{"image": "iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAIAAAC6s0uzA
+ok   差 0.000000    396 /   396 ms  {"op": "embed_inputs", "inputs": [{"image": "/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AK
+ok   差 0.000000    187 /   190 ms  {"op": "embed_inputs", "inputs": [{"text": "task: search result | query: 条纹"}, {"image": "
+ok   差 0.000000     83 /    85 ms  {"op": "embed_inputs", "inputs": [{"image": "iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIAAADTED8xA
+ok   差 0.000000      0 /     0 ms  {"op": "embed_inputs", "inputs": []}
+ok   差 0.000000      0 /     0 ms  {"op": "embed_inputs"}
+ok   差 0.000000     75 /    77 ms  {"op": "embed_inputs", "inputs": [{"text": "长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长
+同一个实现（same，容差 0.001）：11 条，0 条不过，数字最大差 0.000000，退出码 (0, 0)

@@ -1,0 +1,301 @@
+{
+ "model": "Qwen4-35B-A3B-oQ3e-mtp",
+ "dtype": "float32",
+ "source": "bench/2026-12-21-rt-decisions（mlx-vlm 0.8.4、mlx 0.32.5，浮点权重转成 float32，整段提示词一次前向）；由 bench/2026-12-22-rt-parity-modes/scripts/make_reference.py 写成",
+ "requests_sha256": "d6f9685d2538a6097a5b56c62e394e38d4ef2d982bce1274d314276af5585257",
+ "requests": [
+  {
+   "prompt_tokens": 274,
+   "answers": [
+    {
+     "id": "action",
+     "choice": "reply",
+     "probabilities": {
+      "reply": 0.9967067761468974,
+      "schedule": 0.001716950513795208,
+      "follow_up": 0.00013104160828794154,
+      "archive": 0.0006787028971599235,
+      "ignore": 0.000766528833859528
+     }
+    },
+    {
+     "id": "priority",
+     "choice": "medium",
+     "probabilities": {
+      "high": 0.04653467815613583,
+      "medium": 0.9465831167808763,
+      "low": 0.006882205062987855
+     }
+    },
+    {
+     "id": "suspicious",
+     "log_odds": -2.0178279876708984,
+     "probability": 0.1173437684248384
+    }
+   ]
+  },
+  {
+   "prompt_tokens": 273,
+   "answers": [
+    {
+     "id": "action",
+     "choice": "reply",
+     "probabilities": {
+      "reply": 0.9854251489330337,
+      "schedule": 0.012632358386810346,
+      "follow_up": 5.578435358368653e-05,
+      "archive": 0.0008653528423418831,
+      "ignore": 0.0010213554842304292
+     }
+    },
+    {
+     "id": "priority",
+     "choice": "medium",
+     "probabilities": {
+      "high": 0.05678483653394263,
+      "medium": 0.9404568886918231,
+      "low": 0.0027582747742342806
+     }
+    },
+    {
+     "id": "suspicious",
+     "log_odds": -1.8751602172851562,
+     "probability": 0.13294577067414848
+    }
+   ]
+  },
+  {
+   "prompt_tokens": 273,
+   "answers": [
+    {
+     "id": "action",
+     "choice": "reply",
+     "probabilities": {
+      "reply": 0.9941890127967377,
+      "schedule": 0.004189048126391716,
+      "follow_up": 0.0001903707757078067,
+      "archive": 0.0011707690403049138,
+      "ignore": 0.00026079926085789023
+     }
+    },
+    {
+     "id": "priority",
+     "choice": "medium",
+     "probabilities": {
+      "high": 0.019760664810661334,
+      "medium": 0.9681088115473117,
+      "low": 0.012130523642027102
+     }
+    },
+    {
+     "id": "suspicious",
+     "log_odds": -3.194948196411133,
+     "probability": 0.03935627430932787
+    }
+   ]
+  },
+  {
+   "prompt_tokens": 273,
+   "answers": [
+    {
+     "id": "action",
+     "choice": "reply",
+     "probabilities": {
+      "reply": 0.905614759086991,
+      "schedule": 0.09047234385073581,
+      "follow_up": 0.00017261926166760205,
+      "archive": 0.0033262907509952013,
+      "ignore": 0.00041398704961043647
+     }
+    },
+    {
+     "id": "priority",
+     "choice": "medium",
+     "probabilities": {
+      "high": 0.04094952647422296,
+      "medium": 0.9534066427215083,
+      "low": 0.005643830804268764
+     }
+    },
+    {
+     "id": "suspicious",
+     "log_odds": -1.69146728515625,
+     "probability": 0.1555829752981102
+    }
+   ]
+  },
+  {
+   "prompt_tokens": 57,
+   "answers": [
+    {
+     "id": "0",
+     "choice": "B",
+     "probabilities": {
+      "A": 0.00795050078498792,
+      "B": 0.9920494992150121
+     }
+    }
+   ]
+  },
+  {
+   "prompt_tokens": 85,
+   "answers": [
+    {
+     "id": "yes",
+     "log_odds": -5.736782073974609,
+     "probability": 0.003214761800054236
+    }
+   ]
+  },
+  {
+   "prompt_tokens": 81,
+   "answers": [
+    {
+     "id": "yes",
+     "log_odds": 10.863147735595703,
+     "probability": 0.9999808492156808
+    }
+   ]
+  },
+  {
+   "prompt_tokens": 71,
+   "answers": [
+    {
+     "id": "yes",
+     "log_odds": 12.813369750976562,
+     "probability": 0.9999972759000422
+    }
+   ]
+  },
+  {
+   "prompt_tokens": 63,
+   "answers": [
+    {
+     "id": "yes",
+     "log_odds": -7.962907791137695,
+     "probability": 0.0003480181689664263
+    }
+   ]
+  },
+  {
+   "prompt_tokens": 81,
+   "answers": [
+    {
+     "id": "yes",
+     "log_odds": -13.373525619506836,
+     "probability": 1.5557898871396436e-06
+    }
+   ]
+  },
+  {
+   "prompt_tokens": 88,
+   "answers": [
+    {
+     "id": "yes",
+     "log_odds": 9.346549987792969,
+     "probability": 0.9999127416456808
+    }
+   ]
+  },
+  {
+   "prompt_tokens": 61,
+   "answers": [
+    {
+     "id": "yes",
+     "log_odds": -7.442760467529297,
+     "probability": 0.0005853234471907842
+    }
+   ]
+  },
+  {
+   "prompt_tokens": 61,
+   "answers": [
+    {
+     "id": "yes",
+     "log_odds": 10.808155059814453,
+     "probability": 0.9999797665886643
+    }
+   ]
+  },
+  {
+   "prompt_tokens": 81,
+   "answers": [
+    {
+     "id": "yes",
+     "log_odds": -11.526697158813477,
+     "probability": 9.863129738760825e-06
+    }
+   ]
+  },
+  {
+   "prompt_tokens": 85,
+   "answers": [
+    {
+     "id": "yes",
+     "log_odds": 4.136741638183594,
+     "probability": 0.9842763637029568
+    }
+   ]
+  },
+  {
+   "prompt_tokens": 328,
+   "answers": [
+    {
+     "id": "yes",
+     "log_odds": 18.66837978363037,
+     "probability": 0.9999999921940518
+    }
+   ]
+  },
+  {
+   "prompt_tokens": 338,
+   "answers": [
+    {
+     "id": "yes",
+     "log_odds": -9.619495391845703,
+     "probability": 6.641671436688816e-05
+    }
+   ]
+  },
+  {
+   "prompt_tokens": 93,
+   "answers": [
+    {
+     "id": "yes",
+     "log_odds": -10.286460876464844,
+     "probability": 3.409039218644541e-05
+    }
+   ]
+  },
+  {
+   "prompt_tokens": 107,
+   "answers": [
+    {
+     "id": "yes",
+     "log_odds": 10.125524520874023,
+     "probability": 0.9999599573156622
+    }
+   ]
+  },
+  {
+   "prompt_tokens": 65,
+   "answers": [
+    {
+     "id": "yes",
+     "log_odds": -11.050958633422852,
+     "probability": 1.5871674662225576e-05
+    }
+   ]
+  },
+  {
+   "prompt_tokens": 70,
+   "answers": [
+    {
+     "id": "yes",
+     "log_odds": 8.032794952392578,
+     "probability": 0.9996754657691155
+    }
+   ]
+  }
+ ]
+}

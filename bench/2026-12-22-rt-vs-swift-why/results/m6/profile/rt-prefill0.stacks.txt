@@ -1,0 +1,19 @@
+Thread_32395700: Qwen4-35B-A3B-oQ3e-mtp: 1893 samples, waiting 1035 (55%), on CPU 858 (45%)
+  under eval_impl: 876 (46%), on CPU 59 (3.1%)
+  under forward: 1555 (82%), on CPU 763 (40.3%)
+  under gpu::eval: 62 (3%), on CPU 50 (2.6%)
+  kinds: Metal and GPU driver 773 (90%), MLX 45 (5%), malloc/free 18 (2%), libc, kernel calls 14 (2%), engine code 4 (0%), other 3 (0%), Swift/ObjC runtime 1 (0%)
+  self   759  iokit_user_client_trap
+  self     7  _xzm_malloc_tc
+  self     4  AGX::ComputeContext<AGX::HAL400::Encoders, AGX::HAL400::Classes, AGX::HAL400::ObjClasses, AGX::HAL400::Command
+  self     3  _RINvNtNtNtNtCsgtPOCBgevO_4core5slice4sort8unstable9quicksort9quicksortjNvYjNtNtBa_3cmp10PartialOrd2ltECs3vY3q
+  self     2  mach_continuous_time
+  self     2  mlx::core::SmallUnorderedSet<void const*, 8ul, 32ul>::insert_value<void*>(void*&&)
+  self     2  os_unfair_lock_assert_owner
+  self     2  _xzm_free_tc
+  self     2  _free
+  self     2  mlx::core::eval_impl(std::vector<mlx::core::array>, bool)
+  self     2  _platform_memmove
+  self     2  operator new(unsigned long)
+  self     1  std::chrono::steady_clock::now()
+  self     1  IOGPUResourceListAddResource

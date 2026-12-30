@@ -2,8 +2,8 @@
 """打引擎包 LuokeEngine.app（顶层 ADR 0020）：Python、依赖、luoke_engine 的代码，都钉死。
 
 注意：这是 Python 对照版（luoke_engine/）的打包脚本，留着参考，不是这个仓库发的包。
-  - 这个仓库发的是 Swift 版：tools/package.sh 打，.github/workflows/release.yml 出 release。这里没有东西调用这个脚本打 .app。
-  - 打出来的 .app 和 Swift 版同一个 bundle id（ai.luoke.engine）、同一个名字，最低系统却是 15.0（Swift 版是 14.0）：
+  - 这个仓库发的是 rt/ 编出来的引擎：tools/package.sh 打，.github/workflows/release.yml 出 release。这里没有东西调用这个脚本打 .app。
+  - 打出来的 .app 和发的包同一个 bundle id（ai.luoke.engine）、同一个名字，最低系统却是 15.0（发的包是 26.2）：
     两个别放在同一处，也别拿这个顶替发的包。
   - 下面说的 release.py、ADR 0020 不在这个仓库里。
   - 还在用的是 --lock：luoke_engine/requirements.lock 由它生成。

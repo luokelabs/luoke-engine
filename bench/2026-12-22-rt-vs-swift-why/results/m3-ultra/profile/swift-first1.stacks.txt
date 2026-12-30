@@ -1,0 +1,23 @@
+Thread_39707691: scheduler: 5923 samples, waiting 3679 (62%), on CPU 2244 (38%)
+  of the waiting, on a GPU event: 618 (10% of samples)
+  under eval_impl: 3804 (64%), on CPU 1527 (25.8%)
+  under gpu::eval: 1308 (22%), on CPU 1243 (21.0%)
+  under DiskRows: 190 (3%), on CPU 39 (0.7%)
+  under Drafter: 52 (1%), on CPU 32 (0.5%)
+  under PrefixCache: 3 (0%), on CPU 3 (0.1%)
+  under checkpoint: 3 (0%), on CPU 3 (0.1%)
+  kinds: MLX 570 (25%), malloc/free 472 (21%), Metal and GPU driver 390 (17%), libc, kernel calls 304 (14%), Swift/ObjC runtime 266 (12%), engine code 203 (9%), other 39 (2%)
+  self   158  _xzm_free
+  self   105  iokit_user_client_trap
+  self    99  AGX::ComputeContext<AGX::G15::Encoders, AGX::G15::Classes, AGX::G15::ObjClasses, AGX::G15::CommandEncoding, AG
+  self    85  <deduplicated_symbol>
+  self    84  mlx::core::eval_impl(std::vector<mlx::core::array>, bool)
+  self    74  _platform_memset
+  self    71  _xzm_xzone_malloc
+  self    61  _platform_memmove
+  self    51  _free
+  self    48  mlx::core::BufferCache<MTL::Buffer>::reuse_from_cache(unsigned long)
+  self    42  std::__hash_table<std::shared_ptr<mlx::core::allocator::Data>>::__emplace_unique_key_args<std::shared_ptr<mlx:
+  self    33  objc_msgSend
+  self    26  malloc_type_malloc
+  self    25  std::__murmur2_or_cityhash<unsigned long, 64ul>::operator()[abi:nqe210106](void const*, unsigned long) const

@@ -1,0 +1,19 @@
+Thread_32395700: Qwen4-35B-A3B-oQ3e-mtp: 3797 samples, waiting 1823 (48%), on CPU 1974 (52%)
+  under eval_impl: 1864 (49%), on CPU 495 (13.0%)
+  under forward: 1718 (45%), on CPU 1088 (28.7%)
+  under gpu::eval: 457 (12%), on CPU 403 (10.6%)
+  kinds: Metal and GPU driver 1429 (72%), MLX 204 (10%), malloc/free 107 (5%), libc, kernel calls 88 (4%), other 86 (4%), engine code 35 (2%), Swift/ObjC runtime 25 (1%)
+  self  1334  iokit_user_client_trap
+  self    37  _xzm_free_tc
+  self    36  AccelerateCrypto_SHA256_compress
+  self    32  mlx::core::eval_impl(std::vector<mlx::core::array>, bool)
+  self    30  _xzm_malloc_tc
+  self    23  __CFToUTF8
+  self    20  AGX::ComputeContext<AGX::HAL400::Encoders, AGX::HAL400::Classes, AGX::HAL400::ObjClasses, AGX::HAL400::Command
+  self    19  _platform_memmove
+  self    15  objc_msgSend
+  self    12  mlx::core::BufferCache<MTL::Buffer>::reuse_from_cache(unsigned long)
+  self     9  _platform_strlen
+  self     8  _xzm_xzone_malloc_tiny
+  self     7  mach_continuous_time
+  self     7  mlx::core::array::release(std::shared_ptr<mlx::core::array::ArrayDesc>)

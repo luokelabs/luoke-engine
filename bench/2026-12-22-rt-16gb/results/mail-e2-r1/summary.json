@@ -1,0 +1,63 @@
+{
+ "cell": "mail-e2-r1",
+ "load": {
+  "listening_s": 0.104,
+  "load_call_s": 2.097,
+  "load_status": 200,
+  "first_token_s": 4.5,
+  "first_request": {
+   "error": null,
+   "ttft": 2.2992799579999996,
+   "total": 2.2993595420000004,
+   "prompt_tokens": 26
+  },
+  "disk_read_gb": 5.239,
+  "fp_after_load_gib": 3.32
+ },
+ "json_ok": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "peak": {
+  "lifetime_max_gib": 4.18,
+  "lifetime_max_gb": 4.488,
+  "sampled_fp_gib": 4.14,
+  "rss_gib": 2.486,
+  "max_level": 1,
+  "max_swap_mb": 1818.5,
+  "sys_wired_max_gib": 7.34,
+  "by_phase_gib": {
+   "load": 3.28,
+   "warmup": 3.294,
+   "idle": 3.244,
+   "mail": 4.14
+  }
+ },
+ "tripped": null,
+ "engine_exit": 0,
+ "swap_mb": {
+  "before": 1818.5,
+  "after": 1818.5
+ },
+ "pageouts": 960,
+ "swapouts": 0,
+ "sys_wired_before_gib": 1.418
+}

@@ -1,0 +1,11 @@
+turn  1 prompt   770 cached     0 /     0 completion 16 / 16 pieces 16 / 16 answer same, cut same, new build twice same
+turn  2 prompt   976 cached   768 /   768 completion 16 / 16 pieces  1 /  1 answer same, cut same, new build twice same
+turn  3 prompt  1155 cached   960 /   960 completion 16 / 16 pieces  1 /  1 answer same, cut same, new build twice same
+turn  4 prompt  1307 cached  1152 /  1152 completion 16 / 16 pieces  1 /  1 answer same, cut same, new build twice same
+turn  5 prompt  1477 cached  1280 /  1280 completion 16 / 16 pieces  1 /  1 answer same, cut same, new build twice same
+turn  6 prompt  1657 cached  1472 /  1472 completion 16 / 16 pieces  1 /  1 answer same, cut same, new build twice same
+turn  7 prompt  1830 cached  1632 /  1632 completion 16 / 16 pieces  1 /  1 answer same, cut same, new build twice same
+turn  8 prompt  1954 cached  1824 /  1824 completion 16 / 16 pieces  1 /  1 answer same, cut same, new build twice same
+turn  9 prompt  3601 cached  1952 /  1952 completion 16 / 16 pieces  1 /  1 answer same, cut same, new build twice same
+turn 10 prompt  3646 cached  3584 /  3584 completion 16 / 16 pieces 16 / 16 answer same, cut same, new build twice same
+10 of 10 answers the same

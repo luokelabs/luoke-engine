@@ -1,0 +1,16 @@
+ok   差 0.000000      0 /     0 ms  {"op": "ping"}
+ok   差 0.000114      8 /     7 ms  {"op": "embed_inputs", "inputs": [{"text": "title: none | text: a red and blue checkerboar
+FAIL 差 0.001074    123 /   105 ms  {"op": "embed_inputs", "inputs": [{"image": "iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIAAADTED8xA
+    差超过 0.001
+ok   差 0.000774    312 /   315 ms  {"op": "embed_inputs", "inputs": [{"image": "iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAIAAAC6s0uzA
+FAIL 差 0.001073   1012 /   943 ms  {"op": "embed_inputs", "inputs": [{"image": "iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAIAAAC6s0uzA
+    差超过 0.001
+FAIL 差 0.009799    392 /   378 ms  {"op": "embed_inputs", "inputs": [{"image": "/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AK
+    差超过 0.001
+FAIL 差 0.005365    116 /    98 ms  {"op": "embed_inputs", "inputs": [{"text": "task: search result | query: 条纹"}, {"image": "
+    差超过 0.001
+ok   差 0.000077      6 /     6 ms  {"op": "embed_inputs", "inputs": [{"image": "iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIAAADTED8xA
+ok   差 0.000000      0 /     0 ms  {"op": "embed_inputs", "inputs": []}
+ok   差 0.000000      0 /     0 ms  {"op": "embed_inputs"}
+ok   差 0.000631     12 /     9 ms  {"op": "embed_inputs", "inputs": [{"text": "长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长
+11 条，4 条不过，数字最大差 0.009799，退出码 (0, 0)

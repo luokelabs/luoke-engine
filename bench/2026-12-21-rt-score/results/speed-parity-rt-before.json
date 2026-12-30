@@ -1,0 +1,1 @@
+{"ready_secs": 0.65, "first_reply_secs": 0.65, "requests": 28, "round_secs": [0.514, 0.456, 0.46], "requests_per_sec": [54.5, 61.3, 60.9], "vectors_per_round": 0, "sound_secs_per_round": 0.0, "error_replies": 0, "peak_footprint_mb": 1459, "max_rss_mb": 651, "ping_peak_mb": 786, "ping_active_mb": 486, "exit": 0, "ready": {"backend": "mlx"}}

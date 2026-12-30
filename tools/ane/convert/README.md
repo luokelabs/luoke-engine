@@ -6,8 +6,10 @@
 
 | 适配器 | 模型 | 插件 | 引擎里读它的 |
 |---|---|---|---|
-| `qwen35_scorer` | Qwen3.5-0.8B-Base-4bit（输入法打分） | `ane-qwen35-scorer` | `Sources/LuokeEngine/ANE/ANEScorer.swift` |
-| `embeddinggemma2` | embeddinggemma-2-bf16 的文字部分（嵌入） | `ane-embeddinggemma2` | `Sources/LuokeEngine/ANE/ANEEmbedder.swift` |
+| `qwen35_scorer` | Qwen3.5-0.8B-Base-4bit（输入法打分） | `ane-qwen35-scorer` | `rt/src/ane.rs` 读清单、加载函数；喂输入、取输出的那一半接到哪一步见 `rt/README.md` |
+| `embeddinggemma2` | embeddinggemma-2-bf16 的文字部分（嵌入） | `ane-embeddinggemma2` | `rt/src/ane.rs`、`rt/src/ane_embed.rs` |
+
+另有两个只为量用时的探针，不出插件：`qwen35_probe`（Qwen3.5 写一段话）、`qwen4_mixer_probe`（Qwen4 一层里放神经引擎的那一段，专家前馈留在外面；配 `tools/ane/qwen4_handoff_probe.py` 量来回交接和内存）。
 
 `tools/ane/` 下别的脚本（`coreml_build.py`、`blocks.py` 等）是另一套试验用的。这个目录自带一份 `blocks.py`，两边不互相导入。
 
@@ -148,13 +150,14 @@ pbs/python/bin/python3 -m venv .venv-convert
 
 ## 在引擎里核
 
-转好的包做成插件目录以后，用实验室包（`LUOKE_LAB=1 tools/build.sh`）在引擎里跑，和 GPU 那条路逐条比：
+转好的包做成插件目录以后，在引擎里跑，和 GPU 那条路逐条比。下面的脚本是照以前 Swift 实现的实验室包写的（起工作进程时带 `--plugin-unpinned --ane-below-minimum-os`）；
+现在的引擎没有实验室包、不认这两个开关（`docs/plugins.md`），要用得先把脚本改成给 `--plugin-sha256`，在 macOS 27 及以上跑：
 
 ```sh
-python3 tools/ane/score_bench.py --engine <实验室包的 luoke-engine> --model <模型目录> --out gpu.json
-python3 tools/ane/score_bench.py --engine <实验室包的 luoke-engine> --model <模型目录> --out ane.json \
+python3 tools/ane/score_bench.py --engine <luoke-engine> --model <模型目录> --out gpu.json
+python3 tools/ane/score_bench.py --engine <luoke-engine> --model <模型目录> --out ane.json \
     --plugin <插件目录> --compare gpu.json
-python3 tools/ane/embed_worker_bench.py --engine <实验室包的 luoke-engine> --model <模型目录> --out ane.json --plugin <插件目录>
+python3 tools/ane/embed_worker_bench.py --engine <luoke-engine> --model <模型目录> --out ane.json --plugin <插件目录>
 ```
 
 ## 和别的包比

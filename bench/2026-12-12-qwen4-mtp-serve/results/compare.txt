@@ -1,0 +1,19 @@
+== r1
+off0-mail-1 vs on0-mail-1: 5/12 identical; others differ from character [67, 109, 109, 130, 146, 185, 298]
+off0-plain-1 vs on0-plain-1: 0/3 identical; others differ from character [5, 70, 338]
+off16-mail-1 vs on16-mail-1: 3/12 identical; others differ from character [67, 68, 69, 70, 109, 133, 133, 146, 298]
+off0-mail-1 vs off16-mail-1: 4/12 identical; others differ from character [67, 68, 68, 70, 98, 133, 185, 353]
+== r2
+off0-mail-1 vs on0-mail-1: 5/12 identical; others differ from character [67, 109, 109, 146, 185, 298, 298]
+off0-plain-1 vs on0-plain-1: 0/3 identical; others differ from character [5, 70, 338]
+off16-mail-1 vs on16-mail-1: 5/12 identical; others differ from character [67, 68, 133, 138, 146, 298, 315]
+off0-mail-1 vs off16-mail-1: 5/12 identical; others differ from character [67, 68, 68, 98, 133, 185, 353]
+off0nopc-mail-1 vs on0nopc-mail-1: 5/12 identical; others differ from character [67, 109, 109, 146, 185, 298, 298]
+off0-mail-1 vs off0nopc-mail-1: 12/12 identical; others differ from character []
+on0-mail-1 vs on0nopc-mail-1: 12/12 identical; others differ from character []
+== r3
+off0-mail-1 vs on0-mail-1: 5/12 identical; others differ from character [67, 109, 109, 146, 185, 298, 298]
+off0-plain-1 vs on0-plain-1: 0/3 identical; others differ from character [5, 70, 338]
+off16-mail-1 vs on16-mail-1: 5/12 identical; others differ from character [67, 68, 133, 138, 146, 298, 315]
+off0-mail-1 vs off16-mail-1: 5/12 identical; others differ from character [67, 68, 68, 98, 133, 185, 353]
+on0-mail-1 vs onB-mail-1: 12/12 identical; others differ from character []

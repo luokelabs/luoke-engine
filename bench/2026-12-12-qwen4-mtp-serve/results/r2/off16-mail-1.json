@@ -1,0 +1,235 @@
+{
+ "arm": "off16",
+ "workload": "mail",
+ "flags": [],
+ "requests": [
+  {
+   "index": 0,
+   "prompt_tokens": 1041,
+   "cached_tokens": 0,
+   "completion_tokens": 141,
+   "ttft": 4.936,
+   "decode_seconds": 3.944,
+   "total_seconds": 8.921,
+   "decode_tps": 35.5,
+   "answer_sha256": "9099a4f8338aa2a3",
+   "answer_chars": 371
+  },
+  {
+   "index": 1,
+   "prompt_tokens": 1041,
+   "cached_tokens": 1039,
+   "completion_tokens": 148,
+   "ttft": 0.119,
+   "decode_seconds": 1.673,
+   "total_seconds": 1.792,
+   "decode_tps": 87.88,
+   "answer_sha256": "c63c86a22649829d",
+   "answer_chars": 377
+  },
+  {
+   "index": 2,
+   "prompt_tokens": 1036,
+   "cached_tokens": 894,
+   "completion_tokens": 189,
+   "ttft": 0.525,
+   "decode_seconds": 5.192,
+   "total_seconds": 5.747,
+   "decode_tps": 36.21,
+   "answer_sha256": "9bf7c437756bdc58",
+   "answer_chars": 429
+  },
+  {
+   "index": 3,
+   "prompt_tokens": 1014,
+   "cached_tokens": 894,
+   "completion_tokens": 104,
+   "ttft": 0.547,
+   "decode_seconds": 1.933,
+   "total_seconds": 2.512,
+   "decode_tps": 53.27,
+   "answer_sha256": "43c3ab543c45af09",
+   "answer_chars": 321
+  },
+  {
+   "index": 4,
+   "prompt_tokens": 1047,
+   "cached_tokens": 894,
+   "completion_tokens": 142,
+   "ttft": 0.51,
+   "decode_seconds": 2.844,
+   "total_seconds": 3.355,
+   "decode_tps": 49.57,
+   "answer_sha256": "943772c081d62c0b",
+   "answer_chars": 378
+  },
+  {
+   "index": 5,
+   "prompt_tokens": 1028,
+   "cached_tokens": 894,
+   "completion_tokens": 110,
+   "ttft": 0.485,
+   "decode_seconds": 1.854,
+   "total_seconds": 2.34,
+   "decode_tps": 58.79,
+   "answer_sha256": "d4a08629c2d7de1a",
+   "answer_chars": 343
+  },
+  {
+   "index": 6,
+   "prompt_tokens": 1063,
+   "cached_tokens": 894,
+   "completion_tokens": 136,
+   "ttft": 0.558,
+   "decode_seconds": 3.24,
+   "total_seconds": 3.831,
+   "decode_tps": 41.66,
+   "answer_sha256": "e5a1c4b1e208b75e",
+   "answer_chars": 344
+  },
+  {
+   "index": 7,
+   "prompt_tokens": 1032,
+   "cached_tokens": 894,
+   "completion_tokens": 128,
+   "ttft": 0.473,
+   "decode_seconds": 2.98,
+   "total_seconds": 3.454,
+   "decode_tps": 42.62,
+   "answer_sha256": "eec1a890db0f53f3",
+   "answer_chars": 362
+  },
+  {
+   "index": 8,
+   "prompt_tokens": 1027,
+   "cached_tokens": 894,
+   "completion_tokens": 112,
+   "ttft": 0.453,
+   "decode_seconds": 2.113,
+   "total_seconds": 2.567,
+   "decode_tps": 52.53,
+   "answer_sha256": "ac6afb6dcc299dc9",
+   "answer_chars": 322
+  },
+  {
+   "index": 9,
+   "prompt_tokens": 1042,
+   "cached_tokens": 894,
+   "completion_tokens": 120,
+   "ttft": 0.5,
+   "decode_seconds": 2.24,
+   "total_seconds": 2.74,
+   "decode_tps": 53.13,
+   "answer_sha256": "677cb5e4b76e898e",
+   "answer_chars": 362
+  },
+  {
+   "index": 10,
+   "prompt_tokens": 1052,
+   "cached_tokens": 894,
+   "completion_tokens": 131,
+   "ttft": 0.512,
+   "decode_seconds": 2.95,
+   "total_seconds": 3.493,
+   "decode_tps": 44.07,
+   "answer_sha256": "323a7952d2bc9d9b",
+   "answer_chars": 354
+  },
+  {
+   "index": 11,
+   "prompt_tokens": 1035,
+   "cached_tokens": 894,
+   "completion_tokens": 119,
+   "ttft": 0.482,
+   "decode_seconds": 2.27,
+   "total_seconds": 2.753,
+   "decode_tps": 51.98,
+   "answer_sha256": "ec24dc4fb6cea96d",
+   "answer_chars": 330
+  }
+ ],
+ "load_seconds": 5.45,
+ "footprint_after_load": [
+  17148719896,
+  17947439944
+ ],
+ "footprint_end": [
+  17690522584,
+  18596885392
+ ],
+ "mtp_lines": [],
+ "draft_lines": [
+  [
+   141,
+   140,
+   0,
+   0
+  ],
+  [
+   148,
+   37,
+   110,
+   154
+  ],
+  [
+   189,
+   170,
+   18,
+   95
+  ],
+  [
+   104,
+   56,
+   47,
+   83
+  ],
+  [
+   142,
+   87,
+   54,
+   90
+  ],
+  [
+   110,
+   56,
+   53,
+   71
+  ],
+  [
+   136,
+   101,
+   34,
+   93
+  ],
+  [
+   128,
+   76,
+   51,
+   159
+  ],
+  [
+   112,
+   57,
+   54,
+   99
+  ],
+  [
+   120,
+   64,
+   55,
+   94
+  ],
+  [
+   131,
+   84,
+   46,
+   116
+  ],
+  [
+   119,
+   61,
+   57,
+   101
+  ]
+ ]
+}

@@ -1,0 +1,12 @@
+case,texts,path_a,path_b,max_abs_diff,min_cosine,min_norm_a,min_norm_b,ms_a,ms_b
+one_short,1,ane-embeddinggemma2@1.0.1-dev1,builtin,0.001251,0.999951,1.000407,1.000074,5.36,5.47
+short_x16,16,ane-embeddinggemma2@1.0.1-dev1,builtin,0.003143,0.999673,0.999472,0.999949,23.05,17.95
+short_x32,32,ane-embeddinggemma2@1.0.1-dev1,builtin,0.003143,0.999673,0.999472,0.999949,40.92,35.88
+fill_128,1,ane-embeddinggemma2@1.0.1-dev1,builtin,0.001343,0.999945,0.999934,0.999993,7.08,9.53
+fill_256,1,ane-embeddinggemma2@1.0.1-dev1,builtin,0.001511,0.999944,1.000065,0.999992,11.92,13.59
+fill_512,1,ane-embeddinggemma2@1.0.1-dev1,builtin,0.001221,0.999958,0.999846,0.999983,22.5,23.53
+fill_1024,1,ane-embeddinggemma2@1.0.1-dev1,builtin,0.000977,0.999963,0.999983,1.000000,44.63,48.62
+fill_2048,1,ane-embeddinggemma2@1.0.1-dev1,builtin,0.001160,0.999955,0.999293,0.999984,97.8,123.29
+medium_x8,8,ane-embeddinggemma2@1.0.1-dev1,builtin,0.001801,0.999925,0.999526,0.999968,43.25,23.01
+mixed_x12,12,ane-embeddinggemma2@1.0.1-dev1,builtin,0.002045,0.999905,0.999611,0.999956,95.35,648.32
+over_2048,1,builtin,builtin,0.000000,1.000000,1.000051,1.000051,353.16,330.29

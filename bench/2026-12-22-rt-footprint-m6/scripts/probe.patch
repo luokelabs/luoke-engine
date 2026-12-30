@@ -1,0 +1,69 @@
+diff --git a/rt/src/main.rs b/rt/src/main.rs
+index c8d68f0..d56716b 100644
+--- a/rt/src/main.rs
++++ b/rt/src/main.rs
+@@ -1011,6 +1011,12 @@ fn load(engine: &Engine, id: &str) -> Result<(), (u16, String)> {
+     let step = ChunkSize::Fixed(engine.options.prefill_step.unwrap_or(PREFILL_STEP));
+     // 提示词只在留状态的位置断开，所以一块要到指定的长度，留状态的间隔得跟着放大
+     let snapshot_every = (engine.options.prefill_step.unwrap_or(PREFILL_STEP) / 32).max(16) as i32;
++    // 只为量内存（bench/2026-12-22-rt-footprint-m6）：环境变量改留状态的间隔、状态的上限、MLX 缓存跟着步子定
++    let probe = |name: &str| std::env::var(name).ok().and_then(|v| v.parse::<usize>().ok());
++    let snapshot_every = probe("FP639_SNAPSHOT_EVERY").map_or(snapshot_every, |n| n as i32);
++    let snapshot_limit = probe("FP639_SNAPSHOT_LIMIT_MB").map(|mb| mb * MIB);
++    let fit_mlx_cache = probe("FP639_FIT_MLX_CACHE") == Some(1);
++    let first_blocks = probe("FP639_BLOCKS").map(|n| n as u32);
+     // 专家映射着用时，读提示词的那几步把挑中的专家摆进一摞里一起算：快，占的也少；答复和一个一个算不逐字相同
+     // 一张图最多占几个 token 在加载时定：大了的图读的时候就缩小（模型自己的上限更小时用模型的）
+     let limits = engine.options.image_limits;
+@@ -1079,7 +1085,10 @@ fn load(engine: &Engine, id: &str) -> Result<(), (u16, String)> {
+             kv_quantization: (engine.options.kv_bits == 8).then_some(Quantization::Affine { group_size: 64, bits: 8 }),
+             speculation,
+             step,
+-            snapshot_every: Some(snapshot_every),
++            snapshot_every: (snapshot_every > 0).then_some(snapshot_every),
++            snapshot_limit,
++            fit_mlx_cache,
++            blocks: first_blocks.unwrap_or(256),
+             // 接缓存和从头读算的是同样的几块，温度 0 时答案一样（契约 §6）
+             exact_resume: true,
+             disk: disk.clone(),
+@@ -1123,7 +1132,38 @@ fn load(engine: &Engine, id: &str) -> Result<(), (u16, String)> {
+         worker,
+     };
+     println!("load model={id} mtp={proposes} images={} weight_bytes={}", loaded.vision.is_some(), loaded.weight_bytes);
+-    engine.models.lock().unwrap().insert(id.to_string(), Arc::new(loaded));
++    let loaded = Arc::new(loaded);
++    let watched = Arc::downgrade(&loaded);
++    engine.models.lock().unwrap().insert(id.to_string(), loaded);
++    if let Some(every) = probe("FP639_TRACE_MS") {
++        std::thread::spawn(move || loop {
++            let Some(model) = watched.upgrade() else { return };
++            let s = model.batcher.stats();
++            drop(model);
++            println!(
++                "trace t={:.3} active={} cache={} steps={} blocks={} held={} cached={} pool={} snaps={} snap_bytes={} step={} token={} decode={} checked={} prompt={} lone={} reserved={} mlx_limit={}",
++                std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0.0, |d| d.as_secs_f64()),
++                memory::active().unwrap_or(0),
++                memory::cache().unwrap_or(0),
++                s.steps,
++                s.blocks,
++                s.held,
++                s.cached,
++                s.bytes,
++                s.snapshots,
++                s.snapshot_bytes,
++                s.step_bytes,
++                s.prompt_token_bytes,
++                s.decode_step_bytes,
++                s.checked_step_bytes,
++                s.prompt_step_bytes,
++                s.lone_step_bytes,
++                s.step_reserved,
++                s.mlx_cache_limit,
++            );
++            std::thread::sleep(Duration::from_millis(every as u64));
++        });
++    }
+     Ok(())
+ }
+ 

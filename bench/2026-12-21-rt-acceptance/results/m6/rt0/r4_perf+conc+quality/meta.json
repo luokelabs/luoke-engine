@@ -1,0 +1,98 @@
+{
+ "engine": "rt0",
+ "spec": {
+  "engine": "luoke-engine",
+  "pack": "mlx-community/Qwen4-35B-A3B-oQ3e-mtp (MLX, oQ3e)",
+  "cmd": [
+   "{root}/bin/rt/luoke-engine",
+   "serve",
+   "--base-path",
+   "{root}/le-base",
+   "--model-dir",
+   "{root}/models",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "{port}",
+   "--memory-guard-gb",
+   "0",
+   "--prefix-disk-mb",
+   "0"
+  ],
+  "env": {
+   "HOME": "{root}/home",
+   "TMPDIR": "{root}/tmp/"
+  },
+  "port": 18185,
+  "api_model": "Qwen4-35B-A3B-oQ3e-mtp",
+  "ready_path": "/v1/models",
+  "load_path": "/v1/models/{model}/load",
+  "settings_file": "{root}/le-base/settings.json",
+  "version_cmd": [
+   "{root}/bin/rt/luoke-engine",
+   "--version"
+  ],
+  "note": "main 46e498d, rt/, mlx-rt 0.3.0, experts in memory, prefix cache not written to disk"
+ },
+ "round": "4",
+ "phases": "perf,conc,quality",
+ "date": "2026-12-21 15:37:05",
+ "macos": "27.0.1",
+ "chip": "Apple M6",
+ "mem_bytes": "34359738368",
+ "system_before": {
+  "t": 1797838625.692957,
+  "loadavg": [
+   3.81,
+   4.03,
+   3.97
+  ],
+  "swap_used_mb": 1120.12,
+  "pressure_level": "1",
+  "mem_free_pct": 87,
+  "free_gb": 13.57,
+  "pageins": 5509139385,
+  "swapins": 63134524,
+  "swapouts": 141504322,
+  "compressed_pages": 36127,
+  "gpu_util": 0
+ },
+ "version_output": "0.1.7",
+ "cmd": [
+  "<root>/bin/rt/luoke-engine",
+  "serve",
+  "--base-path",
+  "<root>/le-base",
+  "--model-dir",
+  "<root>/models",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "18185",
+  "--memory-guard-gb",
+  "0",
+  "--prefix-disk-mb",
+  "0"
+ ],
+ "pid": 27164,
+ "tree": {
+  "27164": "<root>/bin/rt/luoke-engine serve --base-path <root>/le-base --model-dir <root>/models --host 127.0.0.1 --port 18185 --memory-guard-gb 0 --prefix-disk-mb 0"
+ },
+ "system_after": {
+  "t": 1797838886.599294,
+  "loadavg": [
+   2.74,
+   3.35,
+   3.69
+  ],
+  "swap_used_mb": 1120.12,
+  "pressure_level": "1",
+  "mem_free_pct": 86,
+  "free_gb": 19.97,
+  "pageins": 5510223579,
+  "swapins": 63134552,
+  "swapouts": 141504322,
+  "compressed_pages": 38299,
+  "gpu_util": 93
+ }
+}

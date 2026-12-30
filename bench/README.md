@@ -9,7 +9,16 @@
 
 | 目录 | 内容 |
 |---|---|
-| [2026-12-05-nightly/](2026-12-05-nightly/) | 2026-12-05 那一晚的引擎对比（英文），M3 Ultra 256 GB、Qwen3.5-9B 4bit：分拣请求重放（一次一条、四条同时）、占的内存和起动、分拣 `samples` 的分数；对 oMLX 0.8.5、mlx-serve、ax-engine、mlx-lm、TensorFold、LM Studio 和 Python 对照版。README 的表从这里来 |
+| [2026-12-30-capped-experts-siliconbench/](2026-12-30-capped-experts-siliconbench/) | 专家权重只留一部分在内存里时对 Strata 0.2.44、oMLX 0.8.10.dev1，M6 32 GB、Qwen4-35B-A3B：SiliconBench 的对话 100 条（1、4、8 路）和带工具的多轮对话 100 条（1、4 路），螺壳引擎 `--qwen4-experts-gb` 4 / 8、oMLX 专家常驻 4.29 / 8.59 GB、Strata Compact；总用时、合计出字、单条出字、首字、进程实占、加载、读盘。README 的表从这里来 |
+| [2026-12-22-rt-16gb/](2026-12-22-rt-16gb/) | `rt/` 在 16 GB 的机器上（Apple M2 16 GB），Qwen4-35B-A3B oQ3e、专家映射着用（#608）：`--qwen4-experts-gb` 4 / 2 / 1 三档各三轮的加载、读 1 千 / 4 千 / 1.8 万个 token、单路出字、进程和整机钉住的内存；邮件分拣 20 条连着发；旁边另占 4.5 / 6.0 / 7.3 GB 时；`--memory-guard-gb 10` 下的加载和请求；给应用配方 16 GB 档的数 |
+| [2026-12-19-rt-switches/](2026-12-19-rt-switches/) | `rt/` 认了不起作用的几个开关，和 Swift 版对着量，M3 Ultra 256 GB、Qwen4-35B-A3B：长提示词在读时旁边出字停多久、读到一半来的短请求的首字（一块 512 / 1024 / 2048，专家映射着用），空闲以后的第一条，前几条答复的草稿和多 token 预测层开关各四格、并批 1–16 条，多轮和调工具的对话每条接上多少（#600、#601、#602） |
+| [2026-12-12-qwen4-hyper-kernels/](2026-12-12-qwen4-hyper-kernels/) | Qwen4-35B-A3B 几路表示的归一、混合、加回并成 Metal 核，M6 32 GB：main 和改动轮流 `profile`（读提示词 2048 / 8192 个 token、一步一个 token）两轮；serve 开、关多 token 预测层各起一次，约 1000 / 4000 / 16000 个 token 的提示词的首字、写长文的出字，两轮 |
+| [2026-12-12-qwen4-mtp-serve/](2026-12-12-qwen4-mtp-serve/) | Qwen4-35B-A3B 自带的多 token 预测层当草稿（`serve --qwen4-mtp`），M6 32 GB：开和关轮流起引擎，邮件分拣 12 条、写长文 3 条一条一条发，带不带前几条答复的草稿、前缀缓存、`--qwen4-batching`、温度 0.7；出字速度、猜中、首字、加载、最高实占，答复相同几条；真模型的探测 |
+| [2026-12-12-qwen4-table-reads/](2026-12-12-qwen4-table-reads/) | Qwen4-35B-A3B 的 n-gram 表按行读时几路一起读，M6 32 GB：serve 开、关多 token 预测层各起一次，约 1000 / 4000 / 16000 个 token 的提示词的首字、写长文的出字，main 和改动四轮（其中两轮带第一版、第一版再加下一段先读）；main 和改动轮流 `profile` 两轮；表冷、热时 `pread` 串着读和几路一起读的探测 |
+| [2026-12-14-qwen4-prefill-overlap/](2026-12-14-qwen4-prefill-overlap/) | Qwen4-35B-A3B 专家留在硬盘上（每层 48 个槽位）时按层读提示词，M6 32 GB：一层的时间线分段计时，分批算专家的几种写法（不散写、按槽位号排好再乘、借下一层的槽位边算边读、混合层算时先读）机器空着和冷读各一遍，生成的 token 和每个位置前两名 logit 的差；短的新 token 段上猜专家的离线模拟 |
+| [2026-12-10-small-machines/](2026-12-10-small-machines/) | 小内存的真机上（M2 16 GB、M6 32 GB，#77）：9B、0.8B 的逐算子剖析和一次喂几个，多 token 预测头的探测，小算子并核开和关；M6 上 Qwen4-35B-A3B 剖析的重跑（#568） |
+| [2026-12-10-qwen4-ane-mixers/](2026-12-10-qwen4-ane-mixers/) | Qwen4-35B-A3B 的混合层放神经引擎（#568），M6 32 GB：第 0、3 层转成 Core ML 的包，神经引擎、CPU、GPU 上一次调用的用时，对 torch fp32 的余弦（16 位，8 位、4 位查表），调用的固定开销，和 GPU 上的专家来回交接，进程的 footprint；引擎一步、读提示词的逐类用时 |
+| [2026-12-05-nightly/](2026-12-05-nightly/) | 2026-12-05 那一晚的引擎对比（英文），M3 Ultra 256 GB、Qwen3.5-9B 4bit：分拣请求重放（一次一条、四条同时）、占的内存和起动、分拣 `samples` 的分数；对 oMLX 0.8.5、mlx-serve、ax-engine、mlx-lm、TensorFold、LM Studio 和 Python 对照版。README 以前的表从这里来 |
 | [2026-12-05-moe-top-k/](2026-12-05-moe-top-k/) | gemma-4 每个位置走 8、6、4 个专家，M3 Ultra 256 GB：邮件分拣门禁、luoke-bench 扫描两套的分数，`profile` 一步的用时 |
 | [2026-12-05-gemma-fused-norm/](2026-12-05-gemma-fused-norm/) | gemma-4 的残差相加和归一并成核（`--gemma-fuse-norm`）开和关，M3 Ultra 256 GB：`profile` 一步的用时、一次喂几个位置、几条并批，`serve` 里整条请求 |
 | [2026-12-05-prefix-turns/](2026-12-05-prefix-turns/) | 前缀缓存多存几处（`--prefix-snapshots`，#309、#312），M3 Ultra 256 GB：一轮一轮调工具、多轮对话、长文换着问，每条接上、重读多少个 token，首字，缓存里占多少，开关缓存答复一不一样 |

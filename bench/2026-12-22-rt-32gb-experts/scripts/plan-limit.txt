@@ -1,0 +1,12 @@
+limit limit-e4-g13.4 limit 4 1 --guard 13.4 --with-others
+limit limit-e8-g13.4 limit 8 1 --guard 13.4 --with-others
+limit limit-mem-g13.4 limit mem 1 --guard 13.4 --with-others
+limit after-e4-g13.4 limit 4 1 --guard-after 13.4 --with-others
+limit after-e8-g13.4 limit 8 1 --guard-after 13.4 --with-others
+scan scan-e4 scan 4 1 --scan 7.0,9.5,0.1 --with-others
+scan scan2-e4 scan 4 1 --scan 6.0,8.5,0.1 --with-others
+scan scan2-e8 scan 8 1 --scan 10.0,12.5,0.1 --with-others
+scan scan2-e12 scan 12 1 --scan 14.0,16.5,0.1
+scan scan2-e16 scan 16 1 --scan 15.0,18.0,0.1
+scan scan2-e20 scan 20 1 --scan 15.0,18.0,0.1
+scan scan2-mem scan mem 1 --scan 15.5,18.5,0.1

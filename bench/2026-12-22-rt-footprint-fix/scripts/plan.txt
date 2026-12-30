@@ -1,0 +1,16 @@
+cells before-disk1024 luoke-engine-main twice 1024 362
+cells after-disk1024 luoke-engine-fix twice 1024 362
+cells before-disk1024 luoke-engine-main three 1024 362
+cells after-disk1024 luoke-engine-fix three 1024 362
+cells before-disk1024 luoke-engine-main small 1024 362
+cells after-disk1024 luoke-engine-fix small 1024 362
+cells before-disk0 luoke-engine-main twice 0 362
+cells after-disk0 luoke-engine-fix twice 0 362
+cells before-disk0 luoke-engine-main three 0 362
+cells after-disk0 luoke-engine-fix three 0 362
+cells before-disk0 luoke-engine-main small 0 362
+cells after-disk0 luoke-engine-fix small 0 362
+over20k before-disk0-380 luoke-engine-main three 0 380
+over20k after-disk0-380 luoke-engine-fix three 0 380
+over20k before-disk1024-380 luoke-engine-main three 1024 380
+over20k after-disk1024-380 luoke-engine-fix three 1024 380

@@ -1,0 +1,39 @@
+{
+ "cell": "guard10-after-e4-r1",
+ "load": {
+  "load_status": 200,
+  "load_call_s": 1.992,
+  "load_error": null
+ },
+ "set_ceiling": {
+  "status": 200,
+  "ceiling_bytes": 10737418240
+ },
+ "peak": {
+  "lifetime_max_gib": 4.627,
+  "lifetime_max_gb": 4.968,
+  "sampled_fp_gib": 4.384,
+  "rss_gib": 1.632,
+  "max_level": 1,
+  "max_swap_mb": 3352.75,
+  "sys_wired_max_gib": 8.923,
+  "by_phase_gib": {
+   "load": 1.56,
+   "short-before": 3.299,
+   "short": 3.303,
+   "long": 4.325,
+   "long-again": 3.671,
+   "long-other": 4.384,
+   "short-after": 3.883
+  }
+ },
+ "tripped": null,
+ "engine_exit": 0,
+ "swap_mb": {
+  "before": 3352.75,
+  "after": 3352.75
+ },
+ "pageouts": 208,
+ "swapouts": 0,
+ "sys_wired_before_gib": 1.412
+}

@@ -1,0 +1,2 @@
+luoke-engine 0.1.7 (mlx-rt) on http://127.0.0.1:60766 models=<root>/models ceiling=none
+load model=Qwen4-35B-A3B-oQ3e-mtp mtp=true images=later weight_bytes=3071494540

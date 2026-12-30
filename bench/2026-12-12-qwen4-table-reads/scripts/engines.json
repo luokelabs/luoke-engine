@@ -1,0 +1,262 @@
+{
+ "main": {
+  "engine": "luoke-engine",
+  "pack": "mlx-community/Qwen4-35B-A3B-oQ3e-mtp (MLX, oQ3e)",
+  "cmd": [
+   "{root}/main/luoke-engine",
+   "serve",
+   "--base-path",
+   "{root}/le-base",
+   "--model-dir",
+   "{root}/models",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "{port}",
+   "--memory-guard-gb",
+   "0"
+  ],
+  "env": {
+   "HOME": "{root}/home",
+   "TMPDIR": "{root}/tmp/"
+  },
+  "port": 18185,
+  "api_model": "Qwen4-35B-A3B-oQ3e-mtp",
+  "ready_path": "/v1/models",
+  "load_path": "/v1/models/{model}/load",
+  "settings_file": "{root}/le-base/settings.json",
+  "version_cmd": [
+   "{root}/main/luoke-engine",
+   "--version"
+  ],
+  "note": "main a2d89c6，多 token 预测层默认开"
+ },
+ "main-nomtp": {
+  "engine": "luoke-engine",
+  "pack": "mlx-community/Qwen4-35B-A3B-oQ3e-mtp (MLX, oQ3e)",
+  "cmd": [
+   "{root}/main/luoke-engine",
+   "serve",
+   "--base-path",
+   "{root}/le-base",
+   "--model-dir",
+   "{root}/models",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "{port}",
+   "--memory-guard-gb",
+   "0",
+   "--no-qwen4-mtp"
+  ],
+  "env": {
+   "HOME": "{root}/home",
+   "TMPDIR": "{root}/tmp/"
+  },
+  "port": 18185,
+  "api_model": "Qwen4-35B-A3B-oQ3e-mtp",
+  "ready_path": "/v1/models",
+  "load_path": "/v1/models/{model}/load",
+  "settings_file": "{root}/le-base/settings.json",
+  "version_cmd": [
+   "{root}/main/luoke-engine",
+   "--version"
+  ],
+  "note": "main a2d89c6，--no-qwen4-mtp"
+ },
+ "reads": {
+  "engine": "luoke-engine",
+  "pack": "mlx-community/Qwen4-35B-A3B-oQ3e-mtp (MLX, oQ3e)",
+  "cmd": [
+   "{root}/reads/luoke-engine",
+   "serve",
+   "--base-path",
+   "{root}/le-base",
+   "--model-dir",
+   "{root}/models",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "{port}",
+   "--memory-guard-gb",
+   "0"
+  ],
+  "env": {
+   "HOME": "{root}/home",
+   "TMPDIR": "{root}/tmp/"
+  },
+  "port": 18185,
+  "api_model": "Qwen4-35B-A3B-oQ3e-mtp",
+  "ready_path": "/v1/models",
+  "load_path": "/v1/models/{model}/load",
+  "settings_file": "{root}/le-base/settings.json",
+  "version_cmd": [
+   "{root}/reads/luoke-engine",
+   "--version"
+  ],
+  "note": "这个改动（先放 4 路，读得慢了再加），多 token 预测层默认开"
+ },
+ "reads-nomtp": {
+  "engine": "luoke-engine",
+  "pack": "mlx-community/Qwen4-35B-A3B-oQ3e-mtp (MLX, oQ3e)",
+  "cmd": [
+   "{root}/reads/luoke-engine",
+   "serve",
+   "--base-path",
+   "{root}/le-base",
+   "--model-dir",
+   "{root}/models",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "{port}",
+   "--memory-guard-gb",
+   "0",
+   "--no-qwen4-mtp"
+  ],
+  "env": {
+   "HOME": "{root}/home",
+   "TMPDIR": "{root}/tmp/"
+  },
+  "port": 18185,
+  "api_model": "Qwen4-35B-A3B-oQ3e-mtp",
+  "ready_path": "/v1/models",
+  "load_path": "/v1/models/{model}/load",
+  "settings_file": "{root}/le-base/settings.json",
+  "version_cmd": [
+   "{root}/reads/luoke-engine",
+   "--version"
+  ],
+  "note": "这个改动（先放 4 路，读得慢了再加），--no-qwen4-mtp"
+ },
+ "first": {
+  "engine": "luoke-engine",
+  "pack": "mlx-community/Qwen4-35B-A3B-oQ3e-mtp (MLX, oQ3e)",
+  "cmd": [
+   "{root}/first/luoke-engine",
+   "serve",
+   "--base-path",
+   "{root}/le-base",
+   "--model-dir",
+   "{root}/models",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "{port}",
+   "--memory-guard-gb",
+   "0"
+  ],
+  "env": {
+   "HOME": "{root}/home",
+   "TMPDIR": "{root}/tmp/"
+  },
+  "port": 18185,
+  "api_model": "Qwen4-35B-A3B-oQ3e-mtp",
+  "ready_path": "/v1/models",
+  "load_path": "/v1/models/{model}/load",
+  "settings_file": "{root}/le-base/settings.json",
+  "version_cmd": [
+   "{root}/first/luoke-engine",
+   "--version"
+  ],
+  "note": "第一版 ca251d3（一上来就放 32 路），多 token 预测层默认开"
+ },
+ "first-nomtp": {
+  "engine": "luoke-engine",
+  "pack": "mlx-community/Qwen4-35B-A3B-oQ3e-mtp (MLX, oQ3e)",
+  "cmd": [
+   "{root}/first/luoke-engine",
+   "serve",
+   "--base-path",
+   "{root}/le-base",
+   "--model-dir",
+   "{root}/models",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "{port}",
+   "--memory-guard-gb",
+   "0",
+   "--no-qwen4-mtp"
+  ],
+  "env": {
+   "HOME": "{root}/home",
+   "TMPDIR": "{root}/tmp/"
+  },
+  "port": 18185,
+  "api_model": "Qwen4-35B-A3B-oQ3e-mtp",
+  "ready_path": "/v1/models",
+  "load_path": "/v1/models/{model}/load",
+  "settings_file": "{root}/le-base/settings.json",
+  "version_cmd": [
+   "{root}/first/luoke-engine",
+   "--version"
+  ],
+  "note": "第一版 ca251d3（一上来就放 32 路），--no-qwen4-mtp"
+ },
+ "readahead": {
+  "engine": "luoke-engine",
+  "pack": "mlx-community/Qwen4-35B-A3B-oQ3e-mtp (MLX, oQ3e)",
+  "cmd": [
+   "{root}/readahead/luoke-engine",
+   "serve",
+   "--base-path",
+   "{root}/le-base",
+   "--model-dir",
+   "{root}/models",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "{port}",
+   "--memory-guard-gb",
+   "0"
+  ],
+  "env": {
+   "HOME": "{root}/home",
+   "TMPDIR": "{root}/tmp/"
+  },
+  "port": 18185,
+  "api_model": "Qwen4-35B-A3B-oQ3e-mtp",
+  "ready_path": "/v1/models",
+  "load_path": "/v1/models/{model}/load",
+  "settings_file": "{root}/le-base/settings.json",
+  "version_cmd": [
+   "{root}/readahead/luoke-engine",
+   "--version"
+  ],
+  "note": "f0bbdf4（第一版再加下一段先读），多 token 预测层默认开"
+ },
+ "readahead-nomtp": {
+  "engine": "luoke-engine",
+  "pack": "mlx-community/Qwen4-35B-A3B-oQ3e-mtp (MLX, oQ3e)",
+  "cmd": [
+   "{root}/readahead/luoke-engine",
+   "serve",
+   "--base-path",
+   "{root}/le-base",
+   "--model-dir",
+   "{root}/models",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "{port}",
+   "--memory-guard-gb",
+   "0",
+   "--no-qwen4-mtp"
+  ],
+  "env": {
+   "HOME": "{root}/home",
+   "TMPDIR": "{root}/tmp/"
+  },
+  "port": 18185,
+  "api_model": "Qwen4-35B-A3B-oQ3e-mtp",
+  "ready_path": "/v1/models",
+  "load_path": "/v1/models/{model}/load",
+  "settings_file": "{root}/le-base/settings.json",
+  "version_cmd": [
+   "{root}/readahead/luoke-engine",
+   "--version"
+  ],
+  "note": "f0bbdf4（第一版再加下一段先读），--no-qwen4-mtp"
+ }
+}

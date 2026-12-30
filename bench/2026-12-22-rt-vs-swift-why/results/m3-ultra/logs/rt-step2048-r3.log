@@ -1,0 +1,12 @@
+luoke-engine 0.1.7 (mlx-rt) on http://127.0.0.1:18190 models=<root>/models ceiling=none
+load model=Qwen4-35B-A3B-oQ3e-mtp mtp=true images=true weight_bytes=18058215850
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=840 cached=0 out=12 blank=0 first_ms=455 total_ms=582 result=stop
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=855 cached=0 out=13 blank=0 first_ms=442 total_ms=566 result=stop
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=848 cached=0 out=13 blank=0 first_ms=432 total_ms=575 result=stop
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=67 cached=0 out=512 blank=0 first_ms=103 total_ms=6708 result=length
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=65 cached=0 out=512 blank=0 first_ms=99 total_ms=6731 result=length
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=64 cached=0 out=512 blank=0 first_ms=102 total_ms=6519 result=length
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=4177 cached=0 out=1 blank=0 first_ms=1987 total_ms=1987 result=length
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=4275 cached=0 out=1 blank=0 first_ms=2024 total_ms=2025 result=length
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=16740 cached=0 out=1 blank=0 first_ms=8137 total_ms=8137 result=length
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=16548 cached=0 out=1 blank=0 first_ms=7977 total_ms=7977 result=length

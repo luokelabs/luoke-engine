@@ -1,0 +1,23 @@
+Thread_39707691: scheduler: 2971 samples, waiting 1618 (54%), on CPU 1353 (46%)
+  of the waiting, on a GPU event: 329 (11% of samples)
+  under eval_impl: 1937 (65%), on CPU 920 (31.0%)
+  under gpu::eval: 801 (27%), on CPU 759 (25.5%)
+  under DiskRows: 50 (2%), on CPU 15 (0.5%)
+  under Drafter: 22 (1%), on CPU 21 (0.7%)
+  under PrefixCache: 1 (0%), on CPU 1 (0.0%)
+  under checkpoint: 8 (0%), on CPU 8 (0.3%)
+  kinds: MLX 340 (25%), malloc/free 291 (22%), libc, kernel calls 201 (15%), Metal and GPU driver 191 (14%), Swift/ObjC runtime 180 (13%), engine code 129 (10%), other 21 (2%)
+  self    97  _xzm_free
+  self    56  mlx::core::eval_impl(std::vector<mlx::core::array>, bool)
+  self    55  AGX::ComputeContext<AGX::G15::Encoders, AGX::G15::Classes, AGX::G15::ObjClasses, AGX::G15::CommandEncoding, AG
+  self    50  _platform_memset
+  self    47  <deduplicated_symbol>
+  self    42  _platform_memmove
+  self    40  _xzm_xzone_malloc
+  self    24  _free
+  self    21  std::__hash_table<void const*>::__emplace_unique_key_args<void const*, void const*>(void const* const&, void c
+  self    21  malloc_type_malloc
+  self    20  objc_msgSend
+  self    17  mlx::core::array::~array()
+  self    17  std::__hash_table<std::shared_ptr<mlx::core::allocator::Data>>::__emplace_unique_key_args<std::shared_ptr<mlx:
+  self    16  IOGPUResourceListAddResource

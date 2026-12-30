@@ -1,0 +1,3 @@
+# 代码是照这两条写的：一行到 120 列；一个调用、一个结构体字面量放得下就写在一行。
+max_width = 120
+use_small_heuristics = "Max"

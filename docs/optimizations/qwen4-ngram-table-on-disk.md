@@ -11,7 +11,7 @@ Qwen4-35B-A3B 有一层带 n-gram 表：按这个 token 和前一两个 token �
 用到哪几行就用 `pread` 读那几行的权重字、scales、biases，在 CPU 上还原成和 MLX 一样的数（`DiskRows`，`Sources/LuokeEngine/Layers.swift`）。
 一次要读 256 行以上（读提示词）时几个线程分着读。读过的页留在系统的文件缓存里，由系统在内存紧的时候收回，不算进引擎常驻的内存。
 
-加载前算放不放得下（`--memory-guard-gb`）、`/v1/status` 的 `weight_bytes` 都不算这张表。
+加载前算放不放得下（`--memory-guard-gb`）、`/v1/status` 的 `weight_bytes` 都不算这张表。模型不读的视觉塔、多 token 预测的那一层（`mtp.`）也不算（下表的 18.06 GB 是不减它们时的数，减掉以后是 16.68 GB）。
 
 ## 实测
 

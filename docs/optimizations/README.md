@@ -1,5 +1,9 @@
 # 优化记录
 
+> 这里的记录讲的都是以前的 Swift 实现（`Sources/`，底下是 mlx-swift；0.1.7 及以前发布的就是它）。它已经从仓库里去掉了，代码在 git 历史里：提交 `c08b7ed` 及以前。
+> 记录里说的文件、子命令（`profile`、`kv-probe`、`experts-probe`）、脚本（`tools/build.sh`、`tools/test.sh`）和实验室包都指那时候的；量到的数和「量过不做」的结论原样留着。
+> 现在的实现在 `rt/`（底下是 mlx-rt），它做了什么、量了什么见 [rt/README.md](../../rt/README.md) 和 `bench/` 下 `rt-` 开头的各份记录。
+
 引擎做过、量过、打算做的每一项优化，各留一篇：原理是什么、为什么选它（或为什么不做）、实测的数、结论。
 量过以后决定不做的也留着，免得以后再量一遍。
 
@@ -25,12 +29,12 @@
 | 小模型当草稿（draft model） | 没量；手上同词表的只有 0.8B-Base，不是对话模型 | 不适用 | 没量；白名单里没有同词表的小模型 | 候选，按模型分别评估 |
 | 同输入的投影并成一次矩阵乘 | 做了：M3 Ultra 上快 2%–3%，M3 Pro 上约 0 | 做了：M3 Ultra 上快 4%–10%，M3 Pro 上约 0 | 没做 | [stacked-projections.md](stacked-projections.md) |
 | 线性注意力的卷积状态另拷一份 | 做了，默认关：M3 Ultra 上读 3.2 万个 token 时 `peak_bytes` 少 0.7 GB | 没量（同一种层） | 不适用（没有线性注意力） | [conv-state-copy.md](conv-state-copy.md)；逐位相同 |
-| 小算子并成一个核（kernel fusion） | 做了：M3 Ultra 上快 7% | 做了：M3 Ultra 上快 18% | 做了，默认关（`--gemma-fuse-norm`）：M3 Ultra 上出字一步快 6%–10% | [fused-small-ops.md](fused-small-ops.md)、[gemma-fused-norm.md](gemma-fused-norm.md)；别的机器没量 |
+| 小算子并成一个核（kernel fusion） | 做了：M3 Ultra 上快 7%；M2 16 GB、M6 32 GB 上没差别 | 做了：M3 Ultra 上快 18%；M2 16 GB 快 5%，M6 32 GB 慢 1% | 做了，默认关（`--gemma-fuse-norm`）：M3 Ultra 上出字一步快 6%–10% | [fused-small-ops.md](fused-small-ops.md)、[gemma-fused-norm.md](gemma-fused-norm.md)；M3 Pro、M4、M5 没量 |
 | down 矩阵补零、走上快核 | 不需要 | 不需要 | 量过，没用：慢的原因不在核的选择上 | [gemma-pad-down.md](gemma-pad-down.md) |
 | 每个位置少走几个专家（有损） | 不适用（不是专家混合） | 不适用 | 量过，不做：走 6 个快 4%–5%，邮件门禁没过 | [moe-top-k.md](moe-top-k.md)；只在 M3 Ultra 上量过 |
 | 专家的矩阵乘换循环次序（原型核） | 不适用 | 不适用 | 量过，不做：单个算子至多快 3%–9%，在噪声边上；偏置项提出来反而慢 | [experts-rows-kernel.md](experts-rows-kernel.md)；只量了 M3 Ultra |
 | bfloat16 的叶子加载后改成 float16 | 量过，不做：M3 Ultra 上一步用时不变，答复会变 | 量过，不做：同左 | 量过：M3 Ultra 上出字一步快 5%、四条一批快 11%；答复会变，没过门禁，没接进 `serve` | [fp16-leaves.md](fp16-leaves.md) |
-| 模型自带的多 token 预测头当草稿 | 接进 `serve` 量过，不做：M3 Ultra 上一条一条发时分拣慢 3%、短回复慢 17%、长文慢 23%（连猜 2、3 个更慢），8 条一起发时不变；小内存的机器没量 | 带这个头，别人量到反而慢 | 官方另有草稿模型，没量 | [mtp-head.md](mtp-head.md) |
+| 模型自带的多 token 预测头当草稿 | 接进 `serve` 量过，不做：M3 Ultra 上一条一条发时分拣慢 3%、短回复慢 17%、长文慢 23%（连猜 2、3 个更慢），8 条一起发时不变；M6 32 GB 上只量了探测：一次喂两个只多 2%，折算 1.65 倍；端到端没量，推算快 1.2–1.4 倍 | 带这个头，别人量到反而慢 | 官方另有草稿模型，没量 | [mtp-head.md](mtp-head.md) |
 | 前文长时一步的注意力走专用的核 | 量过，不用：慢 3%–15% | 量过，不用：慢 7%–24% | 做了，全局层 2048 个位置起用：前文 8192 时快 17%，32768 时快 28% | [long-context-attention.md](long-context-attention.md)；只在 M3 Ultra 上量过 |
 | 预填充的注意力一律走融合核（没有 NAX 的芯片） | 做了，默认关：M3 Ultra 上读 13.5 万个 token 时进程实占 25.9 → 16.4 GB，首字慢约 1%，门禁过 | 没量 | 不起作用（不走这个开关） | [fused-prefill-attention.md](fused-prefill-attention.md)；不逐位相同 |
 | 注意力缓存存成 8 位整数 | 做了，默认关：缓存省一半，慢 7%–16% | 做了，默认关：慢 12%–20%，不值得开 | 做了，默认关：全局层的缓存省一半，不慢 | [kv-cache-quantization.md](kv-cache-quantization.md)；答复会变，没跑门禁 |
@@ -55,11 +59,16 @@
 | 前缀缓存的上限按内存档位定、按真占的内存算（#311、#489 第 0 期） | 做了：存进缓存的只留有内容的一份、答完以后接不上的那份不存、最久没用的先丢（接上过的缓一次）、内存上限下先让；上限由主控按档给（默认还是 512 MB） | 9B 上一份状态以前多拽着几百 MB（并批时一条多拽 0.7 GB），账和真占的现在差不到 7 MB；建议 16 / 32 / 128 GB 档给 1024 / 4096 / 16384 MB | [prefix-cache-tiers.md](prefix-cache-tiers.md) |
 | 线性注意力的卷积状态另拷一份，不拽着一段的整段输入 | 做了，默认关（`--copy-conv-state`） | 9B 读 3.2 万个 token：读提示词当中在用的少 0.6–0.7 GB，`peak_bytes` 9.78 → 9.08 GB，进程实占最高少约 1 GB；不慢，逐位相同 | [conv-state-copy.md](conv-state-copy.md) |
 | Qwen4 的 n-gram 表留在硬盘上，用到哪几行读哪几行 | 做了，默认开（`--ngram-table-in-memory` 改回读进内存） | Qwen4-35B-A3B：加载完 `active_bytes` 27.46 → 15.53 GiB，出字不变（约 49 token/秒），33 / 192 个 token 的提示词首字多 0.09 / 0.13 秒；逐位相同 | [qwen4-ngram-table-on-disk.md](qwen4-ngram-table-on-disk.md) |
+| Qwen4 的 n-gram 表按行读时几路一起读 | 做了，默认就是这样（表留在硬盘上时） | Qwen4-35B-A3B，M6 32 GB，serve：约 1000 / 4000 / 16000 个 token 的提示词首字 2.41 → 1.28、5.47 → 4.50、20.3 → 19.0–19.3 秒（开着多 token 预测层 2.45 → 1.29、5.63 → 4.67、22.3 → 20.1），出字 37.5 → 39.3 token/秒（41.4 → 44.6）；`profile` 里表是热的，没有变化；逐位相同。读提示词时下一段先读量不出差别，没留 | [qwen4-table-reads.md](qwen4-table-reads.md) |
+| Qwen4 专家留在硬盘上时，按层读提示词的分批写法 | 做了，是这条试验路径的默认（还没接进 `serve`） | Qwen4-35B-A3B，M6 32 GB，每层 48 个槽位，12 条约 1000 个 token 的提示词：每批按槽位号排好再乘，读提示词 322 → 630–689 token/秒（冷读 203 → 299）；再借下一层的槽位边算边读下一批，冷读 353 token/秒；进程实占不变（约 5.5 GB）。排好再乘不逐位相同，只在接近打平的地方分岔 | [qwen4-prefill-overlap.md](qwen4-prefill-overlap.md) |
 | Qwen4 的专家按需读，每层只留一部分在内存里 | 量过，现在不做 | Qwen4-35B-A3B，6.5 万个杂的 token：每层留一半（128 个，省 7.3 GB）每个 token 还要读 3.8 个专家、5.3 MB；留 192 个只省 3.6 GB。32 GB 的机器不缺这一块 | [qwen4-experts-on-demand.md](qwen4-experts-on-demand.md) |
-| Qwen4 几条请求并成一批出字 | 做了，默认关（`--qwen4-batching`） | Qwen4-35B-A3B，M3 Ultra 256 GB，开着时：同时 2 / 4 / 8 条合计 49 → 83 / 132 / 199 token/秒；并批的答复和单独发的不逐字相同（256 个 token 的答复从第 2–137 个字起分开），只有一行的批逐位相同 | [qwen4-batching.md](qwen4-batching.md) |
-| 逐算子剖析（9B、0.8B、gemma-4-26B） | 做了两轮，第二轮改了量法（`luoke-engine profile`） | 9B 三分之二在量化矩阵乘上、已经贴着带宽；余地在小算子上 | [profiling.md](profiling.md) |
-| 一次前向喂几个 token 的代价 | 量了（M3 Ultra） | 多喂不是白喂：9B 喂 8 个是喂 1 个的 2.7 倍；小内存的真机没量 | [multi-token-pass.md](multi-token-pass.md) |
-| 模型自带的多 token 预测头当草稿（Qwen3.5） | 量过，不做（接进 `serve` 的代码在分支 `claude/mtp-serve`） | 前向少两到三成，但 M3 Ultra 上一条一条发时每种请求都更慢（分拣 +3%，短回复 +17%，长文出字 -23%），8 条一起发时不变：草稿那条路每次前向要等、猜错整次重喂、头自己的一步 | [mtp-head.md](mtp-head.md) |
+| Qwen4 的混合层放神经引擎、专家留在 GPU（#568） | 量过，现在不做 | M6 32 GB：神经引擎上这一段一个 token 30 毫秒（8 位查表）到 41 毫秒（16 位），GPU 上同一段 12.6–13.1 毫秒；神经引擎的权重不算进进程实占，约 1.4 GB 换来的槽位补不回多花的时间 | [qwen4-ane-mixers.md](qwen4-ane-mixers.md) |
+| Qwen4 几条请求并成一批出字 | 做了，默认开（`--no-qwen4-batching` 关） | Qwen4-35B-A3B，M3 Ultra 256 GB，开着时：同时 2 / 4 / 8 条合计 49 → 83 / 132 / 199 token/秒；并批的答复和单独发的不逐字相同（256 个 token 的答复从第 2–137 个字起分开），只有一行的批逐位相同 | [qwen4-batching.md](qwen4-batching.md) |
+| Qwen4 自带的多 token 预测层当草稿 | 做了，默认开（`--no-qwen4-mtp` 关） | Qwen4-35B-A3B，M6 32 GB，专家全在内存里，一条一条来：分拣 37.4–38.7 → 49.8–51.1 token/秒（1.32–1.33 倍，猜中 87.9%），和前几条答复的草稿一起开 47.2–47.7 → 54.4–55.0，写长文 34.8–35.8 → 39.0–39.9；多占约 0.6 GB，首字不变；答复不逐字相同（分拣 12 条 5 条相同，变在措辞上），luoke-bench 邮件分类开、关都是 99/106 | [qwen4-mtp-serve.md](qwen4-mtp-serve.md) |
+| Qwen4 几路表示的归一、混合、加回并成 Metal 核 | 做了，默认开（`profile --no-fuse-hyper` 对照） | Qwen4-35B-A3B，M6 32 GB：读提示词 2048 / 8192 个 token 1114 → 1510、1080 → 1450 token/秒；serve 里 4000 / 16000 个 token 的首字 5.48 → 4.43、20.6 → 15.9–16.2 秒，出字 37.4 → 39.1 token/秒（开着多 token 预测层 41.2 → 42.8）；逐位相同 | [qwen4-hyper-kernels.md](qwen4-hyper-kernels.md) |
+| 逐算子剖析（9B、0.8B、gemma-4-26B） | 做了两轮，第二轮改了量法（`luoke-engine profile`） | M3 Ultra 上 9B 三分之二在量化矩阵乘上、已经贴着带宽，余地在小算子上；M6 32 GB、M2 16 GB 上 9B 的矩阵乘加输出层占 89%、86%，0.8B 也主要在读权重，小算子没有余地 | [profiling.md](profiling.md) |
+| 一次前向喂几个 token 的代价 | 量了（M3 Ultra、M6 32 GB、M2 16 GB） | M3 Ultra 上多喂不是白喂：9B 喂 8 个是喂 1 个的 2.7 倍；M6 上喂 2、4 个只多 1%、4%，M2 上喂 4 个 2.25 倍；Qwen4-35B-A3B 在 M6 上喂 2、4、8 个 1.21、1.51、2.04 倍 | [multi-token-pass.md](multi-token-pass.md) |
+| 模型自带的多 token 预测头当草稿（Qwen3.5） | 量过，不做（接进 `serve` 的代码在分支 `claude/mtp-serve`） | 前向少两到三成，但 M3 Ultra 上一条一条发时每种请求都更慢（分拣 +3%，短回复 +17%，长文出字 -23%），8 条一起发时不变：草稿那条路每次前向要等、猜错整次重喂、头自己的一步。M6 32 GB 上前两样几乎没有，探测折算 1.65 倍，端到端没量 | [mtp-head.md](mtp-head.md) |
 | gemma 的 down 矩阵补零走快核 | 量过，不做 | 一步的用时没有变化，白多读 9% | [gemma-pad-down.md](gemma-pad-down.md) |
 | gemma-4 每个位置少走几个专家（8 → 6、4，有损） | 量过，不做 | M3 Ultra 上走 6 个出字一步快 4%–5%、走 4 个快 10%；邮件门禁两档都没过，扫描两套的分数也降 | [moe-top-k.md](moe-top-k.md) |
 | gemma 专家的矩阵乘换循环次序 | 量过，不做 | 原型核至多快 3%–9%（噪声边上），偏置项提出来反而慢 | [experts-rows-kernel.md](experts-rows-kernel.md) |
@@ -67,7 +76,7 @@
 | 几条请求的预填充拼进一次前向 | 量过，不做 | M3 Ultra 256 GB 上 9B 两条同时预填充，后出的首字是单独来的 1.83–1.99 倍，2048 个 token 以上合计稳在约 1200 token/秒：预填充已经用满 GPU，拼起来不更快 | [prefill-queue.md](prefill-queue.md) |
 | MLX 命令缓冲攒多少再提交（`MLX_MAX_OPS_PER_BUFFER`） | 量过，不做 | 50（默认）、200、500、2000：9B、gemma 一步和预填充不变，0.8B 四条并批慢 1%–7% | [command-buffer-size.md](command-buffer-size.md) |
 | 同一个输入上的几个投影并成一次矩阵乘（Qwen3.5） | 做了，一步一个位置时用 | M3 Ultra 上 0.8B 快 4%–10%、9B 快 2%–3%，M3 Pro 上约 0；答案不变 | [stacked-projections.md](stacked-projections.md) |
-| 小算子并成 Metal 核（Qwen3.5：残差加归一、线性注意力递推前后） | 做了，一步一个位置时用 | M3 Ultra 上 0.8B 快 18%、9B 快 7%；和分开算的逐位相同 | [fused-small-ops.md](fused-small-ops.md) |
+| 小算子并成 Metal 核（Qwen3.5：残差加归一、线性注意力递推前后） | 做了，一步一个位置时用 | M3 Ultra 上 0.8B 快 18%、9B 快 7%；M2 16 GB、M6 32 GB 上几乎没有收益；和分开算的逐位相同 | [fused-small-ops.md](fused-small-ops.md) |
 | 残差相加和归一并成核（gemma-4） | 做了，默认关（`--gemma-fuse-norm`） | M3 Ultra 上 gemma-4-26B 出字一步快 6%–10%，核草稿、并批的一步快 1%–3%，`serve` 里不带 Schema 的答复快 5%–8%；和分开算的逐位相同 | [gemma-fused-norm.md](gemma-fused-norm.md) |
 | 预填充按层分几次算（长于 `--prefill-slice-tokens` 的段都分，单独来时也分），短请求先读 | 做了，默认开（`--prefill-slice-tokens 512`） | M3 Ultra、9B：长提示词进来时旁边出字最长停的 1.8–2.3 秒 → 0.5 秒；读到一半来的短请求首字 6.3 → 0.6 秒；分几次算和一次算完逐位相同 | [prefill-slicing.md](prefill-slicing.md) |
 | Qwen4 的预填充按层分几次算 | 做了，跟着 `--prefill-slice-tokens`、`--prefill-slice-ms` | M3 Ultra、Qwen4-35B-A3B：8192 个 token 的提示词进来时旁边出字最长停的 1.25 → 0.42 秒；读到一半来的短请求首字 4.1–4.6 → 0.39 秒；长提示词单独来的首字不变；逐位相同 | [qwen4-prefill-slices.md](qwen4-prefill-slices.md) |

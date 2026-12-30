@@ -6,7 +6,7 @@
     python tools/ane/qwen3_asr.py run --model <…> --encoder <目录> [--decoder <目录>] --requests <jsonl> --out <结果 jsonl>
     python tools/ane/qwen3_asr.py run --model <…> --torch …      不转、直接用 torch（fp32，CPU）跑同一份模块：核对改写对不对
 
-结构照引擎的 Sources/LuokeEngine/Models/Qwen3ASR.swift（它照 mlx-audio 的 qwen3_asr.py），按 blocks.py 的规矩改写：
+结构照以前的 Swift 实现（git 历史里，提交 c08b7ed 及以前）的 Qwen3ASR.swift（它照 mlx-audio 的 qwen3_asr.py），按 blocks.py 的规矩改写：
 
 - 声音编码器：特征每 100 帧一块，三层 3×3、步长 2 的卷积降到每块 13 个位置，加正弦位置（每块从 0 数），24 层变换器；
   注意力只在 8 块（800 帧，8 秒）的窗口里看，所以**一个窗口就是一次固定形状的调用**：入 [8, 1, 128, 100] 的特征和

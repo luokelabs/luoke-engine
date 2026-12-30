@@ -1,0 +1,6 @@
+largest difference / smallest cosine
+ 3 texts (chars [1, 1160, 55]): reference vs new, in the batch 0.001574 / 0.999897; alone 0.001545 / 0.999896; reference batch vs alone 0.001617 / 0.999880; new batch vs alone 0.001221 / 0.999951
+ 3 texts (chars [1, 2, 36]): reference vs new, in the batch 0.000110 / 0.999916; alone 0.000099 / 0.999968; reference batch vs alone 0.001770 / 0.999838; new batch vs alone 0.001768 / 0.999920
+ 3 texts (chars [1160, 600, 300]): reference vs new, in the batch 0.001574 / 0.999897; alone 0.002031 / 0.999890; reference batch vs alone 0.001617 / 0.999880; new batch vs alone 0.001857 / 0.999916
+ 3 texts (chars [53, 1, 90]): reference vs new, in the batch 0.000991 / 0.999970; alone 0.000911 / 0.999901; reference batch vs alone 0.001617 / 0.999824; new batch vs alone 0.001611 / 0.999920
+16 texts (chars [8, 10, 12, 14]): reference vs new, in the batch 0.000107 / 0.999958; alone 0.000119 / 0.999926; reference batch vs alone 0.001709 / 0.999873; new batch vs alone 0.001839 / 0.999941

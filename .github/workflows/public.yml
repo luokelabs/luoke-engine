@@ -1,0 +1,66 @@
+# 这个仓库出了 v<版本> 的 release，公开仓库跟着同步源码、出同一个版本的 release。做什么、先查什么见 tools/public_release.sh。
+# 三种起法：
+#   - 发行工作流（release.yml）建好 release 以后接着调它（工作流的令牌建的 release 不触发 release 事件）；
+#   - 有人手工建了 release；
+#   - 手动触发：上一次没成、修好以后补，或者 tag 上有命中、要从清掉以后的提交导出（填「提交」）。
+# 两个 secret：
+#   PUBLIC_REPO_TOKEN   细粒度令牌，只给公开的引擎仓库，Contents 和 Workflows 可写（导出的树里有工作流文件，推它们要后一项）
+#   LEAK_PATTERNS       词表的全文；词表改了这里也要跟着换
+name: 同步到公开仓库
+
+on:
+  release:
+    types: [published]
+  workflow_call:
+    inputs:
+      version: {type: string, required: true}
+    secrets:
+      PUBLIC_REPO_TOKEN: {required: true}
+      LEAK_PATTERNS: {required: true}
+  workflow_dispatch:
+    inputs:
+      version: {description: 版本（不带 v）, type: string, required: true}
+      rev: {description: 从哪个提交导出（默认是这个版本的 tag）, type: string, required: false}
+      dry_run: {description: 只检查，不推, type: boolean, default: false}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: 同步、发行
+    # 预发布和别的 tag 不同步
+    if: github.event_name != 'release' || (startsWith(github.event.release.tag_name, 'v') && !github.event.release.prerelease)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write        # 推这个仓库的 public 分支
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main          # 脚本用 main 上的；导出哪个提交由脚本按版本定
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 同步、发行
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLIC_TOKEN: ${{ secrets.PUBLIC_REPO_TOKEN }}
+          LEAK_PATTERNS: ${{ secrets.LEAK_PATTERNS }}
+          VERSION: ${{ inputs.version || github.event.release.tag_name }}
+          REV: ${{ inputs.rev }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        shell: bash
+        run: |
+          [ -n "$PUBLIC_TOKEN" ] && [ -n "$LEAK_PATTERNS" ] || { echo "::error::没有 secret PUBLIC_REPO_TOKEN 或 LEAK_PATTERNS"; exit 1; }
+          export LUOKE_LEAK_PATTERNS="$RUNNER_TEMP/leak-patterns"
+          (umask 077; printf '%s\n' "$LEAK_PATTERNS" | sed '/^[[:space:]]*$/d' > "$LUOKE_LEAK_PATTERNS")
+          unset LEAK_PATTERNS
+          args=()
+          [ "$DRY_RUN" != true ] || args+=(--dry-run)
+          args+=("${VERSION#v}")
+          [ -z "$REV" ] || args+=("$REV")
+          tools/public_release.sh "${args[@]}"

@@ -1,0 +1,14 @@
+rows per shard 1250028 row bytes [64, 8, 8]
+rep 0 threads   1: 6000 reads cold    193.8 ms (  32.3 us/read,   31.0 k/s); same again warm     2.2 ms
+rep 0 threads   4: 6000 reads cold     65.0 ms (  10.8 us/read,   92.3 k/s); same again warm    35.0 ms
+rep 0 threads  12: 6000 reads cold     44.0 ms (   7.3 us/read,  136.3 k/s); same again warm    33.4 ms
+rep 0 threads  32: 6000 reads cold     43.7 ms (   7.3 us/read,  137.4 k/s); same again warm    32.3 ms
+rep 0 threads  64: 6000 reads cold     43.3 ms (   7.2 us/read,  138.5 k/s); same again warm    29.7 ms
+rep 1 threads   1: 6000 reads cold    179.1 ms (  29.8 us/read,   33.5 k/s); same again warm     2.6 ms
+rep 1 threads   4: 6000 reads cold     61.0 ms (  10.2 us/read,   98.4 k/s); same again warm    33.5 ms
+rep 1 threads  12: 6000 reads cold     45.3 ms (   7.5 us/read,  132.6 k/s); same again warm    34.8 ms
+rep 1 threads  32: 6000 reads cold     43.6 ms (   7.3 us/read,  137.7 k/s); same again warm    32.1 ms
+rep 1 threads  64: 6000 reads cold     42.0 ms (   7.0 us/read,  142.8 k/s); same again warm    29.1 ms
+decode-size 48 reads, threads 1: 1.35 ms per token (cold)
+decode-size 48 reads, threads 16: 0.33 ms per token (cold)
+decode-size 48 reads, threads 48: 0.33 ms per token (cold)

@@ -1,0 +1,1 @@
+{"ready_secs": 1.22, "first_reply_secs": 1.22, "requests": 11, "round_secs": [0.198, 0.19, 0.189], "requests_per_sec": [55.6, 57.9, 58.2], "vectors_per_round": 50, "sound_secs_per_round": 0.0, "error_replies": 3, "peak_footprint_mb": 1899, "max_rss_mb": 931, "ping_peak_mb": 1252, "ping_active_mb": 516, "exit": 0, "ready": {"module": "swift", "media": false, "backend": "mlx"}}

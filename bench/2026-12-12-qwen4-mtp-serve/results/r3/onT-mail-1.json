@@ -1,0 +1,271 @@
+{
+ "arm": "onT",
+ "workload": "mail",
+ "flags": [
+  "--draft-tokens",
+  "0",
+  "--qwen4-mtp"
+ ],
+ "requests": [
+  {
+   "index": 0,
+   "prompt_tokens": 1041,
+   "cached_tokens": 0,
+   "completion_tokens": 134,
+   "ttft": 5.24,
+   "decode_seconds": 2.948,
+   "total_seconds": 8.19,
+   "decode_tps": 45.11,
+   "answer_sha256": "4c939b08b647be89",
+   "answer_chars": 367
+  },
+  {
+   "index": 1,
+   "prompt_tokens": 1041,
+   "cached_tokens": 1039,
+   "completion_tokens": 137,
+   "ttft": 0.116,
+   "decode_seconds": 2.528,
+   "total_seconds": 2.644,
+   "decode_tps": 53.8,
+   "answer_sha256": "acae95e1d0208435",
+   "answer_chars": 371
+  },
+  {
+   "index": 2,
+   "prompt_tokens": 1036,
+   "cached_tokens": 894,
+   "completion_tokens": 195,
+   "ttft": 0.522,
+   "decode_seconds": 3.965,
+   "total_seconds": 4.489,
+   "decode_tps": 48.92,
+   "answer_sha256": "3c6eb5c5cf4243df",
+   "answer_chars": 428
+  },
+  {
+   "index": 3,
+   "prompt_tokens": 1014,
+   "cached_tokens": 894,
+   "completion_tokens": 123,
+   "ttft": 0.562,
+   "decode_seconds": 2.456,
+   "total_seconds": 3.019,
+   "decode_tps": 49.66,
+   "answer_sha256": "d5230f828c966a70",
+   "answer_chars": 349
+  },
+  {
+   "index": 4,
+   "prompt_tokens": 1047,
+   "cached_tokens": 894,
+   "completion_tokens": 134,
+   "ttft": 0.522,
+   "decode_seconds": 2.755,
+   "total_seconds": 3.278,
+   "decode_tps": 48.27,
+   "answer_sha256": "d2463ce6d7defa99",
+   "answer_chars": 369
+  },
+  {
+   "index": 5,
+   "prompt_tokens": 1028,
+   "cached_tokens": 894,
+   "completion_tokens": 99,
+   "ttft": 0.491,
+   "decode_seconds": 2.006,
+   "total_seconds": 2.536,
+   "decode_tps": 48.86,
+   "answer_sha256": "8b8614d837cb406f",
+   "answer_chars": 316
+  },
+  {
+   "index": 6,
+   "prompt_tokens": 1063,
+   "cached_tokens": 894,
+   "completion_tokens": 137,
+   "ttft": 0.564,
+   "decode_seconds": 2.573,
+   "total_seconds": 3.173,
+   "decode_tps": 52.85,
+   "answer_sha256": "80a48502e8cdc0dc",
+   "answer_chars": 346
+  },
+  {
+   "index": 7,
+   "prompt_tokens": 1032,
+   "cached_tokens": 894,
+   "completion_tokens": 121,
+   "ttft": 0.477,
+   "decode_seconds": 2.301,
+   "total_seconds": 2.813,
+   "decode_tps": 52.14,
+   "answer_sha256": "f6e3d82bac67620a",
+   "answer_chars": 351
+  },
+  {
+   "index": 8,
+   "prompt_tokens": 1027,
+   "cached_tokens": 894,
+   "completion_tokens": 136,
+   "ttft": 0.457,
+   "decode_seconds": 2.468,
+   "total_seconds": 2.926,
+   "decode_tps": 54.7,
+   "answer_sha256": "3cdf79e00014a8e4",
+   "answer_chars": 349
+  },
+  {
+   "index": 9,
+   "prompt_tokens": 1042,
+   "cached_tokens": 894,
+   "completion_tokens": 130,
+   "ttft": 0.503,
+   "decode_seconds": 2.447,
+   "total_seconds": 2.952,
+   "decode_tps": 52.71,
+   "answer_sha256": "7e2e45952ea8f4ad",
+   "answer_chars": 387
+  },
+  {
+   "index": 10,
+   "prompt_tokens": 1052,
+   "cached_tokens": 894,
+   "completion_tokens": 125,
+   "ttft": 0.521,
+   "decode_seconds": 2.346,
+   "total_seconds": 2.868,
+   "decode_tps": 52.86,
+   "answer_sha256": "59b88228a33a38a7",
+   "answer_chars": 344
+  },
+  {
+   "index": 11,
+   "prompt_tokens": 1035,
+   "cached_tokens": 894,
+   "completion_tokens": 116,
+   "ttft": 0.489,
+   "decode_seconds": 2.203,
+   "total_seconds": 2.727,
+   "decode_tps": 52.21,
+   "answer_sha256": "4957831f6e7fc34b",
+   "answer_chars": 326
+  }
+ ],
+ "load_seconds": 3.06,
+ "footprint_after_load": [
+  17493341168,
+  17493373936
+ ],
+ "footprint_end": [
+  18129253696,
+  19170391288
+ ],
+ "mtp_lines": [
+  [
+   24,
+   14,
+   9,
+   14,
+   0,
+   53
+  ],
+  [
+   134,
+   73,
+   60,
+   73,
+   0,
+   1172
+  ],
+  [
+   137,
+   70,
+   66,
+   70,
+   -1,
+   1175
+  ],
+  [
+   195,
+   102,
+   92,
+   102,
+   -1,
+   1228
+  ],
+  [
+   123,
+   65,
+   57,
+   65,
+   -1,
+   1134
+  ],
+  [
+   134,
+   73,
+   60,
+   73,
+   -1,
+   1178
+  ],
+  [
+   99,
+   54,
+   44,
+   54,
+   -1,
+   1125
+  ],
+  [
+   137,
+   70,
+   66,
+   70,
+   -1,
+   1198
+  ],
+  [
+   121,
+   63,
+   57,
+   63,
+   -1,
+   1151
+  ],
+  [
+   136,
+   68,
+   67,
+   68,
+   -1,
+   1160
+  ],
+  [
+   130,
+   66,
+   63,
+   66,
+   -1,
+   1169
+  ],
+  [
+   125,
+   64,
+   60,
+   64,
+   -1,
+   1174
+  ],
+  [
+   116,
+   61,
+   54,
+   61,
+   -1,
+   1149
+  ]
+ ],
+ "draft_lines": []
+}

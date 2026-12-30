@@ -29,7 +29,7 @@ luoke-engine transcribe-worker <模型目录> [--cache-mb 512] [后端]
 |---|---|
 | `{"op": "ping"}` | `{"ok": true, "backend": "mlx" \| "ane", "active_mb", "cache_mb", "peak_mb"}`。用神经引擎时多 `"ane_functions": {"loaded": 9, "total": 10, "loading": "extend_t128", "loading_secs": 3100.2, "failed": {"名字": "错误"}, "load_secs": {"head_b8": 12.6, …}}`：`loading`、`loading_secs` 是正在加载（系统在为神经引擎编译）的函数和已经编了多久，`failed` 是加载不成的函数和错误（这两项只在有的时候写），`load_secs` 是加载完的各个函数用了多久。嵌入多 `"dims"`；转写没有 `cache_mb`。嵌入、转写、打分要过神经引擎时多 `"ane"`：`"ok"`、`"loading"`（转写：函数系统还在编）、`"load_failed: …"`（核过的包 Core ML 加载、编译不了）或者没用上的原因（熔断以后是 `tripped`）；打分在神经引擎上出过错时另有 `"ane_last_error"`（最近一次的错）；嵌入带了声音编码器的插件时另有 `"ane_audio"`，写法一样；嵌入另有 `"ane_profile"`，同 `ready` 那一行（新加）。转写加载失败以后 `backend` 变回 `mlx`；嵌入各档各自加载，成了的照用 |
 
-`ready` 那一行：`backend` 是这个进程选定的后端；要了神经引擎的话 `ane` 写结果——`"ok"`，或者没用上的原因（`no_package`、`plugin_pin`、`plugin_files`、`plugin_manifest`、`plugin_adapter`、`revoked`、`macos_26.4_below_27`、`unsupported_model`、熔断以后是 `tripped`）。嵌入用着神经引擎、插件里有按芯片分的档位表时另有 `"ane_profile"`（新加）：按这台机器的芯片选中的那一行，`"Apple M3 Ultra"` 这样的芯片名，对不上是 `"default"`（[plugins.md](plugins.md)「按芯片选档位」）。实验室包多一个 `"lab": true`。
+`ready` 那一行：`backend` 是这个进程选定的后端；要了神经引擎的话 `ane` 写结果——`"ok"`，或者没用上的原因（`no_package`、`plugin_pin`、`plugin_files`、`plugin_manifest`、`plugin_adapter`、`revoked`、`macos_26.4_below_27`、`unsupported_model`、熔断以后是 `tripped`）。嵌入用着神经引擎、插件里有按芯片分的档位表时另有 `"ane_profile"`（新加）：按这台机器的芯片选中的那一行，`"Apple M3 Ultra"` 这样的芯片名，对不上是 `"default"`（[plugins.md](plugins.md)「按芯片选档位」）。
 
 打分、嵌入的每条答复带 `path`（新加）：这一条走的是哪条路，`"builtin"` 或 `"插件名@版本"`。
 

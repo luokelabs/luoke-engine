@@ -1,0 +1,23 @@
+Thread_39707691: scheduler: 2941 samples, waiting 2775 (94%), on CPU 166 (6%)
+  of the waiting, on a GPU event: 219 (7% of samples)
+  under eval_impl: 2053 (70%), on CPU 102 (3.5%)
+  under gpu::eval: 106 (4%), on CPU 100 (3.4%)
+  under DiskRows: 356 (12%), on CPU 6 (0.2%)
+  under Drafter: 59 (2%), on CPU 22 (0.7%)
+  under PrefixCache: 0 (0%), on CPU 0 (0.0%)
+  under checkpoint: 0 (0%), on CPU 0 (0.0%)
+  kinds: Metal and GPU driver 88 (53%), Swift/ObjC runtime 32 (19%), MLX 13 (8%), malloc/free 12 (7%), libc, kernel calls 11 (7%), engine code 9 (5%), other 1 (1%)
+  self    74  iokit_user_client_trap
+  self     6  protocol witness for Collection.formIndex(after:) in conformance <> Range<A>
+  self     4  <deduplicated_symbol>
+  self     4  AGX::ComputeContext<AGX::G15::Encoders, AGX::G15::Classes, AGX::G15::ObjClasses, AGX::G15::CommandEncoding, AG
+  self     3  mlx::core::gpu::eval(mlx::core::array&)
+  self     3  _platform_memset
+  self     3  swift::TargetContextDescriptor<swift::InProcess>::getGenericContext() const
+  self     2  _xzm_free
+  self     2  AGX::ContextCommon<AGX::G15::Encoders, AGX::G15::Classes, AGX::G15::ObjClasses, AGX::G15::DataBufferAllocator>
+  self     2  objc_msgSend
+  self     2  getCache(swift::TargetTypeContextDescriptor<swift::InProcess> const&)
+  self     2  ___chkstk_darwin
+  self     2  _malloc_zone_malloc
+  self     2  protocol witness for IteratorProtocol.next() in conformance IndexingIterator<A>

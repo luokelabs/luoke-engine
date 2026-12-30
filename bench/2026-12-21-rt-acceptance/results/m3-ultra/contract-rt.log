@@ -1,0 +1,95 @@
+test_01_no_key_or_wrong_key_is_401 (test_contract.AuthAndModelsTest.test_01_no_key_or_wrong_key_is_401) ... ok
+test_02_models_lists_the_directory (test_contract.AuthAndModelsTest.test_02_models_lists_the_directory) ... ok
+test_03_unknown_path_is_404 (test_contract.AuthAndModelsTest.test_03_unknown_path_is_404) ... ok
+test_04_chat_before_load_is_400 (test_contract.AuthAndModelsTest.test_04_chat_before_load_is_400) ... ok
+test_05_load_unknown_model_is_404 (test_contract.AuthAndModelsTest.test_05_load_unknown_model_is_404) ... ok
+test_06_unload_when_not_loaded_is_200 (test_contract.AuthAndModelsTest.test_06_unload_when_not_loaded_is_200) ... ok
+test_07_load_blocks_until_usable_and_is_idempotent (test_contract.AuthAndModelsTest.test_07_load_blocks_until_usable_and_is_idempotent) ... ok
+test_08_unload_is_synchronous (test_contract.AuthAndModelsTest.test_08_unload_is_synchronous) ... ok
+test_closing_the_connection_stops_the_request (test_contract.CancelTest.test_closing_the_connection_stops_the_request) ... ok
+test_closing_the_connection_while_the_prompt_is_read_stops_the_request (test_contract.CancelTest.test_closing_the_connection_while_the_prompt_is_read_stops_the_request) ... ok
+test_01_login_needs_the_key (test_contract.CeilingTest.test_01_login_needs_the_key) ... ok
+test_02_lower_ceiling_makes_load_507_and_raising_it_back_works (test_contract.CeilingTest.test_02_lower_ceiling_makes_load_507_and_raising_it_back_works) ... ok
+test_01_non_stream_shape (test_contract.ChatTest.test_01_non_stream_shape) ... ok
+test_02_stream_shape (test_contract.ChatTest.test_02_stream_shape) ... ok
+test_03_stream_without_usage_has_no_usage_chunk (test_contract.ChatTest.test_03_stream_without_usage_has_no_usage_chunk) ... ok
+test_04_temperature_zero_is_deterministic_and_stream_matches (test_contract.ChatTest.test_04_temperature_zero_is_deterministic_and_stream_matches) ... ok
+test_05_max_tokens_gives_length (test_contract.ChatTest.test_05_max_tokens_gives_length) ... ok
+test_06_stop_string (test_contract.ChatTest.test_06_stop_string) ... ok
+test_07_json_schema_constrains_output (test_contract.ChatTest.test_07_json_schema_constrains_output) ... ok
+test_08_json_schema_streamed_equals_non_streamed (test_contract.ChatTest.test_08_json_schema_streamed_equals_non_streamed) ... ok
+test_09_json_object (test_contract.ChatTest.test_09_json_object) ... ok
+test_10_thinking_off_has_no_reasoning (test_contract.ChatTest.test_10_thinking_off_has_no_reasoning) ... ok
+test_11_text_parts_are_joined (test_contract.ChatTest.test_11_text_parts_are_joined) ... ok
+test_12_bad_requests_are_400 (test_contract.ChatTest.test_12_bad_requests_are_400) ... ok
+test_13_unknown_fields_and_seed_are_ignored (test_contract.ChatTest.test_13_unknown_fields_and_seed_are_ignored) ... ok
+test_14_frequency_penalty_makes_repeats_rarer (test_contract.ChatTest.test_14_frequency_penalty_makes_repeats_rarer) ... ok
+test_15_log_line_has_the_counts_and_no_text (test_contract.ChatTest.test_15_log_line_has_the_counts_and_no_text)
+§1：每条对话请求结束时日志一行，有出了几个 token（out=）和其中只出空白的几个（blank=），没有请求和答复的文字。 ... ok
+test_batched_answers_match_single_answers (test_contract.ConcurrencyTest.test_batched_answers_match_single_answers) ... ok
+test_one_bad_request_does_not_break_the_others (test_contract.ConcurrencyTest.test_one_bad_request_does_not_break_the_others) ... ok
+test_qwen4_without_batching_answers_as_alone (test_contract.ConcurrencyTest.test_qwen4_without_batching_answers_as_alone) ... ok
+test_following_turns_reuse_the_cache_after_trimming (test_contract.ContextLimitFromRequestTest.test_following_turns_reuse_the_cache_after_trimming)
+裁过以后对话接着往下走：切口隔一块（上限的四分之一）才挪一次，不挪的那几轮接得上前缀缓存。 ... ok
+test_request_sets_the_limit_when_the_server_has_none (test_contract.ContextLimitFromRequestTest.test_request_sets_the_limit_when_the_server_has_none) ... ok
+test_bad_request_limits_are_rejected (test_contract.ContextLimitTest.test_bad_request_limits_are_rejected) ... ok
+test_over_the_limit_is_an_error_unless_truncation_is_auto (test_contract.ContextLimitTest.test_over_the_limit_is_an_error_unless_truncation_is_auto) ... ok
+test_request_can_only_lower_the_limit (test_contract.ContextLimitTest.test_request_can_only_lower_the_limit)
+请求里的 max_context_tokens 抬不高、也关不掉启动时定的上限 ... ok
+test_short_prompts_are_untouched (test_contract.ContextLimitTest.test_short_prompts_are_untouched) ... ok
+test_01_shape_and_probabilities (test_contract.DecisionsTest.test_01_shape_and_probabilities) ... ok
+test_02_same_request_gives_same_probabilities_and_questions_are_independent (test_contract.DecisionsTest.test_02_same_request_gives_same_probabilities_and_questions_are_independent) ... ok
+test_03_bad_requests_are_400 (test_contract.DecisionsTest.test_03_bad_requests_are_400) ... ok
+test_04_plain_string_options (test_contract.DecisionsTest.test_04_plain_string_options) ... ok
+test_01_answers_fit_the_schema_and_drafts_are_used (test_contract.DraftTokensTest.test_01_answers_fit_the_schema_and_drafts_are_used) ... ok
+test_02_tasks_do_not_share_drafts (test_contract.DraftTokensTest.test_02_tasks_do_not_share_drafts) ... ok
+test_03_on_by_default_and_off_with_zero (test_contract.DraftTokensTest.test_03_on_by_default_and_off_with_zero) ... ok
+test_04_requests_that_arrive_together_are_answered_and_drafts_go_on (test_contract.DraftTokensTest.test_04_requests_that_arrive_together_are_answered_and_drafts_go_on) ... ok
+test_same_image_is_encoded_once_and_answers_equal_with_the_cache_off (test_contract.ImageFeatureCacheTest.test_same_image_is_encoded_once_and_answers_equal_with_the_cache_off) ... ok
+test_01_an_image_within_the_limits_is_read_and_counted (test_contract.ImageLimitsTest.test_01_an_image_within_the_limits_is_read_and_counted) ... ok
+test_02_what_is_not_a_whole_png_or_jpeg_in_a_data_url_is_invalid_image (test_contract.ImageLimitsTest.test_02_what_is_not_a_whole_png_or_jpeg_in_a_data_url_is_invalid_image) ... ok
+test_03_a_system_message_with_an_image_is_invalid_image (test_contract.ImageLimitsTest.test_03_a_system_message_with_an_image_is_invalid_image) ... ok
+test_04_more_than_64_images_is_too_many_images (test_contract.ImageLimitsTest.test_04_more_than_64_images_is_too_many_images) ... ok
+test_05_images_over_the_request_limit_are_too_many_image_tokens (test_contract.ImageLimitsTest.test_05_images_over_the_request_limit_are_too_many_image_tokens) ... ok
+test_06_the_engine_serves_after_refusals (test_contract.ImageLimitsTest.test_06_the_engine_serves_after_refusals) ... ok
+test_values_come_from_the_text_and_nothing_is_between_them (test_contract.JSONCompactTest.test_values_come_from_the_text_and_nothing_is_between_them) ... ok
+test_01_no_key_is_401_before_the_body_is_sent (test_contract.LimitsTest.test_01_no_key_is_401_before_the_body_is_sent) ... ok
+test_02_idle_connections_do_not_block_requests (test_contract.LimitsTest.test_02_idle_connections_do_not_block_requests) ... ok
+test_03_body_limits (test_contract.LimitsTest.test_03_body_limits) ... ok
+test_04_idle_connection_is_closed (test_contract.LimitsTest.test_04_idle_connection_is_closed) ... ok
+test_answers_equal_with_cache_off (test_contract.NoPrefixCacheTest.test_answers_equal_with_cache_off) ... ok
+test_decisions_equal_with_cache_off (test_contract.NoPrefixCacheTest.test_decisions_equal_with_cache_off)
+§6、§8：读概率从缓存接上和从头算，概率一样 ... ok
+test_decisions_share_the_system_prompt_state_with_chat (test_contract.PrefixCacheTest.test_decisions_share_the_system_prompt_state_with_chat)
+§6、§8：读概率和对话共用系统提示结束处的那一份，谁在前都接得上 ... ok
+test_second_request_reuses_the_system_prompt (test_contract.PrefixCacheTest.test_second_request_reuses_the_system_prompt) ... ok
+test_01_restart_reuses_the_system_prompt_and_answers_the_same (test_contract.PrefixDiskTest.test_01_restart_reuses_the_system_prompt_and_answers_the_same) ... ok
+test_02_off_with_zero_and_with_the_memory_cache_off (test_contract.PrefixDiskTest.test_02_off_with_zero_and_with_the_memory_cache_off) ... ok
+test_03_models_no_longer_in_the_model_dir_are_removed_at_start (test_contract.PrefixDiskTest.test_03_models_no_longer_in_the_model_dir_are_removed_at_start) ... ok
+test_04_a_save_that_fails_is_logged_and_the_request_still_answers (test_contract.PrefixDiskTest.test_04_a_save_that_fails_is_logged_and_the_request_still_answers) ... ok
+test_05_without_the_flag_the_implementation_decides (test_contract.PrefixDiskTest.test_05_without_the_flag_the_implementation_decides)
+不带开关时开不开由实现定（契约 §6）：关着的和 `--prefix-disk-mb 0` 一样；开着的报自己定的上限， ... ok
+test_tool_rounds_resume_where_the_last_prompt_ended (test_contract.PrefixSnapshotsTest.test_tool_rounds_resume_where_the_last_prompt_ended) ... ok
+test_refuses_a_port_out_of_range (test_contract.ProcessTest.test_refuses_a_port_out_of_range) ... ok
+test_refuses_non_loopback_host (test_contract.ProcessTest.test_refuses_non_loopback_host) ... ok
+test_01_listed_engine_version_does_not_start (test_contract.RevocationsTest.test_01_listed_engine_version_does_not_start) ... ok
+test_02_listed_backend_does_not_start (test_contract.RevocationsTest.test_02_listed_backend_does_not_start) ... ok
+test_03_unlisted_versions_start (test_contract.RevocationsTest.test_03_unlisted_versions_start) ... ok
+test_04_unusable_list_does_not_start (test_contract.RevocationsTest.test_04_unusable_list_does_not_start) ... ok
+test_01_status_shape_and_auth (test_contract.StatusAndMemoryTest.test_01_status_shape_and_auth) ... ok
+test_02_unload_gives_the_memory_back (test_contract.StatusAndMemoryTest.test_02_unload_gives_the_memory_back) ... ok
+test_02a_unload_during_a_request_waits_and_gives_the_memory_back (test_contract.StatusAndMemoryTest.test_02a_unload_during_a_request_waits_and_gives_the_memory_back) ... ok
+test_02b_load_right_after_unload (test_contract.StatusAndMemoryTest.test_02b_load_right_after_unload) ... ok
+test_03_prefill_over_the_ceiling_is_aborted (test_contract.StatusAndMemoryTest.test_03_prefill_over_the_ceiling_is_aborted) ... ok
+test_04_long_prompt_that_fits_under_the_ceiling_is_not_aborted (test_contract.StatusAndMemoryTest.test_04_long_prompt_that_fits_under_the_ceiling_is_not_aborted) ... ok
+test_05_stream_over_the_ceiling_ends_with_the_error (test_contract.StatusAndMemoryTest.test_05_stream_over_the_ceiling_ends_with_the_error) ... ok
+test_06_aborted_twice_in_a_row_and_short_requests_still_answer (test_contract.StatusAndMemoryTest.test_06_aborted_twice_in_a_row_and_short_requests_still_answer) ... ok
+test_07_decisions_over_the_ceiling_are_aborted (test_contract.StatusAndMemoryTest.test_07_decisions_over_the_ceiling_are_aborted) ... ok
+test_08_image_request_over_the_ceiling_is_aborted (test_contract.StatusAndMemoryTest.test_08_image_request_over_the_ceiling_is_aborted) ... ok
+test_01_without_enable_thinking_a_thinking_model_thinks (test_contract.ThinkingDefaultTest.test_01_without_enable_thinking_a_thinking_model_thinks) ... ok
+test_unload_answers_while_a_peer_does_not_read_and_the_request_is_not_cut (test_contract.UnloadStalledTest.test_unload_answers_while_a_peer_does_not_read_and_the_request_is_not_cut) ... ok
+
+----------------------------------------------------------------------
+Ran 84 tests in 231.564s
+
+OK

@@ -1,0 +1,45 @@
+[package]
+name = "luoke-engine-rt"
+description = "螺壳引擎：契约 v1 的服务端，底下是 mlx-rt"
+version = "0.1.10"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+[[bin]]
+name = "luoke-engine"
+path = "src/main.rs"
+
+[features]
+default = ["tray"]
+# `serve --tray`：看护进程和菜单栏的图标。打进别的 .app 时可以不带（`--no-default-features`），那时 `--tray` 只记一行日志
+tray = ["dep:objc2", "dep:objc2-foundation", "dep:objc2-app-kit"]
+
+[dependencies]
+# 都在 GPU 上算：不带 MLX 的 CPU 后端。`coreml` 是加载插件的函数用的（src/ane.rs），多连三个系统框架（CoreML、CoreVideo、IOSurface）
+# 嵌入（EmbeddingGemma 2）、转写（Qwen3-ASR）的模型和按函数名加载 Core ML 模型从 0.3.0 起有
+# 核权重布局、`frequency_penalty`、读 WAV、`response_format` 的钩子、裁上下文、记号中和从 0.3.1 起有。
+# 并批的池子变大时把旧池子的缓冲当场还掉从 0.3.2 起有。
+# mlx-rt-server、Qwen4 的词向量表留在文件里、只算一列 token 的预测头、读提示词时压 MLX 的缓冲、空闲时保温从 0.3.3 起有。
+# `batcher` 是 `response_format` 的钩子（mlx_rt_chat::held）
+mlx-rt = { version = "0.3.5", default-features = false, features = ["embed-metallib", "coreml"] }
+mlx-rt-models = { version = "0.3.5", default-features = false, features = ["qwen35", "gemma4", "qwen4", "embedding_gemma2", "qwen3_asr"] }
+mlx-rt-chat = { version = "0.3.5", features = ["batcher"] }
+# 对话请求到并批、token 到答复的那一层；不带它的 HTTP（这里的在 src/http.rs，带契约 §2 的各项上限）
+mlx-rt-server = { version = "0.3.5", default-features = false }
+serde_json = "1"
+# 菜单栏的图标和菜单（src/tray.rs）：只要用到的那几个类
+objc2 = { version = "0.6.5", optional = true }
+objc2-foundation = { version = "0.3.2", optional = true, default-features = false, features = ["std", "NSObjCRuntime", "NSString", "NSDate", "NSTimer", "NSRunLoop", "NSData", "NSGeometry", "NSLocale", "NSArray", "NSFileManager", "NSURL", "NSError", "NSDictionary"] }
+objc2-app-kit = { version = "0.3.2", optional = true, default-features = false, features = [
+    "std", "objc2-core-foundation", "NSApplication", "NSResponder", "NSRunningApplication", "NSStatusBar", "NSStatusItem",
+    "NSStatusBarButton", "NSButton", "NSControl", "NSView", "NSMenu", "NSMenuItem", "NSImage",
+    "NSWindow", "NSStackView", "NSTextField", "NSFont", "NSColor", "NSLayoutConstraint", "NSLayoutAnchor",
+    "NSUserInterfaceLayout", "NSGraphics", "NSText", "NSSlider", "NSAppearance", "NSEvent", "NSEvent", "NSTabViewController", "NSTabViewItem", "NSTabView", "NSViewController",
+    "NSBox", "NSSwitch", "NSSegmentedControl", "NSProgressIndicator", "NSImageView", "NSPasteboard", "NSAlert",
+    "NSBitmapImageRep", "NSImageRep", "NSCell",
+] }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1

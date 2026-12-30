@@ -1,0 +1,29 @@
+{
+ "cell": "guard10-e4-r1",
+ "load": {
+  "load_status": 507,
+  "load_call_s": 0.005,
+  "load_error": "{\"error\": {\"message\": \"model Qwen4-35B-A3B-oQ3e-mtp needs 21057292959 bytes, over the memory ceiling of 10737418240\"}}"
+ },
+ "peak": {
+  "lifetime_max_gib": 0.007,
+  "lifetime_max_gb": 0.008,
+  "sampled_fp_gib": 0.002,
+  "rss_gib": 0.007,
+  "max_level": 1,
+  "max_swap_mb": 3360.75,
+  "sys_wired_max_gib": 1.456,
+  "by_phase_gib": {
+   "load": 0.002
+  }
+ },
+ "tripped": null,
+ "engine_exit": 0,
+ "swap_mb": {
+  "before": 3360.75,
+  "after": 3360.75
+ },
+ "pageouts": 0,
+ "swapouts": 0,
+ "sys_wired_before_gib": 1.43
+}

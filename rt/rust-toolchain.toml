@@ -1,0 +1,5 @@
+# rt/ 用哪个 Rust：本机和 CI 用同一个，clippy、rustfmt 的结果才一样。升级在 PR 里改这一行。
+[toolchain]
+channel = "1.97.1"
+profile = "minimal"
+components = ["rustfmt", "clippy"]

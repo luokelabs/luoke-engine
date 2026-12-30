@@ -1,0 +1,27 @@
+ok   差 0.000000      0 /     0 ms  {"op": "ping"}
+ok   差 0.001829     51 /    37 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiT6AABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACA
+ok   差 0.001350     41 /    39 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRjSxAgBXQVZFZm10IBAAAAABAAEARKwAAIhYAQACA
+ok   差 0.001729     39 /    37 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiTuAgBXQVZFZm10IBAAAAABAAEAgLsAAAB3AQACA
+ok   差 0.001701     31 /    31 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiR9AABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACA
+ok   差 0.001494     35 /    34 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRqxYAQBXQVZFZm10IBAAAAABAAEAIlYAAESsAAACA
+ok   差 0.002317     35 /    38 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiRxAgBXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACA
+ok   差 0.001990     70 /    66 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRnR1DQBXQVZFZm10IBAAAAABAAIARKwAABCxAgAEA
+ok   差 0.001488     25 /    25 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiR9AABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACA
+ok   差 0.002469     41 /    41 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRuRLAwBXQVZFZm10IBAAAAABAAEAwF0AAEAZAQADA
+ok   差 0.002021     51 /    53 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRjzKCABXQVZFZm10ICgAAAD+/wEAgLsAAADuAgAEA
+ok   差 0.001441     31 /    33 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRqS7AABXQVZFZm10IBAAAAABAAEAgD4AAIA+AAABA
+ok   差 0.001655     51 /    61 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiRfBQBXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACA
+ok   差 0.001286     22 /    17 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiQZAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACA
+ok   差 0.000751     31 /    35 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRq7nAQBXQVZFSlVOSxwAAAAAAAAAAAAAAAAAAAAAA
+ok   差 0.000870     61 /    56 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiAkBQBXQVZFSlVOSxwAAAAAAAAAAAAAAAAAAAAAA
+ok   差 0.000871     32 /    36 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRtATAgBXQVZFSlVOSxwAAAAAAAAAAAAAAAAAAAAAA
+ok   差 0.000742     48 /    49 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRtzWAgBXQVZFSlVOSxwAAAAAAAAAAAAAAAAAAAAAA
+ok   差 0.001750     49 /    54 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiT6AABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACA
+ok   差 0.002317     64 /    72 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiRxAgBXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACA
+ok   差 0.002317     53 /    58 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiR9AABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACA
+ok   差 0.002317     90 /    93 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiRxAgBXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACA
+ok   差 0.001829     27 /    29 ms  {"op": "embed_inputs", "max_audio_secs": 3, "inputs": [{"audio": "UklGRiRxAgBXQVZFZm10IBAA
+ok   差 0.001655     50 /    60 ms  {"op": "embed_inputs", "max_audio_secs": 0, "inputs": [{"audio": "UklGRiRfBQBXQVZFZm10IBAA
+嵌入 声音：29 条向量，余弦最小 0.999821（要不低于 0.9995），各维最大差 0.002469（要不超过 0.005）
+嵌入 文字：1 条向量，余弦最小 1.000000（要不低于 0.9995），各维最大差 0.000060（要不超过 0.005）
+两个实现之间（cross）：24 条，0 条不过，数字最大差 0.002469，退出码 (0, 0)

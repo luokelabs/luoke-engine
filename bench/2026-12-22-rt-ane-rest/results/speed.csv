@@ -1,0 +1,11 @@
+case,inputs,rt_ane_ms,swift_ane_ms,rt_gpu_ms,swift_gpu_ms,rt_ane_path,swift_ane_path
+one_1s,1,12.31,11.14,43.97,44.9,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1
+one_1.28s,1,12.71,10.96,44.25,45.37,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1
+one_3s,1,21.02,18.5,55.68,54.38,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1
+one_5s,1,27.26,22.96,64.18,62.34,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1
+one_8s,1,58.76,169.22,90.54,89.43,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1
+one_11s,1,70.46,181.29,113.44,103.39,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1
+two_2s_4s,2,41.61,119.74,124.73,84.17,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1
+four_mixed,4,148.85,481.05,306.31,288.87,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1
+with_texts,4,38.89,36.43,109.22,75.85,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1
+over_11.2s,1,83.28,,153.12,,builtin,

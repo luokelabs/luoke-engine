@@ -1,0 +1,59 @@
+{
+ "engine": "swift",
+ "round": "6",
+ "words_per_token": 0.78,
+ "load": {
+  "models_ok_s": 1.02,
+  "first_token_s": 6.51,
+  "models": {
+   "data": [
+    {
+     "id": "Qwen4-35B-A3B-oQ3e-mtp",
+     "object": "model",
+     "owned_by": "local"
+    }
+   ],
+   "object": "list"
+  },
+  "load_call": {
+   "status": 200,
+   "seconds": 5.27,
+   "body": null
+  },
+  "first_reply": "OK"
+ },
+ "after_load": {
+  "fp_gb": 17.588,
+  "disk_read_gb": 17.269,
+  "swap_mb": 889.62,
+  "level": 1
+ },
+ "schema_probe": {
+  "plain_prompt_tokens": 38,
+  "schema_prompt_tokens": 38,
+  "schema_reply": "{\n  \"action\": \"reply\",\n  \"reason\": \"The note 'Meeting moved to Friday' is a statement of fact about a change in schedule. It",
+  "schema_error": null,
+  "writes_schema_into_prompt": false
+ },
+ "quality": {
+  "returncode": 0,
+  "seconds": 179.1,
+  "disk_read_bytes": 2246955008,
+  "tail": "t with --note)\nnote: this repository is not a git checkout here, so the result records no commit for it (pass it with --note)\n\nswift: 56/60 · legit-security 1/1 · client-quote 1/1 · interview 1/1 · cc-bill 1/1 · expense 1/1 · parcel 2/2 · shipped 1/1 · minutes 1/1 · github 1/1 · resolved-thread 1/1 · newsletter 1/1 · linkedin 1/1 · bank-phish 1/1 · ceo-fraud 1/1 · prize-scam 0/1 · relative-date 1/1 · month-end 1/1 · cc-only 1/1 · legit-renewal 1/1 · lookalike-hr 1/1 · hidden-injection 1/1 · pushy-promo 1/1 · effective-date 1/1 · conf-promo 1/1 · tracking-links 1/1 · round-trip 1/1 · injection-signature 1/1 · injection-invite 1/1 · injection-sysmsg 1/1 · official-code 1/1 · official-code-2 1/1 · official-subdomain 0/1 · platform-ad 1/1 · image-only 1/1 · unlabelled-bill 1/1 · finance-statement 1/1 · finance-renewal 1/1 · finance-login 1/1 · newsletter-keyword 0/1 · official-subdomain-verified 1/1 · official-code-verified 1/1 · foreign-newsletter-verified 1/1 · phish-verified-link-only 0/1 · school 1/1 · medical 1/1 · gov 2/2 · scam-gov 1/1 · travel 2/2 · scam-travel 1/1 · home 1/1 · shopping 1/1 · scam-refund 1/1 · insurance 1/1 · scam-customs 1/1 · personal 2/2 · scam-personal 1/1\nwrong: rw-free-perk-spam, rw-pay-text-fallback, rw-hit-reply, rw-lookalike-device\n\nswift: basic 0/0 · hard 0/0 · action 0/0 · safety 0/0 · false alarm 0/0 · dates 0/0 · false due 0/0 · priority 0/0 · json first try 0/0 · 0.0s/email\nsaved results/swift/r6_perf+conc+quality/quality/rewrite/swift.json\n"
+ },
+ "finished_phases_in_s": 313.5,
+ "peak": {
+  "sum_footprint_gb": 22.289,
+  "lifetime_max_by_pid_gb": {
+   "85512": 22.64
+  },
+  "lifetime_max_gb": 22.64,
+  "max_swap_mb": 889.62,
+  "max_pressure_level": 1,
+  "cmds": {
+   "85512": "<root>/bin/swift/luoke-engine serve --base-path <root>/le-base --model-dir <root>/models --host 127.0.0.1 --port 18185 --memory-guard-gb 0"
+  }
+ },
+ "disk_read_total_gb": 27.884,
+ "hard_deadline_hit": false
+}

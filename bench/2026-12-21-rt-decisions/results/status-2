@@ -1,0 +1,9 @@
+begin 03:00:57
+reference  rc=0 03:01:14
+reference --float32 rc=0 03:01:29
+rt-mapped rc=0 03:01:50
+sw-no-mtp rc=0 03:01:57
+rt-step-64 rc=0 03:02:03
+sw-step-64 rc=0 03:02:10
+rt-no-batching rc=0 03:02:15
+end 03:02:15

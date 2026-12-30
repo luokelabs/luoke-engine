@@ -1,6 +1,6 @@
 # 后端插件：在原生引擎里怎么加载
 
-插件的设计原来是照 Python 版引擎写的：插件带 Python 代码，加载就是 import。引擎换成 Swift 以后，「加载」这一节重写在这里。只写引擎这一侧；配方怎么点名、证据怎么记、第一次编译排在什么时候，不在这里。
+插件的设计原来是照 Python 版引擎写的：插件带 Python 代码，加载就是 import。引擎换成原生的（先是 Swift，现在是 `rt/` 的 Rust）以后，「加载」这一节重写在这里。只写引擎这一侧；配方怎么点名、证据怎么记、第一次编译排在什么时候，不在这里。
 
 ## 一句话
 
@@ -11,7 +11,7 @@
 插件代码一旦加载，就能做那个进程能做的任何事，防线只有「加载谁」和「进程能做什么」两道。原生引擎可以把第一道收得更紧：
 
 - Python 版里适配器的运行那一半（`ane_embed.py`、`ane_score.py`）是插件的一部分，换版本就是换代码。
-- Swift 版里这一半是 `Sources/LuokeEngine/ANE/` 下的编译进去的代码。会变的只剩产物：模型转得更好了、档位调了、换了量化办法。这些都是数据。
+- 原生引擎里这一半是编译进去的代码（`rt/src/ane.rs`、`ane_embed.rs`）。会变的只剩产物：模型转得更好了、档位调了、换了量化办法。这些都是数据。
 - 所以「不重出引擎包就能换一个后端的版本」指的是换产物；适配器要改（新的输入、新的算法）就是引擎发版，本来也该重评。
 
 代价：第三方不能靠一个插件给引擎加新算法。要新的适配器：交源码，由我们审、打包、签名、评测。
@@ -137,7 +137,7 @@ luoke-engine embed-worker <模型目录> --backend ane --plugin <目录> --plugi
 
 引擎按这个顺序做，任何一步不过就不用这个插件，`ready` 那一行写原因，照旧走内置（GPU）：
 
-1. 系统版本够（ANE 要 macOS 27；实验室包可以越过）。不够就到此为止：不另存、不核，`ready` 写原因（如 `macos_26.4_below_27`）。
+1. 系统版本够（ANE 要 macOS 27）。不够就到此为止：不另存、不核，`ready` 写原因（如 `macos_26.4_below_27`）。
 2. 另存一份（见下一节），后面几步都在这一份上做。
 3. `plugin.json` 的 SHA-256 等于 `--plugin-sha256`。
 4. `schema`、`kind`、`adapter`、`adapter_api` 引擎认得；`adapter` 是这个工作进程的任务要的那一个；`model` 是正在用的模型目录的名字。
@@ -269,29 +269,27 @@ luoke-engine score-worker <模型目录> --backend ane --plugin <目录> --plugi
 - 清单哈希由审配方的人自己算出来（从流水线那一次的产物算 `plugin.json` 的 SHA-256），钉进 core-private 的配方；不抄包旁边的发版记录和 `.sha256`。
 - 有构建来源证明（流水线签的那种）就核，核不过不钉。
 
-第三方的插件用同样的格式。正式包、内部版只加载配方钉了的；第三方给的在实验室包里用 `--plugin-unpinned` 加载（见下一节），文件照样一个个核。
+第三方的插件用同样的格式。引擎只加载给了清单哈希的（`--plugin-sha256`）；正式包、内部版里这个哈希是配方钉的。
 
-## 实验室包
+## 实验室包（没有了）
 
-正式包、内部版里只有上面这一个加载器，`--plugin-sha256` 必须给。
+只有一个加载器，`--plugin-sha256` 必须给，系统版本那一条（macOS 27）越不过去。
 
-实验室包另编（`LUOKE_LAB=1 tools/build.sh`、`LUOKE_LAB=1 tools/package.sh`，编译开关 `LUOKE_LAB`，产物在 `.build-lab/`、包名 `LuokeEngineLab.app`），多出来的东西都在 `#if LUOKE_LAB` 里（`Sources/LuokeEngine/Lab.swift`）：
+以前的 Swift 实现另有一种实验室包（`LUOKE_LAB=1`，`LuokeEngineLab.app`），多几个开关：`--plugin-unpinned`（不给清单哈希也加载）、
+`--ane-below-minimum-os`（在 macOS 27 以下用神经引擎）、`--ane-profile <行名>`（不按芯片、按名字选 `profiles` 的一行）、`--device-cpu`，
+`ready` 那一行带 `"lab": true`。现在的引擎（`rt/`）没有这种包，也不认这几个开关：`tools/package.sh` 只出正式包，设了 `LUOKE_LAB` 就停下。
+要量自己转的产物、第三方给的产物：算出它 `plugin.json` 的 SHA-256 用 `--plugin-sha256` 给，在 macOS 27 及以上的机器上跑。
+`tools/ane/` 下写着「实验室包」的量法（`bucket_probe.py` 的 `--ane-profile '*'`、各个 bench 脚本的 `--plugin-unpinned`）是对那时候的包说的，
+要用得先照上面改；要回到那种包，从 git 历史里的 Swift 实现编（提交 `c08b7ed` 及以前）。
 
-- `--plugin-unpinned`：不给清单哈希也加载（自己转的产物、第三方给的产物）。清单里的文件哈希照样核。
-- `--ane-below-minimum-os`：在 macOS 27 以下用神经引擎。
-- `--ane-profile <行名>`（嵌入）：不按这台机器的芯片、按给的名字选 `profiles` 的一行（量别的行用）；`*` 是不选、包里的 `embed` 函数都用（`tools/ane/bucket_probe.py` 量各档用）。
-- 实验室包的 `--version` 带 `-lab`，`ready` 那一行有 `"lab": true`。
-
-`tools/package.sh` 打正式包时核对：二进制里查不到这几个开关的名字；打实验室包时反过来核。
-
-第三方的插件也只有数据。实验室包不加载第三方的代码；要新的适配器，交源码进引擎。
+第三方的插件也只有数据。引擎不加载第三方的代码；要新的适配器，交源码进引擎。
 
 ## 代码在哪
 
-- `Sources/LuokeEngine/Plugin.swift`：核清单、核文件、另存一份。
-- `Sources/LuokeEngine/Lab.swift`：实验室包才有的开关。
-- `Sources/LuokeEngine/ANE/`：四个适配器——`ANEEmbedder.swift`（`embeddinggemma2`）、`ANEScorer.swift`（`qwen35_scorer`）、`ANEAudioEncoder.swift`（`qwen3_asr_encoder`）、`ANEAudioTower.swift`（`embeddinggemma2_audio`）。
-- `Sources/LuokeEngine/Worker/LineWorker.swift` 的 `chooseBackend`：三个工作进程共用的那一段。
+- `rt/src/plugin.rs`：核清单、核文件、另存一份、撤回清单、系统版本。
+- `rt/src/ane.rs`：读 `ane.json`（函数、各个数的范围、按芯片分的 `profiles`），按名字加载 Core ML 的函数。
+- `rt/src/ane_embed.rs`：嵌入文字的适配器（`embeddinggemma2`）。打分（`qwen35_scorer`）、转写的声音编码器（`qwen3_asr_encoder`）、嵌入的声音编码器（`embeddinggemma2_audio`）三个适配器接到哪一步，见 [rt/README.md](../rt/README.md)。
+- `rt/src/lines.rs`：三个工作进程共用的那一段（选后端的几个参数、`ready` 那一行）。
 - `tools/ane/convert/`：从模型转出插件的产物（`ane.json`、`model.mlmodelc`），怎么装环境、怎么转见那里的 README。
 - `tools/plugin_manifest.py`：生成 `plugin.json`。
 - `tools/plugin_package.py`：单独发版的包，打包和核对（测试在 `tools/test_plugin_package.py`）。

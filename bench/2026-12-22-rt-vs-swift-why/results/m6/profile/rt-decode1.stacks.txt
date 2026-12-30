@@ -1,0 +1,19 @@
+Thread_32395700: Qwen4-35B-A3B-oQ3e-mtp: 2146 samples, waiting 1137 (53%), on CPU 1009 (47%)
+  under eval_impl: 1290 (60%), on CPU 367 (17.1%)
+  under forward: 199 (9%), on CPU 178 (8.3%)
+  under gpu::eval: 301 (14%), on CPU 269 (12.5%)
+  kinds: Metal and GPU driver 607 (60%), MLX 195 (19%), malloc/free 91 (9%), libc, kernel calls 47 (5%), engine code 36 (4%), other 22 (2%), Swift/ObjC runtime 12 (1%)
+  self   519  iokit_user_client_trap
+  self    38  mlx::core::eval_impl(std::vector<mlx::core::array>, bool)
+  self    26  AGX::ComputeContext<AGX::HAL400::Encoders, AGX::HAL400::Classes, AGX::HAL400::ObjClasses, AGX::HAL400::Command
+  self    24  _xzm_malloc_tc
+  self    21  _xzm_free_tc
+  self    16  _platform_memmove
+  self    12  mlx::core::BufferCache<MTL::Buffer>::reuse_from_cache(unsigned long)
+  self     9  objc_msgSend
+  self     9  std::__hash_table<void const*>::__emplace_unique_key_args<void const*, void const*>(void const* const&, void c
+  self     8  mach_continuous_time
+  self     8  malloc_type_malloc
+  self     8  mlx::core::array::release(std::shared_ptr<mlx::core::array::ArrayDesc>)
+  self     7  _xzm_xzone_malloc_tiny
+  self     7  AGX::PassiveResourceGroupUsage<AGX::HAL400::Encoders, AGX::HAL400::Classes, AGX::HAL400::ObjClasses>::bindPass

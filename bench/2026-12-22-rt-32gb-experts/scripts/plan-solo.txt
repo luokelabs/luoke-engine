@@ -1,0 +1,15 @@
+solo solo-e4-r1 solo 4 1
+solo solo-e8-r1 solo 8 1
+solo solo-e12-r1 solo 12 1
+solo solo-e16-r1 solo 16 1
+solo solo-e20-r1 solo 20 1
+solo solo-mem-r1 solo mem 1
+solo solo-mem-r2 solo mem 2
+solo solo-e16-r2 solo 16 2
+solo solo-e12-r2 solo 12 2
+solo solo-e8-r2 solo 8 2
+solo solo-e4-r2 solo 4 2
+solo solo-mem-r3 solo mem 3
+solo solo-e8-r3 solo 8 3
+solo solo-e8-r4 solo 8 4
+solo solo-e8-r5 solo 8 5

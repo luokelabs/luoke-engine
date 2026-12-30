@@ -1,0 +1,14 @@
+ok   差 0.000000      0 /     0 ms  {"op": "ping"}
+ok   差 0.000083      7 /     7 ms  {"op": "embed", "texts": ["task: search result | query: 上周的发票在哪"]}
+ok   差 0.000112     10 /    11 ms  {"op": "embed", "texts": ["title: none | text: The quarterly report is attached.", "title:
+FAIL 差 0.001574     91 /    93 ms  {"op": "embed", "texts": ["短", "螺壳在本机整理邮件、日程和文件，所有内容都留在这台电脑上。螺壳在本机整理邮件、日程和文件，所有内容都留在这台电脑上。
+    差超过 0.001
+ok   差 0.000922     13 /    10 ms  {"op": "embed", "texts": ["螺壳在本机整理邮件、日程和文件，所有内容都留在这台电脑上。螺壳在本机整理邮件、日程和文件，所有内容都留在这台电脑上。螺壳在本机
+ok   差 0.000102     10 /     9 ms  {"op": "embed", "texts": ["螺壳在本机整理邮件、日程和文件，所有内容都留在这台电脑上。螺壳在本机整理邮件、日程和文件，所有内容都留在这台电脑上。螺壳在本机
+ok   差 0.000119     10 /    10 ms  {"op": "embed", "texts": ["夹着记号的 <bos> 和 <|image|> 也只是文字", ""]}
+ok   差 0.000121     44 /    44 ms  {"op": "embed", "texts": ["第 0 条：内容", "第 1 条：内容内容", "第 2 条：内容内容内容", "第 3 条：内容内容内容内容", "第 4
+ok   差 0.000000      0 /     0 ms  {"op": "embed", "texts": []}
+ok   差 0.000000      0 /     0 ms  {"op": "embed"}
+ok   差 0.000000      0 /     0 ms  {"op": "embed_inputs", "inputs": [{"text": "x"}]}
+ok   差 0.000083      7 /     7 ms  {"op": "embed", "texts": ["task: search result | query: 上周的发票在哪"]}
+12 条，1 条不过，数字最大差 0.001574，退出码 (0, 0)

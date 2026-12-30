@@ -1,0 +1,224 @@
+[perf experts-gb=4.0 r1-cold] 2026-12-22 18:16:33 before: {'swap_mb': 1818.5, 'level': 1, 'pageouts': 332728, 'pageins': 3757456850, 'swapouts': 596590, 'swapins': 152838, 'sys_wired': 1515143168, 'sys_free': 605110272, 'sys_file': 11650580480, 'sys_compressed': 1955610624, 'sys_anon': 1467777024}
+  load: {'listening_s': 0.089, 'load_call_s': 2.001, 'load_status': 200, 'first_token_s': 4.254, 'first_request': {'error': None, 'ttft': 2.163375459, 'total': 2.1634795, 'prompt_tokens': 26}, 'disk_read_gb': 5.771, 'fp_after_load_gib': 3.32}
+  warmup {} pt=1149 ct=22 ttft=14.309 pre=80.3 dec=13.01 fp=3.54 idle=3.54 po=52 swap=1818.5 lv=1 err=None
+  prefill {'target': 1024, 'run': 0} pt=1137 ct=12 ttft=14.85 pre=76.6 dec=13.25 fp=3.68 idle=3.68 po=36 swap=1818.5 lv=1 err=None
+  prefill {'target': 1024, 'run': 1} pt=1117 ct=13 ttft=13.776 pre=81.1 dec=11.72 fp=3.85 idle=3.82 po=34 swap=1818.5 lv=1 err=None
+  prefill {'target': 1024, 'run': 2} pt=1203 ct=12 ttft=15.819 pre=76.0 dec=15.29 fp=3.82 idle=3.82 po=33 swap=1818.5 lv=1 err=None
+  prefill {'target': 4096, 'run': 0} pt=4560 ct=13 ttft=46.201 pre=98.7 dec=11.84 fp=3.88 idle=3.83 po=95 swap=1818.5 lv=1 err=None
+  prefill {'target': 4096, 'run': 1} pt=4549 ct=13 ttft=45.262 pre=100.5 dec=8.83 fp=3.76 idle=3.76 po=102 swap=1818.5 lv=1 err=None
+  prefill {'target': 4096, 'run': 2} pt=4460 ct=13 ttft=45.215 pre=98.6 dec=11.84 fp=3.76 idle=3.76 po=84 swap=1818.5 lv=1 err=None
+  prefill {'target': 16384, 'run': 0} pt=18103 ct=16 ttft=174.036 pre=104.0 dec=8.56 fp=4.22 idle=4.22 po=333 swap=1818.5 lv=1 err=None
+  prefill {'target': 16384, 'run': 1} pt=17743 ct=16 ttft=172.025 pre=103.1 dec=10.21 fp=4.22 idle=3.79 po=318 swap=1818.5 lv=1 err=None
+  decode {'run': 0} pt=67 ct=512 ttft=3.754 pre=17.8 dec=17.55 fp=3.85 idle=3.79 po=83 swap=1818.5 lv=1 err=None
+  decode {'run': 1} pt=65 ct=512 ttft=3.826 pre=17.0 dec=16.76 fp=3.91 idle=3.59 po=103 swap=1818.5 lv=1 err=None
+  decode {'run': 2} pt=64 ct=512 ttft=3.667 pre=17.5 dec=17.44 fp=3.84 idle=3.79 po=81 swap=1818.5 lv=1 err=None
+  done: {"peak": {"lifetime_max_gib": 5.077, "lifetime_max_gb": 5.451, "sampled_fp_gib": 4.943, "rss_gib": 2.964, "max_level": 1, "max_swap_mb": 1818.5, "sys_wired_max_gib": 7.99, "by_phase_gib": {"load": 3.284, "warmup": 3.744, "idle": 4.219, "prefill-1024": 4.324, "prefill-4096": 4.743, "prefill-16384": 4.943, "decode": 3.911}}, "tripped": null, "swap_mb": {"before": 1818.5, "after": 1818.5}, "pageouts": 1413, "swapouts": 0}
+[perf experts-gb=2.0 r1-cold] 2026-12-22 18:28:15 before: {'swap_mb': 1818.5, 'level': 1, 'pageouts': 334146, 'pageins': 3788078817, 'swapouts': 596590, 'swapins': 152838, 'sys_wired': 1521123328, 'sys_free': 554729472, 'sys_file': 11955044352, 'sys_compressed': 2165309440, 'sys_anon': 943636480}
+  load: {'listening_s': 0.097, 'load_call_s': 2.006, 'load_status': 200, 'first_token_s': 4.258, 'first_request': {'error': None, 'ttft': 2.154472292, 'total': 2.1545379590000002, 'prompt_tokens': 26}, 'disk_read_gb': 5.684, 'fp_after_load_gib': 3.319}
+  warmup {} pt=1149 ct=22 ttft=13.446 pre=85.5 dec=12.3 fp=3.54 idle=3.54 po=40 swap=1818.5 lv=1 err=None
+  prefill {'target': 1024, 'run': 0} pt=1137 ct=12 ttft=14.652 pre=77.6 dec=12.06 fp=3.68 idle=3.68 po=48 swap=1818.5 lv=1 err=None
+  prefill {'target': 1024, 'run': 1} pt=1117 ct=13 ttft=13.696 pre=81.6 dec=10.76 fp=3.87 idle=3.82 po=44 swap=1818.5 lv=1 err=None
+  prefill {'target': 1024, 'run': 2} pt=1203 ct=12 ttft=15.695 pre=76.6 dec=15.54 fp=3.82 idle=3.81 po=38 swap=1818.5 lv=1 err=None
+  prefill {'target': 4096, 'run': 0} pt=4560 ct=13 ttft=45.902 pre=99.3 dec=11.35 fp=3.88 idle=3.83 po=90 swap=1818.5 lv=1 err=None
+  prefill {'target': 4096, 'run': 1} pt=4549 ct=13 ttft=45.609 pre=99.7 dec=8.31 fp=3.76 idle=3.76 po=78 swap=1818.5 lv=1 err=None
+  prefill {'target': 4096, 'run': 2} pt=4460 ct=13 ttft=45.086 pre=98.9 dec=11.77 fp=3.76 idle=3.76 po=88 swap=1818.5 lv=1 err=None
+  prefill {'target': 16384, 'run': 0} pt=18103 ct=16 ttft=173.635 pre=104.3 dec=9.08 fp=4.22 idle=4.21 po=359 swap=1818.5 lv=1 err=None
+  prefill {'target': 16384, 'run': 1} pt=17743 ct=16 ttft=171.629 pre=103.4 dec=11.24 fp=4.22 idle=3.79 po=386 swap=1818.5 lv=1 err=None
+  decode {'run': 0} pt=67 ct=512 ttft=3.808 pre=17.6 dec=17.19 fp=3.84 idle=3.79 po=51 swap=1818.5 lv=1 err=None
+  decode {'run': 1} pt=65 ct=512 ttft=3.833 pre=17.0 dec=16.32 fp=3.91 idle=3.59 po=60 swap=1818.5 lv=1 err=None
+  decode {'run': 2} pt=64 ct=512 ttft=3.737 pre=17.1 dec=16.78 fp=3.84 idle=3.79 po=58 swap=1818.5 lv=1 err=None
+  done: {"peak": {"lifetime_max_gib": 5.075, "lifetime_max_gb": 5.45, "sampled_fp_gib": 4.997, "rss_gib": 2.949, "max_level": 1, "max_swap_mb": 1818.5, "sys_wired_max_gib": 7.256, "by_phase_gib": {"load": 3.299, "warmup": 3.651, "idle": 4.218, "prefill-1024": 4.276, "prefill-4096": 4.803, "prefill-16384": 4.997, "decode": 3.909}}, "tripped": null, "swap_mb": {"before": 1818.5, "after": 1818.5}, "pageouts": 1372, "swapouts": 0}
+[perf experts-gb=1.0 r1-cold] 2026-12-22 18:39:58 before: {'swap_mb': 1818.5, 'level': 1, 'pageouts': 335542, 'pageins': 3818807507, 'swapouts': 596590, 'swapins': 152838, 'sys_wired': 1546240000, 'sys_free': 559693824, 'sys_file': 11197497344, 'sys_compressed': 2025947136, 'sys_anon': 1821753344}
+  load: {'listening_s': 0.018, 'load_call_s': 1.995, 'load_status': 200, 'first_token_s': 4.325, 'first_request': {'error': None, 'ttft': 2.312207084, 'total': 2.3122752920000003, 'prompt_tokens': 26}, 'disk_read_gb': 5.821, 'fp_after_load_gib': 3.315}
+  warmup {} pt=1149 ct=22 ttft=13.5 pre=85.1 dec=11.43 fp=3.54 idle=3.53 po=49 swap=1818.5 lv=1 err=None
+  prefill {'target': 1024, 'run': 0} pt=1137 ct=12 ttft=14.655 pre=77.6 dec=10.37 fp=3.68 idle=3.67 po=45 swap=1818.5 lv=1 err=None
+  prefill {'target': 1024, 'run': 1} pt=1117 ct=13 ttft=13.917 pre=80.3 dec=9.11 fp=3.86 idle=3.82 po=43 swap=1818.5 lv=1 err=None
+  prefill {'target': 1024, 'run': 2} pt=1203 ct=12 ttft=16.163 pre=74.4 dec=11.66 fp=3.81 idle=3.81 po=32 swap=1818.5 lv=1 err=None
+  prefill {'target': 4096, 'run': 0} pt=4560 ct=13 ttft=46.829 pre=97.4 dec=9.46 fp=3.88 idle=3.83 po=131 swap=1818.5 lv=1 err=None
+  prefill {'target': 4096, 'run': 1} pt=4549 ct=13 ttft=45.863 pre=99.2 dec=7.92 fp=3.76 idle=3.75 po=92 swap=1818.5 lv=1 err=None
+  prefill {'target': 4096, 'run': 2} pt=4460 ct=13 ttft=45.705 pre=97.6 dec=10.85 fp=3.76 idle=3.75 po=133 swap=1818.5 lv=1 err=None
+  prefill {'target': 16384, 'run': 0} pt=18103 ct=16 ttft=174.855 pre=103.5 dec=8.97 fp=4.21 idle=4.21 po=310 swap=1818.5 lv=1 err=None
+  prefill {'target': 16384, 'run': 1} pt=17743 ct=16 ttft=171.891 pre=103.2 dec=9.44 fp=4.21 idle=3.79 po=310 swap=1818.5 lv=1 err=None
+  decode {'run': 0} pt=67 ct=512 ttft=4.101 pre=16.3 dec=16.23 fp=3.84 idle=3.79 po=58 swap=1818.5 lv=1 err=None
+  decode {'run': 1} pt=65 ct=512 ttft=3.726 pre=17.4 dec=15.37 fp=3.91 idle=3.59 po=60 swap=1818.5 lv=1 err=None
+  decode {'run': 2} pt=64 ct=512 ttft=4.158 pre=15.4 dec=15.7 fp=3.84 idle=3.79 po=56 swap=1818.5 lv=1 err=None
+  done: {"peak": {"lifetime_max_gib": 5.071, "lifetime_max_gb": 5.445, "sampled_fp_gib": 4.974, "rss_gib": 2.452, "max_level": 1, "max_swap_mb": 1818.5, "sys_wired_max_gib": 6.32, "by_phase_gib": {"load": 3.278, "warmup": 3.748, "idle": 4.214, "prefill-1024": 4.268, "prefill-4096": 4.657, "prefill-16384": 4.974, "decode": 3.905}}, "tripped": null, "swap_mb": {"before": 1818.5, "after": 1818.5}, "pageouts": 1365, "swapouts": 0}
+[perf experts-gb=2.0 r2] 2026-12-22 18:51:46 before: {'swap_mb': 1818.5, 'level': 1, 'pageouts': 336907, 'pageins': 3849777216, 'swapouts': 596590, 'swapins': 152838, 'sys_wired': 1544585216, 'sys_free': 4551983104, 'sys_file': 7098662912, 'sys_compressed': 2008678400, 'sys_anon': 1828782080}
+  load: {'listening_s': 0.02, 'load_call_s': 2.0, 'load_status': 200, 'first_token_s': 4.533, 'first_request': {'error': None, 'ttft': 2.512329375, 'total': 2.5125089999999997, 'prompt_tokens': 26}, 'disk_read_gb': 5.93, 'fp_after_load_gib': 3.319}
+  warmup {} pt=1149 ct=22 ttft=13.149 pre=87.4 dec=12.31 fp=3.54 idle=3.54 po=47 swap=1818.5 lv=1 err=None
+  prefill {'target': 1024, 'run': 0} pt=1137 ct=12 ttft=14.484 pre=78.5 dec=14.05 fp=3.68 idle=3.68 po=41 swap=1818.5 lv=1 err=None
+  prefill {'target': 1024, 'run': 1} pt=1117 ct=13 ttft=14.292 pre=78.2 dec=10.33 fp=3.87 idle=3.82 po=40 swap=1818.5 lv=1 err=None
+  prefill {'target': 1024, 'run': 2} pt=1203 ct=12 ttft=15.771 pre=76.3 dec=14.08 fp=3.82 idle=3.81 po=35 swap=1818.5 lv=1 err=None
+  prefill {'target': 4096, 'run': 0} pt=4560 ct=13 ttft=46.341 pre=98.4 dec=10.56 fp=3.88 idle=3.83 po=120 swap=1818.5 lv=1 err=None
+  prefill {'target': 4096, 'run': 1} pt=4549 ct=13 ttft=45.287 pre=100.4 dec=8.88 fp=3.76 idle=3.76 po=82 swap=1818.5 lv=1 err=None
+  prefill {'target': 4096, 'run': 2} pt=4460 ct=13 ttft=45.093 pre=98.9 dec=12.32 fp=3.76 idle=3.76 po=86 swap=1818.5 lv=1 err=None
+  prefill {'target': 16384, 'run': 0} pt=18103 ct=16 ttft=174.342 pre=103.8 dec=9.87 fp=4.22 idle=4.22 po=333 swap=1818.5 lv=1 err=None
+  prefill {'target': 16384, 'run': 1} pt=17743 ct=16 ttft=172.17 pre=103.1 dec=11.26 fp=4.21 idle=3.79 po=347 swap=1818.5 lv=1 err=None
+  decode {'run': 0} pt=67 ct=512 ttft=3.839 pre=17.5 dec=17.19 fp=3.85 idle=3.79 po=51 swap=1818.5 lv=1 err=None
+  decode {'run': 1} pt=65 ct=512 ttft=4.07 pre=16.0 dec=16.31 fp=3.91 idle=3.59 po=69 swap=1818.5 lv=1 err=None
+  decode {'run': 2} pt=64 ct=512 ttft=3.783 pre=16.9 dec=16.71 fp=3.84 idle=3.79 po=71 swap=1818.5 lv=1 err=None
+  done: {"peak": {"lifetime_max_gib": 5.076, "lifetime_max_gb": 5.451, "sampled_fp_gib": 4.933, "rss_gib": 1.567, "max_level": 1, "max_swap_mb": 1818.5, "sys_wired_max_gib": 7.25, "by_phase_gib": {"load": 3.278, "warmup": 3.741, "idle": 4.219, "prefill-1024": 4.216, "prefill-4096": 4.742, "prefill-16384": 4.933, "decode": 3.91}}, "tripped": null, "swap_mb": {"before": 1818.5, "after": 1818.5}, "pageouts": 1373, "swapouts": 0}
+[perf experts-gb=1.0 r2] 2026-12-22 19:03:25 before: {'swap_mb': 1818.5, 'level': 1, 'pageouts': 338280, 'pageins': 3880097640, 'swapouts': 596590, 'swapins': 152838, 'sys_wired': 1528479744, 'sys_free': 5046386688, 'sys_file': 7043334144, 'sys_compressed': 2005614592, 'sys_anon': 1515208704}
+  load: {'listening_s': 0.016, 'load_call_s': 2.005, 'load_status': 200, 'first_token_s': 4.419, 'first_request': {'error': None, 'ttft': 2.39744975, 'total': 2.397528833, 'prompt_tokens': 26}, 'disk_read_gb': 5.876, 'fp_after_load_gib': 3.315}
+  warmup {} pt=1149 ct=22 ttft=13.727 pre=83.7 dec=10.8 fp=3.54 idle=3.53 po=95 swap=1818.5 lv=1 err=None
+  prefill {'target': 1024, 'run': 0} pt=1137 ct=12 ttft=14.943 pre=76.1 dec=10.1 fp=3.68 idle=3.67 po=65 swap=1818.5 lv=1 err=None
+  prefill {'target': 1024, 'run': 1} pt=1117 ct=13 ttft=14.248 pre=78.4 dec=9.0 fp=3.86 idle=3.82 po=35 swap=1818.5 lv=1 err=None
+  prefill {'target': 1024, 'run': 2} pt=1203 ct=12 ttft=16.05 pre=75.0 dec=12.33 fp=3.81 idle=3.81 po=70 swap=1818.5 lv=1 err=None
+  prefill {'target': 4096, 'run': 0} pt=4560 ct=13 ttft=46.632 pre=97.8 dec=9.75 fp=3.88 idle=3.83 po=95 swap=1818.5 lv=1 err=None
+  prefill {'target': 4096, 'run': 1} pt=4549 ct=13 ttft=45.973 pre=98.9 dec=8.25 fp=3.76 idle=3.75 po=107 swap=1818.5 lv=1 err=None
+  prefill {'target': 4096, 'run': 2} pt=4460 ct=13 ttft=45.991 pre=97.0 dec=10.84 fp=3.76 idle=3.75 po=87 swap=1818.5 lv=1 err=None
+  prefill {'target': 16384, 'run': 0} pt=18103 ct=16 ttft=175.543 pre=103.1 dec=9.19 fp=4.21 idle=4.21 po=319 swap=1818.5 lv=1 err=None
+  prefill {'target': 16384, 'run': 1} pt=17743 ct=16 ttft=171.889 pre=103.2 dec=10.35 fp=4.21 idle=3.79 po=350 swap=1818.5 lv=1 err=None
+  decode {'run': 0} pt=67 ct=512 ttft=3.995 pre=16.8 dec=15.96 fp=3.84 idle=3.79 po=66 swap=1818.5 lv=1 err=None
+  decode {'run': 1} pt=65 ct=512 ttft=3.8 pre=17.1 dec=15.21 fp=3.91 idle=3.59 po=64 swap=1818.5 lv=1 err=None
+  decode {'run': 2} pt=64 ct=512 ttft=3.97 pre=16.1 dec=15.59 fp=3.83 idle=3.79 po=53 swap=1818.5 lv=1 err=None
+  done: {"peak": {"lifetime_max_gib": 5.072, "lifetime_max_gb": 5.446, "sampled_fp_gib": 4.965, "rss_gib": 1.571, "max_level": 1, "max_swap_mb": 1818.5, "sys_wired_max_gib": 6.277, "by_phase_gib": {"load": 3.278, "warmup": 3.712, "idle": 4.214, "prefill-1024": 4.269, "prefill-4096": 4.737, "prefill-16384": 4.965, "decode": 3.905}}, "tripped": null, "swap_mb": {"before": 1818.5, "after": 1818.5}, "pageouts": 1502, "swapouts": 0}
+[perf experts-gb=4.0 r2] 2026-12-22 19:15:16 before: {'swap_mb': 1818.5, 'level': 1, 'pageouts': 339782, 'pageins': 3911525194, 'swapouts': 596590, 'swapins': 152858, 'sys_wired': 1512964096, 'sys_free': 5314330624, 'sys_file': 6382026752, 'sys_compressed': 1947631616, 'sys_anon': 1644707840}
+  load: {'listening_s': 0.018, 'load_call_s': 1.993, 'load_status': 200, 'first_token_s': 4.548, 'first_request': {'error': None, 'ttft': 2.5369557499999997, 'total': 2.5370663340000004, 'prompt_tokens': 26}, 'disk_read_gb': 5.96, 'fp_after_load_gib': 3.324}
+  warmup {} pt=1149 ct=22 ttft=15.318 pre=75.0 dec=12.76 fp=3.55 idle=3.55 po=32 swap=1818.5 lv=1 err=None
+  prefill {'target': 1024, 'run': 0} pt=1137 ct=12 ttft=15.016 pre=75.7 dec=13.13 fp=3.69 idle=3.69 po=15 swap=1818.5 lv=1 err=None
+  prefill {'target': 1024, 'run': 1} pt=1117 ct=13 ttft=14.183 pre=78.8 dec=11.98 fp=3.87 idle=3.83 po=37 swap=1818.5 lv=1 err=None
+  prefill {'target': 1024, 'run': 2} pt=1203 ct=12 ttft=15.753 pre=76.4 dec=15.96 fp=3.83 idle=3.82 po=54 swap=1818.5 lv=1 err=None
+  prefill {'target': 4096, 'run': 0} pt=4560 ct=13 ttft=46.235 pre=98.6 dec=12.09 fp=3.89 idle=3.84 po=78 swap=1818.5 lv=1 err=None
+  prefill {'target': 4096, 'run': 1} pt=4549 ct=13 ttft=45.586 pre=99.8 dec=8.36 fp=3.77 idle=3.77 po=80 swap=1818.5 lv=1 err=None
+  prefill {'target': 4096, 'run': 2} pt=4460 ct=13 ttft=45.669 pre=97.7 dec=11.34 fp=3.77 idle=3.77 po=183 swap=1818.5 lv=1 err=None
+  prefill {'target': 16384, 'run': 0} pt=18103 ct=16 ttft=175.154 pre=103.4 dec=9.35 fp=4.23 idle=4.22 po=347 swap=1818.5 lv=1 err=None
+  prefill {'target': 16384, 'run': 1} pt=17743 ct=16 ttft=170.428 pre=104.1 dec=12.11 fp=4.23 idle=3.80 po=269 swap=1818.5 lv=1 err=None
+  decode {'run': 0} pt=67 ct=512 ttft=3.951 pre=17.0 dec=17.5 fp=3.85 idle=3.80 po=52 swap=1818.5 lv=1 err=None
+  decode {'run': 1} pt=65 ct=512 ttft=3.478 pre=18.7 dec=16.77 fp=3.91 idle=3.60 po=91 swap=1818.5 lv=1 err=None
+  decode {'run': 2} pt=64 ct=512 ttft=4.012 pre=16.0 dec=17.33 fp=3.85 idle=3.80 po=52 swap=1818.5 lv=1 err=None
+  done: {"peak": {"lifetime_max_gib": 5.086, "lifetime_max_gb": 5.461, "sampled_fp_gib": 4.975, "rss_gib": 2.135, "max_level": 1, "max_swap_mb": 1818.5, "sys_wired_max_gib": 8.043, "by_phase_gib": {"load": 3.276, "warmup": 3.727, "idle": 4.228, "prefill-1024": 4.285, "prefill-4096": 4.671, "prefill-16384": 4.975, "decode": 3.919}}, "tripped": null, "swap_mb": {"before": 1818.5, "after": 1818.5}, "pageouts": 1357, "swapouts": 0}
+[mail experts-gb=4.0 r1] 2026-12-22 19:26:54 before: {'swap_mb': 1818.5, 'level': 1, 'pageouts': 341139, 'pageins': 3941864786, 'swapouts': 596590, 'swapins': 152866, 'sys_wired': 1530052608, 'sys_free': 4875010048, 'sys_file': 7387611136, 'sys_compressed': 2169487360, 'sys_anon': 1028390912}
+  load: {'listening_s': 0.096, 'load_call_s': 2.009, 'load_status': 200, 'first_token_s': 4.57, 'first_request': {'error': None, 'ttft': 2.4650774579999997, 'total': 2.4651573749999995, 'prompt_tokens': 26}, 'disk_read_gb': 5.838, 'fp_after_load_gib': 3.324}
+  warmup {} pt=30 ct=24 ttft=1.085 pre=27.7 dec=13.46 fp=3.30 idle=3.25 po=1 swap=1818.5 lv=1 err=None
+  mail {'index': 0} pt=1041 ct=202 ttft=17.106 pre=60.9 dec=14.89 fp=3.66 idle=0.00 po=52 swap=1818.5 lv=1 err=None
+  mail {'index': 1} pt=1041 ct=203 ttft=0.631 pre=26.9 dec=19.75 fp=3.72 idle=0.00 po=22 swap=1818.5 lv=1 err=None
+  mail {'index': 2} pt=1036 ct=189 ttft=5.932 pre=29.0 dec=19.82 fp=3.78 idle=0.00 po=32 swap=1818.5 lv=1 err=None
+  mail {'index': 3} pt=1014 ct=110 ttft=5.791 pre=25.9 dec=11.26 fp=3.86 idle=0.00 po=29 swap=1818.5 lv=1 err=None
+  mail {'index': 4} pt=1047 ct=127 ttft=6.692 pre=27.3 dec=11.14 fp=3.90 idle=0.00 po=56 swap=1818.5 lv=1 err=None
+  mail {'index': 5} pt=1028 ct=110 ttft=6.016 pre=27.3 dec=14.8 fp=4.00 idle=0.00 po=39 swap=1818.5 lv=1 err=None
+  mail {'index': 6} pt=1063 ct=135 ttft=8.258 pre=24.1 dec=13.79 fp=4.07 idle=0.00 po=40 swap=1818.5 lv=1 err=None
+  mail {'index': 7} pt=1032 ct=137 ttft=5.943 pre=28.3 dec=12.96 fp=4.05 idle=0.00 po=30 swap=1818.5 lv=1 err=None
+  mail {'index': 8} pt=1027 ct=112 ttft=5.369 pre=30.4 dec=17.18 fp=4.07 idle=0.00 po=15 swap=1818.5 lv=1 err=None
+  mail {'index': 9} pt=1042 ct=118 ttft=6.749 pre=26.4 dec=14.82 fp=4.13 idle=0.00 po=14 swap=1818.5 lv=1 err=None
+  mail {'index': 10} pt=1052 ct=127 ttft=6.931 pre=27.1 dec=15.28 fp=4.06 idle=0.00 po=33 swap=1818.5 lv=1 err=None
+  mail {'index': 11} pt=1035 ct=125 ttft=6.421 pre=26.6 dec=16.18 fp=4.08 idle=0.00 po=15 swap=1818.5 lv=1 err=None
+  mail {'index': 12} pt=1034 ct=167 ttft=5.991 pre=28.4 dec=15.28 fp=4.09 idle=0.00 po=33 swap=1818.5 lv=1 err=None
+  mail {'index': 13} pt=1030 ct=116 ttft=5.841 pre=28.4 dec=15.0 fp=4.08 idle=0.00 po=14 swap=1818.5 lv=1 err=None
+  mail {'index': 14} pt=1031 ct=111 ttft=6.029 pre=27.7 dec=17.48 fp=4.09 idle=0.00 po=24 swap=1818.5 lv=1 err=None
+  mail {'index': 15} pt=1018 ct=102 ttft=6.78 pre=22.7 dec=17.43 fp=4.10 idle=0.00 po=63 swap=1818.5 lv=1 err=None
+  mail {'index': 16} pt=1027 ct=104 ttft=5.661 pre=28.8 dec=15.78 fp=4.16 idle=0.00 po=36 swap=1818.5 lv=1 err=None
+  mail {'index': 17} pt=1029 ct=106 ttft=6.064 pre=27.2 dec=16.84 fp=4.21 idle=0.00 po=25 swap=1818.5 lv=1 err=None
+  mail {'index': 18} pt=1019 ct=110 ttft=7.481 pre=20.7 dec=16.92 fp=4.17 idle=0.00 po=25 swap=1818.5 lv=1 err=None
+  mail {'index': 19} pt=1034 ct=104 ttft=5.886 pre=28.9 dec=18.92 fp=4.10 idle=0.00 po=14 swap=1818.5 lv=1 err=None
+  done: {"peak": {"lifetime_max_gib": 4.206, "lifetime_max_gb": 4.517, "sampled_fp_gib": 4.147, "rss_gib": 1.447, "max_level": 1, "max_swap_mb": 1818.5, "sys_wired_max_gib": 9.078, "by_phase_gib": {"load": 3.276, "warmup": 3.303, "idle": 3.253, "mail": 4.147}}, "tripped": null, "swap_mb": {"before": 1818.5, "after": 1818.5}, "pageouts": 687, "swapouts": 0}
+[mail experts-gb=2.0 r1] 2026-12-22 19:32:06 before: {'swap_mb': 1818.5, 'level': 1, 'pageouts': 341826, 'pageins': 3957289960, 'swapouts': 596590, 'swapins': 152866, 'sys_wired': 1522466816, 'sys_free': 4994236416, 'sys_file': 7376355328, 'sys_compressed': 2213740544, 'sys_anon': 889470976}
+  load: {'listening_s': 0.104, 'load_call_s': 2.097, 'load_status': 200, 'first_token_s': 4.5, 'first_request': {'error': None, 'ttft': 2.2992799579999996, 'total': 2.2993595420000004, 'prompt_tokens': 26}, 'disk_read_gb': 5.239, 'fp_after_load_gib': 3.32}
+  warmup {} pt=30 ct=24 ttft=1.1 pre=27.3 dec=12.81 fp=3.29 idle=3.24 po=4 swap=1818.5 lv=1 err=None
+  mail {'index': 0} pt=1041 ct=202 ttft=16.796 pre=62.0 dec=14.75 fp=3.66 idle=0.00 po=71 swap=1818.5 lv=1 err=None
+  mail {'index': 1} pt=1041 ct=203 ttft=0.564 pre=30.2 dec=18.38 fp=3.71 idle=0.00 po=56 swap=1818.5 lv=1 err=None
+  mail {'index': 2} pt=1036 ct=189 ttft=6.588 pre=26.1 dec=17.86 fp=3.77 idle=0.00 po=36 swap=1818.5 lv=1 err=None
+  mail {'index': 3} pt=1014 ct=110 ttft=6.849 pre=21.9 dec=10.84 fp=3.85 idle=0.00 po=51 swap=1818.5 lv=1 err=None
+  mail {'index': 4} pt=1047 ct=127 ttft=6.664 pre=27.5 dec=10.3 fp=3.91 idle=0.00 po=41 swap=1818.5 lv=1 err=None
+  mail {'index': 5} pt=1028 ct=110 ttft=5.966 pre=27.5 dec=13.92 fp=3.96 idle=0.00 po=30 swap=1818.5 lv=1 err=None
+  mail {'index': 6} pt=1063 ct=135 ttft=8.264 pre=24.1 dec=13.6 fp=4.05 idle=0.00 po=49 swap=1818.5 lv=1 err=None
+  mail {'index': 7} pt=1032 ct=137 ttft=6.33 pre=26.5 dec=12.26 fp=4.05 idle=0.00 po=36 swap=1818.5 lv=1 err=None
+  mail {'index': 8} pt=1027 ct=112 ttft=5.781 pre=28.2 dec=15.62 fp=4.05 idle=0.00 po=18 swap=1818.5 lv=1 err=None
+  mail {'index': 9} pt=1042 ct=118 ttft=7.373 pre=24.1 dec=13.75 fp=4.12 idle=0.00 po=26 swap=1818.5 lv=1 err=None
+  mail {'index': 10} pt=1052 ct=127 ttft=7.75 pre=24.3 dec=14.16 fp=4.05 idle=0.00 po=28 swap=1818.5 lv=1 err=None
+  mail {'index': 11} pt=1035 ct=125 ttft=6.702 pre=25.5 dec=14.74 fp=4.08 idle=0.00 po=18 swap=1818.5 lv=1 err=None
+  mail {'index': 12} pt=1034 ct=167 ttft=6.442 pre=26.4 dec=10.79 fp=4.09 idle=0.00 po=51 swap=1818.5 lv=1 err=None
+  mail {'index': 13} pt=1030 ct=116 ttft=6.096 pre=27.2 dec=13.73 fp=4.06 idle=0.00 po=53 swap=1818.5 lv=1 err=None
+  mail {'index': 14} pt=1031 ct=111 ttft=6.386 pre=26.1 dec=15.33 fp=4.07 idle=0.00 po=146 swap=1818.5 lv=1 err=None
+  mail {'index': 15} pt=1018 ct=102 ttft=7.739 pre=19.9 dec=15.76 fp=4.05 idle=0.00 po=53 swap=1818.5 lv=1 err=None
+  mail {'index': 16} pt=1027 ct=104 ttft=6.264 pre=26.0 dec=13.91 fp=4.14 idle=0.00 po=33 swap=1818.5 lv=1 err=None
+  mail {'index': 17} pt=1029 ct=106 ttft=6.065 pre=27.2 dec=15.78 fp=4.15 idle=0.00 po=25 swap=1818.5 lv=1 err=None
+  mail {'index': 18} pt=1019 ct=110 ttft=7.301 pre=21.2 dec=15.81 fp=4.15 idle=0.00 po=49 swap=1818.5 lv=1 err=None
+  mail {'index': 19} pt=1034 ct=104 ttft=6.333 pre=26.8 dec=16.82 fp=4.09 idle=0.00 po=42 swap=1818.5 lv=1 err=None
+  done: {"peak": {"lifetime_max_gib": 4.18, "lifetime_max_gb": 4.488, "sampled_fp_gib": 4.14, "rss_gib": 2.486, "max_level": 1, "max_swap_mb": 1818.5, "sys_wired_max_gib": 7.34, "by_phase_gib": {"load": 3.28, "warmup": 3.294, "idle": 3.244, "mail": 4.14}}, "tripped": null, "swap_mb": {"before": 1818.5, "after": 1818.5}, "pageouts": 960, "swapouts": 0}
+[mail experts-gb=1.0 r1] 2026-12-22 19:37:42 before: {'swap_mb': 1818.5, 'level': 1, 'pageouts': 342786, 'pageins': 3974573804, 'swapouts': 596590, 'swapins': 152866, 'sys_wired': 1527152640, 'sys_free': 6284017664, 'sys_file': 6594887680, 'sys_compressed': 2077179904, 'sys_anon': 1207533568}
+  load: {'listening_s': 0.019, 'load_call_s': 1.99, 'load_status': 200, 'first_token_s': 3.914, 'first_request': {'error': None, 'ttft': 1.905421542, 'total': 1.9054896670000003, 'prompt_tokens': 26}, 'disk_read_gb': 5.26, 'fp_after_load_gib': 3.316}
+  warmup {} pt=30 ct=24 ttft=1.68 pre=17.9 dec=11.55 fp=3.28 idle=3.24 po=10 swap=1818.5 lv=1 err=None
+  mail {'index': 0} pt=1041 ct=202 ttft=16.87 pre=61.7 dec=13.65 fp=3.65 idle=0.00 po=88 swap=1818.5 lv=1 err=None
+  mail {'index': 1} pt=1041 ct=203 ttft=0.673 pre=25.2 dec=15.05 fp=3.64 idle=0.00 po=60 swap=1818.5 lv=1 err=None
+  mail {'index': 2} pt=1036 ct=189 ttft=6.512 pre=26.4 dec=14.35 fp=3.76 idle=0.00 po=98 swap=1818.5 lv=1 err=None
+  mail {'index': 3} pt=1014 ct=110 ttft=6.643 pre=22.6 dec=7.24 fp=3.84 idle=0.00 po=66 swap=1818.5 lv=1 err=None
+  mail {'index': 4} pt=1047 ct=127 ttft=7.052 pre=25.9 dec=6.55 fp=3.91 idle=0.00 po=93 swap=1818.5 lv=1 err=None
+  mail {'index': 5} pt=1028 ct=110 ttft=6.117 pre=26.8 dec=11.17 fp=3.95 idle=0.00 po=46 swap=1818.5 lv=1 err=None
+  mail {'index': 6} pt=1063 ct=135 ttft=8.256 pre=24.1 dec=10.85 fp=4.03 idle=0.00 po=61 swap=1818.5 lv=1 err=None
+  mail {'index': 7} pt=1032 ct=137 ttft=6.373 pre=26.4 dec=8.9 fp=4.03 idle=0.00 po=55 swap=1818.5 lv=1 err=None
+  mail {'index': 8} pt=1027 ct=112 ttft=5.501 pre=29.6 dec=12.71 fp=4.05 idle=0.00 po=40 swap=1818.5 lv=1 err=None
+  mail {'index': 9} pt=1042 ct=118 ttft=7.3 pre=24.4 dec=11.27 fp=4.11 idle=0.00 po=41 swap=1818.5 lv=1 err=None
+  mail {'index': 10} pt=1052 ct=127 ttft=7.228 pre=26.0 dec=10.81 fp=4.04 idle=0.00 po=64 swap=1818.5 lv=1 err=None
+  mail {'index': 11} pt=1035 ct=125 ttft=6.838 pre=25.0 dec=11.97 fp=4.06 idle=0.00 po=58 swap=1818.5 lv=1 err=None
+  mail {'index': 12} pt=1034 ct=167 ttft=6.593 pre=25.8 dec=7.85 fp=4.07 idle=0.00 po=111 swap=1818.5 lv=1 err=None
+  mail {'index': 13} pt=1030 ct=116 ttft=6.517 pre=25.5 dec=10.31 fp=4.05 idle=0.00 po=47 swap=1818.5 lv=1 err=None
+  mail {'index': 14} pt=1031 ct=111 ttft=6.926 pre=24.1 dec=13.18 fp=4.05 idle=0.00 po=21 swap=1818.5 lv=1 err=None
+  mail {'index': 15} pt=1018 ct=102 ttft=6.959 pre=22.1 dec=12.03 fp=4.07 idle=0.00 po=50 swap=1818.5 lv=1 err=None
+  mail {'index': 16} pt=1027 ct=104 ttft=5.717 pre=28.5 dec=12.1 fp=4.13 idle=0.00 po=52 swap=1818.5 lv=1 err=None
+  mail {'index': 17} pt=1029 ct=106 ttft=5.763 pre=28.6 dec=12.21 fp=4.13 idle=0.00 po=71 swap=1818.5 lv=1 err=None
+  mail {'index': 18} pt=1019 ct=110 ttft=7.326 pre=21.2 dec=12.62 fp=4.14 idle=0.00 po=117 swap=1818.5 lv=1 err=None
+  mail {'index': 19} pt=1034 ct=104 ttft=6.339 pre=26.8 dec=13.37 fp=4.09 idle=0.00 po=39 swap=1818.5 lv=1 err=None
+  done: {"peak": {"lifetime_max_gib": 4.168, "lifetime_max_gb": 4.476, "sampled_fp_gib": 4.145, "rss_gib": 2.369, "max_level": 1, "max_swap_mb": 1818.5, "sys_wired_max_gib": 6.333, "by_phase_gib": {"load": 3.177, "warmup": 3.302, "idle": 3.24, "mail": 4.145}}, "tripped": null, "swap_mb": {"before": 1818.5, "after": 1818.5}, "pageouts": 1327, "swapouts": 0}
+[ballast experts-gb=4.0 r1] 2026-12-22 19:44:10 before: {'swap_mb': 1818.5, 'level': 1, 'pageouts': 344113, 'pageins': 3996413016, 'swapouts': 596590, 'swapins': 152866, 'sys_wired': 1524301824, 'sys_free': 6147325952, 'sys_file': 6488178688, 'sys_compressed': 2047475712, 'sys_anon': 1326530560}
+  ballast: {'fill_s': 20.0, 'after_fill': {'swap_mb': 1818.5, 'level': 1, 'pageouts': 344154, 'pageins': 3996415572, 'swapouts': 596590, 'swapins': 152866, 'sys_wired': 1515618304, 'sys_free': 800718848, 'sys_file': 3301343232, 'sys_compressed': 2046607360, 'sys_anon': 9010839552}, 'fp_gib': 7.111}
+  load: {'listening_s': 0.019, 'load_call_s': 4.461, 'load_status': 200, 'first_token_s': 6.39, 'first_request': {'error': None, 'ttft': None, 'total': 1.9101838340000015, 'prompt_tokens': None}, 'disk_read_gb': 4.749, 'fp_after_load_gib': 0.0}
+  warmup {} pt=None ct=None ttft=None pre=None dec=None fp=0.00 idle=0.00 po=0 swap=2863.38 lv=1 err=ConnectionRefusedError: [Errno 61] Connection refused
+  done: {"peak": {"lifetime_max_gib": 3.149, "lifetime_max_gb": 3.381, "sampled_fp_gib": 3.149, "rss_gib": 0.524, "max_level": 4, "max_swap_mb": 2863.38, "sys_wired_max_gib": 3.667, "by_phase_gib": {"load": 3.149, "idle": 0.0}}, "tripped": {"t": 1797939896.49, "phase": "load", "swap_grown_mb": 1022.31, "level": 4}, "swap_mb": {"before": 1818.5, "after": 2863.38}, "pageouts": 113, "swapouts": 67384}
+[ballast experts-gb=2.0 r1] 2026-12-22 19:45:32 before: {'swap_mb': 2863.38, 'level': 1, 'pageouts': 344226, 'pageins': 3996719673, 'swapouts': 663974, 'swapins': 153030, 'sys_wired': 1525972992, 'sys_free': 10644504576, 'sys_file': 3152969728, 'sys_compressed': 1148026880, 'sys_anon': 793247744}
+  ballast: {'fill_s': 20.1, 'after_fill': {'swap_mb': 2863.38, 'level': 1, 'pageouts': 344226, 'pageins': 3996724004, 'swapouts': 663974, 'swapins': 153038, 'sys_wired': 1529937920, 'sys_free': 2908880896, 'sys_file': 3210952704, 'sys_compressed': 1123483648, 'sys_anon': 8505524224}, 'fp_gib': 7.111}
+  load: {'listening_s': 0.05, 'load_call_s': 3.365, 'load_status': 200, 'first_token_s': 5.281, 'first_request': {'error': None, 'ttft': None, 'total': 1.8658758750000004, 'prompt_tokens': None}, 'disk_read_gb': 4.703, 'fp_after_load_gib': 0.0}
+  warmup {} pt=None ct=None ttft=None pre=None dec=None fp=0.00 idle=0.00 po=0 swap=3360.75 lv=1 err=ConnectionRefusedError: [Errno 61] Connection refused
+  done: {"peak": {"lifetime_max_gib": 3.16, "lifetime_max_gb": 3.393, "sampled_fp_gib": 3.16, "rss_gib": 0.804, "max_level": 4, "max_swap_mb": 3360.75, "sys_wired_max_gib": 3.405, "by_phase_gib": {"load": 3.16, "idle": 0.0}}, "tripped": {"t": 1797939977.21, "phase": "load", "swap_grown_mb": 495.55999999999995, "level": 4}, "swap_mb": {"before": 2863.38, "after": 3360.75}, "pageouts": 31, "swapouts": 32344}
+[guard experts-gb=4.0 r1] 2026-12-22 19:46:52 before: {'swap_mb': 3360.75, 'level': 1, 'pageouts': 344257, 'pageins': 3997005663, 'swapouts': 696318, 'swapins': 153521, 'sys_wired': 1535098880, 'sys_free': 10495328256, 'sys_file': 3045752832, 'sys_compressed': 859095040, 'sys_anon': 948830208}
+  load: {'load_status': 507, 'load_call_s': 0.005, 'load_error': '{"error": {"message": "model Qwen4-35B-A3B-oQ3e-mtp needs 21057292959 bytes, over the memory ceiling of 10737418240"}}'}
+  done: {"peak": {"lifetime_max_gib": 0.007, "lifetime_max_gb": 0.008, "sampled_fp_gib": 0.002, "rss_gib": 0.007, "max_level": 1, "max_swap_mb": 3360.75, "sys_wired_max_gib": 1.456, "by_phase_gib": {"load": 0.002}}, "tripped": null, "swap_mb": {"before": 3360.75, "after": 3360.75}, "pageouts": 0, "swapouts": 0}
+[guard experts-gb=2.0 r1] 2026-12-22 19:46:54 before: {'swap_mb': 3360.75, 'level': 1, 'pageouts': 344257, 'pageins': 3997005941, 'swapouts': 696318, 'swapins': 153525, 'sys_wired': 1523515392, 'sys_free': 10658365440, 'sys_file': 3048275968, 'sys_compressed': 855670784, 'sys_anon': 797786112}
+  load: {'load_status': 507, 'load_call_s': 0.005, 'load_error': '{"error": {"message": "model Qwen4-35B-A3B-oQ3e-mtp needs 18909809311 bytes, over the memory ceiling of 10737418240"}}'}
+  done: {"peak": {"lifetime_max_gib": 0.007, "lifetime_max_gb": 0.008, "sampled_fp_gib": 0.002, "rss_gib": 0.008, "max_level": 1, "max_swap_mb": 3360.75, "sys_wired_max_gib": 1.419, "by_phase_gib": {"load": 0.002}}, "tripped": null, "swap_mb": {"before": 3360.75, "after": 3360.75}, "pageouts": 0, "swapouts": 0}
+[perf experts-gb=1.0 r3] 2026-12-22 19:46:57 before: {'swap_mb': 3360.75, 'level': 1, 'pageouts': 344257, 'pageins': 3997008573, 'swapouts': 696318, 'swapins': 153525, 'sys_wired': 1532542976, 'sys_free': 10578198528, 'sys_file': 3138273280, 'sys_compressed': 852099072, 'sys_anon': 820477952}
+  load: {'listening_s': 0.016, 'load_call_s': 1.649, 'load_status': 200, 'first_token_s': 3.055, 'first_request': {'error': None, 'ttft': 1.390203375, 'total': 1.3902648749999997, 'prompt_tokens': 26}, 'disk_read_gb': 4.355, 'fp_after_load_gib': 3.315}
+  warmup {} pt=1149 ct=22 ttft=12.427 pre=92.5 dec=14.29 fp=3.54 idle=3.53 po=68 swap=3360.75 lv=1 err=None
+  prefill {'target': 1024, 'run': 0} pt=1137 ct=12 ttft=11.472 pre=99.1 dec=13.12 fp=3.68 idle=3.67 po=61 swap=3360.75 lv=1 err=None
+  prefill {'target': 1024, 'run': 1} pt=1117 ct=13 ttft=11.485 pre=97.3 dec=14.21 fp=3.87 idle=3.82 po=26 swap=3360.75 lv=1 err=None
+  prefill {'target': 1024, 'run': 2} pt=1203 ct=12 ttft=13.524 pre=89.0 dec=15.34 fp=3.81 idle=3.81 po=20 swap=3360.75 lv=1 err=None
+  prefill {'target': 4096, 'run': 0} pt=4560 ct=13 ttft=42.709 pre=106.8 dec=11.9 fp=3.88 idle=3.83 po=73 swap=3360.75 lv=1 err=None
+  prefill {'target': 4096, 'run': 1} pt=4549 ct=13 ttft=43.555 pre=104.4 dec=10.57 fp=3.76 idle=3.75 po=97 swap=3360.75 lv=1 err=None
+  prefill {'target': 4096, 'run': 2} pt=4460 ct=13 ttft=42.339 pre=105.3 dec=11.49 fp=3.76 idle=3.75 po=123 swap=3360.75 lv=1 err=None
+  prefill {'target': 16384, 'run': 0} pt=18103 ct=16 ttft=164.509 pre=110.0 dec=10.12 fp=4.21 idle=4.21 po=366 swap=3360.75 lv=1 err=None
+  prefill {'target': 16384, 'run': 1} pt=17743 ct=16 ttft=165.924 pre=106.9 dec=11.78 fp=4.21 idle=3.79 po=328 swap=3360.75 lv=1 err=None
+  decode {'run': 0} pt=67 ct=512 ttft=3.243 pre=20.7 dec=17.11 fp=3.84 idle=3.79 po=67 swap=3360.75 lv=1 err=None
+  decode {'run': 1} pt=65 ct=512 ttft=3.072 pre=21.2 dec=16.56 fp=3.89 idle=3.59 po=51 swap=3360.75 lv=1 err=None
+  decode {'run': 2} pt=64 ct=512 ttft=2.713 pre=23.6 dec=17.05 fp=3.84 idle=3.79 po=46 swap=3360.75 lv=1 err=None
+  done: {"peak": {"lifetime_max_gib": 5.072, "lifetime_max_gb": 5.446, "sampled_fp_gib": 4.994, "rss_gib": 3.109, "max_level": 1, "max_swap_mb": 3360.75, "sys_wired_max_gib": 6.245, "by_phase_gib": {"load": 3.296, "warmup": 3.724, "idle": 4.214, "prefill-1024": 4.23, "prefill-4096": 4.799, "prefill-16384": 4.994, "decode": 3.906}}, "tripped": null, "swap_mb": {"before": 3360.75, "after": 3360.75}, "pageouts": 1339, "swapouts": 0}
+[perf experts-gb=4.0 r3] 2026-12-22 19:57:56 before: {'swap_mb': 3360.75, 'level': 1, 'pageouts': 345596, 'pageins': 4022580604, 'swapouts': 696318, 'swapins': 153881, 'sys_wired': 1520238592, 'sys_free': 5063065600, 'sys_file': 8583331840, 'sys_compressed': 715882496, 'sys_anon': 1150058496}
+  load: {'listening_s': 0.018, 'load_call_s': 2.053, 'load_status': 200, 'first_token_s': 4.307, 'first_request': {'error': None, 'ttft': 2.235531875, 'total': 2.2356055839999995, 'prompt_tokens': 26}, 'disk_read_gb': 5.422, 'fp_after_load_gib': 3.323}
+  warmup {} pt=1149 ct=22 ttft=11.575 pre=99.3 dec=16.36 fp=3.55 idle=3.55 po=30 swap=3360.75 lv=1 err=None
+  prefill {'target': 1024, 'run': 0} pt=1137 ct=12 ttft=13.049 pre=87.1 dec=16.01 fp=3.69 idle=3.68 po=30 swap=3360.75 lv=1 err=None
+  prefill {'target': 1024, 'run': 1} pt=1117 ct=13 ttft=12.013 pre=93.0 dec=14.33 fp=3.88 idle=3.83 po=63 swap=3360.75 lv=1 err=None
+  prefill {'target': 1024, 'run': 2} pt=1203 ct=12 ttft=14.366 pre=83.7 dec=20.66 fp=3.83 idle=3.82 po=27 swap=3360.75 lv=1 err=None
+  prefill {'target': 4096, 'run': 0} pt=4560 ct=13 ttft=44.059 pre=103.5 dec=11.65 fp=3.89 idle=3.84 po=89 swap=3352.75 lv=1 err=None
+  prefill {'target': 4096, 'run': 1} pt=4549 ct=13 ttft=43.692 pre=104.1 dec=10.62 fp=3.77 idle=3.77 po=85 swap=3352.75 lv=1 err=None
+  prefill {'target': 4096, 'run': 2} pt=4460 ct=13 ttft=43.087 pre=103.5 dec=12.85 fp=3.77 idle=3.77 po=74 swap=3352.75 lv=1 err=None
+  prefill {'target': 16384, 'run': 0} pt=18103 ct=16 ttft=166.887 pre=108.5 dec=12.38 fp=4.23 idle=4.22 po=359 swap=3352.75 lv=1 err=None
+  prefill {'target': 16384, 'run': 1} pt=17743 ct=16 ttft=164.975 pre=107.5 dec=13.71 fp=4.22 idle=3.80 po=293 swap=3352.75 lv=1 err=None
+  decode {'run': 0} pt=67 ct=512 ttft=3.332 pre=20.1 dec=18.53 fp=3.85 idle=3.80 po=56 swap=3352.75 lv=1 err=None
+  decode {'run': 1} pt=65 ct=512 ttft=3.225 pre=20.2 dec=17.62 fp=3.91 idle=3.60 po=63 swap=3352.75 lv=1 err=None
+  decode {'run': 2} pt=64 ct=512 ttft=3.143 pre=20.4 dec=18.45 fp=3.85 idle=3.80 po=105 swap=3352.75 lv=1 err=None
+  done: {"peak": {"lifetime_max_gib": 5.085, "lifetime_max_gb": 5.46, "sampled_fp_gib": 5.006, "rss_gib": 1.817, "max_level": 1, "max_swap_mb": 3360.75, "sys_wired_max_gib": 9.032, "by_phase_gib": {"load": 3.304, "warmup": 3.832, "idle": 4.227, "prefill-1024": 4.224, "prefill-4096": 4.626, "prefill-16384": 5.006, "decode": 3.918}}, "tripped": null, "swap_mb": {"before": 3360.75, "after": 3352.75}, "pageouts": 1377, "swapouts": 0}
+[perf experts-gb=2.0 r3] 2026-12-22 20:08:56 before: {'swap_mb': 3352.75, 'level': 1, 'pageouts': 346973, 'pageins': 4048932732, 'swapouts': 696318, 'swapins': 154021, 'sys_wired': 1529593856, 'sys_free': 4755603456, 'sys_file': 8436613120, 'sys_compressed': 702611456, 'sys_anon': 1359724544}
+  load: {'listening_s': 0.018, 'load_call_s': 1.998, 'load_status': 200, 'first_token_s': 4.301, 'first_request': {'error': None, 'ttft': 2.28467925, 'total': 2.284749875, 'prompt_tokens': 26}, 'disk_read_gb': 5.538, 'fp_after_load_gib': 3.319}
+  warmup {} pt=1149 ct=22 ttft=11.403 pre=100.8 dec=14.54 fp=3.54 idle=3.54 po=32 swap=3352.75 lv=1 err=None
+  prefill {'target': 1024, 'run': 0} pt=1137 ct=12 ttft=12.287 pre=92.5 dec=15.86 fp=3.68 idle=3.68 po=31 swap=3352.75 lv=1 err=None
+  prefill {'target': 1024, 'run': 1} pt=1117 ct=13 ttft=12.881 pre=86.7 dec=12.46 fp=3.86 idle=3.82 po=41 swap=3352.75 lv=1 err=None
+  prefill {'target': 1024, 'run': 2} pt=1203 ct=12 ttft=15.142 pre=79.4 dec=17.13 fp=3.82 idle=3.81 po=38 swap=3352.75 lv=1 err=None
+  prefill {'target': 4096, 'run': 0} pt=4560 ct=13 ttft=44.154 pre=103.3 dec=13.35 fp=3.88 idle=3.83 po=75 swap=3352.75 lv=1 err=None
+  prefill {'target': 4096, 'run': 1} pt=4549 ct=13 ttft=43.649 pre=104.2 dec=8.97 fp=3.76 idle=3.76 po=72 swap=3352.75 lv=1 err=None
+  prefill {'target': 4096, 'run': 2} pt=4460 ct=13 ttft=43.601 pre=102.3 dec=14.33 fp=3.76 idle=3.76 po=72 swap=3352.75 lv=1 err=None
+  prefill {'target': 16384, 'run': 0} pt=18103 ct=16 ttft=169.744 pre=106.6 dec=12.43 fp=4.22 idle=4.21 po=319 swap=3352.75 lv=1 err=None
+  prefill {'target': 16384, 'run': 1} pt=17743 ct=16 ttft=164.848 pre=107.6 dec=13.6 fp=4.21 idle=3.79 po=242 swap=3352.75 lv=1 err=None
+  decode {'run': 0} pt=67 ct=512 ttft=3.569 pre=18.8 dec=18.09 fp=3.85 idle=3.79 po=57 swap=3352.75 lv=1 err=None
+  decode {'run': 1} pt=65 ct=512 ttft=2.724 pre=23.9 dec=17.46 fp=3.91 idle=3.59 po=38 swap=3352.75 lv=1 err=None
+  decode {'run': 2} pt=64 ct=512 ttft=2.984 pre=21.4 dec=18.01 fp=3.84 idle=3.79 po=44 swap=3352.75 lv=1 err=None
+  done: {"peak": {"lifetime_max_gib": 5.076, "lifetime_max_gb": 5.45, "sampled_fp_gib": 5.076, "rss_gib": 1.571, "max_level": 1, "max_swap_mb": 3352.75, "sys_wired_max_gib": 7.271, "by_phase_gib": {"load": 3.3, "warmup": 3.726, "idle": 4.218, "prefill-1024": 4.3, "prefill-4096": 4.464, "prefill-16384": 5.076, "decode": 3.909}}, "tripped": null, "swap_mb": {"before": 3352.75, "after": 3352.75}, "pageouts": 1172, "swapouts": 0}
+ALL DONE r1 r2 mail ballast guard r3

@@ -3,7 +3,3 @@ __pycache__/
 *.pyc
 build.noindex/
 CLAUDE.local.md
-.build/
-.build-lab/
-Package.resolved.orig
-DerivedData/

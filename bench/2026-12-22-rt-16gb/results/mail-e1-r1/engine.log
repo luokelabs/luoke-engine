@@ -1,0 +1,44 @@
+luoke-engine 0.1.7 (mlx-rt) on http://127.0.0.1:60572 models=<root>/models ceiling=none
+load model=Qwen4-35B-A3B-oQ3e-mtp mtp=true images=later weight_bytes=3071494604
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=26 cached=0 out=1 blank=0 first_ms=1904 total_ms=1904 result=length
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=30 cached=0 out=24 blank=0 first_ms=1676 total_ms=3668 result=length
+chat cmpl-2 draft: 202 tokens in 105 passes, 0/0 drafted tokens accepted
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=1041 cached=0 out=202 blank=37 first_ms=16861 total_ms=31775 result=stop
+chat cmpl-3 draft: 203 tokens in 51 passes, 106/110 drafted tokens accepted
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=1041 cached=1024 out=203 blank=37 first_ms=668 total_ms=14093 result=stop
+chat cmpl-4 draft: 189 tokens in 43 passes, 107/110 drafted tokens accepted
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=1036 cached=864 out=189 blank=38 first_ms=6503 total_ms=19607 result=stop
+chat cmpl-5 draft: 110 tokens in 46 passes, 28/169 drafted tokens accepted
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=1014 cached=864 out=110 blank=0 first_ms=6636 total_ms=21846 result=stop
+chat cmpl-6 draft: 127 tokens in 51 passes, 26/198 drafted tokens accepted
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=1047 cached=864 out=127 blank=0 first_ms=7046 total_ms=26282 result=stop
+chat cmpl-7 draft: 110 tokens in 35 passes, 47/81 drafted tokens accepted
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=1028 cached=864 out=110 blank=1 first_ms=6111 total_ms=15870 result=stop
+chat cmpl-8 draft: 135 tokens in 51 passes, 27/102 drafted tokens accepted
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=1063 cached=864 out=135 blank=0 first_ms=8249 total_ms=20598 result=stop
+chat cmpl-9 draft: 137 tokens in 52 passes, 30/121 drafted tokens accepted
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=1032 cached=864 out=137 blank=0 first_ms=6366 total_ms=21644 result=stop
+chat mpl-10 draft: 112 tokens in 32 passes, 38/57 drafted tokens accepted
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=1027 cached=864 out=112 blank=0 first_ms=5495 total_ms=14230 result=stop
+chat mpl-11 draft: 118 tokens in 39 passes, 37/61 drafted tokens accepted
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=1042 cached=864 out=118 blank=0 first_ms=7294 total_ms=17681 result=stop
+chat mpl-12 draft: 127 tokens in 43 passes, 35/73 drafted tokens accepted
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=1052 cached=864 out=127 blank=0 first_ms=7222 total_ms=18877 result=stop
+chat mpl-13 draft: 125 tokens in 44 passes, 45/61 drafted tokens accepted
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=1035 cached=864 out=125 blank=0 first_ms=6833 total_ms=17192 result=stop
+chat mpl-14 draft: 167 tokens in 47 passes, 75/205 drafted tokens accepted
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=1034 cached=864 out=167 blank=31 first_ms=6587 total_ms=27746 result=stop
+chat mpl-15 draft: 116 tokens in 35 passes, 49/96 drafted tokens accepted
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=1030 cached=864 out=116 blank=0 first_ms=6511 total_ms=17827 result=stop
+chat mpl-16 draft: 111 tokens in 30 passes, 46/57 drafted tokens accepted
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=1031 cached=864 out=111 blank=0 first_ms=6920 total_ms=15270 result=stop
+chat mpl-17 draft: 102 tokens in 25 passes, 40/67 drafted tokens accepted
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=1018 cached=864 out=102 blank=0 first_ms=6951 total_ms=15353 result=stop
+chat mpl-18 draft: 104 tokens in 27 passes, 38/79 drafted tokens accepted
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=1027 cached=864 out=104 blank=4 first_ms=5711 total_ms=14234 result=stop
+chat mpl-19 draft: 106 tokens in 29 passes, 42/68 drafted tokens accepted
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=1029 cached=864 out=106 blank=0 first_ms=5757 total_ms=14367 result=stop
+chat mpl-20 draft: 110 tokens in 28 passes, 43/68 drafted tokens accepted
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=1019 cached=864 out=110 blank=6 first_ms=7320 total_ms=15960 result=stop
+chat mpl-21 draft: 104 tokens in 24 passes, 42/68 drafted tokens accepted
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=1034 cached=864 out=104 blank=0 first_ms=6335 total_ms=14040 result=stop

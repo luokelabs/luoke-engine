@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 880" width="900" height="880" font-family="-apple-system, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif">
+<rect width="900" height="880" fill="#ffffff"/>
+<text x="24" y="30" font-size="16" font-weight="600" fill="#191919">进程实占内存的峰值出在哪个阶段</text>
+<text x="24" y="50" font-size="12" fill="#666666">phys_footprint，每 0.2 秒取一次，三次运行的中位数。轴不从 0 起。没注明的是各自的默认（读提示词的段长 Swift 版 2048、rt 版 1024）</text>
+<text x="24.0" y="84.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600">M6 32 GB</text>
+<line x1="254.0" y1="96.0" x2="254.0" y2="470.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="254.0" y="484.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">17</text>
+<line x1="362.0" y1="96.0" x2="362.0" y2="470.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="362.0" y="484.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">18</text>
+<line x1="470.0" y1="96.0" x2="470.0" y2="470.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="470.0" y="484.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">19</text>
+<line x1="578.0" y1="96.0" x2="578.0" y2="470.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="578.0" y="484.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<line x1="686.0" y1="96.0" x2="686.0" y2="470.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="686.0" y="484.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">21</text>
+<line x1="794.0" y1="96.0" x2="794.0" y2="470.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="794.0" y="484.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">22</text>
+<text x="802.0" y="484.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">GB</text>
+<text x="244.0" y="111.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">加载 · Swift 版</text>
+<circle cx="342.2" cy="107.0" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="352.2" y="111.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">17.82</text>
+<text x="244.0" y="133.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">加载 · rt 版</text>
+<line x1="344.3" y1="129.0" x2="380.4" y2="129.0" stroke="#191919" stroke-width="1.5"/>
+<circle cx="364.4" cy="129.0" r="5.0" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="390.4" y="133.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">18.02</text>
+<text x="244.0" y="155.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">加载 · rt 版 不读图片</text>
+<circle cx="283.7" cy="151.0" r="5.0" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="293.7" y="155.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">17.27</text>
+<text x="244.0" y="199.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">头三条请求 · Swift 版</text>
+<line x1="464.8" y1="195.0" x2="474.4" y2="195.0" stroke="#191919" stroke-width="1.5"/>
+<circle cx="472.2" cy="195.0" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="484.4" y="199.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">19.02</text>
+<text x="244.0" y="221.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">头三条请求 · rt 版</text>
+<circle cx="533.3" cy="217.0" r="5.0" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="543.3" y="221.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">19.59</text>
+<text x="244.0" y="243.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">头三条请求 · rt 版 不读图片</text>
+<circle cx="436.6" cy="239.0" r="5.0" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="446.6" y="243.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">18.69</text>
+<text x="244.0" y="287.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">出 512 个 token · Swift 版</text>
+<circle cx="382.7" cy="283.0" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="392.8" y="287.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">18.19</text>
+<text x="244.0" y="309.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">出 512 个 token · rt 版</text>
+<circle cx="490.6" cy="305.0" r="5.0" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="500.6" y="309.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">19.19</text>
+<text x="244.0" y="331.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">出 512 个 token · rt 版 不读图片</text>
+<circle cx="394.0" cy="327.0" r="5.0" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="404.1" y="331.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">18.30</text>
+<text x="244.0" y="375.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">读 4k、16k 提示词 · Swift 版</text>
+<line x1="701.1" y1="371.0" x2="729.7" y2="371.0" stroke="#191919" stroke-width="1.5"/>
+<circle cx="701.4" cy="371.0" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="739.7" y="375.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">21.14</text>
+<text x="244.0" y="397.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">读 4k、16k 提示词 · rt 版</text>
+<circle cx="656.2" cy="393.0" r="5.0" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="666.4" y="397.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">20.72</text>
+<text x="244.0" y="419.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">读 4k、16k 提示词 · rt 版 不读图片</text>
+<circle cx="559.9" cy="415.0" r="5.0" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="570.3" y="419.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">19.83</text>
+<text x="244.0" y="441.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">读 4k、16k 提示词 · Swift 版 段长 1024</text>
+<line x1="613.7" y1="437.0" x2="621.3" y2="437.0" stroke="#191919" stroke-width="1.5"/>
+<circle cx="616.6" cy="437.0" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="631.3" y="441.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">20.36</text>
+<text x="244.0" y="463.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">读 4k、16k 提示词 · rt 版 段长 2048</text>
+<circle cx="712.8" cy="459.0" r="5.0" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="722.8" y="463.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">21.25</text>
+<text x="24.0" y="520.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600">M3 Ultra 256 GB</text>
+<line x1="254.0" y1="532.0" x2="254.0" y2="818.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="254.0" y="832.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">12</text>
+<line x1="303.1" y1="532.0" x2="303.1" y2="818.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="303.1" y="832.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">13</text>
+<line x1="352.2" y1="532.0" x2="352.2" y2="818.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="352.2" y="832.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">14</text>
+<line x1="401.3" y1="532.0" x2="401.3" y2="818.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="401.3" y="832.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">15</text>
+<line x1="450.4" y1="532.0" x2="450.4" y2="818.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="450.4" y="832.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">16</text>
+<line x1="499.5" y1="532.0" x2="499.5" y2="818.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="499.5" y="832.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">17</text>
+<line x1="548.5" y1="532.0" x2="548.5" y2="818.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="548.5" y="832.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">18</text>
+<line x1="597.6" y1="532.0" x2="597.6" y2="818.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="597.6" y="832.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">19</text>
+<line x1="646.7" y1="532.0" x2="646.7" y2="818.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="646.7" y="832.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<line x1="695.8" y1="532.0" x2="695.8" y2="818.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="695.8" y="832.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">21</text>
+<line x1="744.9" y1="532.0" x2="744.9" y2="818.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="744.9" y="832.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">22</text>
+<line x1="794.0" y1="532.0" x2="794.0" y2="818.0" stroke="#e4e4e4" stroke-width="1.0"/>
+<text x="794.0" y="832.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">23</text>
+<text x="802.0" y="832.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">GB</text>
+<text x="244.0" y="547.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">加载 · Swift 版</text>
+<line x1="552.3" y1="543.0" x2="557.4" y2="543.0" stroke="#191919" stroke-width="1.5"/>
+<circle cx="557.4" cy="543.0" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="567.4" y="547.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">18.18</text>
+<text x="244.0" y="569.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">加载 · rt 版</text>
+<line x1="270.7" y1="565.0" x2="276.3" y2="565.0" stroke="#191919" stroke-width="1.5"/>
+<circle cx="273.2" cy="565.0" r="5.0" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="286.3" y="569.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">12.39</text>
+<text x="244.0" y="613.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">头三条请求 · Swift 版</text>
+<line x1="609.3" y1="609.0" x2="618.5" y2="609.0" stroke="#191919" stroke-width="1.5"/>
+<circle cx="617.2" cy="609.0" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="628.5" y="613.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">19.40</text>
+<text x="244.0" y="635.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">头三条请求 · rt 版</text>
+<circle cx="649.8" cy="631.0" r="5.0" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="659.9" y="635.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">20.06</text>
+<text x="244.0" y="679.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">出 512 个 token · Swift 版</text>
+<circle cx="572.1" cy="675.0" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="583.0" y="679.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">18.48</text>
+<text x="244.0" y="701.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">出 512 个 token · rt 版</text>
+<circle cx="620.7" cy="697.0" r="5.0" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="630.7" y="701.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">19.47</text>
+<text x="244.0" y="745.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">读 4k、16k 提示词 · Swift 版</text>
+<line x1="773.8" y1="741.0" x2="782.6" y2="741.0" stroke="#191919" stroke-width="1.5"/>
+<circle cx="773.9" cy="741.0" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="792.6" y="745.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">22.59</text>
+<text x="244.0" y="767.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">读 4k、16k 提示词 · rt 版</text>
+<circle cx="698.6" cy="763.0" r="5.0" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="708.7" y="767.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">21.06</text>
+<text x="244.0" y="789.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">读 4k、16k 提示词 · Swift 版 段长 1024</text>
+<line x1="701.1" y1="785.0" x2="703.0" y2="785.0" stroke="#191919" stroke-width="1.5"/>
+<circle cx="702.9" cy="785.0" r="5.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="713.0" y="789.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">21.14</text>
+<text x="244.0" y="811.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">读 4k、16k 提示词 · rt 版 段长 2048</text>
+<line x1="749.1" y1="807.0" x2="751.9" y2="807.0" stroke="#191919" stroke-width="1.5"/>
+<circle cx="751.8" cy="807.0" r="5.0" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="761.9" y="811.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">22.14</text>
+<rect x="24.0" y="846.0" width="12.0" height="12.0" fill="#257de0" rx="2"/>
+<text x="42.0" y="856.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Swift 版</text>
+<rect x="122.5" y="846.0" width="12.0" height="12.0" fill="#f47230" rx="2"/>
+<text x="140.5" y="856.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">rt 版</text>
+</svg>

@@ -331,7 +331,7 @@ def _pack(tok, S: int, P: int) -> list:
 
 
 def sample_feeds(model_dir: str, opts: dict) -> dict:
-    """{函数名: 输入}：照引擎（Swift 的 ANEEmbedder）的拼法，每个档位放满合成的文字"""
+    """{函数名: 输入}：照引擎（嵌入的适配器，rt/src/ane_embed.rs）的拼法，每个档位放满合成的文字"""
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(model_dir)
     rt = runtime_meta(model_dir, opts)

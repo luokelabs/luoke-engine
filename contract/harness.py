@@ -32,6 +32,17 @@ MODELS = os.environ.get("LUOKE_ENGINE_MODELS")
 MODEL = os.environ.get("LUOKE_ENGINE_MODEL")
 GUARD = os.environ.get("LUOKE_ENGINE_GUARD_GB", "0")
 SERVE_ARGS = shlex.split(os.environ.get("LUOKE_ENGINE_SERVE_ARGS", ""))
+
+
+def kept_experts_bytes() -> int:
+    """专家映射着用时（SERVE_ARGS 里有 --qwen4-experts-dir），引擎在内存预算里记的「留用的专家」：--qwen4-experts-gb 那么多（默认 4）。
+    /v1/status 的 weight_bytes 不含它，设内存上限的测试要自己加上。专家全读进内存时是 0。"""
+    if "--qwen4-experts-dir" not in SERVE_ARGS:
+        return 0
+    gb = 4.0
+    if "--qwen4-experts-gb" in SERVE_ARGS:
+        gb = float(SERVE_ARGS[SERVE_ARGS.index("--qwen4-experts-gb") + 1])
+    return int(gb * 2 ** 30)
 READY = bool(BIN and MODELS and MODEL)
 SKIP = "要设 LUOKE_ENGINE_BIN、LUOKE_ENGINE_MODELS、LUOKE_ENGINE_MODEL"
 
@@ -126,8 +137,8 @@ class Engine:
     def load(self, model: str = None):
         return self.post(f"/v1/models/{urllib.parse.quote(model or MODEL, safe='')}/load", timeout=600)
 
-    def unload(self, model: str = None):
-        return self.post(f"/v1/models/{urllib.parse.quote(model or MODEL, safe='')}/unload", timeout=120)
+    def unload(self, model: str = None, timeout: float = 120):
+        return self.post(f"/v1/models/{urllib.parse.quote(model or MODEL, safe='')}/unload", timeout=timeout)
 
     def chat(self, **over):
         """一次答完。返回 (状态码, 答复)。"""

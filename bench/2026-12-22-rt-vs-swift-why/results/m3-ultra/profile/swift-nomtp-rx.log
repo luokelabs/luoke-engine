@@ -1,0 +1,28 @@
+luoke-engine 0.1.7 on 127.0.0.1:18190, models in <root>/models, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 512 MB, image cache 128 MB, wired limit set 222 GB, conv state copy off, mlx cache default, batch calibration off, attention cache reserve off, drafts ≤16, draft calibration on, qwen4 mtp off, fused attention default, json default, prefix snapshots off, prefix eviction default, grammar lazy, grammar cache unbounded, small-batch kernel on (by GPU), connections ≤512, open files 2048
+08:39:01 attention warm-up Qwen4-35B-A3B-oQ3e-mtp: 0.00s
+08:39:03 draft calibration Qwen4-35B-A3B-oQ3e-mtp: 1 pos 17.6ms, 2 pos 22.4ms, 3 pos 24.9ms, 4 pos 27.4ms, 5 pos 29.2ms, 6 pos 31.2ms, 8 pos 34.6ms, 12 pos 42.0ms, 16 pos 47.9ms, 24 pos 53.9ms, 32 pos 61.9ms
+08:39:03 load phases Qwen4-35B-A3B-oQ3e-mtp: graph 0.67s, first pass 0.52s, attention warm-up 0.00s, batch calibration -, draft calibration 1.38s, read from disk 0.00 GB
+08:39:03 loaded Qwen4-35B-A3B-oQ3e-mtp in 2.6s (15.53 GB, active 15.53 GB, batch ≤8, prefill step 2048, prefix cache 512 MB)
+08:39:04 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=user tokens=838 bytes=84379136 (now 1 entries, 80.5 of 512 MB)
+08:39:04 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=assistant tokens=852 bytes=84701696 (now 2 entries, 161.2 of 512 MB)
+08:39:04 chat a5d67a model=Qwen4-35B-A3B-oQ3e-mtp prompt=840 cached=0 dropped=0 out=12 blank=0 ttft=0.62s wall=0.82s decode=54.8tok/s outcome=ok
+08:39:04 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=user tokens=853 bytes=84734976 (now 3 entries, 242.1 of 512 MB)
+08:39:05 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=assistant tokens=868 bytes=85080576 (now 4 entries, 323.2 of 512 MB)
+08:39:05 chat 8f1ad0 model=Qwen4-35B-A3B-oQ3e-mtp prompt=855 cached=0 dropped=0 out=13 blank=0 ttft=0.58s wall=0.80s decode=55.1tok/s outcome=ok
+08:39:05 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=user tokens=846 bytes=84568576 (now 5 entries, 403.8 of 512 MB)
+08:39:05 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=assistant tokens=861 bytes=84914176 (now 6 entries, 484.8 of 512 MB)
+08:39:05 chat ad7021 model=Qwen4-35B-A3B-oQ3e-mtp prompt=848 cached=0 dropped=0 out=13 blank=0 ttft=0.58s wall=0.80s decode=54.5tok/s outcome=ok
+08:39:06 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=user tokens=65 bytes=66075136 (now 7 entries, 547.8 of 512 MB)
+08:39:06 prefix cache Qwen4-35B-A3B-oQ3e-mtp: evicted kind=user tokens=838 bytes=84379136 why=bytes (now 6 entries, 467.4 of 512 MB)
+08:39:10 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=assistant tokens=322 bytes=71996416 (now 7 entries, 536.0 of 512 MB)
+08:39:10 prefix cache Qwen4-35B-A3B-oQ3e-mtp: evicted kind=assistant tokens=852 bytes=84701696 why=bytes (now 6 entries, 455.3 of 512 MB)
+08:39:10 chat 6cf5aa model=Qwen4-35B-A3B-oQ3e-mtp prompt=67 cached=0 dropped=0 out=256 blank=0 ttft=0.21s wall=4.79s decode=55.7tok/s outcome=ok
+08:39:11 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=user tokens=63 bytes=66026496 (now 7 entries, 518.2 of 512 MB)
+08:39:11 prefix cache Qwen4-35B-A3B-oQ3e-mtp: evicted kind=user tokens=853 bytes=84734976 why=bytes (now 6 entries, 437.4 of 512 MB)
+08:39:15 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=assistant tokens=320 bytes=71947776 (now 7 entries, 506.0 of 512 MB)
+08:39:15 chat e88c13 model=Qwen4-35B-A3B-oQ3e-mtp prompt=65 cached=0 dropped=0 out=256 blank=0 ttft=0.24s wall=4.79s decode=56.0tok/s outcome=ok
+08:39:16 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=user tokens=62 bytes=66003456 (now 8 entries, 569.0 of 512 MB)
+08:39:16 prefix cache Qwen4-35B-A3B-oQ3e-mtp: evicted kind=assistant tokens=868 bytes=85080576 why=bytes (now 7 entries, 487.8 of 512 MB)
+08:39:20 chat 272e29 model=Qwen4-35B-A3B-oQ3e-mtp prompt=64 cached=0 dropped=0 out=256 blank=0 ttft=0.21s wall=4.65s decode=57.4tok/s outcome=ok
+08:39:20 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=assistant tokens=319 bytes=71924736 (now 8 entries, 556.4 of 512 MB)
+08:39:20 prefix cache Qwen4-35B-A3B-oQ3e-mtp: evicted kind=user tokens=846 bytes=84568576 why=bytes (now 7 entries, 475.8 of 512 MB)

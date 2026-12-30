@@ -1,0 +1,6 @@
+limits snapnone-disk1024 luoke-engine-probe twice 1024 362 --prefix-snapshot-mb 0
+limits snap128-disk1024 luoke-engine-probe twice 1024 362 --prefix-snapshot-mb 128
+limits snap192-disk1024 luoke-engine-probe twice 1024 362 --prefix-snapshot-mb 192
+limits snap256-disk1024 luoke-engine-probe twice 1024 362 --prefix-snapshot-mb 256
+limits snap320-disk1024 luoke-engine-probe twice 1024 362 --prefix-snapshot-mb 320
+limits snap64-disk1024 luoke-engine-probe twice 1024 362 --prefix-snapshot-mb 64

@@ -1,0 +1,11 @@
+ok   0.0000  {"ctx": "仓库三号门今天的温度记录是十七度，值班的人写了正常。下午四点有一批货要进来，清单上写着二十箱，仓库三号门今天的温度记录是十七度，值班的人写了正
+ok   0.0000  {"ctx": "上周的例会改到了周四上午，会议室换成二楼靠窗的那一间。请各组把本月的进度提前一天发到群里，上周的例会改到了周四上午，会议室换成二楼靠窗的那一间
+ok   0.0000  {"ctx": "这台打印机换了新的墨盒以后还是有一条白线，报修单已经填了。维修的人说明天上午过来看一下，这台打印机换了新的墨盒以后还是有一条白线，报修单已经填
+ok   0.0000  {"ctx": "食堂从下个月起中午多开一个窗口，卖面条和饺子。刷卡的机器也换了新的，旧的饭卡还可以接着用，食堂从下个月起中午多开一个窗口，卖面条和饺子。刷卡的
+ok   0.0000  {"ctx": "The quarterly review has been moved to Thursday morning in the small ro
+ok   0.0000  {"ctx": "The printer on the third floor still leaves a white stripe after the ca
+over 0.0783  {"op": "predict", "ctx": "图书馆三楼的自习区周末照常开放，晚上九点关门。借的书可以在一楼的机器上自己还，不用排队，图书馆三楼的自习区周
+ok   0.0000  {"op": "predict", "ctx": "Starting next month the canteen opens one more window 
+ok   0.0000  {"op": "continue", "ctx": "小区南门的快递柜坏了两天，物业贴了通知说周五以前修好。这几天的包裹先放在门卫室，凭短信领取，小区南门的快递
+9 requests: 1 over 0.02 in numbers only, 0 differ in text or finish; of 61 numbers compared the largest difference 0.0783, the mean 0.0013
+hit the same: 9 of 9; order of candidates the same: 6 of 6; first branch the same: 2 of 2

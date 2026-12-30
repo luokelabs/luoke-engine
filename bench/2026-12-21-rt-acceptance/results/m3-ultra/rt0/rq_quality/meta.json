@@ -1,0 +1,98 @@
+{
+ "engine": "rt0",
+ "spec": {
+  "engine": "luoke-engine",
+  "pack": "mlx-community/Qwen4-35B-A3B-oQ3e-mtp (MLX, oQ3e)",
+  "cmd": [
+   "{root}/bin/rt/luoke-engine",
+   "serve",
+   "--base-path",
+   "{root}/le-base",
+   "--model-dir",
+   "{root}/models",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "{port}",
+   "--memory-guard-gb",
+   "0",
+   "--prefix-disk-mb",
+   "0"
+  ],
+  "env": {
+   "HOME": "{root}/home",
+   "TMPDIR": "{root}/tmp/"
+  },
+  "port": 18185,
+  "api_model": "Qwen4-35B-A3B-oQ3e-mtp",
+  "ready_path": "/v1/models",
+  "load_path": "/v1/models/{model}/load",
+  "settings_file": "{root}/le-base/settings.json",
+  "version_cmd": [
+   "{root}/bin/rt/luoke-engine",
+   "--version"
+  ],
+  "note": "main 46e498d, rt/, mlx-rt 0.3.0, experts in memory, prefix cache not written to disk"
+ },
+ "round": "q",
+ "phases": "quality",
+ "date": "2026-12-21 20:07:51",
+ "macos": "26.4.1",
+ "chip": "Apple M3 Ultra",
+ "mem_bytes": "274877906944",
+ "system_before": {
+  "t": 1797851271.9205189,
+  "loadavg": [
+   2.19,
+   2.45,
+   2.38
+  ],
+  "swap_used_mb": 0.0,
+  "pressure_level": "1",
+  "mem_free_pct": 98,
+  "free_gb": 178.86,
+  "pageins": 283078843,
+  "swapins": 0,
+  "swapouts": 0,
+  "compressed_pages": 0,
+  "gpu_util": 3
+ },
+ "version_output": "0.1.7",
+ "cmd": [
+  "<root>/bin/rt/luoke-engine",
+  "serve",
+  "--base-path",
+  "<root>/le-base",
+  "--model-dir",
+  "<root>/models",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "18185",
+  "--memory-guard-gb",
+  "0",
+  "--prefix-disk-mb",
+  "0"
+ ],
+ "pid": 32590,
+ "tree": {
+  "32590": "<root>/bin/rt/luoke-engine serve --base-path <root>/le-base --model-dir <root>/models --host 127.0.0.1 --port 18185 --memory-guard-gb 0 --prefix-disk-mb 0"
+ },
+ "system_after": {
+  "t": 1797851369.69775,
+  "loadavg": [
+   2.59,
+   2.52,
+   2.42
+  ],
+  "swap_used_mb": 0.0,
+  "pressure_level": "1",
+  "mem_free_pct": 98,
+  "free_gb": 178.82,
+  "pageins": 283081751,
+  "swapins": 0,
+  "swapouts": 0,
+  "compressed_pages": 0,
+  "gpu_util": 91
+ }
+}

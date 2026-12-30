@@ -1,0 +1,32 @@
+# ThreadSanitizer 的抑制项：tools/rt_sanitize.sh thread 经 TSAN_OPTIONS=suppressions= 用它。
+# 只放依赖（MLX、mlx-rt 的运行层）里的、对着源码看过的报告；引擎自己的代码（rt/src）不往这里放，报了就修。
+# 每一项只按函数名匹配，尽量窄。race_top 只看两边调用栈各自最上面的一帧（race 是任何一帧）；
+# 模式是子串，* 通配；$ 在模式里是「到此结束」，所以 lambda 名字里的 $_0 写成 *。
+# 进程退出时 ThreadSanitizer 打印每一项匹配了多少次（Matched N suppressions；脚本开了 print_suppressions）。
+# 对的是 mlx-rt 0.3.2 带的 MLX（0.33.0，e3bfb832）。升 mlx-rt 时重看一遍：函数改了名、内联变了，对不上的会重新报出来。
+
+# ---- 误报：Metal 的完成回调 ----
+# 下面四项是同一回事。MLX 在求值的线程上给命令缓冲区登记完成回调（addCompletedHandler），回调要用的东西
+#（交给 Metal 的那个 std::function、它抓的 shared_ptr 指着的 Done、ActiveTask）都是求值的线程在提交这个命令缓冲区
+#（CommandBuffer::commit）之前写好的，提交以后这个线程不再碰；回调在 Metal 的线程上跑，在命令缓冲区做完以后。
+# 「提交在前、回调在后」是 Metal 保证的，中间经过 Metal 和内核，没有插桩，ThreadSanitizer 看不到这层先后，当成没有同步。
+# 各项都是 race_top，只盖回调这一边最上面一帧正好是这几个函数的报告：回调里再调出去的函数
+#（Error::store_if_valid、Scheduler::notify_task_completion 这些碰共享状态的）出了竞争，最上面一帧是它们自己，照样报。
+# 盖不住的一种：这些函数被内联进下面的回调体以后，它们的竞争会算在回调体头上。
+
+# 回调线程调用交给 Metal 的 std::function：读它自己（metal-cpp 的 MTLCommandBuffer.hpp:284–288 把它拷进一个 __block 变量，
+# Metal 拷块时挪到堆上，写的一边是 __Block_byref_object_copy_）和它的虚表（「data race on vptr」那一类，写的一边是
+# gpu::eval、CommandEncoder::commit、end_encoding 里构造这个 std::function）。
+race_top:invocation function for block in MTL::CommandBuffer::addCompletedHandler
+
+# CommandEncoder::end_encoding 的回调（device.cpp:572–581）读 Done 的 all_outputs、fence：end_encoding 先登记回调、
+# 后填这几项（device.cpp:610–612），都在提交之前。回调里碰的 prev_ce_outputs_ 拿着 outputs_mtx_，不靠这一项。
+race_top:std::__1::__function::__func<mlx::core::metal::CommandEncoder::end_encoding(bool)::*>::operator()
+
+# CommandEncoder::commit 的回调（device.cpp:671–706）读 Done 的 wait_events、signal_events、completion：commit 先登记回调、
+# 后填这几项（device.cpp:707–709），下一行才提交（device.cpp:710）。
+race_top:std::__1::__function::__func<mlx::core::metal::CommandEncoder::commit(std::__1::function<void ()>)::*>::operator()
+
+# gpu::eval 交给 commit 的 completion（eval.cpp:84–86）调 ActiveTask::done()，写它的 done_（scheduler.h:102–106）；
+# 对面是 gpu::eval 里 make_shared<ActiveTask> 的构造（eval.cpp:83），也在提交之前。
+race_top:std::__1::__function::__func<mlx::core::gpu::eval(mlx::core::array&, bool)::*>::operator()

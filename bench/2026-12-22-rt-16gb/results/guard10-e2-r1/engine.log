@@ -1,0 +1,2 @@
+luoke-engine 0.1.7 (mlx-rt) on http://127.0.0.1:60788 models=<root>/models ceiling=10.0GB
+load model=Qwen4-35B-A3B-oQ3e-mtp failed status=507: model Qwen4-35B-A3B-oQ3e-mtp needs 18909809311 bytes, over the memory ceiling of 10737418240

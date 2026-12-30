@@ -1,0 +1,10 @@
+case,texts,path_a,path_b,max_abs_diff,min_cosine,min_norm_a,min_norm_b,ms_a,ms_b
+one_1s,1,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1,builtin,0.002281,0.999848,1.000152,0.999951,11.14,44.9
+one_1.28s,1,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1,builtin,0.001966,0.999902,1.000150,0.999969,10.96,45.37
+one_3s,1,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1,builtin,0.001434,0.999927,0.999931,1.000054,18.5,54.38
+one_5s,1,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1,builtin,0.001404,0.999931,0.999845,0.999999,22.96,62.34
+one_8s,1,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1,builtin,0.001862,0.999930,0.999944,1.000035,169.22,89.43
+one_11s,1,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1,builtin,0.001511,0.999920,0.999690,1.000033,181.29,103.39
+two_2s_4s,2,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1,builtin,0.001965,0.999889,0.999810,0.999943,119.74,84.17
+four_mixed,4,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1,builtin,0.002319,0.999866,0.999929,0.999937,481.05,288.87
+with_texts,4,ane-embeddinggemma2@1.0.1-dev1+ane-embeddinggemma2-audio@0.2.0-dev1,builtin,0.001911,0.999886,0.999383,0.999962,36.43,75.85

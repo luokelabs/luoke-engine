@@ -4,7 +4,7 @@
 
 请求都是合成的。两个引擎先后起，各自只听回环地址。
 
-Swift 版默认拿同一个任务前几条答复当草稿（契约 §6），带 Schema 的几条不保证和不带草稿时逐字一样。要逐字比，给它关掉：
+引擎默认拿同一个任务前几条答复当草稿（契约 §6），带 Schema 的几条不保证和不带草稿时逐字一样。要逐字比，给它关掉：
 `LUOKE_PARITY_ARGS_A`、`LUOKE_PARITY_ARGS_B` 是只给引擎甲、乙的 serve 多带的参数（如 "--draft-tokens 0"；Python 对照实现不认这个参数）。
 """
 import json, os, shlex, sys

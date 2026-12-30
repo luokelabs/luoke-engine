@@ -1,0 +1,53 @@
+{
+ "engine": "swift",
+ "round": "3",
+ "words_per_token": 0.78,
+ "load": {
+  "models_ok_s": 1.02,
+  "first_token_s": 3.95,
+  "models": {
+   "data": [
+    {
+     "id": "Qwen4-35B-A3B-oQ3e-mtp",
+     "owned_by": "local",
+     "object": "model"
+    }
+   ],
+   "object": "list"
+  },
+  "load_call": {
+   "status": 200,
+   "seconds": 2.77,
+   "body": null
+  },
+  "first_reply": "OK"
+ },
+ "after_load": {
+  "fp_gb": 17.861,
+  "disk_read_gb": 0.0,
+  "swap_mb": 0.0,
+  "level": 1
+ },
+ "schema_probe": {
+  "plain_prompt_tokens": 38,
+  "schema_prompt_tokens": 38,
+  "schema_reply": "{\"action\": \"reply\", \"reason\": \"The note indicates a change in schedule, which requires a response to acknowledge or confirm the new meeting time.\"}",
+  "schema_error": null,
+  "writes_schema_into_prompt": false
+ },
+ "finished_phases_in_s": 95.2,
+ "peak": {
+  "sum_footprint_gb": 22.949,
+  "lifetime_max_by_pid_gb": {
+   "8582": 23.938
+  },
+  "lifetime_max_gb": 23.938,
+  "max_swap_mb": 0.0,
+  "max_pressure_level": 1,
+  "cmds": {
+   "8582": "<root>/bin/swift/luoke-engine serve --base-path <root>/le-base --model-dir <root>/models --host 127.0.0.1 --port 18185 --memory-guard-"
+  }
+ },
+ "disk_read_total_gb": 0.0,
+ "hard_deadline_hit": false
+}

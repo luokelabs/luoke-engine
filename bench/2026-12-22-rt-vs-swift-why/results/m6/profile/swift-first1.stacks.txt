@@ -1,0 +1,19 @@
+Thread_32394808: scheduler: 3135 samples, waiting 2145 (68%), on CPU 990 (32%)
+  under eval_impl: 1959 (62%), on CPU 412 (13.1%)
+  under forward: 400 (13%), on CPU 156 (5.0%)
+  under gpu::eval: 382 (12%), on CPU 340 (10.8%)
+  kinds: Metal and GPU driver 555 (56%), MLX 145 (15%), malloc/free 88 (9%), Swift/ObjC runtime 80 (8%), libc, kernel calls 49 (5%), engine code 40 (4%), other 33 (3%)
+  self   477  iokit_user_client_trap
+  self    27  _xzm_malloc_tc
+  self    26  mlx::core::eval_impl(std::vector<mlx::core::array>, bool)
+  self    20  _xzm_free_tc
+  self    19  AGX::ComputeContext<AGX::HAL400::Encoders, AGX::HAL400::Classes, AGX::HAL400::ObjClasses, AGX::HAL400::Command
+  self    12  mlx::core::array::~array()
+  self    11  mlx::core::BufferCache<MTL::Buffer>::reuse_from_cache(unsigned long)
+  self    10  IOGPUResourceListAddResource
+  self     9  _platform_memmove
+  self     8  __xzm_xzone_free_to_freelist_chunk
+  self     8  objc_msgSend
+  self     7  std::__hash_table<void const*>::__emplace_unique_key_args<void const*, void const*>(void const* const&, void c
+  self     7  _free
+  self     7  malloc_type_malloc

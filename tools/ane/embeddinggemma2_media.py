@@ -8,7 +8,7 @@ embed_s* 函数，它的逐层输入是在图里由 x 算的，所以媒体的�
     python tools/ane/embeddinggemma2_media.py check --model <…> --cases <mm 目录> [--vision <目录>] [--audio <目录>] [--text-plugin <插件目录>] [--torch]
     python tools/ane/embeddinggemma2_media.py bench --model <…> --cases <mm 目录> --vision <目录> --audio <目录> --text-plugin <插件目录>
 
-结构照引擎的 Sources/LuokeEngine/Models/EmbeddingGemma2Vision.swift、EmbeddingGemma2Audio.swift（它们照 mlx-vlm 的 gemma4），
+结构照以前的 Swift 实现（git 历史里，提交 c08b7ed 及以前）的 EmbeddingGemma2Vision.swift、EmbeddingGemma2Audio.swift（它们照 mlx-vlm 的 gemma4），
 按 blocks.py 的规矩改写：
 
 图片（一个函数一个预算：70、280、560 个 token，块数 = 预算 × 9）：

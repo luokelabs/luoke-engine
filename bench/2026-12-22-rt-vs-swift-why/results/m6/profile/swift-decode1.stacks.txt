@@ -1,0 +1,19 @@
+Thread_32394808: scheduler: 1936 samples, waiting 1086 (56%), on CPU 850 (44%)
+  under eval_impl: 1146 (59%), on CPU 335 (17.3%)
+  under forward: 202 (10%), on CPU 161 (8.3%)
+  under gpu::eval: 280 (14%), on CPU 257 (13.3%)
+  kinds: Metal and GPU driver 425 (50%), MLX 152 (18%), malloc/free 78 (9%), Swift/ObjC runtime 60 (7%), engine code 57 (7%), libc, kernel calls 52 (6%), other 26 (3%)
+  self   344  iokit_user_client_trap
+  self    34  mlx::core::eval_impl(std::vector<mlx::core::array>, bool)
+  self    24  AGX::ComputeContext<AGX::HAL400::Encoders, AGX::HAL400::Classes, AGX::HAL400::ObjClasses, AGX::HAL400::Command
+  self    20  _xzm_malloc_tc
+  self    19  _xzm_free_tc
+  self    13  mlx::core::BufferCache<MTL::Buffer>::reuse_from_cache(unsigned long)
+  self    10  _platform_memmove
+  self    10  std::__hash_table<std::shared_ptr<mlx::core::allocator::Data>>::__emplace_unique_key_args<std::shared_ptr<mlx:
+  self     9  _platform_memset
+  self     9  std::__hash_table<void const*>::__emplace_unique_key_args<void const*, void const*>(void const* const&, void c
+  self     8  objc_msgSend
+  self     7  AGX::SpillInfoGen5<AGX::HAL400::Encoders, AGX::HAL400::Classes, AGX::HAL400::ObjClasses>::checkSpillParamsForC
+  self     6  agxaReserveCDMTokenSpace<AGX::HAL400::Encoders, AGX::HAL400::DataBufferAllocator>(eAGXDataBufferPools, AGX::HA
+  self     6  malloc_type_malloc

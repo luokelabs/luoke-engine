@@ -1,0 +1,130 @@
+{
+ "rt": {
+  "audio_pin_wrong": {
+   "ready": {
+    "ready": true,
+    "backend": "ane",
+    "ane": "ok",
+    "ane_audio": "plugin_pin",
+    "audio": true,
+    "module": "rt"
+   },
+   "reply": {
+    "errors": [
+     null
+    ],
+    "dims": 768,
+    "ms": 172.14,
+    "path": "builtin"
+   },
+   "ping": {
+    "backend": "ane",
+    "ane": "ok",
+    "ane_audio": "plugin_pin"
+   },
+   "max_abs_diff_vs_no_plugin": 0.0
+  },
+  "no_media": {
+   "ready": {
+    "ready": true,
+    "backend": "ane",
+    "ane": "ok",
+    "ane_audio": "needs_text_plugin_and_media",
+    "module": "rt"
+   },
+   "reply": {
+    "error": "RuntimeError"
+   },
+   "ping": {
+    "backend": "ane",
+    "ane": "ok",
+    "ane_audio": "needs_text_plugin_and_media"
+   }
+  },
+  "text_pin_wrong": {
+   "ready": {
+    "ready": true,
+    "backend": "mlx",
+    "ane": "plugin_pin",
+    "ane_audio": "needs_text_plugin_and_media",
+    "audio": true,
+    "module": "rt"
+   },
+   "reply": {
+    "errors": [
+     null
+    ],
+    "dims": 768,
+    "ms": 64.91,
+    "path": "builtin"
+   },
+   "ping": {
+    "backend": "mlx",
+    "ane": "plugin_pin",
+    "ane_audio": "needs_text_plugin_and_media"
+   },
+   "max_abs_diff_vs_no_plugin": 0.0
+  }
+ },
+ "swift": {
+  "audio_pin_wrong": {
+   "ready": {
+    "ready": true,
+    "backend": "ane",
+    "ane": "ok",
+    "ane_audio": "plugin_pin",
+    "module": "swift"
+   },
+   "reply": {
+    "errors": [
+     null
+    ],
+    "dims": 768,
+    "ms": 130.06,
+    "path": "builtin"
+   },
+   "ping": {
+    "backend": "ane",
+    "ane": "ok"
+   },
+   "max_abs_diff_vs_no_plugin": 0.0
+  },
+  "no_media": {
+   "ready": {
+    "ready": true,
+    "backend": "ane",
+    "ane": "ok",
+    "ane_audio": "needs_text_plugin_and_media",
+    "module": "swift"
+   },
+   "reply": {
+    "error": "RuntimeError"
+   },
+   "ping": {
+    "backend": "ane",
+    "ane": "ok"
+   }
+  },
+  "text_pin_wrong": {
+   "ready": {
+    "ready": true,
+    "backend": "mlx",
+    "ane": "plugin_pin",
+    "ane_audio": "needs_text_plugin_and_media",
+    "module": "swift"
+   },
+   "reply": {
+    "errors": [
+     null
+    ],
+    "dims": 768,
+    "ms": 85.16,
+    "path": "builtin"
+   },
+   "ping": {
+    "backend": "mlx"
+   },
+   "max_abs_diff_vs_no_plugin": 0.0
+  }
+ }
+}

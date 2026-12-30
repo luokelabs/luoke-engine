@@ -1,0 +1,8 @@
+luoke-engine 0.1.7 (mlx-rt) on http://127.0.0.1:53767 models=<root>/models ceiling=none
+load model=Qwen4-35B-A3B-oQ3e-mtp mtp=true images=true weight_bytes=18058215850
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=3029 cached=0 out=16 blank=0 first_ms=3156 total_ms=3513 result=length
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=3099 cached=3008 out=16 blank=0 first_ms=265 total_ms=572 result=length
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=3166 cached=3072 out=16 blank=0 first_ms=264 total_ms=566 result=length
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=3237 cached=3136 out=16 blank=0 first_ms=275 total_ms=574 result=length
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=3307 cached=3232 out=16 blank=0 first_ms=220 total_ms=520 result=length
+chat model=Qwen4-35B-A3B-oQ3e-mtp prompt=3375 cached=3296 out=16 blank=0 first_ms=290 total_ms=558 result=length

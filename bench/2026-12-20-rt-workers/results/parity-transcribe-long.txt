@@ -1,0 +1,10 @@
+ok   差 0.000000      0 /     0 ms  {"op": "ping"}
+FAIL 差 0.000000  29289 / 26653 ms  transcribe {'language': '', 'max_tokens': 4096} → "On Monday, we met the suppliers, and on Tuesday, we sent the revised schedule to everyone. The warehouse confirmed deli
+    答复不一样
+    对照 {"text": "On Monday, we met the suppliers, and on Tuesday, we sent the revised schedule to everyone. The warehouse confirmed delivery of 42 boxes, three of which were damaged. Please update the spreadsheet, call the carrier, and let me know if anything changes. On Monday, we met the suppliers, and on Tuesday, we sent the revised schedule to everyone. The warehouse confirmed delivery of 42 b
+    要核 {"text": "On Monday, we met the suppliers, and on Tuesday, we sent the revised schedule to everyone. The warehouse confirmed delivery of 42 boxes, three of which were damaged. Please update the spreadsheet, call the carrier, and let me know if anything changes. On Monday, we met the suppliers, and on Tuesday, we sent the revised schedule to everyone. The warehouse confirmed delivery of 42 b
+FAIL 差 0.000000  29056 / 26023 ms  transcribe {'language': 'English', 'max_tokens': 4096} → "On Monday, we met the suppliers, and on Tuesday, we sent the revised schedule to everyone. The warehouse confirmed deli
+    答复不一样
+    对照 {"text": "On Monday, we met the suppliers, and on Tuesday, we sent the revised schedule to everyone. The warehouse confirmed delivery of 42 boxes, three of which were damaged. Please update the spreadsheet, call the carrier, and let me know if anything changes. On Monday, we met the suppliers, and on Tuesday, we sent the revised schedule to everyone. The warehouse confirmed delivery of 42 b
+    要核 {"text": "On Monday, we met the suppliers, and on Tuesday, we sent the revised schedule to everyone. The warehouse confirmed delivery of 42 boxes, three of which were damaged. Please update the spreadsheet, call the carrier, and let me know if anything changes. On Monday, we met the suppliers, and on Tuesday, we sent the revised schedule to everyone. The warehouse confirmed delivery of 42 b
+3 条，2 条不过，数字最大差 0.000000，退出码 (0, 0)

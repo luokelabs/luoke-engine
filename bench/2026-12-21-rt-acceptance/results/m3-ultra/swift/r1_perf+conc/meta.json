@@ -1,0 +1,94 @@
+{
+ "engine": "swift",
+ "spec": {
+  "engine": "luoke-engine",
+  "pack": "mlx-community/Qwen4-35B-A3B-oQ3e-mtp (MLX, oQ3e)",
+  "cmd": [
+   "{root}/bin/swift/luoke-engine",
+   "serve",
+   "--base-path",
+   "{root}/le-base",
+   "--model-dir",
+   "{root}/models",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "{port}",
+   "--memory-guard-gb",
+   "0"
+  ],
+  "env": {
+   "HOME": "{root}/home",
+   "TMPDIR": "{root}/tmp/"
+  },
+  "port": 18185,
+  "api_model": "Qwen4-35B-A3B-oQ3e-mtp",
+  "ready_path": "/v1/models",
+  "load_path": "/v1/models/{model}/load",
+  "settings_file": "{root}/le-base/settings.json",
+  "version_cmd": [
+   "{root}/bin/swift/luoke-engine",
+   "--version"
+  ],
+  "note": "main 46e498d, Swift, mlx-swift, experts in memory, defaults"
+ },
+ "round": "1",
+ "phases": "perf,conc",
+ "date": "2026-12-21 17:47:41",
+ "macos": "26.4.1",
+ "chip": "Apple M3 Ultra",
+ "mem_bytes": "274877906944",
+ "system_before": {
+  "t": 1797842861.654905,
+  "loadavg": [
+   1.66,
+   1.97,
+   2.35
+  ],
+  "swap_used_mb": 0.0,
+  "pressure_level": "1",
+  "mem_free_pct": 98,
+  "free_gb": 182.05,
+  "pageins": 282795748,
+  "swapins": 0,
+  "swapouts": 0,
+  "compressed_pages": 0,
+  "gpu_util": 3
+ },
+ "version_output": "0.1.7",
+ "cmd": [
+  "<root>/bin/swift/luoke-engine",
+  "serve",
+  "--base-path",
+  "<root>/le-base",
+  "--model-dir",
+  "<root>/models",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "18185",
+  "--memory-guard-gb",
+  "0"
+ ],
+ "pid": 90428,
+ "tree": {
+  "90428": "<root>/bin/swift/luoke-engine serve --base-path <root>/le-base --model-dir <root>/models --host 127.0.0.1 --port 18185 --memory-guard-gb 0"
+ },
+ "system_after": {
+  "t": 1797842957.366935,
+  "loadavg": [
+   2.57,
+   2.18,
+   2.39
+  ],
+  "swap_used_mb": 0.0,
+  "pressure_level": "1",
+  "mem_free_pct": 98,
+  "free_gb": 181.99,
+  "pageins": 282798218,
+  "swapins": 0,
+  "swapouts": 0,
+  "compressed_pages": 0,
+  "gpu_util": 92
+ }
+}

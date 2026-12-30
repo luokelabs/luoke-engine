@@ -1,0 +1,15 @@
+ok   差 0.000000      0 /     0 ms  {"op": "ping"}
+ok   差 0.000114      8 /     7 ms  {"op": "embed_inputs", "inputs": [{"text": "title: none | text: a red and blue checkerboar
+ok   差 0.001074    125 /   104 ms  {"op": "embed_inputs", "inputs": [{"image": "iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIAAADTED8xA
+ok   差 0.000774    314 /   306 ms  {"op": "embed_inputs", "inputs": [{"image": "iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAIAAAC6s0uzA
+ok   差 0.001073    997 /   933 ms  {"op": "embed_inputs", "inputs": [{"image": "iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAIAAAC6s0uzA
+ok   差 0.009799    396 /   383 ms  {"op": "embed_inputs", "inputs": [{"image": "/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AK
+ok   差 0.005365    106 /    96 ms  {"op": "embed_inputs", "inputs": [{"text": "task: search result | query: 条纹"}, {"image": "
+ok   差 0.000077      7 /     6 ms  {"op": "embed_inputs", "inputs": [{"image": "iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIAAADTED8xA
+ok   差 0.000000      0 /     0 ms  {"op": "embed_inputs", "inputs": []}
+ok   差 0.000000      0 /     0 ms  {"op": "embed_inputs"}
+ok   差 0.000631     12 /     9 ms  {"op": "embed_inputs", "inputs": [{"text": "长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长
+嵌入 JPEG：5 条向量，余弦最小 0.997334（要不低于 0.995），各维最大差 0.009799（要不超过 0.02）
+嵌入 PNG：9 条向量，余弦最小 0.999957（要不低于 0.9995），各维最大差 0.001074（要不超过 0.005）
+嵌入 文字：5 条向量，余弦最小 0.999986（要不低于 0.9995），各维最大差 0.000631（要不超过 0.005）
+两个实现之间（cross）：11 条，0 条不过，数字最大差 0.009799，退出码 (0, 0)

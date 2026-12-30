@@ -1,0 +1,3 @@
+prefix disk: automatic limit 131.3 GB a model (1 models share half of the 262.6 GB available, 0.0 GB of it held by the cache)
+load model=Qwen4-35B-A3B-oQ3e-mtp mtp=true images=true weight_bytes=18058215850
+unload model=Qwen4-35B-A3B-oQ3e-mtp

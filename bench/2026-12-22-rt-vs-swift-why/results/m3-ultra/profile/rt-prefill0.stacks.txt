@@ -1,0 +1,23 @@
+Thread_39708344: Qwen4-35B-A3B-oQ3e-mtp: 2994 samples, waiting 2907 (97%), on CPU 87 (3%)
+  of the waiting, on a GPU event: 993 (33% of samples)
+  under eval_impl: 1746 (58%), on CPU 48 (1.6%)
+  under gpu::eval: 49 (2%), on CPU 40 (1.3%)
+  under 5table: 13 (0%), on CPU 8 (0.3%)
+  under 3mtp: 0 (0%), on CPU 0 (0.0%)
+  under 5store: 0 (0%), on CPU 0 (0.0%)
+  under yield_point: 2572 (86%), on CPU 48 (1.6%)
+  kinds: MLX 32 (37%), Metal and GPU driver 19 (22%), libc, kernel calls 16 (18%), malloc/free 12 (14%), engine code 3 (3%), other 3 (3%), Swift/ObjC runtime 2 (2%)
+  self     8  iokit_user_client_trap
+  self     6  AGX::ComputeContext<AGX::G15::Encoders, AGX::G15::Classes, AGX::G15::ObjClasses, AGX::G15::CommandEncoding, AG
+  self     6  _RNvMs9_NtCs3vY3qgebOiN_6mlx_rt5tableNtB5_5Inner5fetch
+  self     4  mach_continuous_time
+  self     3  _platform_memmove
+  self     2  <deduplicated_symbol>
+  self     2  mach_absolute_time
+  self     2  _free
+  self     2  _xzm_free
+  self     2  _platform_memset
+  self     2  _Block_copy
+  self     2  malloc_type_malloc
+  self     2  mlx::core::eval_impl(std::vector<mlx::core::array>, bool)
+  self     2  _xzm_xzone_malloc

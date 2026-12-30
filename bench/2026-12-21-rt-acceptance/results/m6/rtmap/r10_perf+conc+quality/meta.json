@@ -1,0 +1,102 @@
+{
+ "engine": "rtmap",
+ "spec": {
+  "engine": "luoke-engine",
+  "pack": "mlx-community/Qwen4-35B-A3B-oQ3e-mtp (MLX, oQ3e)",
+  "cmd": [
+   "{root}/bin/rt/luoke-engine",
+   "serve",
+   "--base-path",
+   "{root}/le-base",
+   "--model-dir",
+   "{root}/models",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "{port}",
+   "--memory-guard-gb",
+   "0",
+   "--qwen4-experts-dir",
+   "{root}/experts",
+   "--qwen4-experts-gb",
+   "4"
+  ],
+  "env": {
+   "HOME": "{root}/home",
+   "TMPDIR": "{root}/tmp/"
+  },
+  "port": 18185,
+  "api_model": "Qwen4-35B-A3B-oQ3e-mtp",
+  "ready_path": "/v1/models",
+  "load_path": "/v1/models/{model}/load",
+  "settings_file": "{root}/le-base/settings.json",
+  "version_cmd": [
+   "{root}/bin/rt/luoke-engine",
+   "--version"
+  ],
+  "note": "main 46e498d, rt/, mlx-rt 0.3.0, experts mapped 4 GB, defaults"
+ },
+ "round": "10",
+ "phases": "perf,conc,quality",
+ "date": "2026-12-22 04:37:57",
+ "macos": "27.0.1",
+ "chip": "Apple M6",
+ "mem_bytes": "34359738368",
+ "system_before": {
+  "t": 1797885477.5586739,
+  "loadavg": [
+   2.06,
+   2.7,
+   3.03
+  ],
+  "swap_used_mb": 858.06,
+  "pressure_level": "1",
+  "mem_free_pct": 86,
+  "free_gb": 20.17,
+  "pageins": 5546038126,
+  "swapins": 63346438,
+  "swapouts": 141707422,
+  "compressed_pages": 46365,
+  "gpu_util": 0
+ },
+ "version_output": "0.1.7",
+ "cmd": [
+  "<root>/bin/rt/luoke-engine",
+  "serve",
+  "--base-path",
+  "<root>/le-base",
+  "--model-dir",
+  "<root>/models",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "18185",
+  "--memory-guard-gb",
+  "0",
+  "--qwen4-experts-dir",
+  "<root>/experts",
+  "--qwen4-experts-gb",
+  "4"
+ ],
+ "pid": 97677,
+ "tree": {
+  "97677": "<root>/bin/rt/luoke-engine serve --base-path <root>/le-base --model-dir <root>/models --host 127.0.0.1 --port 18185 --memory-guard-gb 0 --qwen4-experts-dir <root>/experts --qwen4-experts-gb 4"
+ },
+ "system_after": {
+  "t": 1797885792.4508018,
+  "loadavg": [
+   3.48,
+   3.18,
+   3.13
+  ],
+  "swap_used_mb": 858.06,
+  "pressure_level": "1",
+  "mem_free_pct": 87,
+  "free_gb": 5.8,
+  "pageins": 5547059923,
+  "swapins": 63346458,
+  "swapouts": 141707422,
+  "compressed_pages": 42642,
+  "gpu_util": 0
+ }
+}

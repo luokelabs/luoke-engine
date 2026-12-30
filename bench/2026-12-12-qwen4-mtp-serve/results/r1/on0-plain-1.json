@@ -1,0 +1,91 @@
+{
+ "arm": "on0",
+ "workload": "plain",
+ "flags": [
+  "--draft-tokens",
+  "0",
+  "--qwen4-mtp"
+ ],
+ "requests": [
+  {
+   "index": 0,
+   "prompt_tokens": 61,
+   "cached_tokens": 0,
+   "completion_tokens": 512,
+   "ttft": 0.424,
+   "decode_seconds": 14.694,
+   "total_seconds": 15.118,
+   "decode_tps": 34.78,
+   "answer_sha256": "3841b54f198b1a02",
+   "answer_chars": 708
+  },
+  {
+   "index": 1,
+   "prompt_tokens": 58,
+   "cached_tokens": 0,
+   "completion_tokens": 512,
+   "ttft": 0.386,
+   "decode_seconds": 12.529,
+   "total_seconds": 12.915,
+   "decode_tps": 40.79,
+   "answer_sha256": "25602a751bfe0ab8",
+   "answer_chars": 849
+  },
+  {
+   "index": 2,
+   "prompt_tokens": 62,
+   "cached_tokens": 0,
+   "completion_tokens": 512,
+   "ttft": 0.404,
+   "decode_seconds": 12.258,
+   "total_seconds": 12.662,
+   "decode_tps": 41.69,
+   "answer_sha256": "677f01df35249b6d",
+   "answer_chars": 2498
+  }
+ ],
+ "load_seconds": 3.19,
+ "footprint_after_load": [
+  17490261000,
+  17490293768
+ ],
+ "footprint_end": [
+  18149176592,
+  18149176592
+ ],
+ "mtp_lines": [
+  [
+   24,
+   14,
+   9,
+   14,
+   0,
+   51
+  ],
+  [
+   512,
+   332,
+   179,
+   331,
+   0,
+   571
+  ],
+  [
+   512,
+   304,
+   207,
+   303,
+   0,
+   568
+  ],
+  [
+   512,
+   299,
+   212,
+   298,
+   0,
+   572
+  ]
+ ],
+ "draft_lines": []
+}

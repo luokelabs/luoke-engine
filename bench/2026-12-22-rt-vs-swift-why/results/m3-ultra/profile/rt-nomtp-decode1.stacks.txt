@@ -1,0 +1,23 @@
+Thread_39665309: Qwen4-35B-A3B-oQ3e-mtp: 2947 samples, waiting 1663 (56%), on CPU 1284 (44%)
+  of the waiting, on a GPU event: 376 (13% of samples)
+  under eval_impl: 2071 (70%), on CPU 1010 (34.3%)
+  under gpu::eval: 827 (28%), on CPU 795 (27.0%)
+  under 5table: 31 (1%), on CPU 11 (0.4%)
+  under 3mtp: 0 (0%), on CPU 0 (0.0%)
+  under 5store: 0 (0%), on CPU 0 (0.0%)
+  under yield_point: 80 (3%), on CPU 44 (1.5%)
+  kinds: MLX 408 (32%), malloc/free 293 (23%), libc, kernel calls 221 (17%), Metal and GPU driver 189 (15%), engine code 119 (9%), Swift/ObjC runtime 34 (3%), other 20 (2%)
+  self    94  _xzm_free
+  self    64  AGX::ComputeContext<AGX::G15::Encoders, AGX::G15::Classes, AGX::G15::ObjClasses, AGX::G15::CommandEncoding, AG
+  self    64  mlx::core::eval_impl(std::vector<mlx::core::array>, bool)
+  self    63  _platform_memmove
+  self    57  _xzm_xzone_malloc
+  self    56  <deduplicated_symbol>
+  self    26  _platform_memset
+  self    25  mlx::core::array::release(std::shared_ptr<mlx::core::array::ArrayDesc>)
+  self    24  _free
+  self    21  std::__hash_table<void const*>::__emplace_unique_key_args<void const*, void const*>(void const* const&, void c
+  self    18  mlx::core::BufferCache<MTL::Buffer>::reuse_from_cache(unsigned long)
+  self    18  mlx::core::gpu::eval(mlx::core::array&, bool)
+  self    16  mach_continuous_time
+  self    16  malloc_type_malloc

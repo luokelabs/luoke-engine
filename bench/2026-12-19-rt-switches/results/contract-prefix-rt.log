@@ -1,0 +1,12 @@
+test_tool_rounds_resume_where_the_last_prompt_ended (test_contract.PrefixSnapshotsTest.test_tool_rounds_resume_where_the_last_prompt_ended) ... ok
+test_decisions_share_the_system_prompt_state_with_chat (test_contract.PrefixCacheTest.test_decisions_share_the_system_prompt_state_with_chat)
+§6、§8：读概率和对话共用系统提示结束处的那一份，谁在前都接得上 ... ok
+test_second_request_reuses_the_system_prompt (test_contract.PrefixCacheTest.test_second_request_reuses_the_system_prompt) ... ok
+test_answers_equal_with_cache_off (test_contract.NoPrefixCacheTest.test_answers_equal_with_cache_off) ... ok
+test_decisions_equal_with_cache_off (test_contract.NoPrefixCacheTest.test_decisions_equal_with_cache_off)
+§6、§8：读概率从缓存接上和从头算，概率一样 ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 14.667s
+
+OK

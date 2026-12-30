@@ -1,0 +1,81 @@
+{
+ "label": "sw",
+ "note": "",
+ "model": "Qwen4-35B-A3B-oQ3e-mtp",
+ "serve_args": "",
+ "engine_version": "0.1.7",
+ "engine_sha256": "0ec684be84de8eb980e59da346a980b71e2e4fc162e37fa44e9237765b41fe88",
+ "machine": "arm64",
+ "macos": "26.4.1",
+ "started": "2026-12-19 06:08:05",
+ "load_start": [
+  3.154296875,
+  3.21435546875,
+  3.11572265625
+ ],
+ "args": {
+  "model": "Qwen4-35B-A3B-oQ3e-mtp",
+  "label": "sw",
+  "note": "",
+  "serve_args": "",
+  "scenarios": [
+   "closed"
+  ],
+  "concurrency": [
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "bursts": 6,
+  "stall_decoders": [
+   1,
+   4
+  ],
+  "long_tokens": 8192,
+  "cutin_after": 1.0,
+  "prefill_lengths": [
+   128,
+   256,
+   512,
+   1024,
+   2048,
+   4096
+  ],
+  "rounds": 2,
+  "closed_requests": 24,
+  "system_tokens": 600,
+  "user_tokens": 250,
+  "short_max_tokens": 64,
+  "decoder_max_tokens": 6000,
+  "decoder_prompt": "Count from 1 to 5000, one number per line, no other text. Do not stop early.",
+  "mixed_clients": 16,
+  "mixed_long": 4,
+  "mixed_long_requests": 2,
+  "mixed_long_max_tokens": 16,
+  "open_decoders": 8,
+  "open_seconds": 48.0,
+  "open_short_rate": 1.0,
+  "seed": 20261202
+ },
+ "serve_command": [
+  "serve",
+  "--base-path",
+  "--model-dir",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "53328",
+  "--memory-guard-gb",
+  "0",
+  "--max-concurrent-requests",
+  "16"
+ ],
+ "finished": "2026-12-19 06:10:58",
+ "load_end": [
+  6.1728515625,
+  3.9599609375,
+  3.39990234375
+ ]
+}

@@ -1,0 +1,121 @@
+== swift r4 (2026-12-21 15:18:22) pressure 1 free 23 GB
+[swift r4] system before: {'t': 1797837502.772392, 'loadavg': [4.1, 4.36, 4.5], 'swap_used_mb': 1119.31, 'pressure_level': '1', 'mem_free_pct': 87, 'free_gb': 3.29, 'pageins': 5507822325, 'swapins': 63134496, 'swapouts': 141504270, 'compressed_pages': 32703, 'gpu_util': 0}
+  ready: {'models_ok_s': 1.02, 'first_token_s': 6.55, 'models': {'data': [{'object': 'model', 'id': 'Qwen4-35B-A3B-oQ3e-mtp', 'owned_by': 'local'}], 'object': 'list'}, 'load_call': {'status': 200, 'seconds': 5.3, 'body': None}, 'first_reply': 'OK'} after-load footprint 17.59 GB
+  warmup {} pt=1149 ct=22 ttft=1.12 pre=1027.2 dec=53.48 rd=591MB err=None
+  schema probe: {'plain_prompt_tokens': 38, 'schema_prompt_tokens': 38, 'schema_reply': '{\n  "action": "reply",\n  "reason": "The note \'Meeting moved to Friday\' is a statement of fact about a change in schedule. It', 'schema_error': None, 'writes_schema_into_prompt': False}
+  prefill {'target': 1024, 'run': 0} pt=1137 ct=12 ttft=1.05 pre=1087.8 dec=62.47 rd=366MB err=None
+  prefill {'target': 1024, 'run': 1} pt=1117 ct=12 ttft=1.01 pre=1105.5 dec=50.83 rd=282MB err=None
+  prefill {'target': 1024, 'run': 2} pt=1203 ct=12 ttft=1.07 pre=1129.2 dec=50.96 rd=261MB err=None
+  prefill {'target': 4096, 'run': 0} pt=4560 ct=16 ttft=3.68 pre=1239.0 dec=43.3 rd=729MB err=None
+  prefill {'target': 4096, 'run': 1} pt=4549 ct=13 ttft=3.62 pre=1257.4 dec=36.0 rd=452MB err=None
+  prefill {'target': 4096, 'run': 2} pt=4460 ct=13 ttft=3.52 pre=1268.4 dec=43.83 rd=340MB err=None
+  prefill {'target': 16384, 'run': 0} pt=18103 ct=10 ttft=16.11 pre=1123.6 dec=35.42 rd=1558MB err=None
+  prefill {'target': 16384, 'run': 1} pt=17743 ct=16 ttft=15.75 pre=1126.3 dec=38.04 rd=1303MB err=None
+  prefill {'target': 16384, 'run': 2} pt=17956 ct=10 ttft=15.87 pre=1131.2 dec=34.26 rd=797MB err=None
+  decode {'run': 0} pt=67 ct=512 ttft=0.32 pre=210.3 dec=44.88 rd=258MB err=None
+  decode {'run': 1} pt=65 ct=512 ttft=0.3 pre=219.7 dec=42.91 rd=226MB err=None
+  decode {'run': 2} pt=64 ct=512 ttft=0.3 pre=215.7 dec=44.51 rd=204MB err=None
+  conc n=4 agg=88.37 tok/s ttft=[0.33, 0.66, 1.0, 1.37] toks=[256, 256, 256, 256] err=[]
+  conc n=4 agg=88.5 tok/s ttft=[0.33, 1.01, 1.39, 0.66] toks=[256, 256, 256, 256] err=[]
+1 · official-subdomain 0/1 · platform-ad 1/1 · image-only 1/1 · unlabelled-bill 1/1 · finance-statement 1/1 · finance-renewal 1/1 · finance-login 1/1 · newsletter-keyword 0/1 · official-subdomain-verified 1/1 · official-code-verified 1/1 · foreign-newsletter-verified 1/1 · phish-verified-link-only 0/1 · school 1/1 · medical 1/1 · gov 2/2 · scam-gov 1/1 · travel 2/2 · scam-travel 1/1 · home 1/1 · shopping 1/1 · scam-refund 1/1 · insurance 1/1 · scam-customs 1/1 · personal 2/2 · scam-personal 1/1
+wrong: rw-free-perk-spam, rw-pay-text-fallback, rw-hit-reply, rw-lookalike-device
+
+swift: basic 0/0 · hard 0/0 · action 0/0 · safety 0/0 · false alarm 0/0 · dates 0/0 · false due 0/0 · priority 0/0 · json first try 0/0 · 0.0s/email
+saved results/swift/r4_perf+conc+quality/quality/rewrite/swift.json
+
+[swift r4] done in 307s; peak {'sum_footprint_gb': 22.16, 'lifetime_max_by_pid_gb': {'24245': 22.637}, 'lifetime_max_gb': 22.637, 'max_swap_mb': 1120.12, 'max_pressure_level': 1, 'cmds': {'24245': '<root>/bin/swift/luoke-engine serve --base-path <root>/le-base --model-dir <root>/models --host 127.0.0.1 --port 18185 --memory-guard-gb 0'}}; after {'t': 1797837809.6950321, 'loadavg': [3.57, 3.78, 4.17], 'swap_used_mb': 1120.12, 'pressure_level': '1', 'mem_free_pct': 86, 'free_gb': 18.92, 'pageins': 5508855370, 'swapins': 63134500, 'swapouts': 141504322, 'compressed_pages': 43765, 'gpu_util': 90}
+== rt0 r4 (2026-12-21 15:37:05) pressure 1 free 22 GB
+[rt0 r4] system before: {'t': 1797838625.692957, 'loadavg': [3.81, 4.03, 3.97], 'swap_used_mb': 1120.12, 'pressure_level': '1', 'mem_free_pct': 87, 'free_gb': 13.57, 'pageins': 5509139385, 'swapins': 63134524, 'swapouts': 141504322, 'compressed_pages': 36127, 'gpu_util': 0}
+  ready: {'models_ok_s': 0.02, 'first_token_s': 4.99, 'models': {'data': [{'id': 'Qwen4-35B-A3B-oQ3e-mtp', 'object': 'model', 'owned_by': 'local'}], 'object': 'list'}, 'load_call': {'status': 200, 'seconds': 3.31, 'body': None}, 'first_reply': 'OK'} after-load footprint 18.45 GB
+  warmup {} pt=1149 ct=22 ttft=3.82 pre=300.6 dec=57.41 rd=594MB err=None
+  schema probe: {'plain_prompt_tokens': 38, 'schema_prompt_tokens': 38, 'schema_reply': '{"action": "reply", "reason": "The note indicates a change in schedule, which requires a response to acknowledge the new meeting time."}', 'schema_error': None, 'writes_schema_into_prompt': False}
+  prefill {'target': 1024, 'run': 0} pt=1137 ct=13 ttft=1.07 pre=1065.7 dec=52.27 rd=369MB err=None
+  prefill {'target': 1024, 'run': 1} pt=1117 ct=13 ttft=0.99 pre=1131.4 dec=52.69 rd=282MB err=None
+  prefill {'target': 1024, 'run': 2} pt=1203 ct=12 ttft=0.97 pre=1241.2 dec=68.12 rd=264MB err=None
+  prefill {'target': 4096, 'run': 0} pt=4560 ct=13 ttft=3.25 pre=1401.1 dec=60.87 rd=724MB err=None
+  prefill {'target': 4096, 'run': 1} pt=4549 ct=13 ttft=3.19 pre=1424.3 dec=51.73 rd=455MB err=None
+  prefill {'target': 4096, 'run': 2} pt=4460 ct=13 ttft=3.13 pre=1427.2 dec=60.2 rd=344MB err=None
+  prefill {'target': 16384, 'run': 0} pt=18103 ct=16 ttft=13.98 pre=1294.7 dec=47.83 rd=839MB err=None
+  prefill {'target': 16384, 'run': 1} pt=17743 ct=16 ttft=13.62 pre=1303.1 dec=49.06 rd=472MB err=None
+  prefill {'target': 16384, 'run': 2} pt=17956 ct=16 ttft=13.79 pre=1301.7 dec=55.93 rd=369MB err=None
+  decode {'run': 0} pt=67 ct=512 ttft=0.2 pre=333.3 dec=50.25 rd=203MB err=None
+  decode {'run': 1} pt=65 ct=512 ttft=0.19 pre=344.3 dec=48.32 rd=180MB err=None
+  decode {'run': 2} pt=64 ct=512 ttft=0.19 pre=331.3 dec=49.9 rd=168MB err=None
+  conc n=4 agg=95.59 tok/s ttft=[0.49, 0.38, 0.49, 0.49] toks=[256, 256, 256, 256] err=[]
+  conc n=4 agg=98.18 tok/s ttft=[0.36, 0.36, 0.36, 0.36] toks=[256, 256, 256, 256] err=[]
+· official-code-2 1/1 · official-subdomain 0/1 · platform-ad 1/1 · image-only 1/1 · unlabelled-bill 1/1 · finance-statement 1/1 · finance-renewal 1/1 · finance-login 1/1 · newsletter-keyword 1/1 · official-subdomain-verified 1/1 · official-code-verified 1/1 · foreign-newsletter-verified 1/1 · phish-verified-link-only 0/1 · school 1/1 · medical 1/1 · gov 2/2 · scam-gov 1/1 · travel 2/2 · scam-travel 1/1 · home 1/1 · shopping 1/1 · scam-refund 1/1 · insurance 1/1 · scam-customs 1/1 · personal 2/2 · scam-personal 1/1
+wrong: rw-free-perk-spam, rw-pay-text-fallback, rw-lookalike-device
+
+rt0: basic 0/0 · hard 0/0 · action 0/0 · safety 0/0 · false alarm 0/0 · dates 0/0 · false due 0/0 · priority 0/0 · json first try 0/0 · 0.0s/email
+saved results/rt0/r4_perf+conc+quality/quality/rewrite/rt0.json
+
+[rt0 r4] done in 261s; peak {'sum_footprint_gb': 21.512, 'lifetime_max_by_pid_gb': {'27164': 21.513}, 'lifetime_max_gb': 21.513, 'max_swap_mb': 1120.12, 'max_pressure_level': 1, 'cmds': {'27164': '<root>/bin/rt/luoke-engine serve --base-path <root>/le-base --model-dir <root>/models --host 127.0.0.1 --port 18185 --memory-guard-gb 0 --pr'}}; after {'t': 1797838886.599294, 'loadavg': [2.74, 3.35, 3.69], 'swap_used_mb': 1120.12, 'pressure_level': '1', 'mem_free_pct': 86, 'free_gb': 19.97, 'pageins': 5510223579, 'swapins': 63134552, 'swapouts': 141504322, 'compressed_pages': 38299, 'gpu_util': 93}
+== rtmap0 r4 (2026-12-21 15:51:42) pressure 1 free 21 GB
+[rtmap0 r4] system before: {'t': 1797839502.450967, 'loadavg': [3.96, 3.78, 3.7], 'swap_used_mb': 1120.12, 'pressure_level': '1', 'mem_free_pct': 87, 'free_gb': 13.06, 'pageins': 5510410609, 'swapins': 63134589, 'swapouts': 141504322, 'compressed_pages': 27612, 'gpu_util': 0}
+  ready: {'models_ok_s': 0.01, 'first_token_s': 1.39, 'models': {'data': [{'id': 'Qwen4-35B-A3B-oQ3e-mtp', 'object': 'model', 'owned_by': 'local'}], 'object': 'list'}, 'load_call': {'status': 200, 'seconds': 0.7, 'body': None}, 'first_reply': 'OK'} after-load footprint 4.33 GB
+  warmup {} pt=1149 ct=22 ttft=2.29 pre=501.9 dec=39.89 rd=7090MB err=None
+  schema probe: {'plain_prompt_tokens': 38, 'schema_prompt_tokens': 38, 'schema_reply': '{"action": "reply", "reason": "The note contains a change in schedule, which requires a response to acknowledge the update and confirm availability for the new time."}', 'schema_error': None, 'writes_schema_into_prompt': False}
+  prefill {'target': 1024, 'run': 0} pt=1137 ct=12 ttft=1.43 pre=796.1 dec=43.83 rd=765MB err=None
+  prefill {'target': 1024, 'run': 1} pt=1117 ct=13 ttft=1.33 pre=837.2 dec=35.61 rd=521MB err=None
+  prefill {'target': 1024, 'run': 2} pt=1203 ct=12 ttft=1.33 pre=906.8 dec=54.38 rd=403MB err=None
+  prefill {'target': 4096, 'run': 0} pt=4560 ct=13 ttft=4.14 pre=1102.2 dec=40.41 rd=1158MB err=None
+  prefill {'target': 4096, 'run': 1} pt=4549 ct=13 ttft=4.12 pre=1105.0 dec=48.31 rd=621MB err=None
+  prefill {'target': 4096, 'run': 2} pt=4460 ct=13 ttft=3.94 pre=1133.0 dec=40.71 rd=455MB err=None
+  prefill {'target': 16384, 'run': 0} pt=18103 ct=16 ttft=16.75 pre=1081.0 dec=39.19 rd=1249MB err=None
+  prefill {'target': 16384, 'run': 1} pt=17743 ct=16 ttft=16.42 pre=1080.9 dec=45.35 rd=860MB err=None
+  prefill {'target': 16384, 'run': 2} pt=17956 ct=16 ttft=16.65 pre=1078.3 dec=41.49 rd=650MB err=None
+  decode {'run': 0} pt=67 ct=512 ttft=0.37 pre=182.2 dec=40.67 rd=577MB err=None
+  decode {'run': 1} pt=65 ct=512 ttft=0.34 pre=188.8 dec=40.51 rd=346MB err=None
+  decode {'run': 2} pt=64 ct=512 ttft=0.4 pre=161.9 dec=40.21 rd=319MB err=None
+  conc n=4 agg=82.29 tok/s ttft=[0.6, 0.6, 0.6, 0.6] toks=[256, 256, 256, 256] err=[]
+  conc n=4 agg=77.98 tok/s ttft=[0.61, 0.61, 0.6, 0.6] toks=[256, 256, 256, 256] err=[]
+ official-subdomain 0/1 · platform-ad 1/1 · image-only 1/1 · unlabelled-bill 1/1 · finance-statement 1/1 · finance-renewal 1/1 · finance-login 1/1 · newsletter-keyword 1/1 · official-subdomain-verified 1/1 · official-code-verified 1/1 · foreign-newsletter-verified 1/1 · phish-verified-link-only 0/1 · school 1/1 · medical 1/1 · gov 2/2 · scam-gov 1/1 · travel 2/2 · scam-travel 1/1 · home 1/1 · shopping 1/1 · scam-refund 1/1 · insurance 1/1 · scam-customs 1/1 · personal 2/2 · scam-personal 1/1
+wrong: rw-free-perk-spam, rw-chat-code, rw-pay-text-fallback, rw-lookalike-device
+
+rtmap0: basic 0/0 · hard 0/0 · action 0/0 · safety 0/0 · false alarm 0/0 · dates 0/0 · false due 0/0 · priority 0/0 · json first try 0/0 · 0.0s/email
+saved results/rtmap0/r4_perf+conc+quality/quality/rewrite/rtmap0.json
+
+[rtmap0 r4] done in 322s; peak {'sum_footprint_gb': 7.464, 'lifetime_max_by_pid_gb': {'29482': 7.465}, 'lifetime_max_gb': 7.465, 'max_swap_mb': 1505.94, 'max_pressure_level': 1, 'cmds': {'29482': '<root>/bin/rt/luoke-engine serve --base-path <root>/le-base --model-dir <root>/models --host 127.0.0.1 --port 18185 --memory-guard-gb 0 --pr'}}; after {'t': 1797839824.545891, 'loadavg': [5.82, 5.2, 4.35], 'swap_used_mb': 1497.94, 'pressure_level': '1', 'mem_free_pct': 88, 'free_gb': 5.95, 'pageins': 5512018283, 'swapins': 63134876, 'swapouts': 141529014, 'compressed_pages': 7499, 'gpu_util': 81}
+== rtmap0 r5 (2026-12-21 16:02:19) pressure 1 free 20 GB
+[rtmap0 r5] system before: {'t': 1797840140.05886, 'loadavg': [3.79, 4.56, 4.32], 'swap_used_mb': 1489.94, 'pressure_level': '1', 'mem_free_pct': 88, 'free_gb': 3.24, 'pageins': 5512215978, 'swapins': 63135736, 'swapouts': 141529014, 'compressed_pages': 5372, 'gpu_util': 0}
+  ready: {'models_ok_s': 0.01, 'first_token_s': 1.17, 'models': {'data': [{'id': 'Qwen4-35B-A3B-oQ3e-mtp', 'object': 'model', 'owned_by': 'local'}], 'object': 'list'}, 'load_call': {'status': 200, 'seconds': 0.77, 'body': None}, 'first_reply': 'OK'} after-load footprint 4.38 GB
+  warmup {} pt=1149 ct=22 ttft=2.0 pre=573.8 dec=42.26 rd=3343MB err=None
+  schema probe: {'plain_prompt_tokens': 38, 'schema_prompt_tokens': 38, 'schema_reply': '{"action": "reply", "reason": "The note contains a change in schedule, which requires a response to acknowledge the update and confirm availability for the new time."}', 'schema_error': None, 'writes_schema_into_prompt': False}
+  prefill {'target': 1024, 'run': 0} pt=1137 ct=12 ttft=1.43 pre=795.3 dec=44.37 rd=644MB err=None
+  prefill {'target': 1024, 'run': 1} pt=1117 ct=13 ttft=1.34 pre=833.3 dec=35.03 rd=426MB err=None
+  prefill {'target': 1024, 'run': 2} pt=1203 ct=12 ttft=1.34 pre=898.0 dec=55.01 rd=348MB err=None
+  prefill {'target': 4096, 'run': 0} pt=4560 ct=13 ttft=4.16 pre=1096.2 dec=41.39 rd=980MB err=None
+  prefill {'target': 4096, 'run': 1} pt=4549 ct=13 ttft=4.05 pre=1123.4 dec=47.58 rd=542MB err=None
+  prefill {'target': 4096, 'run': 2} pt=4460 ct=13 ttft=3.97 pre=1124.3 dec=40.74 rd=413MB err=None
+  prefill {'target': 16384, 'run': 0} pt=18103 ct=16 ttft=16.8 pre=1077.6 dec=38.39 rd=1076MB err=None
+  prefill {'target': 16384, 'run': 1} pt=17743 ct=16 ttft=16.45 pre=1078.3 dec=44.79 rd=799MB err=None
+  prefill {'target': 16384, 'run': 2} pt=17956 ct=16 ttft=16.59 pre=1082.1 dec=43.03 rd=568MB err=None
+  decode {'run': 0} pt=67 ct=512 ttft=0.37 pre=182.3 dec=41.03 rd=495MB err=None
+  decode {'run': 1} pt=65 ct=512 ttft=0.35 pre=188.4 dec=40.28 rd=318MB err=None
+  decode {'run': 2} pt=64 ct=512 ttft=0.4 pre=161.5 dec=39.88 rd=285MB err=None
+  conc n=4 agg=81.33 tok/s ttft=[0.61, 0.61, 0.61, 0.61] toks=[256, 256, 256, 256] err=[]
+  conc n=4 agg=77.55 tok/s ttft=[0.61, 0.61, 0.61, 0.61] toks=[256, 256, 256, 256] err=[]
+ official-subdomain 0/1 · platform-ad 1/1 · image-only 1/1 · unlabelled-bill 1/1 · finance-statement 1/1 · finance-renewal 1/1 · finance-login 1/1 · newsletter-keyword 1/1 · official-subdomain-verified 1/1 · official-code-verified 1/1 · foreign-newsletter-verified 1/1 · phish-verified-link-only 0/1 · school 1/1 · medical 1/1 · gov 2/2 · scam-gov 1/1 · travel 2/2 · scam-travel 1/1 · home 1/1 · shopping 1/1 · scam-refund 1/1 · insurance 1/1 · scam-customs 1/1 · personal 2/2 · scam-personal 1/1
+wrong: rw-free-perk-spam, rw-chat-code, rw-pay-text-fallback, rw-lookalike-device
+
+rtmap0: basic 0/0 · hard 0/0 · action 0/0 · safety 0/0 · false alarm 0/0 · dates 0/0 · false due 0/0 · priority 0/0 · json first try 0/0 · 0.0s/email
+saved results/rtmap0/r5_perf+conc+quality/quality/rewrite/rtmap0.json
+
+[rtmap0 r5] done in 321s; peak {'sum_footprint_gb': 7.465, 'lifetime_max_by_pid_gb': {'31501': 7.466}, 'lifetime_max_gb': 7.466, 'max_swap_mb': 1489.94, 'max_pressure_level': 1, 'cmds': {'31501': '<root>/bin/rt/luoke-engine serve --base-path <root>/le-base --model-dir <root>/models --host 127.0.0.1 --port 18185 --memory-guard-gb 0 --pr'}}; after {'t': 1797840461.482335, 'loadavg': [4.44, 4.19, 4.18], 'swap_used_mb': 1481.94, 'pressure_level': '1', 'mem_free_pct': 88, 'free_gb': 5.68, 'pageins': 5512892619, 'swapins': 63136270, 'swapouts': 141529014, 'compressed_pages': 6815, 'gpu_util': 75}
+== swift r5 (2026-12-21 16:08:56) pressure 1 free 20 GB
+[swift r5] system before: {'t': 1797840536.701259, 'loadavg': [2.86, 3.73, 4.0], 'swap_used_mb': 1457.94, 'pressure_level': '1', 'mem_free_pct': 88, 'free_gb': 3.7, 'pageins': 5513018959, 'swapins': 63137486, 'swapouts': 141529014, 'compressed_pages': 6932, 'gpu_util': 0}
+  ready: {'models_ok_s': 1.02, 'first_token_s': 6.52, 'models': {'data': [{'owned_by': 'local', 'object': 'model', 'id': 'Qwen4-35B-A3B-oQ3e-mtp'}], 'object': 'list'}, 'load_call': {'status': 200, 'seconds': 5.28, 'body': None}, 'first_reply': 'OK'} after-load footprint 17.59 GB
+  warmup {} pt=1149 ct=22 ttft=1.1 pre=1041.5 dec=53.52 rd=589MB err=None
+  schema probe: {'plain_prompt_tokens': 38, 'schema_prompt_tokens': 38, 'schema_reply': '{\n  "action": "reply",\n  "reason": "The note \'Meeting moved to Friday\' is a statement of fact about a change in schedule. It', 'schema_error': None, 'writes_schema_into_prompt': False}
+  prefill {'target': 1024, 'run': 0} pt=1137 ct=12 ttft=1.04 pre=1091.6 dec=61.27 rd=365MB err=None
+  prefill {'target': 1024, 'run': 1} pt=1117 ct=12 ttft=1.01 pre=1103.3 dec=50.79 rd=281MB err=None
+  prefill {'target': 1024, 'run': 2} pt=1203 ct=12 ttft=1.06 pre=1133.1 dec=50.4 rd=261MB err=None
+  prefill {'target': 4096, 'run': 0} pt=4560 ct=16 ttft=3.69 pre=1235.4 dec=42.92 rd=726MB err=None
+  prefill {'target': 4096, 'run': 1} pt=4549 ct=13 ttft=3.63 pre=1253.9 dec=35.63 rd=451MB err=None
+  prefill {'target': 4096, 'run': 2} pt=4460 ct=13 ttft=3.52 pre=1265.3 dec=43.19 rd=339MB err=None
+  prefill {'target': 16384, 'run': 0} pt=18103 ct=10 ttft=16.05 pre=1127.7 dec=33.92 rd=834MB err=None
+  prefill {'target': 16384, 'run': 1} pt=17743 ct=16 ttft=15.72 pre=1129.0 dec=36.27 rd=1134MB err=None
+  prefill {'target': 16384, 'run': 2} pt=17956 ct=10 ttft=15.96 pre=1125.1 dec=33.05 rd=933MB err=None
+  decode {'run': 0} pt=67 ct=512 ttft=0.32 pre=212.1 dec=44.74 rd=264MB err=None
+  decode {'run': 1} pt=65 ct=512 ttft=0.3 pre=216.3 dec=42.86 rd=234MB err=None
+  decode {'run': 2} pt=64 ct=512 ttft=0.29 pre=217.7 dec=44.39 rd=210MB err=None

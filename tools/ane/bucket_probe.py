@@ -9,7 +9,7 @@
     python3 tools/ane/bucket_probe.py apply --table tools/ane/profiles/embeddinggemma2.json --package <包目录>
 
 probe：
-- 插件用实验室包的 `--ane-profile '*'` 起：不管清单里有没有 profiles，各档都编、都量。
+- 插件用以前 Swift 实现的实验室包的 `--ane-profile '*'` 起（现在的引擎没有这个开关，见 docs/plugins.md）：不管清单里有没有 profiles，各档都编、都量。
 - 每档一次调用：一条截到正好 seq 个 token 的文字（只比 seq 长一点，分词的用时不盖过算的用时），单独一次请求（神经引擎上就是这一档的一次调用）；GPU 上同样的请求。
   记两边答复里的 `ms`（引擎里从收到请求到算完）的中位和 p90，头一次加载（为神经引擎编译）的秒数取自 ping 的 `load_secs`。
 - 定 `use`：神经引擎的中位不超过 GPU 的 k 倍的档位（k 默认 2：神经引擎省电、把 GPU 空给大模型，慢一点也划算；取多少由产品定）。

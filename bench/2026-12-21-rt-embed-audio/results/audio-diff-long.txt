@@ -1,0 +1,6 @@
+ready: reference audio=None, new audio=True
+ 1.0 12.00 s 16000 Hz 1 ch int16      errors embed_failed / None {'max_audio_secs': 30}
+ 2.0 20.00 s 16000 Hz 1 ch int16      errors embed_failed / None {'max_audio_secs': 30}
+ 3.0 30.00 s 44100 Hz 1 ch int16      errors embed_failed / None {'max_audio_secs': 30}
+ 4.0 45.00 s 16000 Hz 1 ch int16      errors embed_failed / None {'max_audio_secs': 60}
+sounds with a vector from both: 0, within 0.001: 0, largest difference 0.000000; entries with the same error: 0, answered differently: 4

@@ -1,0 +1,6 @@
+{
+ "delta_t1/CPU_AND_NE": 0.389,
+ "delta_t1/CPU_ONLY": 0.34,
+ "attn_t1/CPU_AND_NE": 1.4,
+ "attn_t1/CPU_ONLY": 1.102
+}

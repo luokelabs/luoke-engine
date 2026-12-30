@@ -1,0 +1,46 @@
+CPU_AND_NE {"delta_t1": {"ms": 1.306, "load": 0.07}, "delta_t8": {"ms": 1.484, "load": 0.04}, "attn_t1": {"ms": 1.734, "load": 0.04}, "attn_t8": {"ms": 1.688, "load": 0.04}}
+footprint MB {"start": 18.8, "import": 291.0, "loaded_delta_t1": 318.9, "ran_delta_t1": 327.5, "loaded_delta_t8": 327.6, "ran_delta_t8": 333.5, "loaded_attn_t1": 333.5, "ran_attn_t1": 348.0, "loaded_attn_t8": 348.0, "ran_attn_t8": 362.4}
+======================================================================
+python [pid]: 64-bit    Footprint: 346 MB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+ 170 MB        0 B          0 B         47    Malloc Small
+ 124 MB        0 B          0 B        135    Untagged
+  20 MB        0 B          0 B          5    Malloc Large
+  13 MB        0 B          0 B         38    Owned physical footprint (unmapped)
+5824 KB        0 B          0 B         19    IOSurface
+5628 KB      32 KB          0 B        480    __DATA
+5360 KB        0 B          0 B        461    __DATA_CONST
+1264 KB        0 B          0 B         10    Malloc Metadata
+ 689 KB        0 B          0 B          1    page table
+ 489 KB        0 B          0 B        301    __DATA_DIRTY
+ 272 KB        0 B          0 B          8    Stack
+ 208 KB        0 B          0 B          1    Malloc Tiny
+ 190 KB        0 B          0 B       1027    unused dyld shared cache area
+ 112 KB        0 B          0 B          4    __TPRO_CONST
+  96 KB        0 B          0 B          1    Dyld Private Memory
+  47 KB        0 B          0 B          1    __OBJC_RW
+  46 KB        0 B          0 B        180    __AUTH
+  32 KB        0 B          0 B          1    Activity Tracing
+  16 KB        0 B          0 B          1    Deferred Reclaim
+  16 KB        0 B          0 B          1    Malloc Nano
+  16 KB        0 B          0 B          1    OS Alloc Once
+  16 KB        0 B          0 B          1    IOKit
+    0 B      74 MB       233 MB          6    Owned physical footprint (unmapped) (neural) (nofootprint)
+    0 B      53 MB          0 B        530    __TEXT
+    0 B    5584 KB          0 B        121    __LINKEDIT
+    0 B     464 KB          0 B          5    mapped file
+    0 B        0 B          0 B          1    __OBJC_RO
+    0 B        0 B          0 B          1    __FONT_DATA
+    0 B        0 B          0 B          1    __CTF
+    0 B        0 B          0 B        345    __AUTH_CONST
+    0 B        0 B          0 B          1    Neural Engine
+    ---        ---          ---        ---    ---
+ 346 MB     133 MB       233 MB       3737    TOTAL
+
+CPU_AND_GPU {"delta_t1": {"ms": 2.293, "load": 0.25}, "delta_t8": {"ms": 1.831, "load": 0.19}, "attn_t1": {"ms": 5.756, "load": 0.22}, "attn_t8": {"ms": 3.686, "load": 0.22}}
+footprint MB {"start": 18.8, "import": 290.8, "loaded_delta_t1": 311.8, "ran_delta_t1": 364.5, "loaded_delta_t8": 416.8, "ran_delta_t8": 448.4, "loaded_attn_t1": 423.4, "ran_attn_t1": 469.6, "loaded_attn_t8": 447.9, "ran_attn_t8": 484.8}
+CPU_ONLY {"delta_t1": {"ms": 1.234, "load": 0.15}, "delta_t8": {"ms": 1.522, "load": 0.14}, "attn_t1": {"ms": 1.807, "load": 0.16}, "attn_t8": {"ms": 2.483, "load": 0.16}}
+footprint MB {"start": 18.9, "import": 291.8, "loaded_delta_t1": 309.1, "ran_delta_t1": 316.8, "loaded_delta_t8": 314.7, "ran_delta_t8": 319.3, "loaded_attn_t1": 322.4, "ran_attn_t1": 331.1, "loaded_attn_t8": 326.9, "ran_attn_t8": 340.1}

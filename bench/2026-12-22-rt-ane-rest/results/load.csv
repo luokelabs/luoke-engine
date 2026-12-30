@@ -1,0 +1,4 @@
+run,module,audio_f128,audio_f512,audio_f1120,embed_s128,embed_s256,embed_s512,embed_s1024,embed_s2048,load_wait_secs,audio_load_wait_secs,ready_secs
+rt-ane,rt,18.9,28.5,52.7,205.5,154.3,129.5,120.3,166.7,874.7,,3.35
+swift-ane,swift,,,,201.0,154.7,132.1,124.8,167.9,780.2,889.4,1.29
+rt-ane-again,rt,0.4,0.4,0.9,0.8,0.8,0.7,0.7,0.7,4.0,,3.41

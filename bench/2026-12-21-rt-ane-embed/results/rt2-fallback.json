@@ -1,0 +1,63 @@
+{
+ "while_loading": {
+  "ready": {
+   "ready": true,
+   "dims": 768,
+   "module": "rt",
+   "media": false,
+   "backend": "ane",
+   "ane": "ok",
+   "ane_profile": "Apple M6",
+   "cache_limit_mb": 512,
+   "active_mb": 516,
+   "cache_mb": 0,
+   "peak_mb": 516
+  },
+  "ping": {
+   "ok": true,
+   "dims": 768,
+   "backend": "ane",
+   "ane": "ok",
+   "ane_functions": {
+    "loaded": 0,
+    "total": 5,
+    "loading": "embed_s128",
+    "loading_secs": 0.1,
+    "load_secs": {}
+   },
+   "ane_profile": "Apple M6",
+   "active_mb": 516,
+   "cache_mb": 12,
+   "peak_mb": 528
+  },
+  "path_early": "builtin",
+  "path_late": "ane-embeddinggemma2@1.0.1-dev1",
+  "max_abs_diff": 0.001322910189628601,
+  "dot": 0.9995338929048232
+ },
+ "wrong_pin": {
+  "ready": {
+   "ready": true,
+   "dims": 768,
+   "module": "rt",
+   "media": false,
+   "backend": "mlx",
+   "ane": "plugin_pin",
+   "cache_limit_mb": 512,
+   "active_mb": 516,
+   "cache_mb": 5,
+   "peak_mb": 521
+  },
+  "ping": {
+   "ok": true,
+   "dims": 768,
+   "backend": "mlx",
+   "ane": "plugin_pin",
+   "active_mb": 516,
+   "cache_mb": 15,
+   "peak_mb": 530
+  },
+  "path": "builtin",
+  "max_abs_diff_to_gpu": 0.0
+ }
+}

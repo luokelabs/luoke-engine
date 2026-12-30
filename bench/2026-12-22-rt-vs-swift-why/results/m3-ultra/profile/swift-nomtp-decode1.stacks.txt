@@ -1,0 +1,23 @@
+Thread_39664877: scheduler: 2988 samples, waiting 1484 (50%), on CPU 1504 (50%)
+  of the waiting, on a GPU event: 287 (10% of samples)
+  under eval_impl: 2005 (67%), on CPU 1056 (35.3%)
+  under gpu::eval: 914 (31%), on CPU 871 (29.1%)
+  under DiskRows: 29 (1%), on CPU 19 (0.6%)
+  under Drafter: 0 (0%), on CPU 0 (0.0%)
+  under PrefixCache: 0 (0%), on CPU 0 (0.0%)
+  under checkpoint: 0 (0%), on CPU 0 (0.0%)
+  kinds: MLX 413 (27%), malloc/free 332 (22%), libc, kernel calls 216 (14%), Metal and GPU driver 216 (14%), Swift/ObjC runtime 169 (11%), engine code 127 (8%), other 31 (2%)
+  self    78  _xzm_free
+  self    69  mlx::core::eval_impl(std::vector<mlx::core::array>, bool)
+  self    67  <deduplicated_symbol>
+  self    55  _xzm_xzone_malloc
+  self    53  _platform_memset
+  self    52  _platform_memmove
+  self    51  AGX::ComputeContext<AGX::G15::Encoders, AGX::G15::Classes, AGX::G15::ObjClasses, AGX::G15::CommandEncoding, AG
+  self    29  _free
+  self    27  std::__hash_table<std::shared_ptr<mlx::core::allocator::Data>>::__emplace_unique_key_args<std::shared_ptr<mlx:
+  self    25  mlx::core::metal::CommandEncoder::set_input_array(mlx::core::array const&, int, long long)
+  self    24  malloc_type_malloc
+  self    21  std::__hash_table<void const*>::__emplace_unique_key_args<void const*, void const*>(void const* const&, void c
+  self    20  operator new(unsigned long)
+  self    20  mlx::core::array::~array()

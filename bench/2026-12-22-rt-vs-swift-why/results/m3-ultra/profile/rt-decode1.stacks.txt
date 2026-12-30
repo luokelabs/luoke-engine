@@ -1,0 +1,23 @@
+Thread_39708344: Qwen4-35B-A3B-oQ3e-mtp: 2961 samples, waiting 1753 (59%), on CPU 1208 (41%)
+  of the waiting, on a GPU event: 379 (13% of samples)
+  under eval_impl: 2078 (70%), on CPU 930 (31.4%)
+  under gpu::eval: 782 (26%), on CPU 739 (25.0%)
+  under 5table: 19 (1%), on CPU 3 (0.1%)
+  under 3mtp: 0 (0%), on CPU 0 (0.0%)
+  under 5store: 0 (0%), on CPU 0 (0.0%)
+  under yield_point: 111 (4%), on CPU 27 (0.9%)
+  kinds: MLX 408 (34%), malloc/free 263 (22%), Metal and GPU driver 219 (18%), libc, kernel calls 162 (13%), engine code 109 (9%), Swift/ObjC runtime 29 (2%), other 18 (1%)
+  self    77  _xzm_free
+  self    74  AGX::ComputeContext<AGX::G15::Encoders, AGX::G15::Classes, AGX::G15::ObjClasses, AGX::G15::CommandEncoding, AG
+  self    60  mlx::core::eval_impl(std::vector<mlx::core::array>, bool)
+  self    54  _xzm_xzone_malloc
+  self    44  _platform_memmove
+  self    41  <deduplicated_symbol>
+  self    32  std::__hash_table<void const*>::__emplace_unique_key_args<void const*, void const*>(void const* const&, void c
+  self    29  mlx::core::BufferCache<MTL::Buffer>::reuse_from_cache(unsigned long)
+  self    27  _free
+  self    25  mlx::core::array::release(std::shared_ptr<mlx::core::array::ArrayDesc>)
+  self    17  _platform_memset
+  self    15  objc_msgSend
+  self    15  std::__hash_table<std::__hash_value_type<void const*, NS::SharedPtr<MTL::Fence>>>::find<void const*>(void cons
+  self    14  mach_continuous_time

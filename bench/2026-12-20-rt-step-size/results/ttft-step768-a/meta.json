@@ -1,0 +1,84 @@
+{
+ "label": "step768-a",
+ "note": "",
+ "model": "Qwen4-35B-A3B-oQ3e-mtp",
+ "serve_args": "--qwen4-experts-dir <experts> --qwen4-experts-gb 4 --prefill-step-size 768",
+ "engine_version": "0.1.7",
+ "engine_sha256": "44a2c19781e7bcc452238050be59355348a27ba09e2a8699fa6d7008e08d6d24",
+ "machine": "arm64",
+ "macos": "27.0.1",
+ "started": "2026-12-20 21:46:48",
+ "load_start": [
+  2.4443359375,
+  3.04833984375,
+  3.015625
+ ],
+ "args": {
+  "model": "Qwen4-35B-A3B-oQ3e-mtp",
+  "label": "step768-a",
+  "note": "",
+  "serve_args": "--qwen4-experts-dir <experts> --qwen4-experts-gb 4 --prefill-step-size 768",
+  "scenarios": [
+   "stall",
+   "cutin"
+  ],
+  "concurrency": [
+   1
+  ],
+  "bursts": 6,
+  "stall_decoders": [
+   1,
+   4
+  ],
+  "long_tokens": 16384,
+  "cutin_after": 1.0,
+  "prefill_lengths": [
+   128,
+   256,
+   512,
+   1024,
+   2048,
+   4096
+  ],
+  "rounds": 3,
+  "closed_requests": 24,
+  "system_tokens": 600,
+  "user_tokens": 250,
+  "short_max_tokens": 64,
+  "decoder_max_tokens": 6000,
+  "decoder_prompt": "请写一部长篇连载小说，从第一章写起，一章接一章往下写，每章不少于一千字，中间不要停，不要总结，不要向我提问。",
+  "mixed_clients": 16,
+  "mixed_long": 4,
+  "mixed_long_requests": 2,
+  "mixed_long_max_tokens": 16,
+  "open_decoders": 8,
+  "open_seconds": 48.0,
+  "open_short_rate": 1.0,
+  "seed": 20261202
+ },
+ "serve_command": [
+  "serve",
+  "--base-path",
+  "--model-dir",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "59911",
+  "--memory-guard-gb",
+  "0",
+  "--qwen4-experts-dir",
+  "<experts>",
+  "--qwen4-experts-gb",
+  "4",
+  "--prefill-step-size",
+  "768",
+  "--max-concurrent-requests",
+  "5"
+ ],
+ "finished": "2026-12-20 21:50:44",
+ "load_end": [
+  3.353515625,
+  3.48779296875,
+  3.24267578125
+ ]
+}

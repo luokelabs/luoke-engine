@@ -1,0 +1,25 @@
+ 1.0 text             difference 0.000114 dot 1.000004
+ 2.0 png budget 280   difference 0.001074 dot 0.999930
+ 3.0 png budget 280   difference 0.000644 dot 0.999989
+ 3.1 png budget 280   difference 0.000673 dot 0.999983
+ 3.2 png budget 280   difference 0.000599 dot 0.999952
+ 4.0 png budget 70    difference 0.001073 dot 0.999978
+ 4.1 png budget 140   difference 0.000885 dot 1.000055
+ 4.2 png budget 560   difference 0.000559 dot 0.999978
+ 4.3 png budget 1120  difference 0.000584 dot 0.999984
+ 5.0 jpeg budget 280  difference 0.006946 dot 0.999024
+ 5.1 jpeg budget 280  difference 0.009803 dot 0.997360
+ 5.2 jpeg budget 280  difference 0.005289 dot 0.998838
+ 5.3 jpeg budget 280  difference 0.004287 dot 0.999355
+ 6.0 text             difference 0.000065 dot 0.999997
+ 6.1 png budget 140   difference 0.000887 dot 0.999977
+ 6.2 text             difference 0.000105 dot 1.000106
+ 6.3 jpeg budget 70   difference 0.005365 dot 0.999129
+ 7.0 png budget 100   errors image_unreadable / image_unreadable
+ 7.1 other budget 280 errors image_unreadable / image_unreadable
+ 7.2 other budget 280 errors image_unreadable / image_unreadable
+ 7.3 video            errors None / None
+ 7.4 other budget None errors None / None
+ 7.5 png budget None  errors image_unreadable / image_unreadable
+ 7.6 text             difference 0.000077 dot 1.000045
+10.0 text             difference 0.000631 dot 1.000002

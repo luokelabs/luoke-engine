@@ -1,0 +1,56 @@
+luoke-engine 0.1.7 on 127.0.0.1:53655, models in <root>/models, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 512 MB, image cache 128 MB, wired limit set 24 GB, conv state copy off, mlx cache default, batch calibration off, attention cache reserve off, drafts ≤16, draft calibration on, qwen4 mtp on, fused attention default, json default, prefix snapshots off, prefix eviction default, grammar lazy, grammar cache unbounded, small-batch kernel on (by GPU), connections ≤512, open files 2048
+07:44:28 attention warm-up Qwen4-35B-A3B-oQ3e-mtp: 0.00s
+07:44:30 draft calibration Qwen4-35B-A3B-oQ3e-mtp: 1 pos 25.4ms, 2 pos 29.2ms, 3 pos 33.7ms, 4 pos 36.5ms, 5 pos 40.0ms, 6 pos 44.3ms, 8 pos 49.7ms, 12 pos 67.1ms, 16 pos 79.5ms, 24 pos 101.1ms, 32 pos 114.6ms
+07:44:30 qwen4 mtp Qwen4-35B-A3B-oQ3e-mtp: loaded (0.45 GB)
+07:44:30 load phases Qwen4-35B-A3B-oQ3e-mtp: graph 0.51s, first pass 2.30s, attention warm-up 0.00s, batch calibration -, draft calibration 2.15s, read from disk 14.96 GB
+07:44:30 loaded Qwen4-35B-A3B-oQ3e-mtp in 5.1s (15.98 GB, active 15.99 GB, batch ≤8, prefill step 2048, prefix cache 512 MB)
+07:44:31 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=system tokens=709 bytes=83020288 (now 1 entries, 79.2 of 512 MB)
+07:44:31 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=user tokens=768 bytes=84557824 (now 2 entries, 159.8 of 512 MB)
+07:44:32 chat 49c661 qwen4 mtp: 16 tokens in 9 passes, 6/8 guesses accepted, its cache from position 0 (784 positions)
+07:44:32 chat 49c661 model=Qwen4-35B-A3B-oQ3e-mtp prompt=770 cached=0 dropped=0 out=16 blank=0 ttft=1.02s wall=1.33s decode=47.8tok/s outcome=ok
+07:44:32 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=assistant tokens=785 bytes=83124736 (now 3 entries, 239.1 of 512 MB)
+07:44:32 chat b61b8c qwen4 mtp: 16 tokens in 8 passes, 7/7 guesses accepted, its cache carried over with the prefix cache (990 positions)
+07:44:32 tool call dropped
+07:44:32 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=assistant tokens=991 bytes=88001536 (now 4 entries, 323.0 of 512 MB)
+07:44:32 chat b61b8c model=Qwen4-35B-A3B-oQ3e-mtp prompt=976 cached=768 dropped=0 out=16 blank=0 ttft=0.38s wall=0.65s decode=54.6tok/s outcome=ok
+07:44:33 tool call dropped
+07:44:33 chat 924be6 qwen4 mtp: 16 tokens in 9 passes, 6/9 guesses accepted, its cache from position 991 (179 positions)
+07:44:33 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=assistant tokens=1170 bytes=92240896 (now 5 entries, 411.0 of 512 MB)
+07:44:33 chat 924be6 model=Qwen4-35B-A3B-oQ3e-mtp prompt=1155 cached=991 dropped=0 out=16 blank=0 ttft=0.34s wall=0.67s decode=44.9tok/s outcome=ok
+07:44:34 chat 72c795 qwen4 mtp: 16 tokens in 9 passes, 6/8 guesses accepted, its cache from position 1170 (151 positions)
+07:44:34 tool call dropped
+07:44:34 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=assistant tokens=1322 bytes=95840256 (now 6 entries, 502.4 of 512 MB)
+07:44:34 chat 72c795 model=Qwen4-35B-A3B-oQ3e-mtp prompt=1307 cached=1170 dropped=0 out=16 blank=0 ttft=0.50s wall=0.82s decode=46.9tok/s outcome=ok
+07:44:35 chat d3b855 qwen4 mtp: 16 tokens in 9 passes, 6/9 guesses accepted, its cache from position 1322 (170 positions)
+07:44:35 tool call dropped
+07:44:35 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=assistant tokens=1492 bytes=99867136 (now 7 entries, 597.6 of 512 MB)
+07:44:35 prefix cache Qwen4-35B-A3B-oQ3e-mtp: evicted kind=system tokens=709 bytes=83020288 why=bytes (now 6 entries, 518.4 of 512 MB)
+07:44:35 chat d3b855 model=Qwen4-35B-A3B-oQ3e-mtp prompt=1477 cached=1322 dropped=0 out=16 blank=0 ttft=0.32s wall=0.65s decode=44.8tok/s outcome=ok
+07:44:35 prefix cache Qwen4-35B-A3B-oQ3e-mtp: evicted kind=assistant tokens=785 bytes=83124736 why=bytes (now 5 entries, 439.2 of 512 MB)
+07:44:35 chat a1e40a qwen4 mtp: 16 tokens in 9 passes, 6/8 guesses accepted, its cache from position 1492 (179 positions)
+07:44:35 tool call dropped
+07:44:35 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=assistant tokens=1672 bytes=104126976 (now 6 entries, 538.5 of 512 MB)
+07:44:35 chat a1e40a model=Qwen4-35B-A3B-oQ3e-mtp prompt=1657 cached=1492 dropped=0 out=16 blank=0 ttft=0.33s wall=0.65s decode=46.3tok/s outcome=ok
+07:44:35 prefix cache Qwen4-35B-A3B-oQ3e-mtp: evicted kind=user tokens=768 bytes=84557824 why=bytes (now 5 entries, 457.8 of 512 MB)
+07:44:36 tool call dropped
+07:44:36 chat 084bde qwen4 mtp: 16 tokens in 8 passes, 7/8 guesses accepted, its cache from position 1492 (353 positions)
+07:44:36 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=assistant tokens=1845 bytes=108225536 (now 6 entries, 561.0 of 512 MB)
+07:44:36 chat 084bde model=Qwen4-35B-A3B-oQ3e-mtp prompt=1830 cached=1492 dropped=0 out=16 blank=0 ttft=0.47s wall=0.76s decode=51.1tok/s outcome=ok
+07:44:36 prefix cache Qwen4-35B-A3B-oQ3e-mtp: evicted kind=assistant tokens=1672 bytes=104126976 why=bytes (now 5 entries, 461.7 of 512 MB)
+07:44:37 chat 5fb3a4 qwen4 mtp: 16 tokens in 8 passes, 7/8 guesses accepted, its cache from position 1845 (124 positions)
+07:44:37 tool call dropped
+07:44:37 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=assistant tokens=1969 bytes=111161856 (now 6 entries, 567.8 of 512 MB)
+07:44:37 chat 5fb3a4 model=Qwen4-35B-A3B-oQ3e-mtp prompt=1954 cached=1845 dropped=0 out=16 blank=0 ttft=0.39s wall=0.68s decode=51.4tok/s outcome=ok
+07:44:37 prefix cache Qwen4-35B-A3B-oQ3e-mtp: evicted kind=assistant tokens=991 bytes=88001536 why=bytes (now 5 entries, 483.8 of 512 MB)
+07:44:39 chat 7782d2 qwen4 mtp: 16 tokens in 8 passes, 7/7 guesses accepted, its cache from position 1845 (1770 positions)
+07:44:39 tool call dropped
+07:44:39 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=assistant tokens=3616 bytes=150163456 (now 6 entries, 627.0 of 512 MB)
+07:44:39 chat 7782d2 model=Qwen4-35B-A3B-oQ3e-mtp prompt=3601 cached=1845 dropped=0 out=16 blank=0 ttft=1.55s wall=1.84s decode=51.9tok/s outcome=ok
+07:44:39 prefix cache Qwen4-35B-A3B-oQ3e-mtp: evicted kind=assistant tokens=1170 bytes=92240896 why=bytes (now 5 entries, 539.1 of 512 MB)
+07:44:39 prefix cache Qwen4-35B-A3B-oQ3e-mtp: evicted kind=assistant tokens=1322 bytes=95840256 why=bytes (now 4 entries, 447.7 of 512 MB)
+07:44:40 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=user tokens=3644 bytes=155102720 (now 5 entries, 595.6 of 512 MB)
+07:44:40 prefix cache Qwen4-35B-A3B-oQ3e-mtp: evicted kind=assistant tokens=1969 bytes=111161856 why=bytes (now 4 entries, 489.6 of 512 MB)
+07:44:41 chat ced810 qwen4 mtp: 16 tokens in 8 passes, 7/8 guesses accepted, its cache from position 1845 (1816 positions)
+07:44:41 chat ced810 model=Qwen4-35B-A3B-oQ3e-mtp prompt=3646 cached=1845 dropped=0 out=16 blank=0 ttft=1.77s wall=2.08s decode=48.1tok/s outcome=ok
+07:44:41 prefix cache Qwen4-35B-A3B-oQ3e-mtp: stored kind=assistant tokens=3661 bytes=151228416 (now 5 entries, 633.8 of 512 MB)
+07:44:41 prefix cache Qwen4-35B-A3B-oQ3e-mtp: evicted kind=assistant tokens=3616 bytes=150163456 why=bytes (now 4 entries, 490.6 of 512 MB)

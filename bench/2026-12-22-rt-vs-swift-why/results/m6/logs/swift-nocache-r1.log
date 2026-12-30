@@ -1,0 +1,26 @@
+luoke-engine 0.1.7 on 127.0.0.1:18190, models in <root>/models, ceiling 0.0 GB, batch ≤8, prefill step 2048, prefill slice 512, prefix cache 0 MB, image cache 128 MB, wired limit set 24 GB, conv state copy off, mlx cache default, batch calibration off, attention cache reserve off, drafts ≤16, draft calibration on, qwen4 mtp on, fused attention default, json default, prefix snapshots off, prefix eviction default, grammar lazy, grammar cache unbounded, small-batch kernel on (by GPU), connections ≤512, open files 2048
+07:56:37 attention warm-up Qwen4-35B-A3B-oQ3e-mtp: 0.00s
+07:56:39 draft calibration Qwen4-35B-A3B-oQ3e-mtp: 1 pos 26.3ms, 2 pos 29.6ms, 3 pos 33.4ms, 4 pos 37.0ms, 5 pos 40.3ms, 6 pos 45.2ms, 8 pos 49.9ms, 12 pos 66.5ms, 16 pos 80.5ms, 24 pos 102.4ms, 32 pos 115.5ms
+07:56:39 qwen4 mtp Qwen4-35B-A3B-oQ3e-mtp: loaded (0.45 GB)
+07:56:39 load phases Qwen4-35B-A3B-oQ3e-mtp: graph 0.54s, first pass 2.32s, attention warm-up 0.00s, batch calibration -, draft calibration 2.17s, read from disk 15.02 GB
+07:56:39 loaded Qwen4-35B-A3B-oQ3e-mtp in 5.1s (15.98 GB, active 15.99 GB, batch ≤8, prefill step 2048, prefix cache 0 MB)
+07:56:40 chat 20a11e qwen4 mtp: 16 tokens in 8 passes, 7/7 guesses accepted, its cache from position 0 (854 positions)
+07:56:40 chat 20a11e model=Qwen4-35B-A3B-oQ3e-mtp prompt=840 cached=0 dropped=0 out=16 blank=0 ttft=0.93s wall=1.20s decode=54.8tok/s outcome=ok
+07:56:42 chat d02f02 qwen4 mtp: 13 tokens in 6 passes, 6/6 guesses accepted, its cache from position 0 (867 positions)
+07:56:42 chat d02f02 model=Qwen4-35B-A3B-oQ3e-mtp prompt=855 cached=0 dropped=0 out=13 blank=0 ttft=0.89s wall=1.10s decode=55.8tok/s outcome=ok
+07:56:43 chat 70fc54 qwen4 mtp: 12 tokens in 7 passes, 4/7 guesses accepted, its cache from position 0 (859 positions)
+07:56:43 chat 70fc54 model=Qwen4-35B-A3B-oQ3e-mtp prompt=848 cached=0 dropped=0 out=12 blank=0 ttft=0.87s wall=1.13s decode=42.0tok/s outcome=ok
+07:56:54 chat 176c17 qwen4 mtp: 512 tokens in 316 passes, 195/315 guesses accepted, its cache from position 0 (577 positions)
+07:56:54 chat 176c17 model=Qwen4-35B-A3B-oQ3e-mtp prompt=67 cached=0 dropped=0 out=512 blank=0 ttft=0.32s wall=11.64s decode=45.1tok/s outcome=ok
+07:57:06 chat a397bb qwen4 mtp: 512 tokens in 325 passes, 186/325 guesses accepted, its cache from position 0 (576 positions)
+07:57:06 chat a397bb model=Qwen4-35B-A3B-oQ3e-mtp prompt=65 cached=0 dropped=0 out=512 blank=0 ttft=0.30s wall=12.11s decode=43.3tok/s outcome=ok
+07:57:18 chat 563395 qwen4 mtp: 512 tokens in 318 passes, 193/317 guesses accepted, its cache from position 0 (574 positions)
+07:57:18 chat 563395 model=Qwen4-35B-A3B-oQ3e-mtp prompt=64 cached=0 dropped=0 out=512 blank=0 ttft=0.29s wall=11.66s decode=44.9tok/s outcome=ok
+07:57:21 chat 06f9de qwen4 mtp: 1 tokens in 0 passes, 0/0 guesses accepted, its cache from position 0 (4176 positions)
+07:57:21 chat 06f9de model=Qwen4-35B-A3B-oQ3e-mtp prompt=4177 cached=0 dropped=0 out=1 blank=0 ttft=3.34s wall=3.34s decode=0.0tok/s outcome=ok
+07:57:25 chat 5fd925 qwen4 mtp: 1 tokens in 0 passes, 0/0 guesses accepted, its cache from position 0 (4274 positions)
+07:57:25 chat 5fd925 model=Qwen4-35B-A3B-oQ3e-mtp prompt=4275 cached=0 dropped=0 out=1 blank=0 ttft=3.31s wall=3.31s decode=0.0tok/s outcome=ok
+07:57:39 chat 63b9b9 qwen4 mtp: 1 tokens in 0 passes, 0/0 guesses accepted, its cache from position 0 (16739 positions)
+07:57:39 chat 63b9b9 model=Qwen4-35B-A3B-oQ3e-mtp prompt=16740 cached=0 dropped=0 out=1 blank=0 ttft=14.59s wall=14.59s decode=0.0tok/s outcome=ok
+07:57:54 chat 459bcd qwen4 mtp: 1 tokens in 0 passes, 0/0 guesses accepted, its cache from position 0 (16547 positions)
+07:57:54 chat 459bcd model=Qwen4-35B-A3B-oQ3e-mtp prompt=16548 cached=0 dropped=0 out=1 blank=0 ttft=14.48s wall=14.48s decode=0.0tok/s outcome=ok

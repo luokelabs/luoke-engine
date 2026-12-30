@@ -13,7 +13,7 @@
   bench    每个函数单独调用的用时（Core ML，CPU_AND_NE），写进清单的 bench.ane_calls
 
 产物：<包目录>/model.mlpackage、model.mlmodelc、ane.json（清单：函数和档位、输入输出、模型文件哈希、各步结果）。
-引擎只读 ane.json 和 model.mlmodelc（Sources/LuokeEngine/ANE/）。插件目录还要 plugin.json，由 tools/plugin_manifest.py 生成。
+引擎只读 ane.json 和 model.mlmodelc（rt/src/ane.rs）。插件目录还要 plugin.json，由 tools/plugin_manifest.py 生成。
 转换的环境（torch + coremltools）见同目录的 requirements.txt 和 README.md，不进引擎包。
 """
 from __future__ import annotations
@@ -347,7 +347,7 @@ def main() -> None:
         # 只在转换时写：只做 verify / bench 时不动（换一台机器核，built_on、lut 还是转换时的）
         man.update({"format": FORMAT, "adapter": a.adapter, "kind": adapter.KIND, "backend": "coreml", "lut": a.lut,
                     "model": {"dir": os.path.basename(os.path.normpath(a.model))},
-                    "min_macos_product": "27.0",      # 产品里只在 macOS 27 及以上用神经引擎；实验室包可以越过（--ane-below-minimum-os）
+                    "min_macos_product": "27.0",      # 只在 macOS 27 及以上用神经引擎
                     "built_on": {"macos": platform.mac_ver()[0], "machine": platform.machine(), "coremltools": ct.__version__,
                                  "torch": torch.__version__, "python": platform.python_version()}})
         log(f"build：{a.adapter} ← {a.model}")

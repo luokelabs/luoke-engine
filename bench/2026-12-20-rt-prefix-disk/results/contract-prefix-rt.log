@@ -1,0 +1,21 @@
+00:21 waiting, held by user (pid 74774) since 12-21 00:19, until 12-21 01:19: mlx-rt tests
+00:25 waiting, held by user (pid 88677) since 12-21 00:25, until 12-21 00:40: mlx-rt: audio embedding tests
+test_01_restart_reuses_the_system_prompt_and_answers_the_same (contract.test_contract.PrefixDiskTest) ... ok
+test_02_off_with_zero_and_with_the_memory_cache_off (contract.test_contract.PrefixDiskTest) ... ok
+test_03_models_no_longer_in_the_model_dir_are_removed_at_start (contract.test_contract.PrefixDiskTest) ... ok
+test_04_a_save_that_fails_is_logged_and_the_request_still_answers (contract.test_contract.PrefixDiskTest) ... ok
+test_05_without_the_flag_the_implementation_decides (contract.test_contract.PrefixDiskTest)
+不带开关时开不开由实现定（契约 §6）：关着的和 `--prefix-disk-mb 0` 一样；开着的报自己定的上限， ... ok
+test_decisions_share_the_system_prompt_state_with_chat (contract.test_contract.PrefixCacheTest)
+§6、§8：读概率和对话共用系统提示结束处的那一份，谁在前都接得上 ... ok
+test_second_request_reuses_the_system_prompt (contract.test_contract.PrefixCacheTest) ... ok
+test_answers_equal_with_cache_off (contract.test_contract.NoPrefixCacheTest) ... ok
+test_decisions_equal_with_cache_off (contract.test_contract.NoPrefixCacheTest)
+§6、§8：读概率从缓存接上和从头算，概率一样 ... ok
+test_tool_rounds_resume_where_the_last_prompt_ended (contract.test_contract.PrefixSnapshotsTest) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 45.385s
+
+OK
+rc=0

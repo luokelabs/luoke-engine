@@ -1,0 +1,1 @@
+{"compiled": false, "ane": "ok", "ane_functions": {"loaded": 5, "total": 5, "load_secs": {"embed_s128": 0.7, "embed_s256": 0.7, "embed_s512": 0.7, "embed_s1024": 0.7, "embed_s2048": 0.7}}, "ane_audio": "needs_text_plugin_and_media", "ane_audio_functions": {"loaded": 0, "total": 0}, "secs": 4.4}

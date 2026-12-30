@@ -1,5 +1,5 @@
 """Qwen3-ASR 的声音编码器在 MLX（GPU）上，时间都花在哪：分段计时（每段之后 mx.eval 等 GPU 做完），再试把整段编成一张图（mx.compile）。
-用 mlx-audio 的 qwen3_asr（和引擎同一套 MLX 核；引擎的 Swift 版照它写）。
+用 mlx-audio 的 qwen3_asr（和引擎同一套 MLX 核）。
 
     <有 mlx、mlx-audio 的 python> tools/ane/asr_gpu_probe.py --model <Qwen3-ASR 目录> [--secs 1,5,10] [--reps 20] [--out 结果.json]
 

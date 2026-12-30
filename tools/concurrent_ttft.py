@@ -320,7 +320,7 @@ class Bench:
 
     def decoder(self) -> dict:
         """一条一直出字的请求：不带约束，答复够长。"""
-        ask = self.nonce() + " Count from 1 to 5000, one number per line, no other text. Do not stop early."
+        ask = self.nonce() + " " + self.args.decoder_prompt
         return self.base(messages=[{"role": "user", "content": ask}], max_tokens=self.args.decoder_max_tokens)
 
     def uncached(self, tokens: int, max_tokens: int = 1, rng: random.Random | None = None, key: str | None = None) -> dict:
@@ -744,6 +744,8 @@ def main() -> int:
     p.add_argument("--user-tokens", default=250, type=int)
     p.add_argument("--short-max-tokens", default=64, type=int)
     p.add_argument("--decoder-max-tokens", default=6000, type=int)
+    p.add_argument("--decoder-prompt", default="Count from 1 to 5000, one number per line, no other text. Do not stop early.",
+                   help="一直出字的那几条问什么：模型照着数数会早早停下时换一个它写得长的（「提前结束的」那一列不是 0 就是停早了）")
     p.add_argument("--mixed-clients", default=16, type=int, help="mixed：几条连接同时发")
     p.add_argument("--mixed-long", default=4, type=int, help="mixed：其中几条发长提示词")
     p.add_argument("--mixed-long-requests", default=2, type=int, help="mixed：发长提示词的连接每条发几条")

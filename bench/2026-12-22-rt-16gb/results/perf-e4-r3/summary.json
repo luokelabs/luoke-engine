@@ -1,0 +1,44 @@
+{
+ "cell": "perf-e4-r3",
+ "load": {
+  "listening_s": 0.018,
+  "load_call_s": 2.053,
+  "load_status": 200,
+  "first_token_s": 4.307,
+  "first_request": {
+   "error": null,
+   "ttft": 2.235531875,
+   "total": 2.2356055839999995,
+   "prompt_tokens": 26
+  },
+  "disk_read_gb": 5.422,
+  "fp_after_load_gib": 3.323
+ },
+ "peak": {
+  "lifetime_max_gib": 5.085,
+  "lifetime_max_gb": 5.46,
+  "sampled_fp_gib": 5.006,
+  "rss_gib": 1.817,
+  "max_level": 1,
+  "max_swap_mb": 3360.75,
+  "sys_wired_max_gib": 9.032,
+  "by_phase_gib": {
+   "load": 3.304,
+   "warmup": 3.832,
+   "idle": 4.227,
+   "prefill-1024": 4.224,
+   "prefill-4096": 4.626,
+   "prefill-16384": 5.006,
+   "decode": 3.918
+  }
+ },
+ "tripped": null,
+ "engine_exit": 0,
+ "swap_mb": {
+  "before": 3360.75,
+  "after": 3352.75
+ },
+ "pageouts": 1377,
+ "swapouts": 0,
+ "sys_wired_before_gib": 1.416
+}

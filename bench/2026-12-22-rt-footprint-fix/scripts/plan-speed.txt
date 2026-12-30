@@ -1,0 +1,10 @@
+speed before-disk1024-r2 luoke-engine-main twice 1024 362
+speed after-disk1024-r2 luoke-engine-fix twice 1024 362
+speed before-disk1024-r3 luoke-engine-main twice 1024 362
+speed after-disk1024-r3 luoke-engine-fix twice 1024 362
+speed before-disk1024-r4 luoke-engine-main twice 1024 362
+speed after-disk1024-r4 luoke-engine-fix twice 1024 362
+speed before-disk1024-r2 luoke-engine-main small 1024 362
+speed after-disk1024-r2 luoke-engine-fix small 1024 362
+speed before-disk1024-r3 luoke-engine-main small 1024 362
+speed after-disk1024-r3 luoke-engine-fix small 1024 362

@@ -757,7 +757,7 @@ PREFIX_TOKENS = 20       # 各函数共用的前文：先从全零状态接这�
 
 
 class Sampler:
-    """照引擎（Swift 的 ANEScorer）的写法给每个函数配一组输入。前文先由 torch（fp32）的 extend 从全零状态接上 PREFIX_TOKENS 个
+    """照引擎（打分的适配器）的写法给每个函数配一组输入。前文先由 torch（fp32）的 extend 从全零状态接上 PREFIX_TOKENS 个
     token，各函数都从这个状态往后接；状态和输入都存成 fp16，转好的包和 torch 模块（或两个包之间）吃同一份。"""
 
     def __init__(self, model_dir: str, o: dict):

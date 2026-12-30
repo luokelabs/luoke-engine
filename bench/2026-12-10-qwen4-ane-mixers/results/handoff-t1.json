@@ -1,0 +1,39 @@
+{
+ "rows": 1,
+ "load_secs": {
+  "delta_t1": 0.07,
+  "attn_t1": 0.04
+ },
+ "ane_delta": {
+  "ms": 1.308,
+  "p90": 1.399,
+  "n": 40
+ },
+ "ane_attn": {
+  "ms": 1.721,
+  "p90": 1.775,
+  "n": 40
+ },
+ "gpu_experts": {
+  "ms": 0.296,
+  "p90": 0.57,
+  "n": 80
+ },
+ "step": {
+  "ms": 72.295,
+  "p90": 73.636,
+  "n": 30
+ },
+ "step_parts_sum_ms": 68.29,
+ "handoff_extra_ms_per_layer": 0.1,
+ "tokens_per_sec": 13.83,
+ "phys_footprint_mb": {
+  "start": 19.9,
+  "imports": 296.8,
+  "loaded_delta": 324.5,
+  "loaded_attn": 324.6,
+  "warm": 1962.4,
+  "end": 1960.6
+ },
+ "package_bytes": 159126623
+}

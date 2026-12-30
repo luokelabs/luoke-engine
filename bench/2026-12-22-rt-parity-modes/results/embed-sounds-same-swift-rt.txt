@@ -1,0 +1,44 @@
+ok   差 0.000000      0 /     0 ms  {"op": "ping"}
+FAIL 差 0.001829     50 /    37 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiT6AABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACA
+    差超过 0.001
+FAIL 差 0.001350     42 /    39 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRjSxAgBXQVZFZm10IBAAAAABAAEARKwAAIhYAQACA
+    差超过 0.001
+FAIL 差 0.001729     40 /    37 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiTuAgBXQVZFZm10IBAAAAABAAEAgLsAAAB3AQACA
+    差超过 0.001
+FAIL 差 0.001701     31 /    31 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiR9AABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACA
+    差超过 0.001
+FAIL 差 0.001494     35 /    34 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRqxYAQBXQVZFZm10IBAAAAABAAEAIlYAAESsAAACA
+    差超过 0.001
+FAIL 差 0.002317     35 /    38 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiRxAgBXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACA
+    差超过 0.001
+FAIL 差 0.001990     70 /    67 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRnR1DQBXQVZFZm10IBAAAAABAAIARKwAABCxAgAEA
+    差超过 0.001
+FAIL 差 0.001488     25 /    25 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiR9AABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACA
+    差超过 0.001
+FAIL 差 0.002469     41 /    41 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRuRLAwBXQVZFZm10IBAAAAABAAEAwF0AAEAZAQADA
+    差超过 0.001
+FAIL 差 0.002021     51 /    50 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRjzKCABXQVZFZm10ICgAAAD+/wEAgLsAAADuAgAEA
+    差超过 0.001
+FAIL 差 0.001441     31 /    33 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRqS7AABXQVZFZm10IBAAAAABAAEAgD4AAIA+AAABA
+    差超过 0.001
+FAIL 差 0.001655     51 /    61 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiRfBQBXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACA
+    差超过 0.001
+FAIL 差 0.001286     21 /    17 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiQZAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACA
+    差超过 0.001
+ok   差 0.000751     31 /    36 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRq7nAQBXQVZFSlVOSxwAAAAAAAAAAAAAAAAAAAAAA
+ok   差 0.000870     58 /    54 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiAkBQBXQVZFSlVOSxwAAAAAAAAAAAAAAAAAAAAAA
+ok   差 0.000871     32 /    36 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRtATAgBXQVZFSlVOSxwAAAAAAAAAAAAAAAAAAAAAA
+ok   差 0.000742     47 /    47 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRtzWAgBXQVZFSlVOSxwAAAAAAAAAAAAAAAAAAAAAA
+FAIL 差 0.001750     48 /    56 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiT6AABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACA
+    差超过 0.001
+FAIL 差 0.002317     62 /    71 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiRxAgBXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACA
+    差超过 0.001
+FAIL 差 0.002317     53 /    57 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiR9AABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACA
+    差超过 0.001
+FAIL 差 0.002317     89 /    92 ms  {"op": "embed_inputs", "inputs": [{"audio": "UklGRiRxAgBXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACA
+    差超过 0.001
+FAIL 差 0.001829     27 /    29 ms  {"op": "embed_inputs", "max_audio_secs": 3, "inputs": [{"audio": "UklGRiRxAgBXQVZFZm10IBAA
+    差超过 0.001
+FAIL 差 0.001655     49 /    61 ms  {"op": "embed_inputs", "max_audio_secs": 0, "inputs": [{"audio": "UklGRiRfBQBXQVZFZm10IBAA
+    差超过 0.001
+同一个实现（same，容差 0.001）：24 条，19 条不过，数字最大差 0.002469，退出码 (0, 0)

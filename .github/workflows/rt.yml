@@ -1,0 +1,165 @@
+# 每个 PR 推了新提交、每次合进 main：版本号、不要模型的检查（Python 测试、ruff、shellcheck）、格式、编、clippy、单元测试、自检、
+# 契约测试、打包能不能出。引擎的源码在 rt/（底下是 mlx-rt，见 rt/README.md）。这个工作流不发任何东西；发版是 release.yml。
+# 只在碰了下面 paths 里的文件时跑：只改 docs/、bench/、各处的 *.md 的不跑，各步都读不到这些文件。
+# 跑在自托管的一次性 macOS 虚拟机里（标签 luoke-vm-bulk，和扫描、agent 的一样）：一个 job 一台新的虚拟机，里面没有任何凭据，
+# 跑完就删；出版占着虚拟机时排队等。镜像里要有 Xcode 和它的 Metal 工具链。草稿、合了或关了的 PR、外面来的 PR 不跑。
+# 工具：
+#   Rust：版本钉在 rt/rust-toolchain.toml。虚拟机里有 rustup 就用它装这个版本；没有就把 rustup 装在 $RUNNER_TEMP 下，跑完跟着虚拟机一起没了。
+#   cmake（编 MLX 要）：虚拟机里有就用；没有就用 pip 装在 $RUNNER_TEMP 的 venv 里，版本钉在「工具」那一步。
+#   ruff、shellcheck：装在 $RUNNER_TEMP 下的 venv 里，版本钉在「检查用的工具」那一步；不改 PATH，别的步骤用的 python3 不变。
+# 编译缓存：rt/target 整个存进 GitHub 的缓存，里面连 cargo 下载的依赖源码（CARGO_HOME 设在 rt/target/cargo-home：源码的时间跟着缓存回来，
+#   MLX 才不重编）。钥匙是 rt/Cargo.lock、rt/rust-toolchain.toml 加 Xcode 的版本号。只在 main 上存，PR 只读。
+#   没有缓存的那次 MLX 从源码编，另要几分钟。
+# 模型不在仓库里，也不在工作流里下载：宿主机把模型目录只读共享进虚拟机，固定在所有用户共用的文件夹下的 luoke-models/。
+# 契约测试用其中的 Qwen4-35B-A3B-oQ3e-mtp（对话只做 Qwen4）。虚拟机只有 16 GB 内存，专家全读进内存放不下，所以照专家映射着用的
+#   配置跑（--qwen4-experts-dir，经 contract/harness.py 的 LUOKE_ENGINE_SERVE_ARGS 交给每个引擎）：专家的文件放在 $RUNNER_TEMP 下，
+#   第一次加载时由引擎现转，之后的加载直接用，跑完跟着虚拟机一起没了；留用的专家照默认的 4 GB（--qwen4-experts-gb）。
+#   虚拟机里没有这个模型目录就不跑，输出里有一条警告；
+#   合进 main 的那次缺模型也不算失败（发版那边缺了不发，见 release.yml）。
+name: 测试
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, closed]
+    paths:       # 下面 push 的那一份要和这一份一样
+      - 'rt/**'
+      - 'contract/**'
+      - 'tools/**'
+      - 'luoke_engine/**'
+      - '!**/*.md'
+      - 'LICENSE'
+      - 'NOTICE'
+      - '.github/workflows/rt.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'rt/**'
+      - 'contract/**'
+      - 'tools/**'
+      - 'luoke_engine/**'
+      - '!**/*.md'
+      - 'LICENSE'
+      - 'NOTICE'
+      - '.github/workflows/rt.yml'
+
+permissions:
+  contents: read
+
+# 虚拟机少（一台机器同时最多两台，几个仓库和出版共用），不白跑：
+# - PR 推了新提交，就取消这个 PR 还在跑的那次，只测最新的。
+# - PR 合了或关了（closed）也触发一次：它和这个 PR 在同一组，把还排着、还在跑的那次取消掉；job 自己跳过，不占虚拟机。
+# - 草稿 PR 不跑，转成正式（ready_for_review）时跑。
+# - main 上所有推送一组：在跑的不取消，排着的只留最新的一个（同一组里排着的会被新来的替掉）。一口气合进好几个时，
+#   中间的提交没有自己的一轮，结果看它后面最近的那一轮。
+concurrency:
+  group: rt-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  rt:
+    name: 检查、编、单元测试、契约测试、打包
+    if: >-
+      github.event_name == 'push' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       github.event.action != 'closed' && !github.event.pull_request.draft)
+    runs-on: [self-hosted, luoke-vm-bulk]
+    timeout-minutes: 90
+    env:
+      CARGO_HOME: ${{ github.workspace }}/rt/target/cargo-home
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 版本号（rt/Cargo.toml，rt/Cargo.lock 和它一样）
+        run: tools/rt_version.sh
+      - name: 检查用的工具（ruff、shellcheck）
+        run: |
+          python3 --version
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q ruff==0.17.6 shellcheck-py==0.11.0.1
+      - name: Python 测试（不要模型、不要编）
+        run: |
+          python3 -m unittest discover -s tools -p 'test_rt_*.py'
+          python3 -m unittest discover -s tools -p 'test_plugin_*.py' -v
+          python3 -m unittest discover -s luoke_engine -v
+          python3 -m unittest discover -s contract -p 'test_parity_modes.py'   # 对拍脚本自己的判法，不起引擎
+      - name: ruff
+        run: '"$RUNNER_TEMP/venv/bin/ruff" check --select F tools contract luoke_engine'
+      - name: shellcheck
+        run: '"$RUNNER_TEMP/venv/bin/shellcheck" tools/*.sh'
+      - name: Xcode
+        run: |
+          sw_vers
+          xcodebuild -version
+          echo "LUOKE_XCODE=$(xcodebuild -version | awk '/Build version/ {print $3}')" >> "$GITHUB_ENV"
+      - name: 编译缓存（取）
+        id: cache
+        uses: actions/cache/restore@v6
+        with:
+          path: rt/target
+          key: rt-${{ hashFiles('rt/Cargo.lock', 'rt/rust-toolchain.toml') }}-${{ env.LUOKE_XCODE }}
+      - name: 工具（Rust、cmake）
+        # release.yml 的同名步骤和这一步一样，改一处时另一处一起改
+        run: |
+          set -euo pipefail
+          mkdir -p "$CARGO_HOME/bin" "$RUNNER_TEMP/rt-bin"
+          echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/rt-bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/rt-bin:$CARGO_HOME/bin:$HOME/.cargo/bin:$PATH"   # GITHUB_PATH 到下一步才起作用
+          if ! command -v rustup >/dev/null; then
+            echo "虚拟机里没有 rustup，装在 \$RUNNER_TEMP 下"
+            echo "RUSTUP_HOME=$RUNNER_TEMP/rustup" >> "$GITHUB_ENV"
+            export RUSTUP_HOME="$RUNNER_TEMP/rustup"
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs -o "$RUNNER_TEMP/rustup-init.sh"
+            sh "$RUNNER_TEMP/rustup-init.sh" -y --no-modify-path --profile minimal --default-toolchain none
+          else
+            # 用的是虚拟机里原有的 rustup：它的 cargo、rustc 在哪个目录，后面的步骤也要找得到
+            dirname "$(command -v rustup)" >> "$GITHUB_PATH"
+          fi
+          channel="$(sed -n 's/^channel = "\(.*\)"$/\1/p' rt/rust-toolchain.toml)"
+          rustup toolchain install "$channel" --profile minimal --component rustfmt --component clippy
+          (cd rt && cargo --version && rustc --version)
+          if ! command -v cmake >/dev/null; then
+            echo "虚拟机里没有 cmake，用 pip 装在 \$RUNNER_TEMP 下"
+            python3 -m venv "$RUNNER_TEMP/rt-venv"
+            "$RUNNER_TEMP/rt-venv/bin/pip" install -q cmake==4.3.2
+            ln -s "$RUNNER_TEMP/rt-venv/bin/cmake" "$RUNNER_TEMP/rt-bin/cmake"   # 只把 cmake 放进 PATH，python3 还是原来那个
+          fi
+          cmake --version | head -1
+      - name: 格式、编、clippy、单元测试
+        run: tools/rt_build.sh --check
+      - name: 自检（GPU 上算对）
+        run: rt/target/release/luoke-engine selftest
+      - name: 编译缓存有多大（只在要存的那次看）
+        if: github.event_name == 'push' && steps.cache.outputs.cache-hit != 'true'
+        run: du -sh rt/target rt/target/cargo-home rt/target/release 2>/dev/null || true
+      - name: 编译缓存（存：只在 main 上、这把钥匙还没有时）
+        if: github.event_name == 'push' && steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: rt/target
+          key: rt-${{ hashFiles('rt/Cargo.lock', 'rt/rust-toolchain.toml') }}-${{ env.LUOKE_XCODE }}
+      - name: 契约测试（Qwen4，专家映射着用）
+        run: |
+          root="$(dirname "$HOME")/Shared/luoke-models"   # 宿主机只读共享进虚拟机的模型目录（和家目录同一层的 Shared）
+          model=Qwen4-35B-A3B-oQ3e-mtp
+          if [ ! -d "$root/$model" ]; then
+            echo "::warning::虚拟机里没有 $model，契约测试没跑"; exit 0
+          fi
+          experts="$RUNNER_TEMP/qwen4-experts"   # 专家的文件：第一次加载时引擎现转，写在这里
+          # 留用的专家照默认的 4 GB（--qwen4-experts-gb）。/v1/status 报的权重不含留在文件里的专家，引擎的预算把留用的上限整个算作占着的：
+          # 设内存上限的那几条测试自己把这一笔加上（contract/harness.py 的 kept_experts_bytes，从这里的参数读）
+          mkdir -p "$experts"
+          cd contract
+          LUOKE_ENGINE_BIN="$GITHUB_WORKSPACE/rt/target/release/luoke-engine" LUOKE_ENGINE_MODELS="$root" LUOKE_ENGINE_MODEL="$model" \
+            LUOKE_ENGINE_SERVE_ARGS="--qwen4-experts-dir '$experts' --qwen4-experts-gb 4" \
+            python3 -m unittest discover -s . -p 'test_*.py'
+      - name: 打包能出（不发、不留）
+        run: |
+          tools/package.sh "$RUNNER_TEMP/rt-out"
+          ls -l "$RUNNER_TEMP/rt-out"/luoke-engine-*-macos-arm64 "$RUNNER_TEMP/rt-out"/LuokeEngine.app/Contents/MacOS
+          head -5 "$RUNNER_TEMP/rt-out"/luoke-engine-*-macos-arm64/THIRD-PARTY-PACKAGES.txt

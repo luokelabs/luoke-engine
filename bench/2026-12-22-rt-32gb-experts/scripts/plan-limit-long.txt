@@ -1,0 +1,8 @@
+limit after-e4-g7.5 limit 4 1 --guard-after 7.5 --with-others
+limit after-e4-g8.0 limit 4 1 --guard-after 8.0 --with-others
+limit after-e4-g8.5 limit 4 1 --guard-after 8.5 --with-others
+limit after-e4-g9.0 limit 4 1 --guard-after 9.0 --with-others
+limit after-e8-g11.5 limit 8 1 --guard-after 11.5 --with-others
+limit after-e8-g12.0 limit 8 1 --guard-after 12.0 --with-others
+limit after-e8-g12.5 limit 8 1 --guard-after 12.5 --with-others
+limit after-e8-g13.0 limit 8 1 --guard-after 13.0 --with-others

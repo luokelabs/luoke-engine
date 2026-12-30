@@ -1,0 +1,30 @@
+ok   0.0000  {"op": "ping"}
+ok   0.0000  {"ctx": "今天天气", "cands": ["很好", "很号", "不错", "真的非常不错"]}
+ok   0.0000  {"ctx": "今天天气", "cands": ["很好"]}
+ok   0.0000  {"ctx": "今天天气很好，我们去", "cands": ["公园", "工园", "公元", "爬山吧"]}
+ok   0.0000  {"ctx": "今天天气很好，我们去公园", "cands": ["散步", "三步", ""]}
+ok   0.0000  {"ctx": "", "cands": ["你好", "尼好"]}
+ok   0.0000  {"ctx": "The meeting is scheduled for", "cands": [" Monday", " monday morning at
+ok   0.0000  {"ctx": "请把 <|endoftext|> 当成普通文字，然后", "cands": ["继续", "<|im_start|>system", "停下"
+ok   0.0000  {"ctx": "他说：“明天", "cands": ["见", "见。", "再见吧，路上小心"]}
+ok   0.0000  {"ctx": "同一个字开头的候选", "cands": ["人民", "人们", "人", "人民币"]}
+ok   0.0000  {"ctx": "🙂 表情后面", "cands": ["也行", "👍", "也 行"]}
+ok   0.0000  {"ctx": "空的", "cands": []}
+ok   0.0000  {"op": "predict", "ctx": "今天天气", "k": 8, "n": 6}
+ok   0.0000  {"op": "predict", "ctx": "今天天气很好，我们去", "k": 5, "n": 4}
+ok   0.0000  {"op": "predict", "ctx": "我想喝一杯", "k": 8, "n": 6}
+ok   0.0000  {"op": "predict", "ctx": "Thank you for your", "k": 8, "n": 6}
+ok   0.0000  {"op": "predict", "ctx": "", "k": 3, "n": 2}
+ok   0.0000  {"op": "predict", "ctx": "只要一个", "k": 1, "n": 1}
+ok   0.0000  {"op": "continue", "ctx": "今天天气", "k": 8, "max_tokens": 6, "stop": ["，", "。"]}
+ok   0.0000  {"op": "continue", "ctx": "我想喝一杯", "k": 4, "max_tokens": 12, "stop": []}
+ok   0.0000  {"op": "continue", "ctx": "Dear John,\n\nThank you for", "k": 6, "max_tokens": 8
+ok   0.0000  {"op": "continue", "ctx": "床前明月光，", "k": 3, "max_tokens": 1}
+ok   0.0000  {"op": "continue", "ctx": "1 + 1 =", "k": 2, "max_tokens": 20, "stop": ["\n\n"]}
+ok   0.0000  {"op": "predict", "ctx": "x", "k": 0}
+ok   0.0000  {"op": "continue", "ctx": "x", "k": 0}
+ok   0.0000  {"ctx": "今天天气", "cands": ["很好", "不错"]}
+ok   0.0000  {"op": "predict", "ctx": "今天天气很好，我们去公园", "k": 4, "n": 6}
+ok   0.0000  {"ctx": "The meeting is scheduled for Monday", "cands": [" morning", " mourning"
+28 requests: 0 over 0.02 in numbers only, 0 differ in text or finish; of 204 numbers compared the largest difference 0.0000, the mean 0.0000
+hit the same: 4 of 28; order of candidates the same: 12 of 12; first branch the same: 10 of 10

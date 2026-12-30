@@ -1,9 +1,9 @@
-# 每周一次（也能手动触发）：不要模型的单元测试在 AddressSanitizer、ThreadSanitizer 下各跑一遍。
-# 主要想查 C++ 写的那一层（Sources/CXGrammarShim/xgshim.cc 和它包的 xgrammar）的内存问题，和批量调度、工作进程这些多线程代码里的数据竞争。
-# 开了 sanitizer，MLX、xgrammar 这些 C/C++ 依赖也要插桩重编，比平时的单元测试慢得多，所以不放进每个 PR。
-# 跑在自托管的一次性 macOS 虚拟机里（标签 luoke-vm），和 ci.yml 一样；两种 sanitizer 各占一台。
-# 不设模型的环境变量：带模型的测试都跳过。
-# 本地照样跑：LUOKE_SANITIZE=address tools/test.sh（或 thread）。
+# 每周一次（也能手动触发）：rt/ 的单元测试在 ThreadSanitizer 下跑一遍（tools/rt_sanitize.sh thread），查数据竞争。
+# 引擎的代码、Rust 的标准库和依赖、mlx-rt 编的 MLX（C++）都插桩重编，要 nightly 的 Rust，比平时的单元测试慢，所以不放进每个 PR。
+# 有一条报告就失败。依赖里看过是误报的写在 tools/tsan-suppressions.txt；引擎自己的代码报了就修，不往那里放。
+# 跑在自托管的一次性 macOS 虚拟机里（标签 luoke-vm-bulk，工具的装法和 rt.yml 一样）；不用编译缓存（和平时的编法不同，用不上）。
+# 不设模型的环境变量：带模型的测试不跑（虚拟机只有 16 GB 内存）。带嵌入模型的那一轮在自己的机器上跑，见 docs/development.zh-CN.md。
+# nightly 的日期钉在 tools/rt_sanitize.sh 里。
 name: sanitizer
 
 on:
@@ -23,24 +23,47 @@ defaults:
     shell: bash
 
 jobs:
-  test:
-    name: 单元测试（${{ matrix.sanitizer }}）
+  thread:
+    name: 单元测试（thread）
     runs-on: [self-hosted, luoke-vm-bulk]
-    timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      matrix:
-        sanitizer: [address, thread]
+    timeout-minutes: 90
+    env:
+      CARGO_HOME: ${{ github.workspace }}/rt/target/cargo-home
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: 工具链
+      - name: Xcode
         run: |
           sw_vers
           xcodebuild -version
-          swift --version
-      - name: 单元测试
-        env:
-          LUOKE_SANITIZE: ${{ matrix.sanitizer }}
-        run: tools/test.sh
+      - name: 工具（Rust nightly、cmake）
+        # 和 rt.yml 的「工具」那一步一样，只是装的是 tools/rt_sanitize.sh 钉的 nightly 和它的 rust-src
+        run: |
+          set -euo pipefail
+          mkdir -p "$CARGO_HOME/bin" "$RUNNER_TEMP/rt-bin"
+          echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/rt-bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/rt-bin:$CARGO_HOME/bin:$HOME/.cargo/bin:$PATH"   # GITHUB_PATH 到下一步才起作用
+          if ! command -v rustup >/dev/null; then
+            echo "虚拟机里没有 rustup，装在 \$RUNNER_TEMP 下"
+            echo "RUSTUP_HOME=$RUNNER_TEMP/rustup" >> "$GITHUB_ENV"
+            export RUSTUP_HOME="$RUNNER_TEMP/rustup"
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs -o "$RUNNER_TEMP/rustup-init.sh"
+            sh "$RUNNER_TEMP/rustup-init.sh" -y --no-modify-path --profile minimal --default-toolchain none
+          else
+            # 用的是虚拟机里原有的 rustup：它的 cargo、rustc 在哪个目录，后面的步骤也要找得到
+            dirname "$(command -v rustup)" >> "$GITHUB_PATH"
+          fi
+          toolchain="$(tools/rt_sanitize.sh --toolchain)"
+          rustup toolchain install "$toolchain" --profile minimal --component rust-src
+          rustup run "$toolchain" rustc --version
+          if ! command -v cmake >/dev/null; then
+            echo "虚拟机里没有 cmake，用 pip 装在 \$RUNNER_TEMP 下"
+            python3 -m venv "$RUNNER_TEMP/rt-venv"
+            "$RUNNER_TEMP/rt-venv/bin/pip" install -q cmake==4.3.2
+            ln -s "$RUNNER_TEMP/rt-venv/bin/cmake" "$RUNNER_TEMP/rt-bin/cmake"   # 只把 cmake 放进 PATH，python3 还是原来那个
+          fi
+          cmake --version | head -1
+      - name: 单元测试（ThreadSanitizer）
+        run: tools/rt_sanitize.sh thread
