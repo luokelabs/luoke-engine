@@ -113,6 +113,8 @@ struct Options {
     prefix_disk_bytes: u64,
     /// 留给以后接缓存的状态最多占多少（MB），算在 `--prefix-cache-mb` 里面；0 是不另设；不给就看落不落盘（`snapshot_limit`）
     prefix_snapshot_mb: Option<usize>,
+    /// 读提示词时两个快照断点之间至少隔多少 token（向上取整到 32-token 块，mlx-rt 的 `point_spacing`）；0 是每个断点都切
+    prefix_point_spacing: usize,
     /// MLX 留着准备复用的缓冲的上限（MB）；0 是跟着并批的步子定（`fit_mlx_cache`）
     mlx_cache_mb: usize,
     /// 读提示词的那几步里 MLX 留着准备复用的缓冲最多留多少（MB）；不给是不另压（mlx-rt 的 `prompt_mlx_cache`）
@@ -190,6 +192,7 @@ fn options(args: &[String]) -> Result<Options, String> {
         prefix_disk_mb: None,
         prefix_disk_bytes: 0,
         prefix_snapshot_mb: None,
+        prefix_point_spacing: 0,
         mlx_cache_mb: 0,
         prompt_mlx_cache_mb: None,
         kv_bits: 16,
@@ -239,6 +242,11 @@ fn options(args: &[String]) -> Result<Options, String> {
             "--prefix-cache-mb" => parsed.prefix_cache_mb = number(flag, value()?)? as usize,
             "--prefix-disk-mb" => parsed.prefix_disk_mb = Some(number(flag, value()?)? as usize),
             "--prefix-snapshot-mb" => parsed.prefix_snapshot_mb = Some(number(flag, value()?)? as usize),
+            "--prefix-point-spacing" => {
+                parsed.prefix_point_spacing = value()?
+                    .parse::<usize>()
+                    .map_err(|_| "--prefix-point-spacing needs a whole number of tokens, 0 or more")?;
+            }
             "--mlx-cache-mb" => parsed.mlx_cache_mb = number(flag, value()?)? as usize,
             "--prompt-mlx-cache-mb" => parsed.prompt_mlx_cache_mb = Some(number(flag, value()?)? as usize),
             "--kv-cache-bits" => {
@@ -324,6 +332,11 @@ fn keep_alive(seconds: u64) -> Option<Idle> {
 const SNAPSHOT_SHARE: usize = 4;
 /// ……最少这么多（MB）：留得住两处（Qwen4 一处 63 MiB），一处是上一条提示词结束的地方，一处是系统提示词结束的地方
 const SNAPSHOT_FLOOR_MB: usize = 128;
+
+/// `--prefix-point-spacing`（token 数）换算成 32-token 的块数：0 是不跳过任何断点，正数向上取整到整块。
+fn point_spacing_blocks(tokens: usize) -> i32 {
+    tokens.div_ceil(32).min(i32::MAX as usize) as i32
+}
 
 /// 留给以后接缓存的状态的上限（字节）；`None` 是不另设，只由 `--prefix-cache-mb` 管。
 ///
@@ -1474,6 +1487,7 @@ fn load(engine: &Engine, id: &str) -> Result<(), (u16, String)> {
             prompt_mlx_cache: engine.options.prompt_mlx_cache_mb.map(|mb| mb * MIB),
             // 接缓存和从头读算的是同样的几块，温度 0 时答案一样（契约 §6）
             exact_resume: true,
+            point_spacing: point_spacing_blocks(engine.options.prefix_point_spacing),
             disk: disk.clone(),
             in_turn: qwen4 && !engine.options.qwen4_batching,
             // 没有请求时保温（`--keep-alive-s`），默认不做：空闲时 GPU 上什么都不算，和以前一样
@@ -1795,6 +1809,22 @@ mod tests {
         assert_eq!(serve_options(&["--port", "1", "--qwen4-mtp-rows", "all"]).unwrap().mtp_rows, None);
         for bad in [["--qwen4-mtp-rows", "0"], ["--qwen4-mtp-rows", "x"]] {
             assert!(serve_options(&[&["--port", "1"][..], &bad].concat()).is_err(), "{bad:?}");
+        }
+    }
+
+    #[test]
+    fn the_prefix_point_spacing_is_off_by_default_and_rounds_up_to_blocks() {
+        assert_eq!(serve_options(&["--port", "1"]).unwrap().prefix_point_spacing, 0);
+        assert_eq!(point_spacing_blocks(0), 0);
+        assert_eq!(point_spacing_blocks(1), 1);
+        assert_eq!(point_spacing_blocks(32), 1);
+        assert_eq!(point_spacing_blocks(33), 2);
+        assert_eq!(point_spacing_blocks(256), 8);
+        assert_eq!(point_spacing_blocks(512), 16);
+        assert_eq!(serve_options(&["--port", "1", "--prefix-point-spacing", "512"]).unwrap().prefix_point_spacing, 512);
+        assert_eq!(serve_options(&["--port", "1", "--prefix-point-spacing", "0"]).unwrap().prefix_point_spacing, 0);
+        for bad in ["-1", "1.5", "x", ""] {
+            assert!(serve_options(&["--port", "1", "--prefix-point-spacing", bad]).is_err(), "{bad:?}");
         }
     }
 

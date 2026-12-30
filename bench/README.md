@@ -9,6 +9,7 @@
 
 | 目录 | 内容 |
 |---|---|
+| [2026-12-31-rt-prefix-point-spacing/](2026-12-31-rt-prefix-point-spacing/) | `rt/` 新增 `--prefix-point-spacing N`（MLX RT 的 `BatcherOptions::point_spacing`），M2 Pro 16 GB、Qwen4-35B-A3B oQ3e 专家映射着用：`0` / `256` / `512` 三档交替 3 轮的短冷读、中等/长系统提示冷读与复用、多轮短历史冷读的首字用时、出字速度、MLX 内存峰值与开/关前缀缓存逐字一致性 |
 | [2026-12-30-capped-experts-siliconbench/](2026-12-30-capped-experts-siliconbench/) | 专家权重只留一部分在内存里时对 Strata 0.2.44、oMLX 0.8.10.dev1，M6 32 GB、Qwen4-35B-A3B：SiliconBench 的对话 100 条（1、4、8 路）和带工具的多轮对话 100 条（1、4 路），螺壳引擎 `--qwen4-experts-gb` 4 / 8、oMLX 专家常驻 4.29 / 8.59 GB、Strata Compact；总用时、合计出字、单条出字、首字、进程实占、加载、读盘。README 的表从这里来 |
 | [2026-12-22-rt-16gb/](2026-12-22-rt-16gb/) | `rt/` 在 16 GB 的机器上（Apple M2 16 GB），Qwen4-35B-A3B oQ3e、专家映射着用（#608）：`--qwen4-experts-gb` 4 / 2 / 1 三档各三轮的加载、读 1 千 / 4 千 / 1.8 万个 token、单路出字、进程和整机钉住的内存；邮件分拣 20 条连着发；旁边另占 4.5 / 6.0 / 7.3 GB 时；`--memory-guard-gb 10` 下的加载和请求；给应用配方 16 GB 档的数 |
 | [2026-12-19-rt-switches/](2026-12-19-rt-switches/) | `rt/` 认了不起作用的几个开关，和 Swift 版对着量，M3 Ultra 256 GB、Qwen4-35B-A3B：长提示词在读时旁边出字停多久、读到一半来的短请求的首字（一块 512 / 1024 / 2048，专家映射着用），空闲以后的第一条，前几条答复的草稿和多 token 预测层开关各四格、并批 1–16 条，多轮和调工具的对话每条接上多少（#600、#601、#602） |

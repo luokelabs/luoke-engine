@@ -16,7 +16,7 @@ rt/target/release/luoke-engine serve --base-path B --model-dir M --host 127.0.0.
 
 - 进程（§1）：只听本机、`--port` 要在 1 到 65535 里、密钥从 `settings.json` 读、SIGTERM 退出；契约里的开关都认，现在起作用的是
   `--max-concurrent-requests`、`--prefix-cache-mb`、`--prefix-disk-mb`、`--prefix-snapshot-mb`（见下）、`--mlx-cache-mb`、`--memory-guard-working-set`、`--kv-cache-bits`、`--no-qwen4-mtp`、`--no-qwen4-batching`、`--qwen4-experts-dir`、`--qwen4-experts-gb`、`--no-qwen4-experts-slots`、`--json-compact`、`--draft-tokens`、`--grammar-at-load`、`--warm-at-load`、`--prefill-step-size`、`--max-context-tokens`、`--max-image-tokens`、`--max-request-image-tokens`、`--image-cache-mb`、`--no-images`、`--revocations`；
-  契约里没有、默认关的 `--qwen4-embedding-in-files`、`--prompt-mlx-cache-mb`、`--qwen4-mtp-rows`、`--keep-alive-s` 见下面「契约里没有的开关」。
+  契约里没有、默认关的 `--qwen4-embedding-in-files`、`--prompt-mlx-cache-mb`、`--qwen4-mtp-rows`、`--keep-alive-s`、`--prefix-point-spacing` 见下面「契约里没有的开关」。
   每条对话请求结束时日志一行，带 `out=` 和 `blank=`（带 JSON 约束时思考以外只出空白的 token 数）。
 - 鉴权和请求的上限（§2）：请求头、请求体、连接数的上限和各个时限，先验密钥再读请求体；对端断开就取消（§4）：一次答完、流式都在等 token 时每 0.25 秒看一次对端，读提示词当中断开也停，
   不用等到出第一个 token（3 万个 token 的提示词读到 2 秒时断开：引擎当下记 `result=cancelled`，并批读完手上那一块就放掉，约 1 秒）。
@@ -112,6 +112,23 @@ rt/target/release/luoke-engine serve --base-path B --model-dir M --host 127.0.0.
     专家映射着用（`--qwen4-experts-gb 4`）开、关各一遍：带 `--keep-alive-s 60` 时日志记不做，`/v1/status` 没有 `keep_alive`，CPU（0.13%）、
     footprint（3.93 GiB）和不开一样；首字（各 3 条的中位数，不开 → 开）空 5 秒 340 → 340、空 30 秒 346 → 348、空 90 秒 350 → 338 毫秒，
     背靠背 217 → 230 毫秒；12 条答复两种逐条相同。
+  - `--prefix-point-spacing N`：读提示词时，两个前缀缓存快照断点之间至少隔 N 个 token（向上取整到 32-token 块，对应 MLX RT 的 `BatcherOptions::point_spacing`）；
+    `0`（默认）是不跳过任何断点，在每个消息边界和末尾整块都切开留状态，和以前一样（契约测试的短系统提示与短轮次断点依赖默认 `0`）。
+    在小内存机器上、Qwen4 专家映射着用（`--qwen4-experts-dir`）时，14 GiB 的专家文件放不进系统文件缓存，每多切出一次独立的预填充步子（哪怕尾段只有十几个 token）
+    都要重扫一遍被挤出页缓存的冷专家层；把紧邻的短断点并掉后，冷提示词和长系统提示续问的尾段只需扫一次。
+    代价是长度短于 N 个 token 的系统提示或对话轮次不会留快照，复用这类短前缀的续问会从头读；同时，跳过断点改变了预填充的分块边界，
+    同一 N 下开、关前缀缓存仍逐字相同（满足契约 §6 的 `exact_resume`），但不同 N 之间不保证逐字相同。
+    量过（Apple M2 Pro 16 GB，macOS 27.2.1，Qwen4-35B-A3B-oQ3e-mtp，`--qwen4-experts-dir … --qwen4-experts-gb 4 --qwen4-embedding-in-files --prefix-cache-mb 512 --prefix-disk-mb 0`，
+    `0` / `256` / `512` 交替各 3 轮，温度 0、关思考，中位数 `[最低–最高]`）：
+    冷单轮 49 token 首字 1590 [1580–2557] → 1353 [1143–1512]（`256`）/ 1258 [1142–1278] 毫秒（`512`）；
+    含 160 token 系统提示的 216 token 冷读 5715 [5708–6862] → 2952 [2779–3170] / 2926 [2864–3092] 毫秒（少 49%）；
+    4 轮短历史 201 token 冷读 8026 [7528–8205] → 2909 [2760–3516] / 2854 [2796–2875] 毫秒（少 64%）；
+    含 832 token 长系统提示的 876 token 冷读 7056 [7039–7127] → 6532 [6242–6590] / 6394 [6334–6452] 毫秒，
+    复用该 832 token 系统提示的续问三档均接上 832 token，首字 2148 [2103–2256] → 1501 [1458–1764] / 1430 [1406–1458] 毫秒（少 33%）；
+    但复用 160 token 短系统提示的续问从接上 160 token（2074 毫秒）退化为接上 0（2754 / 2836 毫秒）。
+    单路出字 25.10 → 24.46 / 24.56 token/秒（基本不变）；MLX `peak_bytes` 7.70 → 7.34 GiB（少 378 MiB，少留 6 处 63 MiB 的短断点状态）。
+    三档各自开、关前缀缓存（512 对 0 MB）7 条答复全部逐字相同；`256` 对 `512` 7 条全部逐字相同；`256`/`512` 对 `0` 因分块边界不同不逐字相同。
+    记录和脚本在 [bench/2026-12-31-rt-prefix-point-spacing/](../bench/2026-12-31-rt-prefix-point-spacing/)。
 - 草稿（`--draft-tokens`，§6）：JSON 约束那一层照同一个任务前面的答复猜值与值之间的 token（键、引号、逗号、每条都一样的取值），字符串里面的不猜；并在批里的请求照样带；加载时不量每次带几个，状态里没有 `draft_pass_ms`。
   和模型自带的多 token 预测层一起用，各算各的；量到的见「量过、不做的开关」。
 - `--grammar-at-load`：JSON 约束不用 xgrammar，加载时读好的是词表里每个 token 写出来的字节，在加载里直接读，不另起线程。
