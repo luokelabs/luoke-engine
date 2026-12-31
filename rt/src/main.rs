@@ -1353,16 +1353,20 @@ fn load(engine: &Engine, id: &str) -> Result<(), (u16, String)> {
     // 放不下（契约 §3）：已加载模型的权重加上这一个的，超过内存上限就不加载。算的是权重文件里加载完在内存里的：
     // Qwen4 留在硬盘上的 n-gram 表、后读的视觉编码器、不用的多 token 预测层不算（`fit`）。
     // 专家映射着用时，专家那些文件不读进内存，算的是留用的上限；文件第一次加载时才写出来，那一次不拦
-    let weights = fit::Stored::of(&dir, qwen4).in_memory(
+    let stored_fit = fit::Stored::of(&dir, qwen4);
+    let weights = stored_fit.in_memory(
         engine.options.mtp,
         engine.options.images && later.is_none(),
         !engine.options.embedding_in_files,
     );
     let before = memory::active().unwrap_or(0);
     let resident = || match &engine.options.experts_dir {
-        Some(experts) => {
-            fit::mapped(weights, bytes_of(&experts.join(id), "rows"), (engine.options.experts_gb * GIB) as u64)
-        }
+        Some(experts) => fit::mapped(
+            weights,
+            stored_fit.experts,
+            bytes_of(&experts.join(id), "rows"),
+            (engine.options.experts_gb * GIB) as u64,
+        ),
         None => Some(weights),
     };
     if let (Some(ceiling), Some(resident)) = (*engine.ceiling.lock().unwrap(), resident()) {
