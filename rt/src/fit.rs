@@ -34,6 +34,8 @@ pub struct Stored {
     pub mtp: u64,
     /// 输入的词向量表
     pub embedding: u64,
+    /// 权重文件里存着的路由专家（预拆分零重复包里为 0）
+    pub experts: u64,
 }
 
 impl Stored {
@@ -61,6 +63,8 @@ impl Stored {
                 stored.vision += bytes;
             } else if EMBEDDING.iter().any(|prefix| name.starts_with(prefix)) {
                 stored.embedding += bytes;
+            } else if name.contains(".mlp.switch_mlp.") && !MTP.iter().any(|prefix| name.starts_with(prefix)) {
+                stored.experts += bytes;
             }
         }
         stored
@@ -79,8 +83,8 @@ impl Stored {
 
 /// 专家映射着用时算多少：`in_memory` 里专家那些文件（`rows` 字节）不按整个大小算，按留用的上限 `limit` 算。
 /// 文件还没写出来（`rows` 是 0）的那一次是 `None`：不拦。
-pub fn mapped(in_memory: u64, rows: u64, limit: u64) -> Option<u64> {
-    (rows > 0).then(|| in_memory.saturating_sub(rows) + rows.min(limit))
+pub fn mapped(in_memory: u64, experts_in_files: u64, rows: u64, limit: u64) -> Option<u64> {
+    (rows > 0).then(|| in_memory.saturating_sub(experts_in_files.min(rows)) + rows.min(limit))
 }
 
 #[cfg(test)]
@@ -133,7 +137,7 @@ mod tests {
             ]
             .into_iter(),
         );
-        assert_eq!(stored, Stored { files: 1000, on_disk: 180, vision: 35, mtp: 12, embedding: 64 });
+        assert_eq!(stored, Stored { files: 1000, on_disk: 180, vision: 35, mtp: 12, embedding: 64, experts: 400 });
         // 都读：只有留在硬盘上的不算
         assert_eq!(stored.in_memory(true, true, true), 820);
         assert_eq!(stored.in_memory(true, false, true), 785);
@@ -161,18 +165,25 @@ mod tests {
 
     #[test]
     fn mapped_experts_count_as_what_is_kept() {
-        let default = qwen4().in_memory(true, false, true);
+        let stored = qwen4();
+        let default = stored.in_memory(true, false, true);
         let rows = 14_093_516_800;
         // 留用 4 GB、8 GB
-        assert_eq!(mapped(default, rows, 4 * GIB), Some(default - rows + 4 * GIB));
-        assert_eq!(format!("{:.2}", mapped(default, rows, 4 * GIB).unwrap() as f64 / GIB as f64), "6.86");
-        assert_eq!(format!("{:.2}", mapped(default, rows, 8 * GIB).unwrap() as f64 / GIB as f64), "10.86");
+        assert_eq!(mapped(default, stored.experts, rows, 4 * GIB), Some(default - stored.experts + 4 * GIB));
+        assert_eq!(
+            format!("{:.2}", mapped(default, stored.experts, rows, 4 * GIB).unwrap() as f64 / GIB as f64),
+            "6.86"
+        );
+        assert_eq!(
+            format!("{:.2}", mapped(default, stored.experts, rows, 8 * GIB).unwrap() as f64 / GIB as f64),
+            "10.86"
+        );
         // 上限比专家还大：就是专家那么多
-        assert_eq!(mapped(default, rows, 20 * GIB), Some(default));
+        assert_eq!(mapped(default, stored.experts, rows, 20 * GIB), Some(default - stored.experts + rows));
         // 文件还没写出来：不拦
-        assert_eq!(mapped(default, 0, 4 * GIB), None);
-        // 专家的文件比算出来的还大也不会减成负的
-        assert_eq!(mapped(100, 500, 40), Some(40));
+        assert_eq!(mapped(default, stored.experts, 0, 4 * GIB), None);
+        // 预拆分零重复包（weights 里不再含 switch_mlp）：保留主干并叠加留用上限
+        assert_eq!(mapped(3 * GIB, 0, 17 * GIB, 4 * GIB), Some(7 * GIB));
     }
 
     /// 一个只有文件头里这些数组的权重文件；每个数组 8 字节。
@@ -201,7 +212,7 @@ mod tests {
         let dir = Scratch::new("fit-qwen4");
         let files = write(&dir, &names);
         let stored = Stored::of(&dir.0, true);
-        assert_eq!(stored, Stored { files, on_disk: 16, vision: 8, mtp: 8, embedding: 8 });
+        assert_eq!(stored, Stored { files, on_disk: 16, vision: 8, mtp: 8, embedding: 8, experts: 0 });
         assert_eq!(stored.in_memory(true, false, true), files - 24);
         assert_eq!(stored.in_memory(true, false, false), files - 32);
         // 别的模型：同样的名字也整个算
