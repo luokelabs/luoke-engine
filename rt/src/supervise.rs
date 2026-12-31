@@ -53,13 +53,13 @@ pub fn code(status: ExitStatus) -> u8 {
 /// 起 `serve` 子进程：同一个可执行文件，带着 [`PARENT`]。
 #[cfg_attr(not(feature = "tray"), allow(dead_code))]
 pub fn spawn(args: &[String]) -> Result<Child, String> {
-    let exe = std::env::current_exe().map_err(|e| format!("找不到自己的可执行文件：{e}"))?;
+    let exe = std::env::current_exe().map_err(|e| format!("cannot find the engine's own executable: {e}"))?;
     Command::new(exe)
         .arg("serve")
         .args(args)
         .env(PARENT, std::process::id().to_string())
         .spawn()
-        .map_err(|e| format!("起不了 serve 子进程：{e}"))
+        .map_err(|e| format!("cannot start the serve process: {e}"))
 }
 
 /// 等一个子进程退出，`stop` 置上（收到 SIGTERM、SIGINT，或者菜单里点了退出）时转一次 SIGTERM 给它，
@@ -108,7 +108,7 @@ fn wait_within(
         match child.try_wait() {
             Ok(Some(status)) => return Ok(code(status)),
             Ok(None) => {}
-            Err(e) => return Err(format!("等不了 serve 子进程：{e}")),
+            Err(e) => return Err(format!("cannot wait for the serve process: {e}")),
         }
         match (told, killed) {
             (None, _) if stop() => {
@@ -117,7 +117,7 @@ fn wait_within(
                 unsafe { kill(child.id() as i32, SIGTERM) };
             }
             (Some(since), None) if since.elapsed() >= grace => {
-                eprintln!("luoke-engine: serve 子进程 {} 秒没停下，强行结束", grace.as_secs());
+                eprintln!("luoke-engine: the serve process did not stop in {} s, killing it", grace.as_secs());
                 // 经手上的句柄结束它：只动这一个子进程
                 if let Err(e) = kill_now(child) {
                     // 这一下失败了：不靠「失败就是还活着」这个假设，再看它一次。它在这当中自己退出了的，
@@ -127,10 +127,10 @@ fn wait_within(
                     return match child.try_wait() {
                         Ok(Some(status)) => Ok(code(status)),
                         Ok(None) => {
-                            Err(format!("serve 子进程（{pid}）{seconds} 秒没停下，也强行结束不了：{e}。它还在"))
+                            Err(format!("the serve process ({pid}) did not stop in {seconds} s and cannot be killed: {e}. It is still running"))
                         }
                         Err(again) => Err(format!(
-                            "serve 子进程（{pid}）{seconds} 秒没停下，也强行结束不了：{e}。看不了它还在不在：{again}"
+                            "the serve process ({pid}) did not stop in {seconds} s and cannot be killed: {e}. Cannot tell whether it is still running: {again}"
                         )),
                     };
                 }
@@ -138,7 +138,10 @@ fn wait_within(
             }
             (_, Some(since)) if since.elapsed() >= gone => {
                 let pid = child.id();
-                return Err(format!("serve 子进程（{pid}）强行结束以后 {} 秒还没退出。它还在", gone.as_secs()));
+                return Err(format!(
+                    "the serve process ({pid}) had not exited {} s after it was killed. It is still running",
+                    gone.as_secs()
+                ));
             }
             _ => {}
         }
@@ -317,7 +320,7 @@ mod tests {
             wait_within(&mut child.0, &|| stop.load(Ordering::SeqCst), Duration::from_secs(1), SOON, &mut refuse);
         assert!(began.elapsed() < Duration::from_secs(4), "{:?}", began.elapsed());
         let why = ended.unwrap_err();
-        assert!(why.contains("强行结束不了") && why.contains("它还在"), "{why}");
+        assert!(why.contains("cannot be killed") && why.contains("It is still running"), "{why}");
         assert!(why.contains(&child.0.id().to_string()), "{why}");
         assert!(why.contains(&std::io::Error::from(std::io::ErrorKind::PermissionDenied).to_string()), "{why}");
         // 它确实还活着（出了作用域由 Owned 收掉）
@@ -341,7 +344,7 @@ mod tests {
         let took = began.elapsed();
         assert!(took >= Duration::from_secs(2) && took < Duration::from_secs(6), "{took:?}");
         let why = ended.unwrap_err();
-        assert!(why.contains("还没退出") && why.contains(&child.0.id().to_string()), "{why}");
+        assert!(why.contains("had not exited") && why.contains(&child.0.id().to_string()), "{why}");
         assert_eq!(child.0.try_wait().unwrap(), None);
     }
 

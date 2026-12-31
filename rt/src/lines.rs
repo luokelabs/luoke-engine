@@ -174,10 +174,11 @@ pub fn parse(args: &[String], integers: &[&str], texts: &[&str], flags: &[&str])
     let mut args = args.iter();
     while let Some(arg) = args.next() {
         let name = arg.as_str();
-        let mut value = || args.next().cloned().ok_or(format!("{name} 要带一个值"));
+        let mut value = || args.next().cloned().ok_or(format!("{name} needs a value"));
         if integers.contains(&name) {
             let value = value()?;
-            out.values.insert(arg.clone(), value.parse::<i64>().map_err(|_| format!("{name} 的值 {value} 不对"))?);
+            out.values
+                .insert(arg.clone(), value.parse::<i64>().map_err(|_| format!("{value} is not a value for {name}"))?);
         } else if texts.contains(&name) || name == REVOCATIONS {
             out.texts.insert(arg.clone(), value()?);
         } else if flags.contains(&name) {
@@ -185,10 +186,10 @@ pub fn parse(args: &[String], integers: &[&str], texts: &[&str], flags: &[&str])
         } else if model_dir.is_none() && !name.starts_with("--") {
             model_dir = Some(arg.clone());
         } else {
-            return Err(format!("不认识的参数 {name}"));
+            return Err(format!("unknown option: {name}"));
         }
     }
-    out.model_dir = model_dir.ok_or("缺模型目录")?;
+    out.model_dir = model_dir.ok_or("the model directory is required")?;
     Ok(out)
 }
 
@@ -205,7 +206,7 @@ pub fn backend(parsed: &Arguments) -> Result<bool, String> {
     match parsed.texts.get("--backend").map(String::as_str) {
         None | Some("mlx") => Ok(false),
         Some(plugin::BACKEND) => Ok(true),
-        Some(other) => Err(format!("--backend 的值 {other} 不对")),
+        Some(other) => Err(format!("{other} is not a value for --backend")),
     }
 }
 
@@ -249,14 +250,14 @@ pub fn load_plugin(chosen: Option<&plugin::Chosen>) {
 pub fn compile_only(parsed: &Arguments) -> Result<bool, String> {
     let only = parsed.flags.contains("--compile-only");
     if only && parsed.texts.get("--backend").map(String::as_str) != Some("ane") {
-        return Err("缺 --backend ane（--compile-only 要用）".into());
+        return Err("--compile-only needs --backend ane".into());
     }
     if let Some(&seconds) = parsed.values.get("--compile-timeout") {
         if !only {
-            return Err("缺 --compile-only（--compile-timeout 要和它一起用）".into());
+            return Err("--compile-timeout needs --compile-only".into());
         }
         if seconds <= 0 {
-            return Err(format!("--compile-timeout 的值 {seconds} 不对"));
+            return Err(format!("{seconds} is not a value for --compile-timeout"));
         }
     }
     Ok(only)
@@ -505,12 +506,12 @@ pub mod tests {
         assert_eq!((parsed.texts["--backend"].as_str(), parsed.texts[REVOCATIONS].as_str()), ("ane", "/r"));
         assert!(parsed.flags.contains("--compile-only"));
         let bad = |args: &[&str]| parse(&strings(args), &["--snapshots"], BACKEND_TEXTS, BACKEND_FLAGS).unwrap_err();
-        assert!(bad(&[]).contains("缺模型目录"));
-        assert!(bad(&["/m", "--snapshots"]).contains("要带一个值"));
-        assert!(bad(&["/m", "--snapshots", "many"]).contains("不对"));
-        assert!(bad(&["/m", "/n"]).contains("不认识的参数"));
-        assert!(bad(&["/m", "--media"]).contains("不认识的参数"));
-        assert!(bad(&["--nope", "/m"]).contains("不认识的参数"));
+        assert!(bad(&[]).contains("the model directory is required"));
+        assert!(bad(&["/m", "--snapshots"]).contains("needs a value"));
+        assert!(bad(&["/m", "--snapshots", "many"]).contains("is not a value for"));
+        assert!(bad(&["/m", "/n"]).contains("unknown option"));
+        assert!(bad(&["/m", "--media"]).contains("unknown option"));
+        assert!(bad(&["--nope", "/m"]).contains("unknown option"));
     }
 
     #[test]
@@ -522,7 +523,7 @@ pub mod tests {
         assert!(backend(&parsed(&["/m", "--backend", "cuda"])).is_err());
         // 没要神经引擎：不核插件，没有原因；用法错是退出码 2
         let choose = |args: &[&str]| {
-            choose_backend(&parsed(args), &plugin::SCORER, "用法")
+            choose_backend(&parsed(args), &plugin::SCORER, "Usage")
                 .map(|(only, chosen)| (only, chosen.map(|chosen| (chosen.reason.clone(), chosen.package.is_some()))))
                 .map_err(|failure| failure.0)
         };

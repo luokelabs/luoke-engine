@@ -1,7 +1,7 @@
 [package]
 name = "luoke-engine-rt"
 description = "螺壳引擎：契约 v1 的服务端，底下是 mlx-rt"
-version = "0.1.11"
+version = "0.1.13"
 edition = "2021"
 rust-version = "1.85"
 publish = false
@@ -22,11 +22,11 @@ tray = ["dep:objc2", "dep:objc2-foundation", "dep:objc2-app-kit"]
 # 并批的池子变大时把旧池子的缓冲当场还掉从 0.3.2 起有。
 # mlx-rt-server、Qwen4 的词向量表留在文件里、只算一列 token 的预测头、读提示词时压 MLX 的缓冲、空闲时保温从 0.3.3 起有。
 # `batcher` 是 `response_format` 的钩子（mlx_rt_chat::held）
-mlx-rt = { version = "0.3.5", default-features = false, features = ["embed-metallib", "coreml"] }
-mlx-rt-models = { version = "0.3.5", default-features = false, features = ["qwen35", "gemma4", "qwen4", "embedding_gemma2", "qwen3_asr"] }
-mlx-rt-chat = { version = "0.3.5", features = ["batcher"] }
+mlx-rt = { version = "0.4.0", default-features = false, features = ["embed-metallib", "coreml"] }
+mlx-rt-models = { version = "0.4.0", default-features = false, features = ["qwen35", "gemma4", "qwen4", "embedding_gemma2", "qwen3_asr"] }
+mlx-rt-chat = { version = "0.4.0", features = ["batcher"] }
 # 对话请求到并批、token 到答复的那一层；不带它的 HTTP（这里的在 src/http.rs，带契约 §2 的各项上限）
-mlx-rt-server = { version = "0.3.5", default-features = false }
+mlx-rt-server = { version = "0.4.0", default-features = false }
 serde_json = "1"
 # 菜单栏的图标和菜单（src/tray.rs）：只要用到的那几个类
 objc2 = { version = "0.6.5", optional = true }

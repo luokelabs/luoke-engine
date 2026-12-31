@@ -114,6 +114,7 @@ jobs:
       - name: Python 测试（不要模型、不要编）
         run: |
           python3 -m unittest discover -s tools -p 'test_rt_*.py'
+          python3 -m unittest discover -s tools -p 'test_code_signature.py'
           python3 -m unittest discover -s tools -p 'test_plugin_*.py' -v
           python3 -m unittest discover -s luoke_engine -v
           python3 -m unittest discover -s contract -p 'test_parity_modes.py'   # 对拍脚本自己的判法，不起引擎

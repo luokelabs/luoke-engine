@@ -501,7 +501,10 @@ pub fn serve(engine: &Arc<Engine>, request: Request, text: String) {
         _ => return reply(request, 400, error("the body is not a JSON object")),
     };
     let name = body.get("model").and_then(Value::as_str).unwrap_or("");
-    let Some(model) = engine.models.lock().unwrap().get(name).cloned() else {
+    // 短名指的是清单里的那个模型（契约 §3）；没加载时照请求里写的名字说
+    let Some(model) =
+        engine.models.lock().unwrap().get(&crate::names::resolve(&engine.options.model_dir, name)).cloned()
+    else {
         return reply(request, 400, error(&format!("model {name} is not loaded")));
     };
     let (prepared, images) = match prepare(engine, &model, &body, &text) {

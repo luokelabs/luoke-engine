@@ -649,7 +649,7 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "luoke-engine-rt"
-version = "0.1.11"
+version = "0.1.13"
 dependencies = [
  "mlx-rt",
  "mlx-rt-chat",
@@ -745,9 +745,9 @@ dependencies = [
 
 [[package]]
 name = "mlx-rt"
-version = "0.3.5"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "70b39c7bbb4c84cf1d7a3a9f67611a353dc51f64fbb236d69d474d2d0700614d"
+checksum = "d253130d35c6b9fe10528af50f406ce7943e7de04166c80fc2fa0c37a2bf7e7c"
 dependencies = [
  "mlx-rt-sys",
  "serde_json",
@@ -755,9 +755,9 @@ dependencies = [
 
 [[package]]
 name = "mlx-rt-chat"
-version = "0.3.5"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "303cd913d37571b6ea74ea04f6c9ec25034336bc6c3039d7b7d5a2d686a144c5"
+checksum = "7429d0b860df00b9bed5d4a048bf9428d46a95fcf58aa6b49045293cfb6ce0a6"
 dependencies = [
  "fancy-regex",
  "minijinja",
@@ -770,9 +770,9 @@ dependencies = [
 
 [[package]]
 name = "mlx-rt-models"
-version = "0.3.5"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9c360f0287f1a1eb0cbd05c50e46b6dd212d8a91ff12f474b5669dd059454fcb"
+checksum = "0a3a6a8f63ad63c05a47a13b49a0c07c075788b0764ffc732b1dcbf9f4c1fddf"
 dependencies = [
  "mlx-rt",
  "png",
@@ -782,9 +782,9 @@ dependencies = [
 
 [[package]]
 name = "mlx-rt-server"
-version = "0.3.5"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "94fbf5b59525fbb7e95e7dfba1b5aa70a4c20d765d0d3bf1cb829d863e755e67"
+checksum = "2c94e52ab9d0c885a029efcd29e953086195a4dd9d90da5492721f30e692c73e"
 dependencies = [
  "mlx-rt",
  "mlx-rt-chat",
@@ -794,9 +794,9 @@ dependencies = [
 
 [[package]]
 name = "mlx-rt-sys"
-version = "0.3.5"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a4992284463f942fd1c4bfcaab5ce0097c935dbeae25d49c6524725b9959757e"
+checksum = "86e838623c1ec47c99af08ad0a839b062f22dae04a004bed2e8e2f678b6c18bf"
 dependencies = [
  "bindgen",
  "cmake",

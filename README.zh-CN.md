@@ -4,7 +4,7 @@
 
 **[螺壳](https://luoke.ai)的本机推理引擎：用 Rust 写、底层是 MLX 的一个可执行文件，<br>只服务认得的几种模型，把它们跑快。**
 
-[![Version](https://img.shields.io/badge/version-0.1.11-blue)](https://github.com/luokelabs/luoke-engine)
+[![Version](https://img.shields.io/badge/version-0.1.13-blue)](https://github.com/luokelabs/luoke-engine)
 [![License](https://img.shields.io/github/license/luokelabs/luoke-engine)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-macOS%2026.2%2B%20%C2%B7%20Apple%20Silicon-lightgrey)](docs/development.zh-CN.md)
 [![Rust](https://img.shields.io/badge/Rust-1.97-orange?logo=rust&logoColor=white)](rt/rust-toolchain.toml)
@@ -50,7 +50,7 @@
 
 ## 现状
 
-版本 **0.1.11**（2026-12-31）。螺壳的开发版已经用螺壳引擎的发行版替下了 oMLX。
+版本 **0.1.13**（2026-12-31）。螺壳的开发版已经用螺壳引擎的发行版替下了 oMLX。
 
 引擎的实现在 `rt/`（Rust，底下是 mlx-rt）。0.1.7 及以前发布的是底下用 mlx-swift 的 Swift 实现，代码在 git 历史里（提交 `c08b7ed` 及以前）；两个实现在同一台机器上的对比见 [bench/2026-12-21-rt-acceptance/](bench/2026-12-21-rt-acceptance/README.md)、[bench/2026-12-22-rt-vs-swift-why/](bench/2026-12-22-rt-vs-swift-why/README.md)。
 
@@ -80,10 +80,12 @@ Qwen4-35B-A3B 在 M6 32 GB 上、专家权重只留一部分在内存里时，[S
 
 ## 开始用
 
-Apple 芯片的 Mac、macOS 26.2 以上，用 Homebrew 装发行版的可执行文件：
+Apple 芯片的 Mac、macOS 26.2 以上，用 Homebrew 或 Nix 装发行版的可执行文件：
 
 ```sh
-brew install luokelabs/tap/luoke-engine
+brew install luokelabs/tap/luoke-engine          # 或者：nix profile install github:luokelabs/nix#luoke-engine
+luoke-engine run qwen4-3bit                      # 第一次先下载模型（28.7 GB），然后聊
+luoke-engine serve                               # OpenAI 兼容的服务，http://127.0.0.1:8000/v1
 ```
 
 自己编还要 Xcode 和它的 Metal 工具链、Rust（版本钉在 `rt/rust-toolchain.toml`）和 cmake。

@@ -21,13 +21,13 @@ pub fn check() -> (bool, String) {
 
 pub fn run(args: &[String]) -> Result<(), (u8, String)> {
     if !args.is_empty() {
-        return Err((2, "用法：luoke-engine selftest".into()));
+        return Err((2, "Usage: luoke-engine selftest".into()));
     }
     let (ok, detail) = check();
     println!("{detail}");
     if ok {
         Ok(())
     } else {
-        Err((1, "自检没过".into()))
+        Err((1, "the self-test failed".into()))
     }
 }

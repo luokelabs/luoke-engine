@@ -3,7 +3,8 @@
 #   luoke-engine-<版本>-macos-arm64.tar.gz   单独一个可执行文件加许可文件（着色器库嵌在里面）
 #   LuokeEngine-<版本>.app.zip               同一次编出来的文件套一层 .app（按包重签过临时签名，和上面那一份只有签名不同）
 #   各自的 .sha256
-# 都没有 Developer ID 签名（临时签名能跑）：螺壳打包时放进螺壳.app，跟着一起签名、公证。
+# 都没有 Developer ID 签名（临时签名能跑）：螺壳打包时放进螺壳.app，跟着一起签名、公证。出版的机器随后会往同一个 release 传
+# 签好名、公证过的两份（signed- 开头），公开仓库上挂的是那两份。
 # 已经有 release 的版本什么都不做。要出新版本：在 PR 里改 rt/Cargo.toml 的 version（rt/Cargo.lock 里那一条一起改），合进 main。
 # 分四个 job：
 #   查：GitHub 托管的机器上读版本号、查有没有 release。发过了就到此为止，不开虚拟机。
@@ -13,7 +14,7 @@
 #   编：自托管的一次性 macOS 虚拟机里（标签 luoke-vm，工具和模型见 rt.yml 开头）编、测、打包，
 #       打出来的文件交给 GitHub 暂存（upload-artifact）。这个 job 的令牌只能读仓库。
 #   发：GitHub 托管的机器上取回暂存的文件、核哈希、建 release。它的令牌能写仓库，不跑仓库里的脚本。
-#   公开：release 建好以后同步到公开仓库，见 public.yml。
+#   公开：等出版的机器把包签好名、公证过传回来，再同步到公开仓库，见 public.yml。没等到时这一步是红的，私有 release 不受影响。
 # 令牌的权限只能按 job 给，同一个 job 里每一步都拿得到。所以跑仓库代码和第三方依赖的编、测、打包放在只读的 job 里，
 # 能写仓库的令牌只在发和公开的 job 里。
 #   - 只在 main 上发（手动触发时也是）。
@@ -216,7 +217,7 @@ jobs:
             echo "- \`luoke-engine-$ver-macos-arm64.tar.gz\`：一个可执行文件 \`luoke-engine\` 加许可文件。着色器库嵌在里面，拷到哪儿都能跑，也可以放进别的 .app 的 \`Contents/Helpers/\`。"
             echo "- \`LuokeEngine-$ver.app.zip\`：同一次编出来的可执行文件套一层 .app，按包做了临时签名；和上面那个文件只有签名不同，两份的校验和不一样。"
             echo
-            echo "都没有 Developer ID 签名（临时签名）：螺壳打包时放进螺壳.app，跟着一起签名、公证。"
+            echo "都没有 Developer ID 签名（临时签名）：螺壳打包时放进螺壳.app，跟着一起签名、公证。随后传上来的 \`signed-\` 开头的两份签好名、公证过，公开仓库上挂的是它们。"
             echo "最低系统版本 macOS 26.2。"
             if [ -n "$base" ]; then
               echo; echo "${base#v} 以来："
@@ -234,7 +235,7 @@ jobs:
     name: 公开
     needs: [check, publish]
     permissions:
-      contents: write        # 推这个仓库的 public 分支
+      contents: write        # 推这个仓库的 public 分支、在发布说明里写校验和
     uses: ./.github/workflows/public.yml
     with:
       version: ${{ needs.check.outputs.version }}

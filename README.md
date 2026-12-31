@@ -4,7 +4,7 @@
 
 **The on-device inference engine behind [Luoke](https://luoke.ai): a single Rust binary on MLX<br>that serves a short list of models fast, and nothing else.**
 
-[![Version](https://img.shields.io/badge/version-0.1.11-blue)](https://github.com/luokelabs/luoke-engine)
+[![Version](https://img.shields.io/badge/version-0.1.13-blue)](https://github.com/luokelabs/luoke-engine)
 [![License](https://img.shields.io/github/license/luokelabs/luoke-engine)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-macOS%2026.2%2B%20%C2%B7%20Apple%20Silicon-lightgrey)](docs/development.md)
 [![Rust](https://img.shields.io/badge/Rust-1.97-orange?logo=rust&logoColor=white)](rt/rust-toolchain.toml)
@@ -50,7 +50,7 @@ The menu shows what is happening without opening the window: the model in memory
 
 ## Status
 
-Version **0.1.11** (2026-12-31). Luoke's development builds run on a tagged Luoke Engine release in place of oMLX.
+Version **0.1.13** (2026-12-31). Luoke's development builds run on a tagged Luoke Engine release in place of oMLX.
 
 The engine is implemented in `rt/` (Rust, on mlx-rt). Releases up to 0.1.7 were a Swift implementation on mlx-swift; its code is in the git history (commit `c08b7ed` and earlier). The two implementations are compared on the same machines in [bench/2026-12-21-rt-acceptance/](bench/2026-12-21-rt-acceptance/README.md) and [bench/2026-12-22-rt-vs-swift-why/](bench/2026-12-22-rt-vs-swift-why/README.md) (in Chinese).
 
@@ -80,10 +80,12 @@ Chat is built for Qwen4 only: Qwen3.5 and Gemma 4 chat models load, but their th
 
 ## Getting started
 
-On an Apple Silicon Mac with macOS 26.2 or later, Homebrew installs the released executable:
+On an Apple Silicon Mac with macOS 26.2 or later, Homebrew or Nix installs the released executable:
 
 ```sh
-brew install luokelabs/tap/luoke-engine
+brew install luokelabs/tap/luoke-engine          # or: nix profile install github:luokelabs/nix#luoke-engine
+luoke-engine run qwen4-3bit                      # downloads the model the first time (28.7 GB), then chats
+luoke-engine serve                               # the OpenAI-compatible server on http://127.0.0.1:8000/v1
 ```
 
 To build it yourself you also need Xcode with its Metal toolchain, Rust (the version is pinned in `rt/rust-toolchain.toml`) and cmake.

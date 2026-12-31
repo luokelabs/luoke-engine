@@ -12,14 +12,14 @@ use serde_json::json;
 use crate::local::Local;
 
 pub const USAGE: &str =
-    "用法：luoke-engine generate --model-dir <模型目录> (--prompt <文字> | --user <文字> | --messages-file <JSON 文件>)
+    "Usage: luoke-engine generate --model-dir <model directory> (--prompt <text> | --user <text> | --messages-file <JSON file>)
          [--max-tokens 200] [--prefill-step-size 1024] [--thinking] [--quiet] [--mlx-cache-mb N]
-  --prompt          原样接着写，不套对话模板
-  --user            当成一条用户消息，套对话模板
-  --messages-file   JSON 数组，每项 {\"role\", \"content\"}，套对话模板
-  --thinking        让模型先思考（默认不思考）
-  --quiet           不输出生成的文字，只输出最后那行 JSON
-  --mlx-cache-mb    MLX 留着复用的缓冲最多占多少 MB（和 serve 的同名参数一样；默认不设）";
+  --prompt          continue this text as it is, without the chat template
+  --user            one user message, through the chat template
+  --messages-file   a JSON array of {\"role\", \"content\"}, through the chat template
+  --thinking        let the model think first (off by default)
+  --quiet           do not print the generated text, only the last line of JSON
+  --mlx-cache-mb    the most MLX keeps in buffers for reuse, in MB (as for serve; not set by default)";
 
 #[derive(Debug, PartialEq)]
 enum Source {
@@ -45,8 +45,8 @@ fn arguments(args: &[String]) -> Result<Arguments, String> {
         (200u32, crate::PREFILL_STEP, false, false, 0usize);
     let mut args = args.iter();
     while let Some(flag) = args.next() {
-        let mut value = || args.next().cloned().ok_or(format!("{flag} 要带一个值"));
-        let number = |value: String| value.parse::<u32>().map_err(|_| format!("{flag} 的值 {value} 不对"));
+        let mut value = || args.next().cloned().ok_or(format!("{flag} needs a value"));
+        let number = |value: String| value.parse::<u32>().map_err(|_| format!("{value} is not a value for {flag}"));
         match flag.as_str() {
             "--model-dir" => model_dir = Some(PathBuf::from(value()?)),
             "--prompt" => sources.push(Source::Prompt(value()?)),
@@ -57,12 +57,12 @@ fn arguments(args: &[String]) -> Result<Arguments, String> {
             "--thinking" => thinking = true,
             "--quiet" => quiet = true,
             "--mlx-cache-mb" => mlx_cache_mb = number(value()?)? as usize,
-            other => return Err(format!("不认识的参数 {other}")),
+            other => return Err(format!("unknown option: {other}")),
         }
     }
-    let model_dir = model_dir.ok_or("缺 --model-dir")?;
+    let model_dir = model_dir.ok_or("--model-dir is required")?;
     if sources.len() != 1 {
-        return Err("缺 --prompt、--user、--messages-file 三个里的一个".into());
+        return Err("give one of --prompt, --user and --messages-file".into());
     }
     Ok(Arguments { model_dir, source: sources.remove(0), max_tokens, prefill_step, thinking, quiet, mlx_cache_mb })
 }
@@ -75,12 +75,14 @@ fn prompt(local: &Local, source: &Source, thinking: bool) -> Result<Vec<u32>, St
         Source::Messages(path) => {
             let text = fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
             let list: serde_json::Value =
-                serde_json::from_str(&text).map_err(|_| "--messages-file 要是一个 JSON 数组")?;
+                serde_json::from_str(&text).map_err(|_| "--messages-file must be a JSON array")?;
             let whole = list
                 .as_array()
                 .is_some_and(|list| list.iter().all(|m| m["role"].is_string() && m["content"].is_string()));
             if !whole {
-                return Err("--messages-file 要是一个 JSON 数组，每条消息要有字符串的 role 和 content".into());
+                return Err(
+                    "--messages-file must be a JSON array of messages, each with a string role and content".into()
+                );
             }
             list
         }
@@ -106,7 +108,7 @@ pub fn run(args: &[String]) -> Result<(), (u8, String)> {
     let local = Local::load(&a.model_dir, a.prefill_step).map_err(failed)?;
     let tokens = prompt(&local, &a.source, a.thinking).map_err(failed)?;
     if tokens.is_empty() {
-        return Err(failed("提示词是空的".into()));
+        return Err(failed("the prompt is empty".into()));
     }
     // 先短短地生成一下：把权重读进内存、把要用的核编出来，这些不算在后面的用时里
     local.run(tokens[..tokens.len().min(2)].to_vec(), 2, &[], 0, |_| {}).map_err(failed)?;
@@ -159,11 +161,13 @@ mod tests {
             (Source::User("你好".into()), 8, true, true, crate::PREFILL_STEP)
         );
         assert_eq!(parse(&["--model-dir", "/m", "--prompt", "a"]).unwrap().source, Source::Prompt("a".into()));
-        assert!(parse(&["--model-dir", "/m"]).unwrap_err().contains("三个里的一个"));
-        assert!(parse(&["--model-dir", "/m", "--prompt", "a", "--user", "b"]).unwrap_err().contains("三个里的一个"));
+        assert!(parse(&["--model-dir", "/m"]).unwrap_err().contains("give one of --prompt"));
+        assert!(parse(&["--model-dir", "/m", "--prompt", "a", "--user", "b"])
+            .unwrap_err()
+            .contains("give one of --prompt"));
         assert!(parse(&["--user", "b"]).unwrap_err().contains("--model-dir"));
         assert!(parse(&["--model-dir", "/m", "--user", "b", "--max-tokens", "-1"]).is_err());
-        assert!(parse(&["--model-dir", "/m", "--user", "b", "--leaves-fp16"]).unwrap_err().contains("不认识的参数"));
-        assert!(parse(&["--model-dir"]).unwrap_err().contains("要带一个值"));
+        assert!(parse(&["--model-dir", "/m", "--user", "b", "--leaves-fp16"]).unwrap_err().contains("unknown option"));
+        assert!(parse(&["--model-dir"]).unwrap_err().contains("needs a value"));
     }
 }

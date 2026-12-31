@@ -50,7 +50,7 @@ const MAX_AUDIO_SECS: f64 = 30.0;
 const IMAGE_TOKENS_PER_BATCH: i64 = 2240;
 /// 条目的三种
 const KINDS: [&str; 3] = ["text", "image", "audio"];
-const USAGE: &str = "用法：luoke-engine embed-worker <模型目录> [--cache-mb 512] [--media] [--backend mlx|ane --plugin <目录> --plugin-sha256 <清单哈希> [--audio-plugin <目录> --audio-plugin-sha256 <清单哈希>]] [--revocations <文件>]";
+const USAGE: &str = "Usage: luoke-engine embed-worker <model directory> [--cache-mb 512] [--media] [--backend mlx|ane --plugin <directory> --plugin-sha256 <manifest hash> [--audio-plugin <directory> --audio-plugin-sha256 <manifest hash>]] [--revocations <file>]";
 /// 答复里的 `path`：GPU 上算的
 const BUILTIN: &str = "builtin";
 /// 神经引擎那条路这么久里出错这么多次就不再试

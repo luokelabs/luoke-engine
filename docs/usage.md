@@ -8,7 +8,7 @@ How to start the engine, talk to it, and use its other commands. The full interf
 
 The quickest way to a running engine, with no terminal.
 
-1. **Get the app.** Unzip `LuokeEngine-<version>.app.zip` from a release, or build it yourself: `tools/package.sh <output directory>` leaves `LuokeEngine.app` there. The app is not notarized, so the first time macOS will refuse to open it: allow it under System Settings → Privacy & Security.
+1. **Get the app.** Unzip `LuokeEngine-<version>.app.zip` from a release, or build it yourself: `tools/package.sh <output directory>` leaves `LuokeEngine.app` there. The app in a release is signed and notarized (from 0.1.11 on), so macOS only asks you once whether to open it. If it refuses to, as it does with 0.1.10, allow the app under System Settings → Privacy & Security.
 2. **Double-click it.** A spiral appears in the menu bar and the engine starts on `127.0.0.1:8000` (another free port if 8000 is taken). Its files live in `~/Library/Application Support/LuokeEngine`: the API key in `settings.json`, the models in `models/`, the log in `logs/`.
 3. **Download a model.** Open Settings… from the menu, go to Models, and press the download button next to a Qwen4. It is about 29 GB for the 3-bit one and 33 GB for the 4-bit one; a download that is interrupted resumes where it stopped.
 4. **Load it.** Press play on the model's row. Pin it and it loads by itself the next time the app starts.
@@ -34,44 +34,71 @@ Models you already have work too: put an MLX checkpoint of a [supported architec
 
 ## Quick start
 
-From a terminal. Requires an Apple Silicon Mac with macOS 26.2 or later, Xcode with its Metal toolchain, Rust and cmake (see “Building and testing” in [development.md](development.md)).
+From a terminal, on an Apple Silicon Mac with macOS 26.2 or later.
 
 ```sh
-# 1. Build: produces rt/target/release/luoke-engine (the first build compiles MLX and takes a few minutes)
-tools/rt_build.sh
+# 1. Install: Homebrew or Nix puts the released executable on your PATH
+brew install luokelabs/tap/luoke-engine
+#   or: nix profile install github:luokelabs/nix#luoke-engine
+#   or build it: tools/rt_build.sh leaves rt/target/release/luoke-engine (see development.md)
 
-# 2. Give the engine a base directory with an API key
-mkdir -p ~/luoke-engine-base
-printf '{"auth": {"api_key": "%s"}}' "$(openssl rand -hex 16)" > ~/luoke-engine-base/settings.json
-chmod 600 ~/luoke-engine-base/settings.json
-
-# 3. Serve the models found under a directory (each subdirectory with a config.json is a model; its name is the model id)
-rt/target/release/luoke-engine serve --base-path ~/luoke-engine-base --model-dir ~/models \
-    --host 127.0.0.1 --port 8080 --memory-guard-gb 0
+# 2. Chat. The first time, this offers to download the model (28.7 GB), then loads it
+luoke-engine run qwen4-3bit
 ```
 
-Then, from another terminal:
+```console
+$ luoke-engine run qwen4-3bit "Describe Hangzhou in one sentence."
+$ luoke-engine models          # what you have and what you can download
+$ luoke-engine pull qwen4-4bit # download without chatting
+$ luoke-engine rm qwen4-4bit   # move a model to the Trash
+```
+
+`run` with a prompt answers once and exits; without one it is a chat, ended by `/bye` or Ctrl-D. A prompt can also come from standard input (`cat notes.txt | luoke-engine run qwen4-3bit`). `--thinking` lets the model think first, `--max-tokens N` caps the answer (2048 by default), `--yes` downloads without asking.
+
+To use the engine from other programs, start the server and leave it running:
 
 ```sh
-KEY=$(python3 -c 'import json,os; print(json.load(open(os.path.expanduser("~/luoke-engine-base/settings.json")))["auth"]["api_key"])')
+luoke-engine serve             # http://127.0.0.1:8000/v1
+luoke-engine key               # the API key to give your client
+```
 
-# Load a model, then chat with it
-curl -s -X POST -H "Authorization: Bearer $KEY" http://127.0.0.1:8080/v1/models/Qwen4-35B-A3B-oQ3e-mtp/load
-curl -s -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" http://127.0.0.1:8080/v1/chat/completions -d '{
-  "model": "Qwen4-35B-A3B-oQ3e-mtp",
+Any OpenAI-compatible client works: the base URL is `http://127.0.0.1:8000/v1`, the model is `qwen4-3bit`. With curl:
+
+```sh
+KEY=$(luoke-engine key)
+curl -s -X POST -H "Authorization: Bearer $KEY" http://127.0.0.1:8000/v1/models/qwen4-3bit/load
+curl -s -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" http://127.0.0.1:8000/v1/chat/completions -d '{
+  "model": "qwen4-3bit",
   "messages": [{"role": "user", "content": "Describe Hangzhou in one sentence."}],
   "max_tokens": 128,
   "chat_template_kwargs": {"enable_thinking": false}
 }'
 ```
 
-Started this way the engine does not download models: put an MLX checkpoint of a [supported architecture](../README.md#supported-models) under the model directory yourself. For a one-off answer without a server, use `luoke-engine generate --model-dir <model directory> --user "..."`.
+While a server is running (this one or the menu bar app), `luoke-engine run` talks to it, so the model stays loaded between runs. With no server, each `run` loads the model itself and exits when it is done; nothing is left running.
+
+These commands and the menu bar app share one folder, `~/Library/Application Support/LuokeEngine`: the key in `settings.json`, the models in `models/`. A model downloaded in the app is there for the command line and the other way round. The two downloadable models have short names, `qwen4-3bit` (`Qwen4-35B-A3B-oQ3e-mtp`) and `qwen4-4bit` (`Qwen4-35B-A3B-oQ4e-mtp`). Your own MLX checkpoints of a [supported architecture](../README.md#supported-models) go under `models/` and are called by their directory name.
+
+To keep the key and the models somewhere else, give `serve` every path yourself; then it fills in nothing:
+
+```sh
+luoke-engine serve --base-path <directory with settings.json> --model-dir <models> \
+    --host 127.0.0.1 --port 8080 --memory-guard-gb 0
+```
+
+`settings.json` is `{"auth": {"api_key": "..."}}`, mode 0600. For a one-off answer from a model directory anywhere, with timings, use `luoke-engine generate --model-dir <model directory> --user "..."`.
 
 The chat endpoint follows the OpenAI chat completions shape (streaming, `response_format` with a JSON Schema, tools). Every field it accepts is listed in [docs/contract.md](contract.md) §4.
 
 ## Commands
 
 ```
+luoke-engine run <model> [prompt]       # chat, or answer one prompt; offers to download a model you do not have
+luoke-engine models                     # the models you have and can download
+luoke-engine pull <model>               # download a model
+luoke-engine rm <model>                 # move a model to the Trash
+luoke-engine key                        # print the API key
+luoke-engine serve                      # the server, with the default folder and port 8000
 luoke-engine serve --base-path B --model-dir M --host 127.0.0.1 --port P --memory-guard-gb G
 luoke-engine generate --model-dir <model directory> --user "Describe Hangzhou in one sentence."
 luoke-engine score-worker <model directory>      # scoring worker: one request line on stdin, one reply line on stdout, no port

@@ -57,7 +57,7 @@ const BYTES_PER_CONTEXT: usize = 24 << 20;
 /// 并批起来时每条前文备几块：留着的前文占的块不算「在用」，块用完了并批先拿它们、不先加块，所以备的块数就是
 /// 留得住多少 token 的前文。48 块是 384 个 token，一条前文 24 MB 里状态以外的那 4 MB 上下
 const BLOCKS_PER_CONTEXT: usize = 48;
-const USAGE: &str = "用法：luoke-engine score-worker <模型目录> [--snapshots 16] [--cache-mb 1024] [--backend mlx] [--revocations <文件>]";
+const USAGE: &str = "Usage: luoke-engine score-worker <model directory> [--snapshots 16] [--cache-mb 1024] [--backend mlx] [--revocations <file>]";
 
 /// 一条请求要钩子读什么。
 #[derive(Debug)]

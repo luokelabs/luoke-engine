@@ -19,12 +19,12 @@ use crate::local::Local;
 use crate::{weights, PREFILL_STEP, VERSION};
 
 pub const USAGE: &str =
-    "用法：luoke-engine bench [--model-dir <模型目录>] [--prompt-tokens 1024] [--output-tokens 128] [--runs 3] [--json]
-  不带 --model-dir   只量 CPU、GPU 两侧读内存的带宽。出字的速度和上限要带一个模型才量
-  --prompt-tokens    合成提示词的长度（token）
-  --output-tokens    每遍出多少个 token（至少 32）
-  --runs             量几遍，取中位数
-  --json             只输出一行 JSON（默认输出给人看的表，JSON 在最后一行）";
+    "Usage: luoke-engine bench [--model-dir <model directory>] [--prompt-tokens 1024] [--output-tokens 128] [--runs 3] [--json]
+  without --model-dir   only the memory bandwidth, read from the CPU and from the GPU. Decode speed and its ceiling need a model
+  --prompt-tokens       length of the synthetic prompt, in tokens
+  --output-tokens       tokens generated in each run (at least 32)
+  --runs                how many runs; the median is reported
+  --json                print one line of JSON only (by default a table, with the JSON on the last line)";
 
 const PASSAGE: &str = "仓库三号门今天的温度记录是十七度，值班的人写了正常。下午四点有一批货要进来，清单上写着二十箱，实际到了十九箱，少的那一箱明天补。";
 
@@ -41,9 +41,13 @@ fn arguments(args: &[String]) -> Result<Arguments, String> {
     let mut parsed = Arguments { model_dir: None, prompt_tokens: 1024, output_tokens: 128, runs: 3, json: false };
     let mut args = args.iter();
     while let Some(flag) = args.next() {
-        let mut value = || args.next().cloned().ok_or(format!("{flag} 要带一个值"));
+        let mut value = || args.next().cloned().ok_or(format!("{flag} needs a value"));
         let within = |value: String, low: usize, high: usize| {
-            value.parse::<usize>().ok().filter(|n| (low..=high).contains(n)).ok_or(format!("{flag} 的值 {value} 不对"))
+            value
+                .parse::<usize>()
+                .ok()
+                .filter(|n| (low..=high).contains(n))
+                .ok_or(format!("{value} is not a value for {flag}"))
         };
         match flag.as_str() {
             "--model-dir" => parsed.model_dir = Some(PathBuf::from(value()?)),
@@ -51,7 +55,7 @@ fn arguments(args: &[String]) -> Result<Arguments, String> {
             "--output-tokens" => parsed.output_tokens = within(value()?, 32, 4096)?,
             "--runs" => parsed.runs = within(value()?, 1, 20)?,
             "--json" => parsed.json = true,
-            other => return Err(format!("不认识的参数 {other}")),
+            other => return Err(format!("unknown option: {other}")),
         }
     }
     Ok(parsed)
@@ -288,13 +292,13 @@ fn ceiling(gpu_bandwidth: f64, read_bytes: usize, experts: Option<(u64, u64)>) -
 /// 实测占上限多少，该怎么说。
 fn verdict(fraction: f64) -> &'static str {
     if fraction > 1.0 {
-        "实测超过了推算的上限：这个上限估低了（带宽量低了，或者每个 token 读的比算的少），别拿它下结论。"
+        "Measured above the estimated ceiling: the ceiling is too low (the bandwidth was measured low, or a token reads less than assumed). Do not draw conclusions from it."
     } else if fraction >= 0.85 {
-        "已经贴着带宽：单条再快，只能靠每个 token 少读（更小的权重、少走几步、一次带多条）。"
+        "Already at the bandwidth: a single request gets faster only by reading less per token (smaller weights, fewer steps, several requests at once)."
     } else if fraction >= 0.5 {
-        "带宽占了大头，但没到顶：读权重和每一步的固定开销都还有余量。"
+        "Mostly bandwidth, but not at the ceiling: there is room in both reading the weights and the fixed cost of a step."
     } else {
-        "离带宽还远：时间花在每一步的固定开销上，不在读权重上。"
+        "Far from the bandwidth: the time goes to the fixed cost of each step, not to reading the weights."
     }
 }
 
@@ -340,32 +344,32 @@ fn model_section(m: &Measured) -> (Map<String, Value>, Vec<String>) {
     let each: Vec<String> = m.decode.iter().map(|rate| format!("{rate:.1}")).collect();
     let mut lines = vec![
         format!(
-            "模型：{}，权重文件 {:.2} GB，出字时每个 token 读 {:.2} GB，加载 {:.1} 秒",
+            "Model: {}, weight files {:.2} GB, {:.2} GB read per decoded token, loaded in {:.1} s",
             m.name,
             m.file_bytes as f64 / 1e9,
             m.read_bytes as f64 / 1e9,
             m.load_seconds
         ),
         format!(
-            "提示词 {} 个 token，出 {} 个 token，贪心，单条{}，{} 遍取中位数：",
+            "Prompt of {} tokens, {} tokens out, greedy, one request{}, median of {} runs:",
             m.prompt_tokens,
             m.output_tokens,
-            if m.proposes { "，带多 token 预测" } else { "" },
+            if m.proposes { ", with multi-token prediction" } else { "" },
             m.runs
         ),
-        format!("  读提示    {:.0} token/秒", median(&m.prefill)),
-        format!("  首字      {:.2} 秒", median(&m.first)),
-        format!("  出字      {speed:.1} token/秒（各遍：{}）", each.join("、")),
-        format!("  内存峰值  {:.2} GB（MLX 自己记的）", m.peak_bytes as f64 / 1e9),
+        format!("  prefill      {:.0} tokens/s", median(&m.prefill)),
+        format!("  first token  {:.2} s", median(&m.first)),
+        format!("  decode       {speed:.1} tokens/s (runs: {})", each.join(", ")),
+        format!("  peak memory  {:.2} GB (as counted by MLX)", m.peak_bytes as f64 / 1e9),
     ];
     match ceiling(m.gpu_bandwidth, m.read_bytes, m.experts) {
         Ceiling::NotApplicable(why) => {
             report.insert("ceiling".into(), json!({"applies": false, "why": why}));
             lines.push(match m.experts {
                 Some((active, total)) => {
-                    format!("出字的上限：不适用。这个模型是专家混合的，每个 token 只走 {total} 个专家里的 {active} 个，不读全部权重。")
+                    format!("Decode ceiling: does not apply. This is a mixture-of-experts model: a token goes through {active} of {total} experts and does not read all the weights.")
                 }
-                None => "出字的上限：算不出来。".into(),
+                None => "Decode ceiling: cannot be worked out.".into(),
             });
         }
         Ceiling::TokensPerSecond(top) => {
@@ -376,7 +380,7 @@ fn model_section(m: &Measured) -> (Map<String, Value>, Vec<String>) {
                        "how": "estimated: GPU bandwidth divided by bytes read per token (layers and output head; not the input embedding table, not unloaded weights)"}),
             );
             lines.push(format!(
-                "出字的上限（推算：GPU 带宽 ÷ 每个 token 读的字节数）：{top:.1} token/秒；实测是它的 {:.0}%",
+                "Decode ceiling (estimate: GPU bandwidth / bytes read per token): {top:.1} tokens/s; measured is {:.0}% of it",
                 fraction * 100.0
             ));
             lines.push(format!("  {}", verdict(fraction)));
@@ -395,7 +399,7 @@ fn measure_model(a: &Arguments, dir: &Path, block: usize) -> Result<Measured, St
     let local = Local::load(dir, PREFILL_STEP)?;
     let piece = local.text.encode(PASSAGE).map_err(|e| e.to_string())?;
     if piece.is_empty() {
-        return Err("分词器编不出提示词".into());
+        return Err("the tokenizer cannot encode the prompt".into());
     }
     local.run(piece[..piece.len().min(2)].to_vec(), 2, &[], 0, |_| {})?;
     let load_seconds = began.elapsed().as_secs_f64();
@@ -422,7 +426,7 @@ fn measure_model(a: &Arguments, dir: &Path, block: usize) -> Result<Measured, St
     for run in 0..a.runs {
         let result = local.run(prompt.clone(), a.output_tokens as u32, &[], 1 + run as u64, |_| {})?;
         if result.tokens.len() != a.output_tokens {
-            return Err(format!("要出 {} 个 token，只出了 {} 个", a.output_tokens, result.tokens.len()));
+            return Err(format!("asked for {} tokens, got {}", a.output_tokens, result.tokens.len()));
         }
         measured.prefill.push(result.prompt_rate(a.prompt_tokens));
         measured.first.push(result.first.as_secs_f64());
@@ -446,12 +450,12 @@ pub fn run(args: &[String]) -> Result<(), (u8, String)> {
                "cores": m.cores, "macos": m.macos, "thermal_state": m.thermal}),
     );
     let mut lines = vec![
-        format!("螺壳引擎 {VERSION} (mlx-rt)"),
+        format!("Luoke Engine {VERSION} (mlx-rt)"),
         format!(
-            "机器：{}，{memory_gb} GB，macOS {}{}",
+            "Machine: {}, {memory_gb} GB, macOS {}{}",
             m.chip,
             m.macos,
-            if m.thermal == "nominal" { String::new() } else { format!("，温度状态 {}", m.thermal) }
+            if m.thermal == "nominal" { String::new() } else { format!(", thermal state {}", m.thermal) }
         ),
     ];
     // 块取 2 GB，内存小的机器取物理内存的 1/16：不把机器逼到换页。CPU 那一块量完就还，再量 GPU 那一块，两块不同时占着
@@ -464,7 +468,7 @@ pub fn run(args: &[String]) -> Result<(), (u8, String)> {
                "how": "measured: sequential read, performance cores"}),
     );
     lines.push(format!(
-        "CPU 读内存的带宽（实测，{threads} 个线程顺序读 {:.1} GB）：{:.0} GB/s",
+        "Memory bandwidth from the CPU (measured, {threads} threads reading {:.1} GB in order): {:.0} GB/s",
         block as f64 / 1e9,
         bandwidth / 1e9
     ));
@@ -482,7 +486,11 @@ pub fn run(args: &[String]) -> Result<(), (u8, String)> {
         "gpu_bandwidth".into(),
         json!({"gb_per_second": round(gpu / 1e9, 1), "block_gb": round(block as f64 / 1e9, 2), "how": "measured: GPU sums one array"}),
     );
-    lines.push(format!("GPU 读内存的带宽（实测，对 {:.1} GB 的数组求和）：{:.0} GB/s", block as f64 / 1e9, gpu / 1e9));
+    lines.push(format!(
+        "Memory bandwidth from the GPU (measured, summing an array of {:.1} GB): {:.0} GB/s",
+        block as f64 / 1e9,
+        gpu / 1e9
+    ));
     if let Some(measured) = &measured {
         let (section, more) = model_section(measured);
         report.extend(section);
@@ -490,7 +498,7 @@ pub fn run(args: &[String]) -> Result<(), (u8, String)> {
     }
     if !a.json {
         lines.iter().for_each(|line| println!("{line}"));
-        println!("\n把下面这一行贴回来：");
+        println!("\nPaste the line below when reporting:");
     }
     println!("{}", Value::Object(report));
     Ok(())
@@ -577,10 +585,10 @@ mod tests {
         );
         assert!(matches!(ceiling(0.0, 5, None), Ceiling::NotApplicable(_)));
         assert!(matches!(ceiling(1.0, 0, None), Ceiling::NotApplicable(_)));
-        assert!(verdict(1.2).contains("估低了"));
-        assert!(verdict(0.9).contains("贴着带宽"));
-        assert!(verdict(0.6).contains("没到顶"));
-        assert!(verdict(0.2).contains("离带宽还远"));
+        assert!(verdict(1.2).contains("the ceiling is too low"));
+        assert!(verdict(0.9).contains("Already at the bandwidth"));
+        assert!(verdict(0.6).contains("not at the ceiling"));
+        assert!(verdict(0.2).contains("Far from the bandwidth"));
     }
 
     fn measured(experts: Option<(u64, u64)>, proposes: bool) -> Measured {
@@ -622,13 +630,13 @@ mod tests {
         assert_eq!(report["ceiling"]["applies"], json!(true));
         assert_eq!(report["ceiling"]["decode_tokens_per_second"], json!(20.0));
         assert_eq!(report["ceiling"]["used_fraction"], json!(0.55));
-        assert!(lines.iter().any(|line| line.contains("20.0 token/秒；实测是它的 55%")));
-        assert!(lines.iter().any(|line| line.contains("出字      11.0 token/秒（各遍：11.0、10.0、12.0）")));
+        assert!(lines.iter().any(|line| line.contains("20.0 tokens/s; measured is 55% of it")));
+        assert!(lines.iter().any(|line| line.contains("decode       11.0 tokens/s (runs: 11.0, 10.0, 12.0)")));
 
         let (report, lines) = model_section(&measured(Some((8, 128)), true));
         assert_eq!(report["ceiling"]["applies"], json!(false));
         assert_eq!(report["run"]["decoding"], json!("greedy, one request, multi-token prediction"));
-        assert!(lines.iter().any(|line| line.contains("128 个专家里的 8 个")));
+        assert!(lines.iter().any(|line| line.contains("8 of 128 experts")));
     }
 
     /// 机器那几项读得到（芯片、内存、核数、系统版本）；温度状态是四档里的一档或者读不到。

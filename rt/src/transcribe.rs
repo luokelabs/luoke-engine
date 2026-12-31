@@ -33,7 +33,7 @@ const POOL_BLOCKS: u32 = 64;
 /// 并批的前缀缓存最多留这么多字节
 const CACHE_BYTES: usize = 256 << 20;
 const USAGE: &str =
-    "用法：luoke-engine transcribe-worker <模型目录> [--cache-mb 512] [--backend mlx] [--revocations <文件>]";
+    "Usage: luoke-engine transcribe-worker <model directory> [--cache-mb 512] [--backend mlx] [--revocations <file>]";
 
 /// 字段的先后就是放掉的先后：并批先放，工作线程最后。
 pub struct Transcriber {

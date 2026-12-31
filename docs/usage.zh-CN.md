@@ -8,7 +8,7 @@
 
 不用终端，最快把引擎跑起来的办法。
 
-1. **拿到应用**：把发行版里的 `LuokeEngine-<版本>.app.zip` 解开，或者自己打：`tools/package.sh <输出目录>`，`LuokeEngine.app` 就在里面。应用没有公证，第一次打开会被 macOS 拦下：到「系统设置 → 隐私与安全性」里放行。
+1. **拿到应用**：把发行版里的 `LuokeEngine-<版本>.app.zip` 解开，或者自己打：`tools/package.sh <输出目录>`，`LuokeEngine.app` 就在里面。发行版里的应用从 0.1.11 起签了名、公证过，第一次打开时 macOS 只问一次要不要打开。打不开的（比如 0.1.10），到「系统设置 → 隐私与安全性」里放行。
 2. **双击它**：菜单栏上出现一条螺线，引擎在 `127.0.0.1:8000` 上起来（8000 被占了就换一个空着的端口）。它的东西都在 `~/Library/Application Support/LuokeEngine`：密钥在 `settings.json`，模型在 `models/`，日志在 `logs/`。
 3. **下载模型**：在菜单里点「设置…」，到「模型」页，按 Qwen4 那一行的下载。3 位的约 29 GB，4 位的约 33 GB；中途断了下次接着取。
 4. **加载**：按那一行的播放。点上图钉，下次应用起来时它自己加载。
@@ -34,44 +34,71 @@
 
 ## 快速开始
 
-在终端里起。要 Apple 芯片的 Mac、macOS 26.2 以上、Xcode 和它的 Metal 工具链、Rust 和 cmake（[development.zh-CN.md](development.zh-CN.md)「编和测」）。
+在终端里。要 Apple 芯片的 Mac、macOS 26.2 以上。
 
 ```sh
-# 1. 编：产物是 rt/target/release/luoke-engine（第一次要编 MLX，几分钟）
-tools/rt_build.sh
+# 1. 装：Homebrew 或者 Nix 把发行版的可执行文件放到 PATH 上
+brew install luokelabs/tap/luoke-engine
+#   或者：nix profile install github:luokelabs/nix#luoke-engine
+#   或者自己编：tools/rt_build.sh，产物是 rt/target/release/luoke-engine（见 development.zh-CN.md）
 
-# 2. 给引擎一个放着密钥的目录
-mkdir -p ~/luoke-engine-base
-printf '{"auth": {"api_key": "%s"}}' "$(openssl rand -hex 16)" > ~/luoke-engine-base/settings.json
-chmod 600 ~/luoke-engine-base/settings.json
-
-# 3. 起服务：模型目录下每个带 config.json 的子目录是一个模型，目录名就是模型 id
-rt/target/release/luoke-engine serve --base-path ~/luoke-engine-base --model-dir ~/models \
-    --host 127.0.0.1 --port 8080 --memory-guard-gb 0
+# 2. 聊。第一次会问要不要下载模型（28.7 GB），下完加载
+luoke-engine run qwen4-3bit
 ```
 
-再开一个终端：
+```console
+$ luoke-engine run qwen4-3bit "用一句话介绍杭州。"
+$ luoke-engine models          # 手上有的和能下载的
+$ luoke-engine pull qwen4-4bit # 只下载，不聊
+$ luoke-engine rm qwen4-4bit   # 把一个模型移到废纸篓
+```
+
+`run` 带提示词就答一次退出；不带就是一轮一轮地聊，`/bye` 或者 Ctrl-D 结束。提示词也可以从标准输入来（`cat notes.txt | luoke-engine run qwen4-3bit`）。`--thinking` 让模型先思考，`--max-tokens N` 是最多答多少（默认 2048），`--yes` 不问直接下载。命令行说的话是英文。
+
+要给别的程序用，把服务起着：
 
 ```sh
-KEY=$(python3 -c 'import json,os; print(json.load(open(os.path.expanduser("~/luoke-engine-base/settings.json")))["auth"]["api_key"])')
+luoke-engine serve             # http://127.0.0.1:8000/v1
+luoke-engine key               # 给客户端填的密钥
+```
 
-# 先加载模型，再对话
-curl -s -X POST -H "Authorization: Bearer $KEY" http://127.0.0.1:8080/v1/models/Qwen4-35B-A3B-oQ3e-mtp/load
-curl -s -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" http://127.0.0.1:8080/v1/chat/completions -d '{
-  "model": "Qwen4-35B-A3B-oQ3e-mtp",
+OpenAI 兼容的客户端都能接：基础地址 `http://127.0.0.1:8000/v1`，模型写 `qwen4-3bit`。用 curl：
+
+```sh
+KEY=$(luoke-engine key)
+curl -s -X POST -H "Authorization: Bearer $KEY" http://127.0.0.1:8000/v1/models/qwen4-3bit/load
+curl -s -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" http://127.0.0.1:8000/v1/chat/completions -d '{
+  "model": "qwen4-3bit",
   "messages": [{"role": "user", "content": "用一句话介绍杭州。"}],
   "max_tokens": 128,
   "chat_template_kwargs": {"enable_thinking": false}
 }'
 ```
 
-这样起的引擎不下载模型：把[认得的结构](../README.zh-CN.md#认得的模型)的 MLX 权重自己放到模型目录下。只想问一句、不起服务，用 `luoke-engine generate --model-dir <模型目录> --user "..."`。
+有服务在跑的时候（这样起的，或者菜单栏应用），`luoke-engine run` 把话交给它，模型在两次之间一直加载着。没有服务时每次 `run` 自己加载模型，答完退出，不留后台进程。
+
+这几个命令和菜单栏应用用同一个目录 `~/Library/Application Support/LuokeEngine`：密钥在 `settings.json`，模型在 `models/`。应用里下载的模型命令行直接能用，反过来也一样。能下载的两个模型有短名：`qwen4-3bit`（`Qwen4-35B-A3B-oQ3e-mtp`）、`qwen4-4bit`（`Qwen4-35B-A3B-oQ4e-mtp`）。自己的[认得的结构](../README.zh-CN.md#认得的模型)的 MLX 权重放到 `models/` 下，用目录名叫它。
+
+密钥和模型想放在别处，就把路径都自己给 `serve`，这时它什么都不替你补：
+
+```sh
+luoke-engine serve --base-path <放着 settings.json 的目录> --model-dir <模型目录> \
+    --host 127.0.0.1 --port 8080 --memory-guard-gb 0
+```
+
+`settings.json` 是 `{"auth": {"api_key": "..."}}`，权限 0600。只想对随便哪个模型目录问一句、看用时，用 `luoke-engine generate --model-dir <模型目录> --user "..."`。
 
 对话接口照 OpenAI chat completions 的样子（流式、带 JSON Schema 的 `response_format`、工具）。认哪些字段见 [contract.md](contract.md) §4。
 
 ## 命令
 
 ```
+luoke-engine run <模型> [提示词]         # 聊，或者答一句；没下载的先问要不要下载
+luoke-engine models                     # 手上有的和能下载的模型
+luoke-engine pull <模型>                # 下载一个模型
+luoke-engine rm <模型>                  # 把一个模型移到废纸篓
+luoke-engine key                        # 打印密钥
+luoke-engine serve                      # 起服务：默认的目录，端口 8000
 luoke-engine serve --base-path B --model-dir M --host 127.0.0.1 --port P --memory-guard-gb G
 luoke-engine generate --model-dir <模型目录> --user "用一句话介绍杭州。"
 luoke-engine score-worker <模型目录>      # 打分工作进程：标准输入一行请求、标准输出一行答复，不听端口

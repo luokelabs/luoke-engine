@@ -19,6 +19,8 @@ mod ane_embed;
 mod app;
 mod bench;
 mod chat;
+#[cfg(feature = "tray")]
+mod cli;
 mod decide;
 mod embed;
 #[cfg(feature = "tray")]
@@ -33,6 +35,7 @@ mod lines;
 mod local;
 mod metrics;
 mod models;
+mod names;
 #[cfg(feature = "tray")]
 mod panel;
 mod plugin;
@@ -210,21 +213,24 @@ fn options(args: &[String]) -> Result<Options, String> {
     let (mut image_tokens, mut request_image_tokens) = (1280, 8192);
     let mut args = args.iter();
     while let Some(flag) = args.next() {
-        let mut value = || args.next().cloned().ok_or(format!("{flag} 要带一个值"));
-        let number = |flag: &str, value: String| value.parse::<f64>().map_err(|_| format!("{flag} 要一个数"));
+        let mut value = || args.next().cloned().ok_or(format!("{flag} needs a value"));
+        let number = |flag: &str, value: String| value.parse::<f64>().map_err(|_| format!("{flag} needs a number"));
         match flag.as_str() {
             "--base-path" => parsed.base = PathBuf::from(value()?),
             "--model-dir" => parsed.model_dir = PathBuf::from(value()?),
             "--host" => parsed.host = value()?,
             "--port" => {
-                parsed.port =
-                    value()?.parse::<u16>().ok().filter(|&port| port != 0).ok_or("--port 要 1 到 65535 的端口号")?
+                parsed.port = value()?
+                    .parse::<u16>()
+                    .ok()
+                    .filter(|&port| port != 0)
+                    .ok_or("--port needs a port number from 1 to 65535")?
             }
             "--memory-guard-gb" => parsed.guard_gb = number(flag, value()?)?,
             "--memory-guard-working-set" => {
                 parsed.working_set = number(flag, value()?)?;
                 if !(0.0..=1.0).contains(&parsed.working_set) {
-                    return Err("--memory-guard-working-set 要 0 到 1 的数".into());
+                    return Err("--memory-guard-working-set needs a number from 0 to 1".into());
                 }
             }
             "--grammar-at-load" => parsed.grammar_at_load = true,
@@ -239,7 +245,7 @@ fn options(args: &[String]) -> Result<Options, String> {
                 parsed.kv_bits = match value()?.as_str() {
                     "8" => 8,
                     "16" => 16,
-                    _ => return Err("--kv-cache-bits 只认 8 和 16".into()),
+                    _ => return Err("--kv-cache-bits takes 8 or 16".into()),
                 }
             }
             "--no-qwen4-mtp" => parsed.mtp = false,
@@ -257,13 +263,14 @@ fn options(args: &[String]) -> Result<Options, String> {
                             .parse::<usize>()
                             .ok()
                             .filter(|&rows| rows > 0)
-                            .ok_or("--qwen4-mtp-rows 要正整数或 all")?,
+                            .ok_or("--qwen4-mtp-rows needs a positive integer or all")?,
                     ),
                 }
             }
             "--qwen4-embedding-in-files" => parsed.embedding_in_files = true,
             "--keep-alive-s" => {
-                parsed.keep_alive_s = value()?.parse::<u64>().map_err(|_| "--keep-alive-s 要不小于 0 的整数（秒）")?
+                parsed.keep_alive_s =
+                    value()?.parse::<u64>().map_err(|_| "--keep-alive-s needs a whole number of seconds, 0 or more")?
             }
             "--qwen4-experts-dir" => parsed.experts_dir = Some(PathBuf::from(value()?)),
             "--qwen4-experts-gb" => parsed.experts_gb = number(flag, value()?)?,
@@ -284,13 +291,13 @@ fn options(args: &[String]) -> Result<Options, String> {
     }
     parsed.image_limits = images::Limits::new(image_tokens, request_image_tokens);
     if parsed.base.as_os_str().is_empty() || parsed.model_dir.as_os_str().is_empty() {
-        return Err("要 --base-path 和 --model-dir".into());
+        return Err("--base-path and --model-dir are required".into());
     }
     if parsed.port == 0 {
-        return Err("要 --port（1 到 65535）".into());
+        return Err("--port is required (1 to 65535)".into());
     }
     if !["127.0.0.1", "localhost", "::1"].contains(&parsed.host.as_str()) {
-        return Err(format!("只听本机：--host {} 不行", parsed.host));
+        return Err(format!("the engine listens on this machine only: --host {} is not allowed", parsed.host));
     }
     Ok(parsed)
 }
@@ -779,26 +786,51 @@ struct Command {
 
 /// 全部子命令。新加的命令放进这张表就接上了。
 const COMMANDS: &[Command] = &[
+    #[cfg(feature = "tray")]
+    Command {
+        name: "run",
+        usage: "run <model> [prompt]        chat with a model, or answer one prompt",
+        run: cli::run,
+    },
+    #[cfg(feature = "tray")]
+    Command {
+        name: "models",
+        usage: "models                      list the models you have and can download",
+        run: cli::models,
+    },
+    #[cfg(feature = "tray")]
+    Command { name: "pull", usage: "pull <model>                download a model", run: cli::pull },
+    #[cfg(feature = "tray")]
+    Command { name: "rm", usage: "rm <model>                  move a model to the Trash", run: cli::rm },
+    #[cfg(feature = "tray")]
+    Command { name: "key", usage: "key                         print the API key", run: cli::key },
     Command {
         name: "serve",
-        usage: "serve --base-path B --model-dir M --host 127.0.0.1 --port P --memory-guard-gb G",
+        usage: "serve [--port 8000]         start the OpenAI-compatible server\n      \
+                luoke-engine serve --base-path B --model-dir M --host 127.0.0.1 --port P --memory-guard-gb G",
         run: serve_until_stopped,
     },
     Command {
         name: "score-worker",
-        usage: "score-worker <模型目录> [--snapshots 16] [--cache-mb 1024]",
+        usage: "score-worker <model directory> [--snapshots 16] [--cache-mb 1024]",
         run: score::run,
     },
-    Command { name: "embed-worker", usage: "embed-worker <模型目录> [--cache-mb 512] [--media]", run: embed::run },
     Command {
-        name: "transcribe-worker", usage: "transcribe-worker <模型目录> [--cache-mb 512]", run: transcribe::run
+        name: "embed-worker",
+        usage: "embed-worker <model directory> [--cache-mb 512] [--media]",
+        run: embed::run,
     },
-    Command { name: "generate", usage: "generate --model-dir <模型目录> --user <文字> …", run: generate::run },
-    Command { name: "inspect", usage: "inspect <模型目录>", run: inspect::run },
-    Command { name: "bench", usage: "bench [--model-dir <模型目录>]", run: bench::run },
+    Command {
+        name: "transcribe-worker",
+        usage: "transcribe-worker <model directory> [--cache-mb 512]",
+        run: transcribe::run,
+    },
+    Command { name: "generate", usage: "generate --model-dir <model directory> --user <text> ...", run: generate::run },
+    Command { name: "inspect", usage: "inspect <model directory>", run: inspect::run },
+    Command { name: "bench", usage: "bench [--model-dir <model directory>]", run: bench::run },
     Command { name: "selftest", usage: "selftest", run: selftest::run },
     #[cfg(feature = "tray")]
-    Command { name: "tray-shot", usage: "tray-shot <目录> [zh|en]", run: tray_shot },
+    Command { name: "tray-shot", usage: "tray-shot <directory> [zh|en]", run: tray_shot },
 ];
 
 /// `tray-shot`：把设置窗口的各页照样例画成 PNG（开发时看排版用；不起引擎、不显示窗口）。
@@ -808,16 +840,19 @@ fn tray_shot(args: &[String]) -> Result<(), Failure> {
         [dir] => (dir, None, "light"),
         [dir, lang] => (dir, Some(lang.as_str()), "light"),
         [dir, lang, look] if matches!(look.as_str(), "light" | "dark") => (dir, Some(lang.as_str()), look.as_str()),
-        _ => return Err((2, "用法：luoke-engine tray-shot <目录> [zh|en] [light|dark]".into())),
+        _ => return Err((2, "Usage: luoke-engine tray-shot <directory> [zh|en] [light|dark]".into())),
     };
     tray::set_lang(tray::resolve(lang, tray::Choice::Fixed(tray::Lang::Zh), &[]));
     panel::draw::shot(Path::new(dir), look == "dark").map_err(|why| (1, why))
 }
 
+/// 用法那一段开头的字
+const USAGE: &str = "Usage: ";
+
 fn usage(commands: &[Command]) -> String {
     let mut lines: Vec<String> = commands.iter().map(|command| format!("luoke-engine {}", command.usage)).collect();
     lines.push("luoke-engine --version".into());
-    format!("用法：{}", lines.join("\n      "))
+    format!("{USAGE}{}", lines.join("\n      "))
 }
 
 /// 照第一个参数挑命令去跑。`--version` 和用法提示（没给命令、不认识的命令）不碰 MLX：没有 Metal 设备的机器上也要能用。
@@ -851,8 +886,12 @@ fn main() -> ExitCode {
         Err((code, message)) => {
             // 工作进程没起来时说明已经在 `ready` 那一行里，这里没有要说的
             if !message.is_empty() {
-                let own = message.starts_with("用法：") || message.starts_with(UNKNOWN_FLAG);
-                eprintln!("{}{message}", if own { "" } else { "luoke-engine: " });
+                // `serve` 不认识的开关：那一行原样写（起引擎的程序照它认是哪一个开关，`UNKNOWN_FLAG`），再用英文说一遍
+                match message.strip_prefix(UNKNOWN_FLAG) {
+                    Some(flag) => eprintln!("{message}\nluoke-engine: unknown option: {flag}"),
+                    None if message.starts_with(USAGE) => eprintln!("{message}"),
+                    None => eprintln!("luoke-engine: {message}"),
+                }
             }
             ExitCode::from(code)
         }
@@ -866,12 +905,18 @@ fn serve_until_stopped(args: &[String]) -> Result<(), Failure> {
         signal(SIGTERM, stop);
         signal(SIGINT, stop);
     }
+    // 终端里不带 `--base-path` 起的：照默认值补上（`src/app.rs`），密钥没有就现写一份
+    let bare = !args.iter().any(|arg| arg == "--base-path");
+    let args = &app::with_defaults(args, app::home, app::free).map_err(|why| (1, why))?;
+    if bare && options(&supervise::split(args).1).is_ok() {
+        eprintln!("API key: run `luoke-engine key`. Stop with Ctrl-C.");
+    }
     let (tray, args) = supervise::split(args);
     if tray {
         #[cfg(feature = "tray")]
         return supervised(&args);
         #[cfg(not(feature = "tray"))]
-        eprintln!("luoke-engine: 这一版编的时候没带托盘，{} 不起作用，照常起服务", supervise::FLAG);
+        eprintln!("luoke-engine: this build has no menu bar icon, {} does nothing; serving as usual", supervise::FLAG);
     }
     supervise::follow_parent(&STOP);
     serve(&args)
@@ -965,23 +1010,23 @@ fn supervised(args: &[String]) -> Result<(), Failure> {
 
 /// 撤回清单（契约 §10）：引擎的版本或 `mlx` 后端在清单里是 3，清单读不了是 4。
 fn revoked(path: &Path) -> Result<(), Failure> {
-    let bad = |why: &str| (4u8, format!("撤回清单 {} {why}", path.display()));
-    let text = fs::read_to_string(path).map_err(|_| bad("读不了"))?;
-    let list: Value = serde_json::from_str(&text).map_err(|_| bad("不是 JSON"))?;
+    let bad = |why: &str| (4u8, format!("revocation list {} {why}", path.display()));
+    let text = fs::read_to_string(path).map_err(|_| bad("cannot be read"))?;
+    let list: Value = serde_json::from_str(&text).map_err(|_| bad("is not JSON"))?;
     if list.get("schema").and_then(Value::as_u64) != Some(1) {
-        return Err(bad("的 schema 不是 1"));
+        return Err(bad("does not have schema 1"));
     }
     let strings = |value: Option<&Value>| -> Result<Vec<String>, Failure> {
         match value {
             None => Ok(Vec::new()),
             Some(Value::Array(items)) => {
-                items.iter().map(|v| v.as_str().map(str::to_string).ok_or_else(|| bad("的格式不对"))).collect()
+                items.iter().map(|v| v.as_str().map(str::to_string).ok_or_else(|| bad("is malformed"))).collect()
             }
-            Some(_) => Err(bad("的格式不对")),
+            Some(_) => Err(bad("is malformed")),
         }
     };
     if strings(list.get("engine_versions"))?.iter().any(|v| v == VERSION) {
-        return Err((3, format!("引擎 {VERSION} 已被撤回")));
+        return Err((3, format!("engine {VERSION} has been revoked")));
     }
     match list.get("backends") {
         None => {}
@@ -989,11 +1034,11 @@ fn revoked(path: &Path) -> Result<(), Failure> {
             for (name, versions) in backends {
                 let versions = strings(Some(versions))?;
                 if name == "mlx" && versions.iter().any(|v| v == "*" || v == VERSION) {
-                    return Err((3, format!("后端 mlx {VERSION} 已被撤回")));
+                    return Err((3, format!("backend mlx {VERSION} has been revoked")));
                 }
             }
         }
-        Some(_) => return Err(bad("的格式不对")),
+        Some(_) => return Err(bad("is malformed")),
     }
     Ok(())
 }
@@ -1003,13 +1048,13 @@ fn serve(args: &[String]) -> Result<(), Failure> {
     if let Some(path) = &options.revocations {
         revoked(path)?;
     }
-    let settings =
-        fs::read_to_string(options.base.join("settings.json")).map_err(|_| (1, "settings.json 读不了".to_string()))?;
+    let settings = fs::read_to_string(options.base.join("settings.json"))
+        .map_err(|_| (1, "cannot read settings.json".to_string()))?;
     let key = serde_json::from_str::<Value>(&settings)
         .ok()
         .and_then(|v| v.pointer("/auth/api_key").and_then(Value::as_str).map(str::to_string))
         .filter(|key| !key.is_empty())
-        .ok_or((1, "settings.json 里没有 auth.api_key".to_string()))?;
+        .ok_or((1, "settings.json has no auth.api_key".to_string()))?;
     if options.mlx_cache_mb > 0 {
         memory::set_cache_limit(options.mlx_cache_mb * MIB).map_err(|e| (1, e.to_string()))?;
     }
@@ -1019,8 +1064,8 @@ fn serve(args: &[String]) -> Result<(), Failure> {
         // SAFETY: 只改这个进程新建文件的权限
         unsafe { umask(0o077) };
     }
-    let listener =
-        TcpListener::bind((options.host.as_str(), options.port)).map_err(|e| (1, format!("听不了端口：{e}")))?;
+    let listener = TcpListener::bind((options.host.as_str(), options.port))
+        .map_err(|e| (1, format!("cannot listen on the port: {e}")))?;
     let connections = http::max_connections(options.max_concurrent);
     let recommended = memory::recommended_working_set().ok().filter(|&bytes| bytes > 0);
     let ceiling = ceiling(options.guard_gb, options.working_set, recommended);
@@ -1052,7 +1097,8 @@ fn serve(args: &[String]) -> Result<(), Failure> {
     });
     let serving = engine.clone();
     let handler = Arc::new(move |request: Request| handle(&serving, request));
-    let stopped = http::serve(listener, connections, &STOP, handler).map_err(|e| (1, format!("收请求：{e}")))?;
+    let stopped =
+        http::serve(listener, connections, &STOP, handler).map_err(|e| (1, format!("accepting requests: {e}")))?;
     // 停的时候连接上还有请求的，收连接的那一层等过它们收尾了（各自记下结束的那一行）。没等到的、看不成的照实记一行
     for line in stopped.lines() {
         println!("{line}");
@@ -1190,7 +1236,7 @@ fn handle(engine: &Arc<Engine>, mut request: Request) {
             reply(request, 200, json!({"object": "list", "data": data}))
         }
         ("POST", ["v1", "models", id, "load"]) => {
-            let id = percent_decode(id);
+            let id = names::resolve(&engine.options.model_dir, &percent_decode(id));
             match load(engine, &id) {
                 Ok(()) => reply(request, 200, json!({"id": id, "loaded": true})),
                 Err((status, message)) => {
@@ -1200,7 +1246,7 @@ fn handle(engine: &Arc<Engine>, mut request: Request) {
             }
         }
         ("POST", ["v1", "models", id, "unload"]) => {
-            let id = percent_decode(id);
+            let id = names::resolve(&engine.options.model_dir, &percent_decode(id));
             unload(engine, &id, Some(UNLOAD_REPLY));
             reply(request, 200, json!({"id": id, "loaded": false}))
         }
@@ -1819,7 +1865,7 @@ mod tests {
         assert_eq!(go(&["two"]), Ok(()));
         assert_eq!(go(&["--version"]), Ok(()));
         // 没给命令、不认识的命令：用法，退出码 2
-        let help = "用法：luoke-engine one <x>\n      luoke-engine two\n      luoke-engine --version".to_string();
+        let help = "Usage: luoke-engine one <x>\n      luoke-engine two\n      luoke-engine --version".to_string();
         assert_eq!(go(&[]), Err((2, help.clone())));
         assert_eq!(go(&["three"]), Err((2, help.clone())));
         assert_eq!(go(&["--version", "x"]), Err((2, help)));

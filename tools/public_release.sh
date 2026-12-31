@@ -1,17 +1,22 @@
 #!/bin/bash
-# 把一个发过的版本同步到公开仓库：导出源码到公开 main，再把同一份安装包挂到公开仓库的 v<版本> release。
+# 把一个发过的版本同步到公开仓库：导出源码到公开 main，再把签好名、公证过的安装包挂到公开仓库的 v<版本> release。
 #   tools/public_release.sh [--dry-run] <版本> [<提交>]
 # 平时由 .github/workflows/public.yml 跑。先查完再推，哪一步不过就停，停下时公开仓库还没动过：
-#   1. 这个仓库里有 v<版本> 的正式 release，四个文件齐、哈希对。
+#   1. 这个仓库里有 v<版本> 的正式 release，是发行工作流建的（手工建的不签名，也就不公开）。
+#      签好的四个文件（signed- 开头，出版的机器签名、公证过以后传回来的）齐、哈希对；没有就等 WAIT 分钟，还没有就停，不拿没签名的顶上。
+#      两个程序要是我们的 Developer ID 签的（tools/code_signature.py）、.app 上钉着公证凭证。
 #   2. 安装包里没有不能公开的东西（词表里的名字、编译机的本机路径）。
 #   3. 源码、发布说明没有命中（tools/public_sync.py，和别的组件用的是同一份脚本）。
 # 过了才推公开 main，在那个导出提交上建 release。做过的部分重跑会跳过，中间断了直接重跑。
+# 两边的发布说明末尾都列签好的包的校验和（## SHA-256）：公开仓库的建 release 时就带着，这个仓库的最后补上。
 # <提交> 默认是 tag v<版本>。tag 上有命中、后来在 main 上清掉了的，给清掉以后的提交；它和 tag 之间，编进程序的文件不能变，
 # 不然公开的源码和安装包对不上。
 # 要的环境变量：
 #   LUOKE_LEAK_PATTERNS   词表文件（人名、机器名，一行一个正则）
 #   GH_TOKEN              读这个仓库的 release、推它的 public 分支（不给就用本机的 gh 和 git 登录）
 #   PUBLIC_TOKEN          推公开仓库、建 release（同上；--dry-run 用不着）
+#   WAIT                  签好的包还没到时最多等几分钟，默认 0
+#   LUOKE_TEAM            签名的团队号，默认是螺壳发行用的那个
 set -euo pipefail
 cd "$(dirname "$0")/.."
 stop() { echo "停：$*" >&2; exit 1; }
@@ -27,7 +32,7 @@ rev="$(git rev-parse -q --verify "${2:-refs/tags/$tag}^{commit}")" || stop "没�
 url="$(git remote get-url origin)"
 private="$(echo "$url" | sed -E 's#\.git$##; s#^.*[:/]([^/:]+/[^/]+)$#\1#')"
 public="${private%-*}"
-[ "$public" != "$private" ] || stop "origin（$private）不像私有仓库"
+[ "$public" != "$private" ] || stop "origin（${private}）不像私有仓库"
 public_url="${PUBLIC_URL:-https://github.com/$public.git}"      # 试跑时可以换成本机的一个仓库
 
 # 令牌只给对应的那个地址用，经环境变量交给 git，不写进配置文件，也不出现在命令行上
@@ -51,15 +56,32 @@ trap 'rm -rf "$work"' EXIT
 
 echo "== 安装包"
 [ "$(gh release view "$tag" -R "$private" --json isDraft,isPrerelease -q '.isDraft or .isPrerelease')" = false ] || stop "$tag 是草稿或者预发布"
+[ "$(gh release view "$tag" -R "$private" --json author -q .author.login)" = "github-actions[bot]" ] || stop "$tag 是手工建的，不签名、不公开：出一个新版本，用发行工作流发"
 mkdir "$work/assets" "$work/unpacked"
 flat="luoke-engine-$ver-macos-arm64.tar.gz"
 app="LuokeEngine-$ver.app.zip"
+until="$((SECONDS + ${WAIT:-0} * 60))"
+while :; do
+  have="$(gh release view "$tag" -R "$private" --json assets -q '.assets[].name' || true)"      # 一次没连上不算，下一轮再看
+  missing=
+  for f in "$flat" "$flat.sha256" "$app" "$app.sha256"; do grep -qxF "signed-$f" <<< "$have" || missing="$missing signed-$f"; done
+  [ -n "$missing" ] || break
+  [ "$SECONDS" -lt "$until" ] || stop "签好的包没到（少${missing}）：看出版的机器签名那一步，签好传上来以后重跑"
+  echo "等签好的包（少${missing}）"
+  sleep 30
+done
 for f in "$flat" "$flat.sha256" "$app" "$app.sha256"; do
-  gh release download "$tag" -R "$private" -p "$f" -D "$work/assets"
+  gh release download "$tag" -R "$private" -p "signed-$f" -O "$work/assets/$f"      # .sha256 里写的是没有 signed- 的名字
 done
 (cd "$work/assets" && shasum -a 256 -c "$flat.sha256" "$app.sha256")
 tar -xzf "$work/assets/$flat" -C "$work/unpacked"
 unzip -q "$work/assets/$app" -d "$work/unpacked"
+team="${LUOKE_TEAM:-NJQ5W3T9K5}"
+signed="$(python3 -B tools/code_signature.py "$work/unpacked/${flat%.tar.gz}/luoke-engine" "$work/unpacked/LuokeEngine.app/Contents/MacOS/luoke-engine")" \
+  || stop "signed- 开头的包没有 Developer ID 签名"
+[ "$signed" = "$team"$'\n'"$team" ] || stop "安装包不是团队 $team 签的（$(tr '\n' ' ' <<< "$signed")）"
+[ -s "$work/unpacked/LuokeEngine.app/Contents/CodeResources" ] || stop ".app 上没有钉公证凭证"
+echo "签名：团队 ${team}，.app 钉着公证凭证"
 PYTHONPATH=tools python3 -B - "$work/unpacked" "$LUOKE_LEAK_PATTERNS" <<'PY'
 import re
 import sys
@@ -85,7 +107,7 @@ prev="$(gh_public release list -R "$public" --limit 50 --json tagName -q '.[].ta
   echo "- \`$app\`: the menu bar app."
   echo "- \`$flat\`: the same engine as a single command-line executable, with its licence files."
   echo
-  echo "Neither is notarized, so macOS refuses to open them the first time; see [docs/usage.md](https://github.com/$public/blob/$tag/docs/usage.md) for how to allow it and get started."
+  echo "Both are signed with a Developer ID and notarized by Apple. See [docs/usage.md](https://github.com/$public/blob/$tag/docs/usage.md) to get started."
   if [ -n "$prev" ]; then
     # 只列引擎和契约的改动，去掉 PR 号：号是私有仓库的，在公开仓库里会链到别的地方
     git log --first-parent --reverse --format='%s%x09%b%x00' "$prev..$rev" | tr '\n\0' ' \n' | while IFS=$'\t' read -r title body; do
@@ -95,6 +117,7 @@ prev="$(gh_public release list -R "$public" --limit 50 --json tagName -q '.[].ta
     done > "$work/changes"
     if [ -s "$work/changes" ]; then echo; echo "Changes since ${prev#v} (in Chinese):"; echo; cat "$work/changes"; fi
   fi
+  echo; echo "## SHA-256"; echo; echo '```'; cat "$work/assets/$flat.sha256" "$work/assets/$app.sha256"; echo '```'
 } > "$work/notes.md"
 cat "$work/notes.md"
 PYTHONPATH=tools python3 -B - "$work/notes.md" "$LUOKE_LEAK_PATTERNS" <<'PY'
@@ -122,9 +145,21 @@ head="$(git ls-remote "$public_url" refs/heads/main | cut -f1)"
 
 echo "== release"
 if gh_public release view "$tag" -R "$public" >/dev/null 2>&1; then
-  echo "公开仓库已经有 $tag，不动它"
+  echo "公开仓库已经有 ${tag}，不动它"
 else
   gh_public release create "$tag" -R "$public" --target "$head" --title "Luoke Engine $ver" --notes-file "$work/notes.md" "$work/assets"/*
+fi
+
+echo "== 这个仓库的发布说明"
+gh release view "$tag" -R "$private" --json body -q .body > "$work/private-notes.md"
+if grep -qxF '## SHA-256' "$work/private-notes.md"; then
+  echo "已经有校验和，不动它"
+else
+  # 这边签好的包叫 signed-<名字>，.sha256 里写的是不带前缀的名字
+  { echo; echo "## SHA-256"; echo; echo "签好名、公证过的两份："; echo; echo '```'; sed 's/  /  signed-/' "$work/assets/$flat.sha256" "$work/assets/$app.sha256"; echo '```'; } >> "$work/private-notes.md"
+  gh release edit "$tag" -R "$private" --notes-file "$work/private-notes.md" >/dev/null \
+    || stop "公开的都发好了，但这个仓库 $tag 的发布说明没写上校验和：重跑"
+  echo "写上了签好的包的校验和"
 fi
 
 # 出 beta 时从私有仓库的 public 分支取导出提交，落后了那边会找不到

@@ -36,6 +36,10 @@ GUARD = os.environ.get("LUOKE_ENGINE_GUARD_GB", "0")
 SERVE_ARGS = shlex.split(os.environ.get("LUOKE_ENGINE_SERVE_ARGS", ""))
 
 
+# 契约 §3 的短名：目录名 -> 短名
+SHORT = {"Qwen4-35B-A3B-oQ3e-mtp": "qwen4-3bit", "Qwen4-35B-A3B-oQ4e-mtp": "qwen4-4bit"}
+
+
 def kept_experts_bytes() -> int:
     """专家映射着用时（SERVE_ARGS 里有 --qwen4-experts-dir），引擎在内存预算里记的「留用的专家」：--qwen4-experts-gb 那么多（默认 4）。
     /v1/status 的 weight_bytes 不含它，设内存上限的测试要自己加上。专家全读进内存时是 0。"""

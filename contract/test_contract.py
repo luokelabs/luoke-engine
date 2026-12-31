@@ -131,6 +131,25 @@ class AuthAndModelsTest(Base):
         self.assertEqual(self.e.load()[0], 200)                    # 卸完马上能再加载
         self.assertEqual(self.e.chat(max_tokens=4)[0], 200)
 
+    def test_09_a_short_name_means_the_listed_model(self):
+        short = harness.SHORT.get(MODEL)
+        if short is None:
+            self.skipTest(f"{MODEL} 没有短名")
+        st, obj, _ = self.e.unload(short)
+        self.assertEqual((st, obj.get("id"), obj.get("loaded")), (200, MODEL, False))
+        self.assertEqual(self.e.chat(max_tokens=4)[0], 400)        # 用短名卸的就是这个模型
+        st, obj, _ = self.e.load(short)
+        self.assertEqual((st, obj.get("id"), obj.get("loaded")), (200, MODEL, True))
+        for name in (short, MODEL):
+            st, obj = self.e.chat(model=name, max_tokens=4)
+            self.assertEqual((st, obj.get("model")), (200, MODEL), name)
+        st, obj, _ = self.e.post("/v1/decisions", {"model": short, "messages": [{"role": "user", "content": "1+1=2"}],
+                                                   "questions": [{"id": "right", "question": "对吗？"}]})
+        self.assertEqual(st, 200, obj)
+        # 大小写不同的、别的名字不是短名；列表里只有目录名
+        self.assertEqual(self.e.load(short.upper())[0], 404)
+        self.assertNotIn(short, [m["id"] for m in self.e.get("/v1/models")[1]["data"]])
+
 
 class LimitsTest(Base):
     """§2 先验密钥再读请求体；请求的上限"""
