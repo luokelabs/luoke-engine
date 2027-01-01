@@ -15,8 +15,8 @@ rt/target/release/luoke-engine serve --base-path B --model-dir M --host 127.0.0.
 ## 做了的
 
 - 进程（§1）：只听本机、`--port` 要在 1 到 65535 里、密钥从 `settings.json` 读、SIGTERM 退出；契约里的开关都认，现在起作用的是
-  `--max-concurrent-requests`、`--prefix-cache-mb`、`--prefix-disk-mb`、`--prefix-snapshot-mb`（见下）、`--mlx-cache-mb`、`--memory-guard-working-set`、`--kv-cache-bits`、`--no-qwen4-mtp`、`--no-qwen4-batching`、`--qwen4-experts-dir`、`--qwen4-experts-gb`、`--no-qwen4-experts-slots`、`--json-compact`、`--draft-tokens`、`--grammar-at-load`、`--warm-at-load`、`--prefill-step-size`、`--max-context-tokens`、`--max-image-tokens`、`--max-request-image-tokens`、`--image-cache-mb`、`--no-images`、`--revocations`；
-  契约里没有、默认关的 `--qwen4-embedding-in-files`、`--prompt-mlx-cache-mb`、`--qwen4-mtp-rows`、`--keep-alive-s` 见下面「契约里没有的开关」。
+  `--max-concurrent-requests`、`--prefix-cache-mb`、`--prefix-disk-mb`、`--prefix-snapshot-mb`（见下）、`--mlx-cache-mb`、`--memory-guard-working-set`、`--kv-cache-bits`、`--no-qwen4-mtp`、`--no-qwen4-batching`、`--qwen4-experts-dir`、`--qwen4-experts-gb`、`--no-qwen4-experts-slots`、`--qwen4-experts-in-memory`、`--json-compact`、`--draft-tokens`、`--grammar-at-load`、`--warm-at-load`、`--prefill-step-size`、`--max-context-tokens`、`--max-image-tokens`、`--max-request-image-tokens`、`--image-cache-mb`、`--no-images`、`--revocations`；
+  契约里没有、默认关的 `--qwen4-embedding-in-files`、`--prompt-mlx-cache-mb`、`--qwen4-mtp-rows`、`--keep-alive-s`、`--prefix-point-spacing` 见下面「契约里没有的开关」。
   每条对话请求结束时日志一行，带 `out=` 和 `blank=`（带 JSON 约束时思考以外只出空白的 token 数）。
 - 鉴权和请求的上限（§2）：请求头、请求体、连接数的上限和各个时限，先验密钥再读请求体；对端断开就取消（§4）：一次答完、流式都在等 token 时每 0.25 秒看一次对端，读提示词当中断开也停，
   不用等到出第一个 token（3 万个 token 的提示词读到 2 秒时断开：引擎当下记 `result=cancelled`，并批读完手上那一块就放掉，约 1 秒）。
@@ -112,6 +112,23 @@ rt/target/release/luoke-engine serve --base-path B --model-dir M --host 127.0.0.
     专家映射着用（`--qwen4-experts-gb 4`）开、关各一遍：带 `--keep-alive-s 60` 时日志记不做，`/v1/status` 没有 `keep_alive`，CPU（0.13%）、
     footprint（3.93 GiB）和不开一样；首字（各 3 条的中位数，不开 → 开）空 5 秒 340 → 340、空 30 秒 346 → 348、空 90 秒 350 → 338 毫秒，
     背靠背 217 → 230 毫秒；12 条答复两种逐条相同。
+  - `--prefix-point-spacing N`：读提示词时，两个前缀缓存快照断点之间至少隔 N 个 token（向上取整到 32-token 块，对应 MLX RT 的 `BatcherOptions::point_spacing`）；
+    `0`（默认）是不跳过任何断点，在每个消息边界和末尾整块都切开留状态，和以前一样（契约测试的短系统提示与短轮次断点依赖默认 `0`）。
+    在小内存机器上、Qwen4 专家映射着用（`--qwen4-experts-dir`）时，14 GiB 的专家文件放不进系统文件缓存，每多切出一次独立的预填充步子（哪怕尾段只有十几个 token）
+    都要重扫一遍被挤出页缓存的冷专家层；把紧邻的短断点并掉后，冷提示词和长系统提示续问的尾段只需扫一次。
+    代价是长度短于 N 个 token 的系统提示或对话轮次不会留快照，复用这类短前缀的续问会从头读；同时，跳过断点改变了预填充的分块边界，
+    同一 N 下开、关前缀缓存仍逐字相同（满足契约 §6 的 `exact_resume`），但不同 N 之间不保证逐字相同。
+    量过（Apple M2 Pro 16 GB，macOS 27.2.1，Qwen4-35B-A3B-oQ3e-mtp，`--qwen4-experts-dir … --qwen4-experts-gb 4 --qwen4-embedding-in-files --prefix-cache-mb 512 --prefix-disk-mb 0`，
+    `0` / `256` / `512` 交替各 3 轮，温度 0、关思考，中位数 `[最低–最高]`）：
+    冷单轮 49 token 首字 1590 [1580–2557] → 1353 [1143–1512]（`256`）/ 1258 [1142–1278] 毫秒（`512`）；
+    含 160 token 系统提示的 216 token 冷读 5715 [5708–6862] → 2952 [2779–3170] / 2926 [2864–3092] 毫秒（少 49%）；
+    4 轮短历史 201 token 冷读 8026 [7528–8205] → 2909 [2760–3516] / 2854 [2796–2875] 毫秒（少 64%）；
+    含 832 token 长系统提示的 876 token 冷读 7056 [7039–7127] → 6532 [6242–6590] / 6394 [6334–6452] 毫秒，
+    复用该 832 token 系统提示的续问三档均接上 832 token，首字 2148 [2103–2256] → 1501 [1458–1764] / 1430 [1406–1458] 毫秒（少 33%）；
+    但复用 160 token 短系统提示的续问从接上 160 token（2074 毫秒）退化为接上 0（2754 / 2836 毫秒）。
+    单路出字 25.10 → 24.46 / 24.56 token/秒（基本不变）；MLX `peak_bytes` 7.70 → 7.34 GiB（少 378 MiB，少留 6 处 63 MiB 的短断点状态）。
+    三档各自开、关前缀缓存（512 对 0 MB）7 条答复全部逐字相同；`256` 对 `512` 7 条全部逐字相同；`256`/`512` 对 `0` 因分块边界不同不逐字相同。
+    记录和脚本在 [bench/2026-12-31-rt-prefix-point-spacing/](../bench/2026-12-31-rt-prefix-point-spacing/)。
 - 草稿（`--draft-tokens`，§6）：JSON 约束那一层照同一个任务前面的答复猜值与值之间的 token（键、引号、逗号、每条都一样的取值），字符串里面的不猜；并在批里的请求照样带；加载时不量每次带几个，状态里没有 `draft_pass_ms`。
   和模型自带的多 token 预测层一起用，各算各的；量到的见「量过、不做的开关」。
 - `--grammar-at-load`：JSON 约束不用 xgrammar，加载时读好的是词表里每个 token 写出来的字节，在加载里直接读，不另起线程。
@@ -146,7 +163,7 @@ rt/target/release/luoke-engine serve --base-path B --model-dir M --host 127.0.0.
 | `embed-worker <模型目录> [--cache-mb 512] [--media]` | 嵌入工作进程（`docs/workers.md`） | 见「嵌入和转写的工作进程」一节 |
 | `transcribe-worker <模型目录> [--cache-mb 512]` | 转写工作进程（`docs/workers.md`） | 见「嵌入和转写的工作进程」一节 |
 | `generate --model-dir M --prompt/--user/--messages-file …` | 不经 HTTP 生成一段，文字进标准输出，一行 JSON 的统计进标准错误 | 没有 `--keep-prefill-cache`、`--leaves-fp16`，统计里没有 `footprint_peak_gb`、`mlx_high_gb` |
-| `inspect <模型目录或 .safetensors>` | 只读文件头：量化设置、各 dtype 的个数、每项的名字、dtype、形状；布局不对的照 §3 报 | 一样 |
+| `inspect <模型目录或 .safetensors>` | 只读文件头：最前面一行是引擎用不用得了它（`usable: chat`、`usable: embedding`、`usable: transcription`，或者 `not usable: ` 加原因），然后是量化设置、各 dtype 的个数、每项的名字、dtype、形状；布局不对的照 §3 报 | 一样 |
 
 加载前核权重文件的布局（§3；核的是 mlx-rt 的 `safetensors_dir_layout`，`src/weights.rs` 把结论写成契约里的话）：每个 `.safetensors` 的头长、头、各数组的位置要首尾相接地铺满整个文件，末尾多出字节、
 中间有洞、互相重叠、文件比头说的短，都不加载，报「权重文件不对：…」。`serve` 的加载、`bench`、`generate`、`inspect` 走的是同一处。
@@ -226,7 +243,7 @@ M3 Ultra 256 GB 上各跑一次（3 遍取中位数，1024 个 token 的提示�
 - 端口先试 8000，被占了让系统挑一个空的，听的是哪个看菜单的「详情」或日志的第一行；
 - 标准输出、标准错误接到 `B/logs/engine.log` 后面。
 
-`.app` 在访达里的图标是 `rt/assets/AppIcon.icns`（白色的圆角方块上一条珊瑚红的螺线，用 `tools/app_icon.swift` 画的），打包时放进 `Contents/Resources/`。
+`.app` 在访达里的图标是 `rt/assets/AppIcon.icns`（珊瑚红的圆角方块上奶油色的线，画的是一只背着齿轮的螺；矢量源是 `rt/assets/app-icon.svg`），打包时放进 `Contents/Resources/`。
 
 单独那一个文件不带命令照旧打印用法、退出码 2；`.app` 里的带了命令（主控这样起）也照旧，不碰上面这些。
 
@@ -237,7 +254,7 @@ M3 Ultra 256 GB 上各跑一次（3 遍取中位数，1024 个 token 的提示�
 
 | 项 | 内容 |
 |---|---|
-| 图标 | 一条螺线（模板图，颜色跟着菜单栏的深浅走）。旁边平时没有字；有模型在下载时写 `↓37%`；在出字时写一整秒的 token 数（`118`）；还没答过、也连不上是 `…`，拿不到数是 `✕`。系统读不了图标时照旧写字：`螺壳`、`螺壳 118`、`螺壳 …`、`螺壳 ✕`（状态文件的 `title` 一直是带名字的这一种） |
+| 图标 | 一只背着齿轮的螺（`rt/assets/menubar.svg`，模板图，颜色跟着菜单栏的深浅走）。旁边平时没有字；有模型在下载时写 `↓37%`；在出字时写一整秒的 token 数（`118`）；还没答过、也连不上是 `…`，拿不到数是 `✕`。系统读不了图标时照旧写字：`螺壳`、`螺壳 118`、`螺壳 …`、`螺壳 ✕`（状态文件的 `title` 一直是带名字的这一种） |
 | 第一行 | `● 引擎运行中 · 无生成`、`● 生成中　118 token/s`（在读提示词、还没出字时是 `● 生成中　1 个请求`）、`◐ 引擎启动中`；拿不到数时写为什么（见下） |
 | 第二行 | `引擎内存　16.5 GB / 上限 48 GB`（没设上限是「无上限」） |
 | 模型 | 加载着的模型（打勾）：名字、权重大小、几条在做、几条在排，下面一层有「卸载」；然后是模型目录里还没加载的（带 `config.json` 的目录），点一下就加载；最下面是「在访达中显示模型目录」 |
@@ -267,27 +284,27 @@ M3 Ultra 256 GB 上各跑一次（3 遍取中位数，1024 个 token 的提示�
 | 页 | 内容 |
 |---|---|
 | 常规 | 语言；图标旁写不写生成速度；起来时加载不加载记着的模型；有请求在做时退出先不先问（问的是一个「退出 / 取消」的对话框） |
-| 模型 | 顶上是模型目录一共占多少、有几个模型，旁边是「在访达中显示模型目录」。模型目录里的每个一行：圆点（亮着是加载着）、占多少、图钉（启动时加载，开或者关）、加载或卸载、移到废纸篓（加载着的没有这一个）。清单里还没有的每个一行：大小和许可、下载；下载时是进度条、百分比、取消；取过一半的是进度条和继续；没成的写原因、可以重试 |
+| 模型 | 顶上是本机的模型一共占多少、有几个，旁边是「在访达中显示模型目录」。每个模型一行：圆点（亮着是加载着）、占多少、图钉（启动时加载，开或者关）、加载或卸载、移到废纸篓（加载着的没有这一个）。别的工具下的模型（Hugging Face 的缓存、oMLX、螺壳.app 里的对话模型，`src/found.rs`）也在这里面、也算进顶上的数：名字下面一行小字写在哪一家，最后一个按钮不是废纸篓，是在访达里显示它实际在哪（加载着的也有）。打开设置时重新认一遍。清单里还没有的每个一行：大小和许可、下载；下载时是进度条、百分比、取消；取过一半的是进度条和继续；没成的写原因、可以重试 |
 | 服务 | 顶上是现在的端口和地址，旁边的圆点亮着是引擎在答、按钮是复制地址和重启引擎；端口（填了回车）、同时处理几条请求（1、2、4、8）；密钥不显示，只能复制 |
-| 内存 | 顶上是引擎现在用了多少、上限多少和一条进度；内存上限（滑杆，4 GB 到这台机器的内存，一档 1 GB，最右是不设）；前缀缓存（关到 8 GB）；磁盘缓存（关、1 到 32 GB，最右是引擎照磁盘上空着的地方自己定）；最大上下文（照模型的、32K、64K、128K）；接受不接受图片 |
+| 内存 | 顶上是引擎现在用了多少和一条进度（起引擎时给了内存上限的还有上限多少）；常驻专家（滑杆：Qwen4 的专家留几 GB 在内存里，1 到 16 GB，一档 1 GB，超出的留在 `B/experts` 的文件里映射着用；最右是全部常驻、不映射。没动过时内存不超过 32 GB 的机器在 4 GB，更大的在最右）；前缀缓存（关到 8 GB）；磁盘缓存（关、1 到 32 GB，最右是引擎照磁盘上空着的地方自己定）；最大上下文（照模型的、32K、64K、128K）；接受不接受图片 |
 | 诊断 | 顶上是上一整秒出了多少 token，下面是最近 120 秒的曲线（`/v1/metrics` 的 `samples`，没出字的秒是 0）；三个数：起来以后做完的请求、近 5 分钟到第一个 token 的用时的中位数（秒）、起来以后没成的请求；日志多大、在访达中显示（从 `.app` 起来时才有 `B/logs/engine.log`；它到了 10 MB，下次起来时改名成 `engine.log.1`、盖掉上一份，从空的接着写，所以最多留两份；没有这个文件就没有这一行）；复制诊断信息（状态、内存、模型、菜单「详情」那几行、`tray.json` 里改过的引擎参数、日志的最后 40 行；没有密钥，也没有请求和答复的文字） |
 | 关于 | 图标、版本；「许可」在访达里显示随包带的许可文件 |
 
 这几个开关记在 `B/tray.json`（`show_speed`、`autoload_models`、`confirm_quit`，没记过都是开）。图钉改的是 `tray.json` 的 `models`：在菜单或窗口里加载一个模型会点上，卸载会取消，也可以单独点。
 强调色是品牌的珊瑚红（`rt/assets/Assets.xcassets`，打包时用 `actool` 编成 `Assets.car`）；用户在系统设置里自己选了强调色的照用户的。
-「服务」「内存」两页改的是引擎的参数，记在 `B/tray.json` 的 `engine` 下面，没记的那一项照引擎自己的默认：
+「服务」「内存」两页改的是引擎的参数，记在 `B/tray.json` 的 `engine` 下面，没记的那一项照引擎自己的默认。在窗口里改的先只留在窗口里（那一页顶上的重启引擎变成珊瑚红），按了重启引擎才整份记进 `tray.json`；没按就换页、关窗口，或者有请求在做时在确认框里答了取消以后又换页的，都不记，那一页回到记着的样子：
 
 | 键 | 参数 |
 |---|---|
 | `port` | `--port` |
 | `max_concurrent_requests` | `--max-concurrent-requests` |
-| `memory_guard_gb` | `--memory-guard-gb` |
+| `qwen4_experts_gb` | 记的是几 GB 就带 `--qwen4-experts-dir B/experts --qwen4-experts-gb <那个数>`；记的是 0 带 `--qwen4-experts-in-memory`。没记时照起来时的默认（下面） |
 | `prefix_cache_mb` | `--prefix-cache-mb` |
 | `prefix_disk_mb` | `--prefix-disk-mb` |
 | `max_context_tokens` | `--max-context-tokens` |
 | `images` | 记的是 `false` 时带 `--no-images` |
 
-看护进程起子进程时把这几个接在命令行给的参数后面（后给的算数）。改了要重启引擎才用上：改了还没用上时「重启引擎」那个按钮是珊瑚红的，
+看护进程起子进程时把这几个接在命令行给的参数后面（后给的算数）。从 `.app` 起来、不带 `--base-path` 起 `serve` 时，命令行里先照这台机器的内存补上专家放哪儿（契约 §1：不超过 32 GB 的映射着用、留 4 GB，更大的全读进内存），`qwen4_experts_gb` 记了就照记的。以前记的 `memory_guard_gb`（内存上限）不再看。把模型移到废纸篓、或者拿掉指到别处的链接（窗口里或者 `luoke-engine rm`）时，`B/experts/<模型>` 一起删；在别的工具的目录里认出来的模型（`src/found.rs`）那边删了、Hugging Face 缓存里换了提交时也删。`B/experts/<模型>/weights` 记着写这些专家文件的那份权重的指纹：映射着加载前核一遍，对不上（同名的模型换了权重）或者没记过的删了重写，写到一半留下的 `.partial` 删掉，还缺的层照大小看盘上放不放得下（契约 §3）。`qwen4_experts_gb` 手改成比 16 大的数照 16 算。改了要重启引擎才用上：改了还没用上时「重启引擎」那个按钮是珊瑚红的，
 「内存」页顶上也多出这个按钮。按了以后看护进程让子进程停下（和退出时一样等它收尾），照现在记的再起一个，托盘和窗口都留着；加载着的模型会卸掉，
 点了图钉的在新的引擎头一次答了以后自己加载；有请求在做、「生成中退出先确认」开着时先问一句。填的端口不是 1 到 65535、或者那个端口正被别的程序占着，不记；
 记着的端口到起子进程时被占了，这一次不用它（照命令行给的），日志里记一行。地址（`--host`）不能在窗口里改。

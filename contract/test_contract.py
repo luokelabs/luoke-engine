@@ -151,6 +151,27 @@ class AuthAndModelsTest(Base):
         self.assertNotIn(short, [m["id"] for m in self.e.get("/v1/models")[1]["data"]])
 
 
+@unittest.skipUnless(harness.READY, harness.SKIP)
+class LinkedModelTest(unittest.TestCase):
+    """契约 §1：`M` 下的模型可以是指到别处的软链接；指不到模型的链接不算。"""
+
+    def test_a_model_that_is_a_link_loads_and_answers(self):
+        models = tempfile.mkdtemp(prefix="luoke-engine-contract-links-")
+        os.symlink(os.path.join(harness.MODELS, MODEL), os.path.join(models, MODEL))
+        os.symlink(os.path.join(models, "gone"), os.path.join(models, "dangling"))
+        e = harness.Engine(extra=["--model-dir", models])
+        try:
+            e.wait_ready()
+            st, obj, _ = e.get("/v1/models")
+            self.assertEqual((st, [m["id"] for m in obj["data"]]), (200, [MODEL]))
+            self.assertEqual(e.load("dangling")[0], 404)
+            self.assertEqual(e.load()[0], 200)
+            self.assertEqual(e.chat(max_tokens=4)[0], 200)
+        finally:
+            e.stop()
+            shutil.rmtree(models)
+
+
 class LimitsTest(Base):
     """§2 先验密钥再读请求体；请求的上限"""
     load_model = False

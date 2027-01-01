@@ -291,13 +291,14 @@ impl Target {
 }
 
 /// 设置窗口里改的引擎参数：记在 [`PREFS`] 的 `engine` 下面，没记的那一项照引擎自己的默认。重启引擎后才用上。
+/// 在窗口里改的先只留在窗口里，按了「重启引擎」才记下（[`save_engine`]）；没按就换页、关窗口的不算数。
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Engine {
     pub port: Option<u16>,
     /// 同时处理几条请求（`--max-concurrent-requests`）
     pub lanes: Option<u64>,
-    /// 内存上限（`--memory-guard-gb`）
-    pub memory_gb: Option<u64>,
+    /// Qwen4 的专家留几 GB 在内存里、其余映射着用；0 是全部常驻，没记过照这台机器的内存定（`src/experts.rs`）
+    pub experts_gb: Option<u64>,
     /// 前缀缓存（`--prefix-cache-mb`）
     pub prefix_mb: Option<u64>,
     /// 前缀缓存落盘（`--prefix-disk-mb`），0 是不落盘
@@ -310,15 +311,15 @@ pub struct Engine {
 
 pub const PORT: &str = "port";
 pub const LANES: &str = "max_concurrent_requests";
-pub const MEMORY_GB: &str = "memory_guard_gb";
+pub const EXPERTS_GB: &str = crate::experts::KEY;
 pub const PREFIX_MB: &str = "prefix_cache_mb";
 pub const DISK_MB: &str = "prefix_disk_mb";
 pub const CONTEXT: &str = "max_context_tokens";
 pub const IMAGES: &str = "images";
 
 impl Engine {
-    /// 接在 `serve` 的参数后面的那几个（后给的算数）。
-    pub fn flags(&self) -> Vec<String> {
+    /// 接在 `serve` 的参数后面的那几个（后给的算数）。`base` 是 `B`：专家的文件在它下面。
+    pub fn flags(&self, base: &Path) -> Vec<String> {
         let mut flags = Vec::new();
         let mut give = |flag: &str, value: Option<u64>| {
             if let Some(value) = value {
@@ -327,13 +328,13 @@ impl Engine {
         };
         give("--port", self.port.map(u64::from));
         give("--max-concurrent-requests", self.lanes);
-        give("--memory-guard-gb", self.memory_gb);
         give("--prefix-cache-mb", self.prefix_mb);
         give("--prefix-disk-mb", self.disk_mb);
         give("--max-context-tokens", self.context);
         if self.images == Some(false) {
             flags.push("--no-images".to_string());
         }
+        flags.extend(crate::experts::recorded(self.experts_gb, base));
         flags
     }
 }
@@ -345,7 +346,7 @@ pub fn read_engine(base: &Path) -> Engine {
     Engine {
         port: number(PORT).and_then(|port| u16::try_from(port).ok()).filter(|&port| port != 0),
         lanes: number(LANES).filter(|&lanes| lanes > 0),
-        memory_gb: number(MEMORY_GB).filter(|&gb| gb > 0),
+        experts_gb: number(EXPERTS_GB),
         prefix_mb: number(PREFIX_MB),
         disk_mb: number(DISK_MB),
         context: number(CONTEXT).filter(|&tokens| tokens > 0),
@@ -371,6 +372,22 @@ pub fn write_engine(base: &Path, key: &str, value: Option<Value>) -> std::io::Re
     })
 }
 
+/// 把窗口里改好的那一份引擎参数整份记进 [`PREFS`] 的 `engine`：有数的记上，没有的拿掉（照引擎的默认）。
+/// 接受图片只在不接受时记（没记就是接受）。
+pub fn save_engine(base: &Path, engine: &Engine) -> std::io::Result<()> {
+    let number = |value: Option<u64>| value.map(|value| json!(value));
+    let kept = [
+        (PORT, number(engine.port.map(u64::from))),
+        (LANES, number(engine.lanes)),
+        (EXPERTS_GB, number(engine.experts_gb)),
+        (PREFIX_MB, number(engine.prefix_mb)),
+        (DISK_MB, number(engine.disk_mb)),
+        (CONTEXT, number(engine.context)),
+        (IMAGES, engine.images.filter(|&on| !on).map(Value::Bool)),
+    ];
+    kept.into_iter().try_for_each(|(key, value)| write_engine(base, key, value))
+}
+
 /// `host` 上的这个端口现在空不空着。
 pub fn free(host: &str, port: u16) -> bool {
     TcpListener::bind((host, port)).is_ok()
@@ -394,9 +411,9 @@ pub fn started(engine: Engine, restarted: bool) {
     }
 }
 
-/// [`PREFS`] 里记的引擎参数和现在这个子进程用的不一样：要重启引擎才用得上。
-pub fn unapplied(base: &Path) -> bool {
-    APPLIED.lock().unwrap().as_ref().is_some_and(|applied| *applied != read_engine(base))
+/// `engine`（[`PREFS`] 里记的，或者窗口里改了还没记的那一份）和现在这个子进程用的不一样：要重启引擎才用得上。
+pub fn unapplied(engine: &Engine) -> bool {
+    APPLIED.lock().unwrap().as_ref().is_some_and(|applied| applied != engine)
 }
 
 /// 「诊断」页的曲线画最近多少秒
@@ -469,6 +486,14 @@ pub fn tail(path: &Path, lines: usize) -> String {
     all[all.len().saturating_sub(lines)..].join("\n")
 }
 
+/// 日志里的路径带着家目录，里面有用户名：换成 `~`。诊断信息是给人贴到 issue 里的。
+pub fn without_home(text: &str, home: &Path) -> String {
+    match home.to_str().map(|home| home.trim_end_matches('/')) {
+        Some(home) if !home.is_empty() => text.replace(home, "~"),
+        _ => text.to_string(),
+    }
+}
+
 /// 「复制诊断信息」放到剪贴板上的那段字：状态、内存、模型、详情、改过的引擎参数、日志的最后几行。没有密钥，也没有请求和答复的文字。
 pub fn report(shown: &View, engine: &Engine, log: &str) -> String {
     let mut lines = vec![format!("{} {}", l("螺壳引擎", "Luoke Engine"), env!("CARGO_PKG_VERSION"))];
@@ -478,7 +503,8 @@ pub fn report(shown: &View, engine: &Engine, log: &str) -> String {
     }
     lines.extend(shown.models.iter().cloned());
     lines.extend(shown.details.iter().cloned());
-    let flags = engine.flags();
+    // `B` 的路径里有用户名，不写进去
+    let flags = engine.flags(Path::new("B"));
     if !flags.is_empty() {
         lines.push(format!("tray.json: {}", flags.join(" ")));
     }
@@ -985,13 +1011,23 @@ pub fn command(target: &Target, id: &str, load: bool) -> Result<(), String> {
     }
 }
 
-/// 加载或者卸载一个模型，从头到尾：标上在做，问引擎，做成了把标记拿掉（`keep` 时记进 [`PREFS`]），没做成留下原因。
+/// 引擎报上来的已经和标着的对上了（标着在加载的加载上了、标着在卸载的不在了），把标记拿掉。
+pub fn agree(pending: &mut HashMap<String, Doing>, loaded: &[(String, u64)]) {
+    let held = |id: &str| loaded.iter().any(|(loaded, _)| loaded == id);
+    pending.retain(|id, doing| match doing {
+        Doing::Loading => !held(id),
+        Doing::Unloading => held(id),
+        Doing::Failed(_) => true,
+    });
+}
+
+/// 加载或者卸载一个模型，从头到尾：标上在做，问引擎，做成了（`keep` 时）记进 [`PREFS`]，没做成留下原因。
+/// 做成了标记不在这里拿：引擎每秒报一次状态，等它报上来对上了再拿（[`agree`]），中间那一下不会画回「没加载」的样子。
 pub fn carry_out(target: &Target, pending: &Pending, id: &str, load: bool, keep: bool) {
     let doing = if load { Doing::Loading } else { Doing::Unloading };
     pending.lock().unwrap().insert(id.to_string(), doing);
     match command(target, id, load) {
         Ok(()) => {
-            pending.lock().unwrap().remove(id);
             if keep {
                 if let Err(why) = remember(&target.base, id, load) {
                     eprintln!("luoke-engine: 记不下加载过的模型：{why}");
@@ -1005,8 +1041,10 @@ pub fn carry_out(target: &Target, pending: &Pending, id: &str, load: bool, keep:
     }
 }
 
-/// 另起一个线程做 [`carry_out`]：菜单不等它。
+/// 另起一个线程做 [`carry_out`]：菜单不等它。起线程之前就标上在做：按完马上重画的那一遍就写着「加载中…」，不用等下一秒。
 pub fn start(target: Arc<Target>, pending: Arc<Pending>, id: String, load: bool) {
+    let doing = if load { Doing::Loading } else { Doing::Unloading };
+    pending.lock().unwrap().insert(id.clone(), doing);
     thread::spawn(move || carry_out(&target, &pending, &id, load, true));
 }
 
@@ -1238,12 +1276,9 @@ pub fn poll(target: &Target, shared: &Mutex<State>, stop: &AtomicBool, file: Opt
     }
 }
 
-/// 菜单栏上的图标：一条螺线，三段四分之三圆，一段比一段小。16 pt 见方，只有线，当模板图用（颜色跟着菜单栏的深浅走）。
-pub const SHELL: &str = concat!(
-    r#"<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" "#,
-    r#"stroke="black" stroke-width="1.5" stroke-linecap="round">"#,
-    r#"<path d="M8 1.8a6.2 6.2 0 1 0 6.2 6.2 4.3 4.3 0 1 0-4.3 4.3 2.4 2.4 0 1 0-2.4-2.4"/></svg>"#
-);
+/// 菜单栏上的图标（`rt/assets/menubar.svg`）：一只背着齿轮的螺，和应用图标是同一个标志，线加粗过。画成 16 pt 见方，
+/// 是填实的轮廓（一条路径，镂空靠 evenodd），当模板图用（颜色跟着菜单栏的深浅走）。
+pub const SHELL: &str = include_str!("../assets/menubar.svg");
 
 /// 从哪儿取模型：环境变量 [`fetch::HUB_ENV`]，再是 [`PREFS`] 里的 `hf_endpoint`，都没有就是 Hugging Face。
 pub fn hub(base: &Path) -> String {
@@ -1364,14 +1399,12 @@ pub mod ui {
         NSSize, NSString, NSTimer, NSURL,
     };
 
-    use serde_json::{json, Value};
-
     use super::{
         as_of, available, beside_icon, clock, free, frozen, hub, key, l, lang, loaded_models, log_path, memory_now,
         model_rows, pulse, read_choice, read_engine, read_prefs, remember, remembered, report, resolve, running,
-        set_lang, start, system_languages, tail, unapplied, view, widest, with_download, without_speed, write_choice,
-        write_engine, write_pref, Act, Choice, Lang, ModelRow, Pending, State, Target, View, AUTOLOAD, CONFIRM_QUIT,
-        CONTEXT, DISK_MB, IMAGES, LANES, MEMORY_GB, MENU_OPEN, PORT, PREFIX_MB, RESTART, SHELL, SHOW_SPEED,
+        save_engine, set_lang, start, system_languages, tail, unapplied, view, widest, with_download, without_home,
+        without_speed, write_choice, write_pref, Act, Choice, Engine, Lang, ModelRow, Pending, State, Target, View,
+        AUTOLOAD, CONFIRM_QUIT, MENU_OPEN, RESTART, SHELL, SHOW_SPEED,
     };
     use crate::fetch::{self, Downloads};
     use crate::panel::{self, draw, Item, Press, TABS};
@@ -1426,6 +1459,9 @@ pub mod ui {
         drawn: RefCell<[Option<Sheet>; TABS]>,
         /// 正在让一个框把填的交出来（[`Handler::settle_field`]）：这当中不再让它交第二回
         settling: Cell<bool>,
+        /// 「服务」「内存」两页里改了、还没按「重启引擎」的引擎参数，和是在哪一页改的。按了重启才记进 `tray.json`；
+        /// 没按就换页、关窗口的丢掉，那一页回到记着的样子。没有改动是 None
+        draft: RefCell<Option<(usize, Engine)>>,
         downloads: Arc<Downloads>,
         quit: Retained<NSMenuItem>,
         menu: Retained<NSMenu>,
@@ -1463,7 +1499,21 @@ pub mod ui {
             fn settings(&self, _sender: Option<&AnyObject>) {
                 let Some(mtm) = MainThreadMarker::new() else { return };
                 let window = &self.ivars().window;
+                // 关着的窗口重新打开：上回改了没按「重启引擎」的不算数，填了一半的框也写回原来的
+                if !window.isVisible() {
+                    self.settle_field();
+                    self.forget_draft();
+                }
                 let first = self.ivars().drawn.borrow().iter().all(Option::is_none);
+                // 打开设置时再认一遍本机别处的模型（`src/found.rs`）；在别的线程上，认到的下一秒重画时就在「模型」页上
+                // 只在用默认的模型目录时：自己指了目录起的不往里放东西
+                let models = self.ivars().model_dir.clone();
+                let default = crate::app::home().map(|home| home.join(crate::app::DIR).join("models"));
+                if default.is_ok_and(|default| default == models) {
+                    std::thread::spawn(move || {
+                        crate::found::sync(&models);
+                    });
+                }
                 self.draw_panel(mtm);
                 if first {
                     window.center();
@@ -1478,7 +1528,16 @@ pub mod ui {
             #[unsafe(method(press:))]
             fn press(&self, sender: &NSControl) {
                 let ivars = self.ivars();
-                let page = ivars.tabs.selectedTabViewItemIndex().max(0) as usize;
+                let selected = ivars.tabs.selectedTabViewItemIndex().max(0) as usize;
+                // 这个控件在哪一页上：平时就是在看的那一页。换页时上一页正填着的框这时才交（[`Handler::observe`]），
+                // 它不在现在看的这一页上：没按回车就走了，不算数，那一页重画，框里写回原来的
+                let page = ivars.pages.iter().position(|view| sender.isDescendantOf(view)).unwrap_or(selected);
+                if page != selected {
+                    if let Ok(mut drawn) = ivars.drawn.try_borrow_mut() {
+                        drawn[page] = None;
+                    }
+                    return;
+                }
                 let index = sender.tag().max(0) as usize;
                 let pressed = ivars.drawn.borrow().get(page).and_then(Option::as_ref).and_then(|sheet| {
                     panel::presses(&sheet.items).into_iter().nth(index)
@@ -1502,6 +1561,12 @@ pub mod ui {
                     Some(Press::Pin(id, on)) => noted = remember(base, &id, on),
                     Some(Press::Trash(id)) => self.trash(&id),
                     Some(Press::Reveal) => open(vec![ivars.model_dir.clone().into()]),
+                    // 别的工具目录里的模型：显示它实际在的那个目录，不是模型目录里的链接
+                    Some(Press::RevealModel(id)) => {
+                        if let Ok(real) = std::fs::canonicalize(ivars.model_dir.join(&id)) {
+                            open(vec!["-R".into(), real.into()]);
+                        }
+                    }
                     Some(Press::Licenses) => self.licenses(),
                     Some(Press::CopyAddress) => copy(&format!("http://{}", ivars.target.address())),
                     Some(Press::CopyKey) => {
@@ -1526,7 +1591,12 @@ pub mod ui {
                     Some(Press::CopyReport) => {
                         let state = ivars.shared.lock().unwrap().clone();
                         let shown = view(&state, &ivars.target.address(), &clock);
-                        copy(&report(&shown, &read_engine(base), &tail(&log_path(base), 40)));
+                        let log = tail(&log_path(base), 40);
+                        let log = match crate::app::home() {
+                            Ok(home) => without_home(&log, &home),
+                            Err(_) => log,
+                        };
+                        copy(&report(&shown, &read_engine(base), &log));
                     }
                     Some(Press::Port) => {
                         // 填的不是端口号、或者那个端口被别人占着：不记，框里写回原来的
@@ -1534,7 +1604,7 @@ pub mod ui {
                         let port = typed.trim().parse::<u16>().ok().filter(|&port| port != 0);
                         let usable = |port: &u16| *port == ivars.target.port() || free(&ivars.target.host, *port);
                         if let Some(port) = port.filter(usable) {
-                            noted = write_engine(base, PORT, Some(json!(port)));
+                            self.edit(page, |engine| engine.port = Some(port));
                         }
                         if let Some(sheet) = ivars.drawn.borrow_mut().get_mut(page) {
                             *sheet = None;
@@ -1542,35 +1612,49 @@ pub mod ui {
                     }
                     Some(Press::Lanes) => {
                         let lanes = panel::LANES.get(segment(sender)).copied();
-                        noted = write_engine(base, LANES, lanes.map(|lanes| json!(lanes)));
+                        self.edit(page, |engine| engine.lanes = lanes);
                     }
-                    Some(Press::Ceiling) => {
-                        // 最右一档是不设
-                        let stops = ivars.total_gb.max(panel::CEILING_FROM + 1) - panel::CEILING_FROM;
+                    Some(Press::Experts) => {
+                        // 一档 1 GB，从 1 GB 起；最右一档是全部常驻，记成 0
                         let at = stop(sender) as u64;
-                        let limit = (at < stops).then(|| json!(panel::CEILING_FROM + at));
-                        noted = write_engine(base, MEMORY_GB, limit);
+                        let gb = if at < crate::experts::MOST_GB { at + 1 } else { 0 };
+                        self.edit(page, |engine| engine.experts_gb = Some(gb));
                     }
                     Some(Press::PrefixCache) => {
                         let size = panel::PREFIX_MB.get(stop(sender)).copied();
-                        noted = write_engine(base, PREFIX_MB, size.map(|mb| json!(mb)));
+                        self.edit(page, |engine| engine.prefix_mb = size);
                     }
                     Some(Press::DiskCache) => {
                         // 最右一档是让引擎自己定
                         let size = panel::DISK_MB.get(stop(sender)).copied();
-                        noted = write_engine(base, DISK_MB, size.map(|mb| json!(mb)));
+                        self.edit(page, |engine| engine.disk_mb = size);
                     }
                     Some(Press::Context) => {
                         // 第一段是照模型的
                         let tokens = segment(sender).checked_sub(1).and_then(|at| panel::CONTEXT.get(at)).copied();
-                        noted = write_engine(base, CONTEXT, tokens.map(|tokens| json!(tokens)));
+                        self.edit(page, |engine| engine.context = tokens);
                     }
-                    Some(Press::Images(on)) => noted = write_engine(base, IMAGES, (!on).then_some(Value::Bool(false))),
+                    Some(Press::Images(on)) => self.edit(page, |engine| engine.images = (!on).then_some(false)),
                     None => {}
                 }
                 if let Err(why) = noted {
                     eprintln!("luoke-engine: 记不进 tray.json：{why}");
                 }
+                self.render();
+            }
+
+            /// 设置窗口换了一页（看着 `tabs` 的 `selectedTabViewItemIndex`）：上一页改了还没按「重启引擎」的不算数，
+            /// 丢掉，马上重画，切回来时那一页是记着的样子。上一页有框正填着的，先让它交出来（`press:` 里不收）
+            #[unsafe(method(observeValueForKeyPath:ofObject:change:context:))]
+            fn observe(
+                &self,
+                _path: Option<&NSString>,
+                _object: Option<&AnyObject>,
+                _change: Option<&AnyObject>,
+                _context: *mut std::ffi::c_void,
+            ) {
+                self.settle_field();
+                self.forget_draft();
                 self.render();
             }
 
@@ -1688,6 +1772,25 @@ pub mod ui {
     }
 
     impl Handler {
+        /// 「服务」「内存」两页现在该显示的引擎参数：改了还没按「重启引擎」的那一份，没有就是 `tray.json` 里记的。
+        fn engine_shown(&self) -> Engine {
+            let draft = self.ivars().draft.borrow().as_ref().map(|(_, engine)| engine.clone());
+            draft.unwrap_or_else(|| read_engine(&self.ivars().target.base))
+        }
+
+        /// 在第 `page` 页改了一项引擎参数：只留在窗口里，不记进 `tray.json`。改回记着的样子就等于没改。
+        fn edit(&self, page: usize, change: impl FnOnce(&mut Engine)) {
+            let mut engine = self.engine_shown();
+            change(&mut engine);
+            let kept = read_engine(&self.ivars().target.base);
+            *self.ivars().draft.borrow_mut() = (engine != kept).then_some((page, engine));
+        }
+
+        /// 改了没按「重启引擎」的丢掉。
+        fn forget_draft(&self) {
+            self.ivars().draft.borrow_mut().take();
+        }
+
         /// 画设置窗口的各页。一页里只有字和进度变了就原位改；别的变了、换了文字就重画那一页，窗口的大小跟着在看的那一页走。
         /// 让设置窗口里正在填的框把填的交出来（没有哪个框在填就什么都不发生）。它交的时候会进 `press:`、接着画窗口，
         /// 那里面不再让它交第二回。
@@ -1714,14 +1817,36 @@ pub mod ui {
             let state = ivars.shared.lock().unwrap().clone();
             let there = available(&ivars.model_dir);
             let loaded = loaded_models(&state);
-            let pending = ivars.pending.lock().unwrap().clone();
+            let pending = {
+                let mut pending = ivars.pending.lock().unwrap();
+                if matches!(state, State::Up(_)) {
+                    super::agree(&mut pending, &loaded);
+                }
+                pending.clone()
+            };
             let pinned = remembered(base);
-            let size = |id: &str| crate::tree_bytes(&ivars.model_dir.join(id));
+            // 链到别处的模型（`src/found.rs`）文件是链接：算它们指着的
+            let size = |id: &str| crate::found::bytes(&ivars.model_dir.join(id));
+            let roots = crate::found::last();
+            let source = |id: &str| crate::found::source(&ivars.model_dir, id, &roots);
             let up = matches!(state, State::Up(_));
-            let local =
-                panel::Local { there: &there, loaded: &loaded, up, pending: &pending, pinned: &pinned, size: &size };
+            let local = panel::Local {
+                there: &there,
+                loaded: &loaded,
+                up,
+                pending: &pending,
+                pinned: &pinned,
+                size: &size,
+                source: &source,
+            };
             let stages = ivars.downloads.stages();
-            let (engine, changed) = (read_engine(base), unapplied(base));
+            // 改了没按「重启引擎」的只在改的那一页算数：已经不在那一页了（换页的通知没到也一样）就丢掉
+            let selected = ivars.tabs.selectedTabViewItemIndex().max(0) as usize;
+            if ivars.draft.borrow().as_ref().is_some_and(|(page, _)| *page != selected) {
+                self.forget_draft();
+            }
+            let engine = self.engine_shown();
+            let changed = unapplied(&engine);
             let (active, ceiling) = memory_now(&state);
             let described = [
                 panel::general(read_choice(base), read_prefs(base)),
@@ -1731,7 +1856,6 @@ pub mod ui {
                 panel::diagnostics(&pulse(&state), std::fs::metadata(log_path(base)).ok().map(|meta| meta.len())),
                 panel::about(env!("CARGO_PKG_VERSION")),
             ];
-            let selected = ivars.tabs.selectedTabViewItemIndex().max(0) as usize;
             let target: &AnyObject = self;
             if settle {
                 let rebuilt = ivars.drawn.borrow().iter().zip(&described).any(|(sheet, items)| {
@@ -1803,11 +1927,27 @@ pub mod ui {
             {
                 return;
             }
-            let Some(path) = ivars.model_dir.join(id).to_str().map(NSString::from_str) else { return };
+            // 指到别处的链接（别的工具下的模型，`src/found.rs`）只拿掉链接：它指着的文件不是这里的，不进废纸篓
+            let place = ivars.model_dir.join(id);
+            if place.symlink_metadata().is_ok_and(|meta| meta.file_type().is_symlink()) {
+                match std::fs::remove_file(&place) {
+                    Ok(()) => {
+                        // 映射着用时写出来的专家文件跟着删：链接拿掉以后没人用了
+                        crate::experts::forget(&ivars.target.base, id);
+                        let _ = remember(&ivars.target.base, id, false);
+                        ivars.pending.lock().unwrap().remove(id);
+                    }
+                    Err(why) => eprintln!("luoke-engine: remove the link {id}: {why}"),
+                }
+                return;
+            }
+            let Some(path) = place.to_str().map(NSString::from_str) else { return };
             let moved = NSFileManager::defaultManager()
                 .trashItemAtURL_resultingItemURL_error(&NSURL::fileURLWithPath(&path), None);
             match moved {
                 Ok(()) => {
+                    // 映射着用时写出来的专家文件跟着删
+                    crate::experts::forget(&ivars.target.base, id);
                     let _ = remember(&ivars.target.base, id, false);
                     ivars.pending.lock().unwrap().remove(id);
                 }
@@ -1825,12 +1965,19 @@ pub mod ui {
             }
         }
 
-        /// 「重启引擎」：让看护的那个线程把子进程停下，照 `tray.json` 里现在记的参数再起一个。加载着的模型会卸掉，
-        /// 点了图钉的起来以后自己加载。有请求在做时先问一句。
+        /// 「重启引擎」：窗口里改了还没记的这时记进 `tray.json`，再让看护的那个线程把子进程停下，照记的参数再起一个。
+        /// 加载着的模型会卸掉，点了图钉的起来以后自己加载。有请求在做时先问一句；答了取消的，改的还留在窗口里、不记。
         fn restart(&self) {
-            let busy = running(&self.ivars().shared.lock().unwrap()) > 0;
-            if busy && read_prefs(&self.ivars().target.base).confirm_quit && !self.sure(false) {
+            let ivars = self.ivars();
+            let busy = running(&ivars.shared.lock().unwrap()) > 0;
+            if busy && read_prefs(&ivars.target.base).confirm_quit && !self.sure(false) {
                 return;
+            }
+            let draft = ivars.draft.borrow_mut().take();
+            if let Some((_, engine)) = draft {
+                if let Err(why) = save_engine(&ivars.target.base, &engine) {
+                    eprintln!("luoke-engine: 记不进 tray.json：{why}");
+                }
             }
             RESTART.store(true, Ordering::SeqCst);
         }
@@ -1933,6 +2080,10 @@ pub mod ui {
                 return;
             }
             let state = ivars.shared.lock().unwrap().clone();
+            // 引擎答着的时候才对：它不答时报不上来加载着什么，标记留着
+            if matches!(state, State::Up(_)) {
+                super::agree(&mut ivars.pending.lock().unwrap(), &loaded_models(&state));
+            }
             let mut next = view(&state, &ivars.target.address(), &clock);
             if !read_prefs(&ivars.target.base).show_speed {
                 next.title = without_speed(next.title);
@@ -1962,6 +2113,9 @@ pub mod ui {
             drop(drawn);
             if ivars.window.isVisible() {
                 self.draw_panel(mtm);
+            } else {
+                // 窗口关了：改了没按「重启引擎」的不算数
+                self.forget_draft();
             }
             let wanted: Vec<(u64, String)> =
                 next.request_ids.iter().copied().zip(next.requests.iter().cloned()).collect();
@@ -2103,6 +2257,7 @@ pub mod ui {
                 pages,
                 drawn: RefCell::new(std::array::from_fn(|_| None)),
                 settling: Cell::new(false),
+                draft: RefCell::new(None),
                 downloads,
                 quit,
                 menu: menu.clone(),
@@ -2126,6 +2281,17 @@ pub mod ui {
             handler.ivars().settings.setTarget(Some(target));
         }
         menu.setDelegate(Some(ProtocolObject::from_ref(&*handler)));
+        // 设置窗口换页时叫 `handler` 一声（`observeValueForKeyPath:…`）
+        // SAFETY: `handler` 和 `tabs` 都活到进程结束；`selectedTabViewItemIndex` 是 NSTabViewController 的属性
+        unsafe {
+            let _: () = msg_send![
+                &*handler.ivars().tabs,
+                addObserver: &*handler,
+                forKeyPath: ns_string!("selectedTabViewItemIndex"),
+                options: 0usize,
+                context: std::ptr::null_mut::<std::ffi::c_void>(),
+            ];
+        }
         handler.relabel();
         handler.render();
         // 菜单开着时事件循环在跟踪模式里：定时器要放进 common modes 才照样走
@@ -2217,6 +2383,21 @@ mod tests {
         assert_eq!(v.requests, ["t990　#1　对话　something_new　1 ms"]);
     }
 
+    /// 加载、卸载做成以后标记留到引擎报上来对上为止；没做成的原因一直留着
+    #[test]
+    fn a_mark_stays_until_the_engine_reports_it() {
+        let mut pending = HashMap::new();
+        pending.insert("a".to_string(), Doing::Loading);
+        pending.insert("b".to_string(), Doing::Unloading);
+        pending.insert("c".to_string(), Doing::Failed("x".into()));
+        let b = [("b".to_string(), 1u64)];
+        agree(&mut pending, &b);
+        assert_eq!(pending.len(), 3);
+        let a = [("a".to_string(), 1u64)];
+        agree(&mut pending, &a);
+        assert_eq!(pending.into_iter().collect::<Vec<_>>(), [("c".to_string(), Doing::Failed("x".into()))]);
+    }
+
     #[test]
     fn open_menu_drops_the_rows_when_there_is_nothing_to_show() {
         let row = |id: u64, line: &str| (id, line.to_string());
@@ -2247,7 +2428,7 @@ mod tests {
         assert_eq!(frozen(&live, &rows(&State::Stale { seconds: 12, last: m })), live);
     }
 
-    /// 图标旁的字：名字去掉，别的照旧；不带名字的原样。图标的那份 SVG 是一条不闭合的线。
+    /// 图标旁的字：名字去掉，别的照旧；不带名字的原样。图标的那份 SVG 是一条填实的路径，不带描边、不写死大小。
     #[test]
     fn beside_the_icon_the_name_is_left_out() {
         assert_eq!(
@@ -2255,7 +2436,9 @@ mod tests {
             ("", "118", "…", "✕")
         );
         assert_eq!(beside_icon("118"), "118");
-        assert!(SHELL.starts_with("<svg ") && SHELL.ends_with("</svg>") && SHELL.contains("fill=\"none\""));
+        assert!(SHELL.starts_with("<svg ") && SHELL.trim_end().ends_with("</svg>"));
+        assert!(SHELL.contains("viewBox=") && SHELL.contains("fill-rule=\"evenodd\"") && !SHELL.contains("stroke"));
+        assert_eq!(SHELL.matches("<path ").count(), 1);
     }
 
     #[test]
@@ -2542,16 +2725,37 @@ mod tests {
         write_pref(&home, AUTOLOAD, false).unwrap();
         assert_eq!(read_prefs(&home), Prefs { autoload: false, ..all });
         // 引擎参数：没记过的不带参数；记了的接在命令行后面；拿掉一项别的留着；占着的端口这次不用
-        assert_eq!((read_engine(&home), Engine::default().flags()), (Engine::default(), Vec::<String>::new()));
+        let b = Path::new("/b");
+        assert_eq!((read_engine(&home), Engine::default().flags(b)), (Engine::default(), Vec::<String>::new()));
         write_engine(&home, PORT, Some(json!(9000))).unwrap();
-        write_engine(&home, MEMORY_GB, Some(json!(48))).unwrap();
+        write_engine(&home, EXPERTS_GB, Some(json!(6))).unwrap();
         write_engine(&home, DISK_MB, Some(json!(0))).unwrap();
         write_engine(&home, IMAGES, Some(json!(false))).unwrap();
         let kept = read_engine(&home);
-        assert_eq!(kept.flags(), ["--port", "9000", "--memory-guard-gb", "48", "--prefix-disk-mb", "0", "--no-images"]);
+        // 专家那几个接在最后：命令行上照机器补过的默认（`app::prepare`）被它盖过
+        assert_eq!(
+            kept.flags(b),
+            [
+                "--port",
+                "9000",
+                "--prefix-disk-mb",
+                "0",
+                "--no-images",
+                "--qwen4-experts-dir",
+                "/b/experts",
+                "--qwen4-experts-gb",
+                "6"
+            ]
+        );
         assert_eq!(read_prefs(&home), Prefs { autoload: false, ..all });
-        write_engine(&home, MEMORY_GB, None).unwrap();
-        assert_eq!(read_engine(&home), Engine { memory_gb: None, ..kept.clone() });
+        // 记成 0 是全部常驻：带的是把前面的映射盖掉的那个开关
+        write_engine(&home, EXPERTS_GB, Some(json!(0))).unwrap();
+        assert_eq!(read_engine(&home).flags(b).last().map(String::as_str), Some("--qwen4-experts-in-memory"));
+        // 以前记的内存上限（`memory_guard_gb`）不再用：留在文件里也不带进参数
+        write_engine(&home, "memory_guard_gb", Some(json!(48))).unwrap();
+        assert!(!read_engine(&home).flags(b).iter().any(|flag| flag == "--memory-guard-gb"));
+        write_engine(&home, EXPERTS_GB, None).unwrap();
+        assert_eq!(read_engine(&home), Engine { experts_gb: None, ..kept.clone() });
         let held = TcpListener::bind(("127.0.0.1", 0)).unwrap();
         let taken = held.local_addr().unwrap().port();
         write_engine(&home, PORT, Some(json!(taken))).unwrap();
@@ -2559,9 +2763,19 @@ mod tests {
         assert!(!free("127.0.0.1", taken));
         // 改了还没重启：记的和子进程起来时用的不一样
         started(read_engine(&home), false);
-        assert!(!unapplied(&home));
+        assert!(!unapplied(&read_engine(&home)));
         write_engine(&home, LANES, Some(json!(2))).unwrap();
-        assert!(unapplied(&home));
+        assert!(unapplied(&read_engine(&home)));
+        // 窗口里改了还没记的那一份也这样比；按了「重启引擎」整份记下：有数的记上，没有的拿掉，接受图片只在不接受时记
+        let before = fs::read_to_string(home.join(PREFS)).unwrap();
+        let edited = Engine { experts_gb: Some(8), lanes: None, images: Some(true), ..read_engine(&home) };
+        assert!(unapplied(&edited));
+        assert_eq!(read_engine(&home).experts_gb, None);
+        save_engine(&home, &edited).unwrap();
+        assert_eq!(read_engine(&home), Engine { images: None, ..edited.clone() });
+        save_engine(&home, &Engine { images: Some(false), ..edited.clone() }).unwrap();
+        assert_eq!(read_engine(&home).images, Some(false));
+        fs::write(home.join(PREFS), before).unwrap();
         let state = State::Up(metrics(0, json!([]), vec![]));
         assert_eq!(memory_now(&state), (17_716_740_096, Some(51_539_607_552)));
         assert_eq!(memory_now(&State::Starting), (0, None));
@@ -2580,6 +2794,16 @@ mod tests {
         let told = report(&view(&state, "127.0.0.1:8000", &at), &read_engine(&home), "b\nc");
         assert!(told.contains("--max-concurrent-requests 2") && told.ends_with("engine.log:\nb\nc"), "{told}");
         assert!(told.contains("127.0.0.1:8000"));
+        // 日志里的家目录换成 ~：用户名不进诊断信息
+        let line = "on http://127.0.0.1:8000 models=/Users/user/Library/Application Support/LuokeEngine/models";
+        assert_eq!(
+            without_home(line, Path::new("/Users/user")),
+            "on http://127.0.0.1:8000 models=~/Library/Application Support/LuokeEngine/models"
+        );
+        assert_eq!(
+            (without_home(line, Path::new("")), without_home(line, Path::new("/"))),
+            (line.to_string(), line.to_string())
+        );
         fs::remove_dir_all(&home).unwrap();
         assert_eq!(with_download("Luoke 118".into(), Some(37)), "Luoke 118 ↓37%");
         assert_eq!((beside_icon("Luoke ↓37%"), with_download("Luoke".into(), None)), ("↓37%", "Luoke".to_string()));

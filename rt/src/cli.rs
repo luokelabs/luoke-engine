@@ -2,7 +2,8 @@
 //!
 //! 都用和菜单栏应用同一个目录（`src/app.rs` 的 `B`）：密钥是同一个，应用里下载的模型这里直接能用。模型可以写短名
 //! （`src/names.rs`）。`run` 先看这台机器上有没有引擎在答（`serve` 或者应用），有就交给它；没有就在这个进程里加载模型，
-//! 答完退出，不留后台进程。下载用的是应用那一套（`src/fetch.rs`）。
+//! 答完退出，不留后台进程。下载用的是应用那一套（`src/fetch.rs`）。本机别处已有的模型（Hugging Face 的缓存、oMLX、螺壳.app）
+//! 每个命令开头认一遍，认得的和下载的一样用（`src/found.rs`）。
 use std::io::{BufRead, BufReader, IsTerminal, Read, Write};
 use std::net::{SocketAddr, TcpStream};
 use std::path::{Path, PathBuf};
@@ -12,8 +13,9 @@ use std::time::{Duration, Instant};
 use mlx_rt_chat::{Detokenizer, Json};
 use serde_json::{json, Value};
 
+use crate::experts::{self, Kept};
 use crate::local::Local;
-use crate::{app, fetch, names, tray};
+use crate::{app, fetch, fit, found, names, tray};
 
 type Failure = (u8, String);
 
@@ -69,10 +71,11 @@ fn shown(id: &str) -> String {
 
 #[derive(Debug, PartialEq)]
 enum Status {
-    Downloaded,
+    /// 在本机，直接能用；文件在别家的目录里时是哪一家
+    Ready(Option<found::Source>),
     /// 取了一部分：百分之几
     Partial(u64),
-    Available,
+    NotDownloaded,
 }
 
 #[derive(Debug, PartialEq)]
@@ -83,24 +86,31 @@ struct Row {
     status: Status,
 }
 
-/// `models` 列的行：清单里的在前（下载了的、取了一半的、还没取的），然后是模型目录里别的模型。
-fn rows(models: &Path, catalog: &'static [fetch::Model], size: &dyn Fn(&Path) -> u64) -> Vec<Row> {
+/// `models` 列的行：清单里的在前（在本机的、取了一半的、还没取的），然后是模型目录里别的模型。`roots` 是别家的模型目录
+/// （[`found::roots`]）：链到那里面的写明是哪一家。
+fn rows(
+    models: &Path,
+    catalog: &'static [fetch::Model],
+    roots: &[(found::Source, PathBuf)],
+    size: &dyn Fn(&Path) -> u64,
+) -> Vec<Row> {
     let there = tray::available(models);
+    let ready = |id: &str| Status::Ready(found::source(models, id, roots));
     let mut rows: Vec<Row> = catalog
         .iter()
         .map(|model| {
             let downloaded = there.iter().any(|id| id == model.id);
             let staged = fetch::staged(model, models);
             let status = match (downloaded, staged) {
-                (true, _) => Status::Downloaded,
-                (false, 0) => Status::Available,
+                (true, _) => ready(model.id),
+                (false, 0) => Status::NotDownloaded,
                 (false, staged) => Status::Partial(staged * 100 / model.bytes().max(1)),
             };
             Row { short: names::short(model.id).unwrap_or(""), id: model.id.to_string(), bytes: model.bytes(), status }
         })
         .collect();
     let others = there.into_iter().filter(|id| !catalog.iter().any(|model| model.id == id));
-    rows.extend(others.map(|id| Row { short: "", bytes: size(&models.join(&id)), id, status: Status::Downloaded }));
+    rows.extend(others.map(|id| Row { short: "", bytes: size(&models.join(&id)), status: ready(&id), id }));
     rows
 }
 
@@ -110,9 +120,10 @@ fn table(rows: &[Row]) -> String {
     let mut lines = vec![format!("{:short$}  {:id$}  {:>8}  STATUS", "ID", "MODEL", "SIZE")];
     for row in rows {
         let status = match row.status {
-            Status::Downloaded => "downloaded".to_string(),
+            Status::Ready(Some(source)) => format!("ready ({})", source.label()),
+            Status::Ready(None) => "ready".to_string(),
             Status::Partial(percent) => format!("{percent}% downloaded"),
-            Status::Available => "available".to_string(),
+            Status::NotDownloaded => "not downloaded".to_string(),
         };
         lines.push(format!("{:short$}  {:id$}  {:>8}  {status}", row.short, row.id, gib(row.bytes)));
     }
@@ -125,7 +136,8 @@ pub fn models(args: &[String]) -> Result<(), Failure> {
         return Err(wrong("models"));
     }
     let place = place()?;
-    println!("{}", table(&rows(&place.models, fetch::CATALOG, &crate::tree_bytes)));
+    let roots = found::sync(&place.models);
+    println!("{}", table(&rows(&place.models, fetch::CATALOG, &roots, &found::bytes)));
     Ok(())
 }
 
@@ -213,9 +225,13 @@ fn unknown(name: &str) -> Failure {
 pub fn pull(args: &[String]) -> Result<(), Failure> {
     let [name] = args else { return Err(wrong("pull <model>")) };
     let place = place()?;
+    let roots = found::sync(&place.models);
     let found = find(&place.models, name);
     if found.there {
-        println!("{} is already downloaded", shown(&found.id));
+        match found::source(&place.models, &found.id, &roots) {
+            Some(source) => println!("{} is already on this Mac, in {}", shown(&found.id), source.place()),
+            None => println!("{} is already downloaded", shown(&found.id)),
+        }
         return Ok(());
     }
     download(&place, found.listed.ok_or_else(|| unknown(name))?)
@@ -350,6 +366,7 @@ fn trash(path: &Path) -> Result<(), String> {
 pub fn rm(args: &[String]) -> Result<(), Failure> {
     let [name] = args else { return Err(wrong("rm <model>")) };
     let place = place()?;
+    let roots = found::sync(&place.models);
     let found = find(&place.models, name);
     if !found.there {
         return Err(match found.listed {
@@ -357,16 +374,36 @@ pub fn rm(args: &[String]) -> Result<(), Failure> {
             None => unknown(name),
         });
     }
+    let path = place.models.join(&found.id);
+    let linked = std::fs::read_link(&path).ok();
+    // 别家目录里的模型不归这里删：删了链接下一遍又认出来
+    if let (Some(source), Some(target)) = (found::source(&place.models, &found.id, &roots), &linked) {
+        return Err(failed(format!(
+            "{} is in {} ({}), not in Luoke Engine's: remove it there",
+            shown(&found.id),
+            source.place(),
+            target.display()
+        )));
+    }
     if let Some(port) = running(&place) {
         let key = app::key(&place.base).map_err(failed)?;
         if loaded(port, &key).contains(&found.id) {
             return Err(failed(format!("{} is loaded in the running engine: unload it first", shown(&found.id))));
         }
     }
-    trash(&place.models.join(&found.id)).map_err(failed)?;
+    // 自己放的链接只拿掉链接，它指着的文件不动
+    match &linked {
+        Some(_) => std::fs::remove_file(&path).map_err(|e| failed(e.to_string()))?,
+        None => trash(&path).map_err(failed)?,
+    }
+    // 映射着用时写出来的专家文件跟着删：模型移走了、链接拿掉了，那些文件都没人用了
+    experts::forget(&place.base, &found.id);
     // 应用里点过图钉的不再启动时加载
     let _ = tray::remember(&place.base, &found.id, false);
-    println!("Moved {} to the Trash", shown(&found.id));
+    match linked {
+        Some(target) => println!("Removed the link {}. Its files are still in {}", shown(&found.id), target.display()),
+        None => println!("Moved {} to the Trash", shown(&found.id)),
+    }
     Ok(())
 }
 
@@ -401,6 +438,20 @@ fn asked(args: &[String]) -> Result<Asked, Failure> {
     let model = words.next().ok_or_else(|| wrong(RUN))?;
     let prompt = words.collect::<Vec<_>>().join(" ");
     Ok(Asked { model, prompt: Some(prompt).filter(|prompt| !prompt.is_empty()), yes, thinking, max_tokens })
+}
+
+/// 这个进程里加载 `id` 时专家放哪儿：照 `kept`（设置里记的或者这台机器的默认，和不带 `--base-path` 的 `serve` 一样）。
+/// 映射着用时先把专家文件的目录备好，和 `serve` 加载时一样（`experts::ready`：照别的权重写的删了重写，还没写出来的层
+/// 看盘上放不放得下）。没有专家的模型、全读进内存的是 `None`。
+fn mapped(place: &Place, id: &str, kept: Kept) -> Result<Option<mlx_rt_models::qwen4::ExpertFiles>, String> {
+    let model = place.models.join(id);
+    let Kept::Gb(gb) = kept else { return Ok(None) };
+    if fit::Stored::of(&model, true).experts == 0 {
+        return Ok(None);
+    }
+    let files = experts::dir(&place.base).join(id);
+    experts::prepare(id, &files, &model).map_err(experts::Unready::said)?;
+    Ok(Some(mlx_rt_models::qwen4::ExpertFiles { dir: files, limit: gb << 30 }))
 }
 
 /// 答一轮的东西：在答的引擎，或者这个进程里加载的模型
@@ -461,6 +512,7 @@ fn confirm(question: &str) -> bool {
 pub fn run(args: &[String]) -> Result<(), Failure> {
     let asked = asked(args)?;
     let place = place()?;
+    found::sync(&place.models);
     let found = find(&place.models, &asked.model);
     if !found.there {
         let model = found.listed.ok_or_else(|| unknown(&asked.model))?;
@@ -498,7 +550,9 @@ pub fn run(args: &[String]) -> Result<(), Failure> {
         }
         None => {
             eprintln!("Loading {}...", shown(&found.id));
-            let local = Local::load(&place.models.join(&found.id), crate::PREFILL_STEP).map_err(failed)?;
+            let files =
+                mapped(&place, &found.id, experts::chosen(&place.base, experts::machine_gb())).map_err(failed)?;
+            let local = Local::load(&place.models.join(&found.id), crate::PREFILL_STEP, files).map_err(failed)?;
             eprintln!(
                 "Ready in {:.0} s. Keep `luoke-engine serve` running and the model stays loaded between runs.",
                 began.elapsed().as_secs_f64()
@@ -652,7 +706,8 @@ mod tests {
             },
         ]));
         let dir = scratch("rows");
-        // 第一个取了一半（一个文件取完了，一个取了 40 字节），第三个下载了，另有一个自己放的；没有 config.json 的不算
+        // 第一个取了一半（一个文件取完了，一个取了 40 字节），第三个下载了，另有一个自己放的、一个链到别家目录里的；
+        // 没有 config.json 的不算
         let staging = fetch::staging(&dir, "Qwen4-35B-A3B-oQ3e-mtp");
         fs::create_dir_all(&staging).unwrap();
         fs::write(staging.join("config.json"), [0u8; 10]).unwrap();
@@ -662,25 +717,32 @@ mod tests {
             fs::write(dir.join(id).join("config.json"), "{}").unwrap();
         }
         fs::create_dir_all(dir.join("not-a-model")).unwrap();
-        let listed = rows(&dir, catalog, &|_| 5 << 30);
+        let elsewhere = scratch("rows-elsewhere");
+        fs::write(elsewhere.join("config.json"), r#"{"model_type":"gemma4"}"#).unwrap();
+        std::os::unix::fs::symlink(&elsewhere, dir.join("theirs")).unwrap();
+        let roots = [(found::Source::Omlx, elsewhere.clone())];
+        let listed = rows(&dir, catalog, &roots, &|_| 5 << 30);
         let brief: Vec<(&str, &str, u64, &Status)> =
             listed.iter().map(|row| (row.short, row.id.as_str(), row.bytes, &row.status)).collect();
         assert_eq!(
             brief,
             [
                 ("qwen4-3bit", "Qwen4-35B-A3B-oQ3e-mtp", 100, &Status::Partial(50)),
-                ("qwen4-4bit", "Qwen4-35B-A3B-oQ4e-mtp", 3 << 30, &Status::Available),
-                ("", "Other", 8, &Status::Downloaded),
-                ("", "mine", 5 << 30, &Status::Downloaded),
+                ("qwen4-4bit", "Qwen4-35B-A3B-oQ4e-mtp", 3 << 30, &Status::NotDownloaded),
+                ("", "Other", 8, &Status::Ready(None)),
+                ("", "mine", 5 << 30, &Status::Ready(None)),
+                ("", "theirs", 5 << 30, &Status::Ready(Some(found::Source::Omlx))),
             ]
         );
         let shown = table(&listed);
         let lines: Vec<&str> = shown.lines().collect();
         assert_eq!(lines[0], "ID          MODEL                       SIZE  STATUS");
         assert_eq!(lines[1], "qwen4-3bit  Qwen4-35B-A3B-oQ3e-mtp    0.0 GB  50% downloaded");
-        assert_eq!(lines[2], "qwen4-4bit  Qwen4-35B-A3B-oQ4e-mtp    3.0 GB  available");
-        assert_eq!(lines[4], "            mine                      5.0 GB  downloaded");
+        assert_eq!(lines[2], "qwen4-4bit  Qwen4-35B-A3B-oQ4e-mtp    3.0 GB  not downloaded");
+        assert_eq!(lines[4], "            mine                      5.0 GB  ready");
+        assert_eq!(lines[5], "            theirs                    5.0 GB  ready (oMLX)");
         fs::remove_dir_all(&dir).unwrap();
+        fs::remove_dir_all(&elsewhere).unwrap();
     }
 
     #[test]

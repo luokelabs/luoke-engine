@@ -1,5 +1,5 @@
 //! `luoke-engine inspect <模型目录>`：列出一个模型目录里的权重：量化办法、各种类型有多少、每一项的类型和形状。
-//! 只读文件头，不读数组、不碰 GPU；权重文件的布局不对在这里同样报（契约 §3）。
+//! 只读文件头，不读数组、不碰 GPU；权重文件的布局不对在这里同样报（契约 §3）。最前面一行写引擎用不用得了它、为什么。
 use std::collections::BTreeMap;
 use std::fs;
 use std::io::Write;
@@ -60,6 +60,12 @@ pub fn report(dir: &Path) -> Result<String, String> {
 pub fn run(args: &[String]) -> Result<(), (u8, String)> {
     let [dir] = args else { return Err((2, "Usage: luoke-engine inspect <model directory>".into())) };
     let report = report(Path::new(dir)).map_err(|e| (1, e))?;
+    // 引擎用不用得了这个目录（`src/found.rs`，和认本机别处的模型用的是同一个办法）：写在最前面一行
+    #[cfg(feature = "tray")]
+    let report = match crate::found::check(Path::new(dir)) {
+        Ok(kind) => format!("usable: {}\n{report}", kind.name()),
+        Err(why) => format!("not usable: {why}\n{report}"),
+    };
     // 输出接到 `head` 这类只读开头的程序上时，写不进去不算错
     let _ = writeln!(std::io::stdout(), "{report}");
     Ok(())

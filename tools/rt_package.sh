@@ -57,7 +57,7 @@ if (cd "$BAD" && ./luoke-engine selftest >/dev/null 2>&1); then echo "嵌着的�
 # 套 .app 的那一份
 cp "$DIR/luoke-engine" "$APP/Contents/MacOS/luoke-engine"
 cp "$DIR/LICENSE" "$DIR/NOTICE" "$DIR/THIRD-PARTY-PACKAGES.txt" "$DIR/THIRD-PARTY-LICENSES.txt" "$APP/Contents/Resources/"
-# 访达里的图标（rt/assets/AppIcon.icns，怎么画的见 tools/app_icon.swift）
+# 访达里的图标（rt/assets/AppIcon.icns，矢量源是 rt/assets/app-icon.svg）
 cp rt/assets/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 # 应用的强调色（品牌的珊瑚红，rt/assets/Assets.xcassets）：设置窗口里的开关、进度条、选中的那一段跟着它；用户在系统设置里自己选了强调色的照用户的
 xcrun actool rt/assets/Assets.xcassets --compile "$APP/Contents/Resources" --platform macosx --minimum-deployment-target 26.2 \

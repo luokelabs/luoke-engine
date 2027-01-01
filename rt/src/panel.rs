@@ -5,7 +5,9 @@
 
 use std::collections::HashMap;
 
+use crate::experts::{self, Kept};
 use crate::fetch::{self, Stage};
+use crate::found::Source;
 use crate::tray::{l, Choice, Doing, Engine, Lang, Prefs, Pulse};
 
 const GIB: f64 = (1u64 << 30) as f64;
@@ -25,6 +27,8 @@ pub enum Press {
     Pin(String, bool),
     Trash(String),
     Reveal,
+    /// 在访达里显示一个模型实际在哪（别的工具目录里的那些）
+    RevealModel(String),
     CopyAddress,
     CopyKey,
     /// 选的是第几段由控件自己说
@@ -42,7 +46,7 @@ pub enum Press {
     Port,
     /// 下面几个：选的第几段、滑到第几档由控件自己说
     Lanes,
-    Ceiling,
+    Experts,
     PrefixCache,
     DiskCache,
     Context,
@@ -109,6 +113,8 @@ pub enum Lead {
 pub struct Row {
     pub lead: Lead,
     pub name: String,
+    /// 名字下面的一行小字
+    pub note: Option<String>,
     pub trail: Vec<Control>,
 }
 
@@ -259,8 +265,6 @@ pub fn tab_names() -> [&'static str; TABS] {
 
 /// 「同时处理」的几段；没记过是引擎的默认 8
 pub const LANES: [u64; 4] = [1, 2, 4, 8];
-/// 「内存上限」从多少 GB 起；滑到最右是不设
-pub const CEILING_FROM: u64 = 4;
 /// 「前缀缓存」的几档（MB）；没记过是引擎的默认 512
 pub const PREFIX_MB: [u64; 7] = [0, 256, 512, 1024, 2048, 4096, 8192];
 /// 「磁盘缓存」的几档（MB），0 是不落盘；再往右一档是引擎自己照磁盘上空着的地方定
@@ -290,7 +294,7 @@ fn restart(unapplied: bool) -> Control {
 }
 
 fn row(symbol: &'static str, name: &str, trail: Vec<Control>) -> Row {
-    Row { lead: Lead::Symbol(symbol), name: name.to_string(), trail }
+    Row { lead: Lead::Symbol(symbol), name: name.to_string(), note: None, trail }
 }
 
 /// 「常规」
@@ -339,6 +343,8 @@ pub struct Local<'a> {
     pub pinned: &'a [String],
     /// 一个模型在盘上占多少字节
     pub size: &'a dyn Fn(&str) -> u64,
+    /// 模型的文件在别的工具的目录里时是哪一家（`src/found.rs`）
+    pub source: &'a dyn Fn(&str) -> Option<Source>,
 }
 
 /// 引擎说的原因放进一行里：太长的截掉
@@ -350,11 +356,30 @@ fn brief(why: &str) -> String {
     }
 }
 
+/// 别家目录里的模型，「在访达中显示」那个按钮的提示
+fn elsewhere(source: Source) -> &'static str {
+    match source {
+        Source::HuggingFace => l(
+            "在访达中显示（这个模型在 Hugging Face 的缓存里，要删到那边删）",
+            "Show in Finder (this model is in the Hugging Face cache; delete it there)",
+        ),
+        Source::Omlx => l(
+            "在访达中显示（这个模型在 oMLX 的模型目录里，要删到那边删）",
+            "Show in Finder (this model is in oMLX's model folder; delete it there)",
+        ),
+        Source::Luoke => l(
+            "在访达中显示（这个模型在螺壳的模型目录里，要删到那边删）",
+            "Show in Finder (this model is in Luoke's model folder; delete it there)",
+        ),
+    }
+}
+
 fn icon(symbol: &'static str, tip: &'static str, tint: Tint, press: Press) -> Control {
     Control::Icon { symbol, tip, tint, press }
 }
 
-/// 「模型」：顶上是模型目录占多少、有几个；本机的每个一行；清单里还没有的每个一行。
+/// 「模型」：顶上是本机的模型一共占多少、有几个；本机的每个一行；清单里还没有的每个一行。
+/// 文件在别的工具目录里的模型（`src/found.rs`）也算本机的：名字下面写是哪一家，最后一个按钮不是废纸篓，是在访达里显示它在哪。
 pub fn models(
     local: &Local,
     catalog: &[fetch::Model],
@@ -394,7 +419,12 @@ pub fn models(
             true => icon("play.fill", l("加载", "Load"), Tint::Plain, Press::Load(id.clone())),
             false => icon("eject.fill", l("卸载", "Unload"), Tint::Plain, Press::Unload(id.clone())),
         };
-        let trash = icon("trash", l("移到废纸篓", "Move to Trash"), Tint::Danger, Press::Trash(id.clone()));
+        let source = (local.source)(id);
+        // 别家的文件不归这里删：最后一个按钮是在访达里显示它在哪
+        let last = match source {
+            Some(source) => icon("magnifyingglass", elsewhere(source), Tint::Plain, Press::RevealModel(id.clone())),
+            None => icon("trash", l("移到废纸篓", "Move to Trash"), Tint::Danger, Press::Trash(id.clone())),
+        };
         let mut trail = Vec::new();
         match (loaded, local.pending.get(id)) {
             (true, Some(Doing::Unloading)) => trail.push(Control::Text(l("卸载中…", "Unloading…").into())),
@@ -404,6 +434,9 @@ pub fn models(
                     trail.push(Control::Text(brief(why)));
                 }
                 trail.extend([size, pin, act(false)]);
+                if source.is_some() {
+                    trail.push(last);
+                }
             }
             (false, failed) => {
                 if let Some(Doing::Failed(why)) = failed {
@@ -413,14 +446,15 @@ pub fn models(
                 if local.up {
                     trail.push(act(true));
                 }
-                trail.push(trash);
+                trail.push(last);
             }
         }
-        rows.push(Row { lead: Lead::Dot(loaded), name: id.clone(), trail });
+        let note = source.map(|source| l(source.names().0, source.names().1).to_string());
+        rows.push(Row { lead: Lead::Dot(loaded), name: id.clone(), note, trail });
     }
     if rows.is_empty() {
-        let none = l("模型目录里没有模型", "No models in the model folder");
-        rows.push(Row { lead: Lead::Dot(false), name: none.to_string(), trail: Vec::new() });
+        let none = l("还没有模型", "No models yet");
+        rows.push(Row { lead: Lead::Dot(false), name: none.to_string(), note: None, trail: Vec::new() });
     }
     items.push(Item::Group(rows));
 
@@ -452,7 +486,8 @@ pub fn models(
                 }
             },
         };
-        offered.push(Row { lead: Lead::Symbol("icloud.and.arrow.down"), name: model.id.to_string(), trail });
+        let name = model.id.to_string();
+        offered.push(Row { lead: Lead::Symbol("icloud.and.arrow.down"), name, note: None, trail });
     }
     if !offered.is_empty() {
         items.push(Item::Group(offered));
@@ -487,11 +522,10 @@ pub fn server(host: &str, port: u16, up: bool, engine: &Engine, unapplied: bool)
     ]
 }
 
-/// 「内存」：顶上是引擎现在用了多少、上限多少；下面是上限、两层前缀缓存、最大上下文、接受不接受图片（重启引擎后用上）。
-/// `total_gb` 是这台机器的内存。
+/// 「内存」：顶上是引擎现在用了多少、上限多少（起引擎时给了上限才有）；下面是 Qwen4 的专家留几 GB 在内存里、两层前缀缓存、
+/// 最大上下文、接受不接受图片（重启引擎后用上）。`total_gb` 是这台机器的内存：没动过滑块时专家留多少照它定（`src/experts.rs`）。
 pub fn memory(active: u64, ceiling: Option<u64>, total_gb: u64, engine: &Engine, unapplied: bool) -> Vec<Item> {
-    let total_gb = total_gb.max(CEILING_FROM + 1);
-    let whole = ceiling.unwrap_or(total_gb << 30).max(1);
+    let whole = ceiling.unwrap_or(total_gb.max(1) << 30).max(1);
     let unit = match ceiling {
         Some(ceiling) => format!("/ {:.0} GB", ceiling as f64 / GIB),
         None => "GB".to_string(),
@@ -500,11 +534,15 @@ pub fn memory(active: u64, ceiling: Option<u64>, total_gb: u64, engine: &Engine,
     if unapplied {
         trail.push(restart(true));
     }
-    // 上限：从 [`CEILING_FROM`] 到这台机器的内存，一档 1 GB；最右一档是不设
-    let stops = (total_gb - CEILING_FROM + 1) as usize;
-    let limit = engine.memory_gb.filter(|&gb| gb < total_gb);
-    let at = limit.map_or(stops - 1, |gb| gb.saturating_sub(CEILING_FROM) as usize);
-    let limit = limit.map_or("∞".to_string(), |gb| format!("{} GB", gb.max(CEILING_FROM)));
+    // 常驻专家：1 GB 到 [`experts::MOST_GB`]，一档 1 GB，超出的专家留在文件里映射着用；最右一档是全部常驻、不映射
+    let stops = experts::MOST_GB as usize + 1;
+    let (at, kept) = match experts::kept(engine.experts_gb, total_gb) {
+        Kept::Gb(gb) => {
+            let gb = gb.clamp(1, experts::MOST_GB);
+            (gb as usize - 1, format!("{gb} GB"))
+        }
+        Kept::All => (stops - 1, l("全部", "All").to_string()),
+    };
     let prefix = nearest(&PREFIX_MB, engine.prefix_mb.unwrap_or(512));
     let disk = engine.disk_mb.map(|mb| nearest(&DISK_MB, mb));
     let slider = |stops: usize, at: usize, ticks: bool, press: Press| Control::Slider { stops, at, ticks, press };
@@ -518,8 +556,8 @@ pub fn memory(active: u64, ceiling: Option<u64>, total_gb: u64, engine: &Engine,
         Item::Hero { big: gib(active), unit, trail },
         Item::Group(vec![row(
             "memorychip",
-            l("内存上限", "Memory Limit"),
-            vec![Control::Text(limit), slider(stops, at, false, Press::Ceiling)],
+            l("常驻专家", "Experts in Memory"),
+            vec![Control::Text(kept), slider(stops, at, false, Press::Experts)],
         )]),
         Item::Group(vec![
             row(
@@ -590,12 +628,27 @@ pub fn about(version: &str) -> Vec<Item> {
 
 /// 各页画一遍用的样例（`tray-shot` 截图用，测试也用）：不问引擎、不读盘。
 pub fn samples() -> [(&'static str, Vec<Item>); TABS] {
-    let there = ["Qwen4-35B-A3B-oQ3e-mtp".to_string(), "Qwen3.5-0.8B-Base-4bit".to_string()];
+    let there =
+        ["Qwen4-35B-A3B-oQ3e-mtp".to_string(), "Qwen3.5-0.8B-Base-4bit".to_string(), "Qwen3.5-9B-MLX-4bit".to_string()];
     let loaded = [(there[0].clone(), 14_066_220_441u64)];
     let pinned = [there[0].clone()];
     let pending = HashMap::new();
-    let size = |id: &str| if id.starts_with("Qwen4") { 30_861_398_785 } else { 455_000_000 };
-    let local = Local { there: &there, loaded: &loaded, up: true, pending: &pending, pinned: &pinned, size: &size };
+    let size = |id: &str| match id {
+        "Qwen4-35B-A3B-oQ3e-mtp" => 30_861_398_785,
+        "Qwen3.5-9B-MLX-4bit" => 5_990_000_000,
+        _ => 455_000_000,
+    };
+    // 第三个是在 Hugging Face 的缓存里找到的
+    let source = |id: &str| (id == "Qwen3.5-9B-MLX-4bit").then_some(Source::HuggingFace);
+    let local = Local {
+        there: &there,
+        loaded: &loaded,
+        up: true,
+        pending: &pending,
+        pinned: &pinned,
+        size: &size,
+        source: &source,
+    };
     let mut stages = HashMap::new();
     let second = &fetch::CATALOG[1];
     stages.insert(second.id.to_string(), Stage::Fetching { done: second.bytes() * 37 / 100, checking: false });
@@ -617,10 +670,7 @@ pub fn samples() -> [(&'static str, Vec<Item>); TABS] {
         ("general", general(Choice::System, prefs)),
         ("models", models(&local, fetch::CATALOG, &stages, &|_| 0)),
         ("server", server("127.0.0.1", 8000, true, &Engine::default(), false)),
-        (
-            "memory",
-            memory(17_716_740_096, Some(48 << 30), 64, &Engine { memory_gb: Some(48), ..Engine::default() }, true),
-        ),
+        ("memory", memory(4_509_715_660, None, 32, &Engine { experts_gb: Some(4), ..Engine::default() }, true)),
         ("diagnostics", diagnostics(&beat, Some(3_355_443))),
         ("about", about(env!("CARGO_PKG_VERSION"))),
     ]
@@ -871,7 +921,21 @@ pub mod draw {
                 }
                 Lead::Dot(on) => line.addView_inGravity(&dot(mtm, *on), NSStackViewGravity::Leading),
             }
-            line.addView_inGravity(&text(mtm, &row.name, None, None), NSStackViewGravity::Leading);
+            let name = text(mtm, &row.name, None, None);
+            match &row.note {
+                Some(note) => {
+                    let small = NSFont::systemFontOfSize(11.0);
+                    let note = text(mtm, note, Some(&small), Some(&NSColor::secondaryLabelColor()));
+                    let both = NSStackView::new(mtm);
+                    both.setOrientation(NSUserInterfaceLayoutOrientation::Vertical);
+                    both.setAlignment(NSLayoutAttribute::Leading);
+                    both.setSpacing(1.0);
+                    both.addArrangedSubview(&name);
+                    both.addArrangedSubview(&note);
+                    line.addView_inGravity(&both, NSStackViewGravity::Leading);
+                }
+                None => line.addView_inGravity(&name, NSStackViewGravity::Leading),
+            }
             self.trail(&line, &row.trail);
             line
         }
@@ -1210,7 +1274,16 @@ mod tests {
         let mut pending = HashMap::new();
         pending.insert("c".to_string(), Doing::Loading);
         let size = |_: &str| 1u64 << 30;
-        let local = Local { there: &there, loaded: &loaded, up: true, pending: &pending, pinned: &pinned, size: &size };
+        let nowhere = |_: &str| None;
+        let local = Local {
+            there: &there,
+            loaded: &loaded,
+            up: true,
+            pending: &pending,
+            pinned: &pinned,
+            size: &size,
+            source: &nowhere,
+        };
         let catalog = &fetch::CATALOG[..1];
         let none = HashMap::new();
         let items = models(&local, catalog, &none, &|_| 0);
@@ -1264,8 +1337,39 @@ mod tests {
         // 一个模型都没有
         let empty = Local { there: &[], loaded: &[], ..local };
         let items = models(&empty, &[], &none, &|_| 0);
-        assert_eq!(group(&items[1])[0].name, "No models in the model folder");
+        assert_eq!(group(&items[1])[0].name, "No models yet");
         assert_eq!((items.len(), presses(&items)), (2, vec![Press::Reveal]));
+
+        // 别的工具目录里的模型：名字下面写是哪一家；不给废纸篓，给「在访达中显示」，加载着的也有
+        let theirs = |id: &str| match id {
+            "a" => Some(Source::HuggingFace),
+            "b" => Some(Source::Omlx),
+            _ => None,
+        };
+        let none_pending = HashMap::new();
+        let found = Local { source: &theirs, pending: &none_pending, ..local };
+        let items = models(&found, &[], &none, &|_| 0);
+        let rows = group(&items[1]);
+        assert_eq!(
+            rows.iter().map(|row| (row.name.as_str(), row.note.as_deref())).collect::<Vec<_>>(),
+            [("b", Some("oMLX")), ("a", Some("Hugging Face cache")), ("c", None)]
+        );
+        assert!(matches!(&items[0], Item::Hero { big, unit, .. } if big == "3.0" && unit == "GB · 3 models"));
+        assert_eq!(
+            presses(&items),
+            [
+                Press::Reveal,
+                Press::Pin("b".into(), false),
+                Press::Unload("b".into()),
+                Press::RevealModel("b".into()),
+                Press::Pin("a".into(), true),
+                Press::Load("a".into()),
+                Press::RevealModel("a".into()),
+                Press::Pin("c".into(), true),
+                Press::Load("c".into()),
+                Press::Trash("c".into()),
+            ]
+        );
     }
 
     /// 别的几页：开关按下去是换成另一边；密钥不写出来；样例四页都画得出描述
@@ -1307,15 +1411,15 @@ mod tests {
         assert_eq!(tab_names().len(), TAB_SYMBOLS.len());
     }
 
-    /// 「内存」那一页：没记过时各项在引擎的默认上；记了的照记的；滑杆最右一档是不设、自动
+    /// 「内存」那一页：没记过时各项在默认上（专家留多少照机器的内存）；记了的照记的；滑杆最右一档是全部常驻、自动
     #[test]
     fn the_memory_page() {
         crate::tray::speak_here(Lang::En);
         let fresh = memory(0, None, 64, &Engine::default(), false);
-        assert_eq!(texts(&fresh), ["0.0", "GB", "∞", "512 MB", "Auto"]);
+        assert_eq!(texts(&fresh), ["0.0", "GB", "All", "512 MB", "Auto"]);
         assert_eq!(
             presses(&fresh),
-            [Press::Ceiling, Press::PrefixCache, Press::DiskCache, Press::Context, Press::Images(false)]
+            [Press::Experts, Press::PrefixCache, Press::DiskCache, Press::Context, Press::Images(false)]
         );
         let sliders = |items: &[Item]| -> Vec<(usize, usize)> {
             let found = controls(items).filter_map(|control| match control {
@@ -1324,10 +1428,16 @@ mod tests {
             });
             found.collect()
         };
-        // 64 GB 的机器：4 到 64 共 61 档，最右是不设；前缀缓存在 512 MB 那一档；磁盘缓存在最右的自动
-        assert_eq!(sliders(&fresh), [(61, 60), (7, 2), (8, 7)]);
+        // 常驻专家 1 到 16 GB 加最右的全部常驻共 17 档，64 GB 的机器没记过时在最右；前缀缓存在 512 MB 那一档；
+        // 磁盘缓存在最右的自动
+        assert_eq!(sliders(&fresh), [(17, 16), (7, 2), (8, 7)]);
+        // 32 GB 及以下的机器没记过时留 4 GB、其余映射；记成 0 是全部常驻
+        let small = memory(0, None, 32, &Engine::default(), false);
+        assert_eq!((texts(&small)[2].as_str(), sliders(&small)[0]), ("4 GB", (17, 3)));
+        let all = memory(0, None, 32, &Engine { experts_gb: Some(0), ..Engine::default() }, false);
+        assert_eq!((texts(&all)[2].as_str(), sliders(&all)[0]), ("All", (17, 16)));
         let kept = Engine {
-            memory_gb: Some(48),
+            experts_gb: Some(8),
             prefix_mb: Some(2048),
             disk_mb: Some(0),
             context: Some(65536),
@@ -1335,17 +1445,20 @@ mod tests {
             ..Engine::default()
         };
         let items = memory(12 << 30, Some(48 << 30), 64, &kept, true);
-        assert_eq!(texts(&items), ["12.0", "/ 48 GB", "48 GB", "2 GB", "Off"]);
-        assert_eq!(sliders(&items), [(61, 44), (7, 4), (8, 0)]);
+        assert_eq!(texts(&items), ["12.0", "/ 48 GB", "8 GB", "2 GB", "Off"]);
+        assert_eq!(sliders(&items), [(17, 7), (7, 4), (8, 0)]);
         assert_eq!(levels(&items), [0.25]);
         assert_eq!(presses(&items)[0], Press::Restart);
         assert_eq!(presses(&items).last(), Some(&Press::Images(true)));
         assert!(matches!(&group(&items[3])[0].trail[0], Control::Choice { selected: 2, .. }));
         // 用的内存在变：只有字和进度变，不用重画
         assert_eq!(shape(&items), shape(&memory(13 << 30, Some(48 << 30), 64, &kept, true)));
-        // 记的上限比这台机器的内存还大：当成不设
-        let over = Engine { memory_gb: Some(512), ..Engine::default() };
-        assert_eq!(sliders(&memory(0, None, 64, &over, false))[0], (61, 60));
+        // 记的数比滑杆最大的一档还大（手改的文件）：画在最大的那一档上
+        let over = Engine { experts_gb: Some(512), ..Engine::default() };
+        let items = memory(0, None, 64, &over, false);
+        assert_eq!((texts(&items)[2].as_str(), sliders(&items)[0]), ("16 GB", (17, 15)));
+        // 机器的内存读不到（0）：进度条不除以零，专家全部常驻
+        assert_eq!(sliders(&memory(1 << 30, None, 0, &Engine::default(), false))[0], (17, 16));
     }
 
     /// 「诊断」那一页：数在变时只原位改；没有日志文件就没有那一行；曲线最高的数顶到上边

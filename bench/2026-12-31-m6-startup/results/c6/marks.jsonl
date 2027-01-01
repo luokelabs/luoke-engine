@@ -1,0 +1,34 @@
+{"t": 1798709627.374, "phase": "ballast", "event": "start", "gb": 6.0}
+{"t": 1798709628.395, "phase": "ballast", "event": "end"}
+{"t": 1798709628.395, "phase": "baseline", "event": "start"}
+{"t": 1798709653.405, "phase": "baseline", "event": "end"}
+{"t": 1798709653.406, "phase": "starting", "event": "start", "cmd": ["R/engine/luoke-engine", "serve"]}
+{"t": 1798709653.62, "phase": "starting", "event": "end", "seconds": 0.21, "pid": 93546}
+{"t": 1798709653.62, "phase": "idle_empty", "event": "start"}
+{"t": 1798709668.63, "phase": "idle_empty", "event": "end"}
+{"t": 1798709668.63, "phase": "load", "event": "start"}
+{"t": 1798709672.601, "phase": "load", "event": "end", "seconds": 3.97, "status": 200, "body": null}
+{"t": 1798709672.601, "phase": "first", "event": "start"}
+{"t": 1798709674.885, "phase": "first", "event": "end", "ttft": 2.1128926250000006, "decode_tps": 14.38, "prefill_tps": 12.8, "prompt_tokens": 27, "error": null}
+{"t": 1798709674.885, "phase": "idle_loaded", "event": "start"}
+{"t": 1798709694.895, "phase": "idle_loaded", "event": "end"}
+{"t": 1798709694.895, "phase": "decode", "event": "start"}
+{"t": 1798709700.799, "phase": "decode", "event": "end", "ttft": 0.9219175420000028, "decode_tps": 51.19, "prefill_tps": 72.7, "prompt_tokens": 67, "error": null}
+{"t": 1798709700.799, "phase": "decode", "event": "start"}
+{"t": 1798709705.708, "phase": "decode", "event": "end", "ttft": 0.19154724999999928, "decode_tps": 54.05, "prefill_tps": 339.3, "prompt_tokens": 65, "error": null}
+{"t": 1798709705.709, "phase": "prefill_1k", "event": "start"}
+{"t": 1798709707.008, "phase": "prefill_1k", "event": "end", "ttft": 1.1215620830000006, "decode_tps": 61.81, "prefill_tps": 1094.0, "prompt_tokens": 1227, "error": null}
+{"t": 1798709707.009, "phase": "prefill_4k", "event": "start"}
+{"t": 1798709710.604, "phase": "prefill_4k", "event": "end", "ttft": 3.380232915999997, "decode_tps": 56.27, "prefill_tps": 1325.6, "prompt_tokens": 4481, "error": null}
+{"t": 1798709710.606, "phase": "prefill_16k", "event": "start"}
+{"t": 1798709725.164, "phase": "prefill_16k", "event": "end", "ttft": 14.304408124999995, "decode_tps": 59.33, "prefill_tps": 1217.7, "prompt_tokens": 17418, "error": null}
+{"t": 1798709725.165, "phase": "conc4", "event": "start"}
+{"t": 1798709733.757, "phase": "conc4", "event": "end", "agg_tps": 89.4}
+{"t": 1798709733.757, "phase": "idle_after", "event": "start"}
+{"t": 1798709753.767, "phase": "idle_after", "event": "end"}
+{"t": 1798709753.768, "phase": "engine", "event": "rusage", "fp": 18153649688, "fp_max": 19598620328, "rss": 1861632000, "cpu": 17.56619370833333, "rd": 21646618624, "wr": 1859133440, "pageins": 1238}
+{"t": 1798709753.768, "phase": "stop", "event": "start"}
+{"t": 1798709754.371, "phase": "stop", "event": "end", "code": 0}
+{"t": 1798709754.371, "phase": "after_stop", "event": "start"}
+{"t": 1798709766.376, "phase": "after_stop", "event": "end"}
+{"t": 1798709766.673, "phase": "run", "event": "done"}

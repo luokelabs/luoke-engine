@@ -53,6 +53,7 @@ GitHub 上，碰了 `rt/`、`contract/`、`tools/`、`luoke_engine/` 的 PR 和�
 - **工作进程**：`contract/worker_parity.py --kind score|embed|transcribe` 把同样的请求发给两个工作进程，比答复。`--mode same`（默认）给同一个实现和它自己比：文字要完全一样，数字在很紧的容差以内。`--mode cross` 给两个实现之间比（半精度下两边的舍入不一样）：判 `hit`、候选的先后（并列的不算）、分数差的大小，嵌入判余弦和各维最大差，JPEG 图片另一档（两边的解码器不同）。
 - **两个引擎逐条比**：`contract/parity.py` 把同样的温度 0 请求发给两个引擎，比答复；`contract/decide_parity.py` 核读概率的结果，三种比法：`self`（同一个实现和它自己比：再起一次、从前缀缓存接上，差 0.001 以内）、`reference`（和 `contract/decide_reference/` 里存的 float32 参照做统计比较，给两个实现之间用）、`exact`（和 `tools/decide_reference.py` 逐题比，差 0.001 以内）。两个实现之间那几种判法的门槛和依据在 [bench/2026-12-22-rt-parity-modes](../bench/2026-12-22-rt-parity-modes/README.md)。
 - **分数把关**：会让答复变的优化要保证螺壳评测（Luoke Bench）的分数不下降（`tools/bench_gate.py`），不要求逐字相同。
+- **应用和命令行的验收**：菜单、设置窗口的每个控件和 `run`、`models`、`pull`、`rm`、`key`、`serve` 的每种用法，在装着包的 Mac 上像用户一样点一遍，一章一个脚本（`tools/acceptance/`）。PR 跑改动碰到的那几章，发版前全跑，有一项不过不发。条目和跑法见 [docs/acceptance.md](acceptance.md)。
 
 ## 目录
 

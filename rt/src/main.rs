@@ -23,9 +23,12 @@ mod chat;
 mod cli;
 mod decide;
 mod embed;
+mod experts;
 #[cfg(feature = "tray")]
 mod fetch;
 mod fit;
+#[cfg(feature = "tray")]
+mod found;
 mod generate;
 mod http;
 mod images;
@@ -113,6 +116,8 @@ struct Options {
     prefix_disk_bytes: u64,
     /// 留给以后接缓存的状态最多占多少（MB），算在 `--prefix-cache-mb` 里面；0 是不另设；不给就看落不落盘（`snapshot_limit`）
     prefix_snapshot_mb: Option<usize>,
+    /// 读提示词时两个快照断点之间至少隔多少 token（向上取整到 32-token 块，mlx-rt 的 `point_spacing`）；0 是每个断点都切
+    prefix_point_spacing: usize,
     /// MLX 留着准备复用的缓冲的上限（MB）；0 是跟着并批的步子定（`fit_mlx_cache`）
     mlx_cache_mb: usize,
     /// 读提示词的那几步里 MLX 留着准备复用的缓冲最多留多少（MB）；不给是不另压（mlx-rt 的 `prompt_mlx_cache`）
@@ -190,6 +195,7 @@ fn options(args: &[String]) -> Result<Options, String> {
         prefix_disk_mb: None,
         prefix_disk_bytes: 0,
         prefix_snapshot_mb: None,
+        prefix_point_spacing: 0,
         mlx_cache_mb: 0,
         prompt_mlx_cache_mb: None,
         kv_bits: 16,
@@ -239,6 +245,11 @@ fn options(args: &[String]) -> Result<Options, String> {
             "--prefix-cache-mb" => parsed.prefix_cache_mb = number(flag, value()?)? as usize,
             "--prefix-disk-mb" => parsed.prefix_disk_mb = Some(number(flag, value()?)? as usize),
             "--prefix-snapshot-mb" => parsed.prefix_snapshot_mb = Some(number(flag, value()?)? as usize),
+            "--prefix-point-spacing" => {
+                parsed.prefix_point_spacing = value()?
+                    .parse::<usize>()
+                    .map_err(|_| "--prefix-point-spacing needs a whole number of tokens, 0 or more")?;
+            }
             "--mlx-cache-mb" => parsed.mlx_cache_mb = number(flag, value()?)? as usize,
             "--prompt-mlx-cache-mb" => parsed.prompt_mlx_cache_mb = Some(number(flag, value()?)? as usize),
             "--kv-cache-bits" => {
@@ -273,6 +284,7 @@ fn options(args: &[String]) -> Result<Options, String> {
                     value()?.parse::<u64>().map_err(|_| "--keep-alive-s needs a whole number of seconds, 0 or more")?
             }
             "--qwen4-experts-dir" => parsed.experts_dir = Some(PathBuf::from(value()?)),
+            "--qwen4-experts-in-memory" => parsed.experts_dir = None,
             "--qwen4-experts-gb" => parsed.experts_gb = number(flag, value()?)?,
             "--prefill-step-size" => parsed.prefill_step = Some((number(flag, value()?)? as usize).max(1)),
             "--max-context-tokens" => parsed.max_context = number(flag, value()?)? as usize,
@@ -324,6 +336,11 @@ fn keep_alive(seconds: u64) -> Option<Idle> {
 const SNAPSHOT_SHARE: usize = 4;
 /// ……最少这么多（MB）：留得住两处（Qwen4 一处 63 MiB），一处是上一条提示词结束的地方，一处是系统提示词结束的地方
 const SNAPSHOT_FLOOR_MB: usize = 128;
+
+/// `--prefix-point-spacing`（token 数）换算成 32-token 的块数：0 是不跳过任何断点，正数向上取整到整块。
+fn point_spacing_blocks(tokens: usize) -> i32 {
+    tokens.div_ceil(32).min(i32::MAX as usize) as i32
+}
 
 /// 留给以后接缓存的状态的上限（字节）；`None` 是不另设，只由 `--prefix-cache-mb` 管。
 ///
@@ -874,7 +891,11 @@ fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     // 套成 .app 从访达双击起来的：没有命令，照默认值起 `serve --tray`（`src/app.rs`）
     let args = match app::launch(&args) {
-        Some(Ok(args)) => args,
+        Some(Ok(args)) => {
+            #[cfg(feature = "tray")]
+            find_models();
+            args
+        }
         Some(Err(why)) => {
             eprintln!("luoke-engine: {why}");
             return ExitCode::from(1);
@@ -898,6 +919,15 @@ fn main() -> ExitCode {
     }
 }
 
+/// 照默认的目录起的（终端里不带 `--base-path`、`--model-dir` 的 `serve`，双击应用）：起之前认一遍本机别处已有的模型，
+/// 认得的在模型目录里放好链接（`src/found.rs`）。带 `--base-path` 起的（主控）不走这里。
+#[cfg(feature = "tray")]
+fn find_models() {
+    if let Ok(home) = app::home() {
+        found::sync(&home.join(app::DIR).join("models"));
+    }
+}
+
 /// `serve`：SIGTERM、SIGINT 让它停下。带 `--tray` 的是看护进程（`src/supervise.rs`），服务在它起的子进程里。
 fn serve_until_stopped(args: &[String]) -> Result<(), Failure> {
     // SAFETY: `stop` 只写一个原子量
@@ -907,7 +937,14 @@ fn serve_until_stopped(args: &[String]) -> Result<(), Failure> {
     }
     // 终端里不带 `--base-path` 起的：照默认值补上（`src/app.rs`），密钥没有就现写一份
     let bare = !args.iter().any(|arg| arg == "--base-path");
-    let args = &app::with_defaults(args, app::home, app::free).map_err(|why| (1, why))?;
+    let own_models = args.iter().any(|arg| arg == "--model-dir");
+    let args = &app::with_defaults(args, app::home, app::free, experts::machine_gb()).map_err(|why| (1, why))?;
+    #[cfg(feature = "tray")]
+    if bare && !own_models {
+        find_models();
+    }
+    #[cfg(not(feature = "tray"))]
+    let _ = own_models;
     if bare && options(&supervise::split(args).1).is_ok() {
         eprintln!("API key: run `luoke-engine key`. Stop with Ctrl-C.");
     }
@@ -933,11 +970,13 @@ fn supervised(args: &[String]) -> Result<(), Failure> {
     };
     // 设置窗口里改过的引擎参数（`B/tray.json` 的 `engine`）接在命令行给的后面：后给的算数
     let given = options(args).ok();
-    let kept = given.as_ref().map(|given| tray::usable(&given.base, &given.host));
-    let with = |kept: &tray::Engine| -> Vec<String> { args.iter().cloned().chain(kept.flags()).collect() };
+    let kept = given.as_ref().map(|given| (tray::usable(&given.base, &given.host), given.base.clone()));
+    let with = |(kept, base): &(tray::Engine, PathBuf)| -> Vec<String> {
+        args.iter().cloned().chain(kept.flags(base)).collect()
+    };
     let all = kept.as_ref().map_or_else(|| args.to_vec(), with);
     let child = supervise::spawn(&all).map_err(|why| (1, why))?;
-    if let Some(kept) = kept {
+    if let Some((kept, _)) = kept {
         tray::started(kept, false);
     }
     // 参数不对时子进程自己会说、会退出，这里只是不知道该问哪个端口
@@ -983,7 +1022,7 @@ fn supervised(args: &[String]) -> Result<(), Failure> {
         // 「重启引擎」：照 `tray.json` 里现在记的参数再起一个，端口换了的话以后问新的
         let mut respawn = || {
             let kept = tray::usable(&asked.base, &asked.host);
-            let all: Vec<String> = args.iter().cloned().chain(kept.flags()).collect();
+            let all: Vec<String> = args.iter().cloned().chain(kept.flags(&asked.base)).collect();
             let child = supervise::spawn(&all)?;
             if let Ok(options) = options(&all) {
                 asked.port.store(options.port, Ordering::SeqCst);
@@ -1353,11 +1392,17 @@ fn load(engine: &Engine, id: &str) -> Result<(), (u16, String)> {
     // 放不下（契约 §3）：已加载模型的权重加上这一个的，超过内存上限就不加载。算的是权重文件里加载完在内存里的：
     // Qwen4 留在硬盘上的 n-gram 表、后读的视觉编码器、不用的多 token 预测层不算（`fit`）。
     // 专家映射着用时，专家那些文件不读进内存，算的是留用的上限；文件第一次加载时才写出来，那一次不拦
-    let weights = fit::Stored::of(&dir, qwen4).in_memory(
+    let stored = fit::Stored::of(&dir, qwen4);
+    let weights = stored.in_memory(
         engine.options.mtp,
         engine.options.images && later.is_none(),
         !engine.options.embedding_in_files,
     );
+    // 专家映射着用：加载前把这个模型的专家文件目录备好（`experts::ready`）。照别的权重写的专家文件删了重写，写到一半
+    // 留下的删掉；还没写出来的层这一次加载要写，盘上放不下就不加载，不等写到一半（契约 §3）
+    if let Some(experts) = engine.options.experts_dir.as_ref().filter(|_| stored.experts > 0) {
+        experts::prepare(id, &experts.join(id), &dir).map_err(experts::Unready::status)?;
+    }
     let before = memory::active().unwrap_or(0);
     let resident = || match &engine.options.experts_dir {
         Some(experts) => {
@@ -1474,6 +1519,7 @@ fn load(engine: &Engine, id: &str) -> Result<(), (u16, String)> {
             prompt_mlx_cache: engine.options.prompt_mlx_cache_mb.map(|mb| mb * MIB),
             // 接缓存和从头读算的是同样的几块，温度 0 时答案一样（契约 §6）
             exact_resume: true,
+            point_spacing: point_spacing_blocks(engine.options.prefix_point_spacing),
             disk: disk.clone(),
             in_turn: qwen4 && !engine.options.qwen4_batching,
             // 没有请求时保温（`--keep-alive-s`），默认不做：空闲时 GPU 上什么都不算，和以前一样
@@ -1759,6 +1805,12 @@ mod tests {
         ])
         .unwrap();
         assert!(known.grammar_at_load && !known.experts_slots && !known.warm_at_load);
+        // 专家放哪儿后给的算数：映射以后说全读进内存就不映射，反过来就映射
+        let experts = |flags: &[&str]| serve_options(&[&["--port", "1"], flags].concat()).unwrap().experts_dir;
+        assert_eq!(known.experts_dir.as_deref(), Some(Path::new("/e")));
+        assert_eq!(experts(&["--qwen4-experts-dir", "/e", "--qwen4-experts-in-memory"]), None);
+        assert_eq!(experts(&["--qwen4-experts-in-memory", "--qwen4-experts-dir", "/e"]), Some(PathBuf::from("/e")));
+        assert_eq!(experts(&["--qwen4-experts-in-memory"]), None);
         assert!(serve_options(&["--port", "1", "--warm-at-load"]).unwrap().warm_at_load);
         assert_eq!((known.working_set, known.experts_gb), (0.5, 2.0));
         assert!(serve_options(&["--port", "1", "--memory-guard-working-set", "1.5"]).is_err());
@@ -1795,6 +1847,22 @@ mod tests {
         assert_eq!(serve_options(&["--port", "1", "--qwen4-mtp-rows", "all"]).unwrap().mtp_rows, None);
         for bad in [["--qwen4-mtp-rows", "0"], ["--qwen4-mtp-rows", "x"]] {
             assert!(serve_options(&[&["--port", "1"][..], &bad].concat()).is_err(), "{bad:?}");
+        }
+    }
+
+    #[test]
+    fn the_prefix_point_spacing_is_off_by_default_and_rounds_up_to_blocks() {
+        assert_eq!(serve_options(&["--port", "1"]).unwrap().prefix_point_spacing, 0);
+        assert_eq!(point_spacing_blocks(0), 0);
+        assert_eq!(point_spacing_blocks(1), 1);
+        assert_eq!(point_spacing_blocks(32), 1);
+        assert_eq!(point_spacing_blocks(33), 2);
+        assert_eq!(point_spacing_blocks(256), 8);
+        assert_eq!(point_spacing_blocks(512), 16);
+        assert_eq!(serve_options(&["--port", "1", "--prefix-point-spacing", "512"]).unwrap().prefix_point_spacing, 512);
+        assert_eq!(serve_options(&["--port", "1", "--prefix-point-spacing", "0"]).unwrap().prefix_point_spacing, 0);
+        for bad in ["-1", "1.5", "x", ""] {
+            assert!(serve_options(&["--port", "1", "--prefix-point-spacing", bad]).is_err(), "{bad:?}");
         }
     }
 

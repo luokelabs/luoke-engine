@@ -105,7 +105,7 @@ pub fn run(args: &[String]) -> Result<(), (u8, String)> {
     let a = arguments(args).map_err(|e| (2, format!("{e}\n{USAGE}")))?;
     let failed = |e: String| (1u8, e);
     let began = Instant::now();
-    let local = Local::load(&a.model_dir, a.prefill_step).map_err(failed)?;
+    let local = Local::load(&a.model_dir, a.prefill_step, None).map_err(failed)?;
     let tokens = prompt(&local, &a.source, a.thinking).map_err(failed)?;
     if tokens.is_empty() {
         return Err(failed("the prompt is empty".into()));

@@ -53,11 +53,12 @@ fn rate(count: usize, time: Duration) -> f64 {
 }
 
 impl Local {
-    /// 加载 `dir` 里的模型；`step` 是读提示词一块几个 token。
-    pub fn load(dir: &Path, step: usize) -> Result<Local, String> {
+    /// 加载 `dir` 里的模型；`step` 是读提示词一块几个 token。`experts`：Qwen4 的专家留在这些文件里映射着用（`serve` 的
+    /// `--qwen4-experts-dir`），不给就全读进内存。
+    pub fn load(dir: &Path, step: usize, experts: Option<qwen4::ExpertFiles>) -> Result<Local, String> {
         let text = Text::from_dir(dir).map_err(|e| e.to_string())?;
         let worker = Worker::spawn("model").map_err(|e| e.to_string())?;
-        let options = qwen4::Options::new().text_only(true);
+        let options = qwen4::Options::new().text_only(true).experts(experts).experts_slots(true);
         let path = dir.to_path_buf();
         let (model, proposes, weight_bytes) = worker
             .spawn_task(Priority::Normal, move |cx| {

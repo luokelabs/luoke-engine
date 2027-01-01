@@ -4,7 +4,7 @@
 
 **The on-device inference engine behind [Luoke](https://luoke.ai): a single Rust binary on MLX<br>that serves a short list of models fast, and nothing else.**
 
-[![Version](https://img.shields.io/badge/version-0.1.13-blue)](https://github.com/luokelabs/luoke-engine)
+[![Version](https://img.shields.io/badge/version-0.1.14-blue)](https://github.com/luokelabs/luoke-engine)
 [![License](https://img.shields.io/github/license/luokelabs/luoke-engine)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-macOS%2026.2%2B%20%C2%B7%20Apple%20Silicon-lightgrey)](docs/development.md)
 [![Rust](https://img.shields.io/badge/Rust-1.97-orange?logo=rust&logoColor=white)](rt/rust-toolchain.toml)
@@ -21,7 +21,7 @@ The engine listens on loopback only, requires an API key, never goes online, and
 
 ## The menu bar app
 
-`LuokeEngine.app` runs the engine without a terminal. Double-click it and a spiral appears in the menu bar: the engine is serving on `127.0.0.1:8000`, with an API key it generated for you. Everything else is in one settings window, in English or Chinese, light or dark.
+`LuokeEngine.app` runs the engine without a terminal. Double-click it and a shell with a gear on its back appears in the menu bar: the engine is serving on `127.0.0.1:8000`, with an API key it generated for you. Everything else is in one settings window, in English or Chinese, light or dark.
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/app/en-dark/window-models.png"><img src="docs/images/app/en-light/window-models.png" width="640" alt="The Models page: a downloaded Qwen4 that is loaded and pinned, and another one downloading"></picture>
@@ -29,7 +29,7 @@ The engine listens on loopback only, requires an API key, never goes online, and
 
 - **Models.** Download a supported Qwen4 checkpoint from Hugging Face with one click: every file is pinned to a commit and checked against a SHA-256 before the model shows up. Load, unload, pin a model to load at launch, or move it to the Trash.
 - **Server.** The port, how many requests run at once, and the address and API key to copy into any OpenAI-compatible client.
-- **Memory.** What the engine is using right now, a memory limit, the prefix cache in memory and on disk, the maximum context.
+- **Memory.** What the engine is using right now, how much of Qwen4's experts stays in memory (the rest is read from files), the prefix cache in memory and on disk, the maximum context.
 - **Diagnostics.** Tokens per second over the last two minutes, time to first token, failures, the log, and a diagnostics report to copy (it contains no key and no request or answer text).
 
 | | |
@@ -50,7 +50,7 @@ The menu shows what is happening without opening the window: the model in memory
 
 ## Status
 
-Version **0.1.13** (2026-12-31). Luoke's development builds run on a tagged Luoke Engine release in place of oMLX.
+Version **0.1.14** (2027-01-01). Luoke's development builds run on a tagged Luoke Engine release in place of oMLX.
 
 The engine is implemented in `rt/` (Rust, on mlx-rt). Releases up to 0.1.7 were a Swift implementation on mlx-swift; its code is in the git history (commit `c08b7ed` and earlier). The two implementations are compared on the same machines in [bench/2026-12-21-rt-acceptance/](bench/2026-12-21-rt-acceptance/README.md) and [bench/2026-12-22-rt-vs-swift-why/](bench/2026-12-22-rt-vs-swift-why/README.md) (in Chinese).
 
@@ -94,6 +94,8 @@ To build it yourself you also need Xcode with its Metal toolchain, Rust (the ver
 tools/rt_build.sh          # the first build compiles MLX and takes a few minutes
 rt/target/release/luoke-engine generate --model-dir <model directory> --user "Describe Hangzhou in one sentence."
 ```
+
+A model another tool has downloaded is not downloaded again: what the engine can read in the Hugging Face cache, in oMLX and in Luoke.app is listed by `luoke-engine models` and used by its name ([Models you already have](docs/usage.md#models-you-already-have)).
 
 To use the menu bar app, or to run the engine as a server from a terminal and send chat requests, follow [docs/usage.md](docs/usage.md).
 

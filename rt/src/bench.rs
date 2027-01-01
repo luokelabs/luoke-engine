@@ -396,7 +396,7 @@ fn measure_model(a: &Arguments, dir: &Path, block: usize) -> Result<Measured, St
     let config = std::fs::read_to_string(dir.join("config.json"))
         .ok()
         .and_then(|text| serde_json::from_str::<Value>(&text).ok());
-    let local = Local::load(dir, PREFILL_STEP)?;
+    let local = Local::load(dir, PREFILL_STEP, None)?;
     let piece = local.text.encode(PASSAGE).map_err(|e| e.to_string())?;
     if piece.is_empty() {
         return Err("the tokenizer cannot encode the prompt".into());

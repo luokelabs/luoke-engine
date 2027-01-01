@@ -9,7 +9,7 @@
 不用终端，最快把引擎跑起来的办法。
 
 1. **拿到应用**：把发行版里的 `LuokeEngine-<版本>.app.zip` 解开，或者自己打：`tools/package.sh <输出目录>`，`LuokeEngine.app` 就在里面。发行版里的应用从 0.1.11 起签了名、公证过，第一次打开时 macOS 只问一次要不要打开。打不开的（比如 0.1.10），到「系统设置 → 隐私与安全性」里放行。
-2. **双击它**：菜单栏上出现一条螺线，引擎在 `127.0.0.1:8000` 上起来（8000 被占了就换一个空着的端口）。它的东西都在 `~/Library/Application Support/LuokeEngine`：密钥在 `settings.json`，模型在 `models/`，日志在 `logs/`。
+2. **双击它**：菜单栏上出现一只背着齿轮的螺，引擎在 `127.0.0.1:8000` 上起来（8000 被占了就换一个空着的端口）。它的东西都在 `~/Library/Application Support/LuokeEngine`：密钥在 `settings.json`，模型在 `models/`，日志在 `logs/`。
 3. **下载模型**：在菜单里点「设置…」，到「模型」页，按 Qwen4 那一行的下载。3 位的约 29 GB，4 位的约 33 GB；中途断了下次接着取。
 4. **加载**：按那一行的播放。点上图钉，下次应用起来时它自己加载。
 5. **接客户端**：在「服务」页把地址和密钥复制出来，填进任何 OpenAI 兼容的客户端：基础地址是 `http://127.0.0.1:8000/v1`，模型的名字就是「模型」页上写的那个。
@@ -18,11 +18,13 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/app/zh-dark/window-models.png"><img src="images/app/zh-light/window-models.png" width="640" alt="「模型」页"></picture>
 </p>
 
-「服务」「内存」两页改的是引擎怎么起（端口、同时处理几条、内存上限、缓存、最大上下文）。改了以后按「服务」页上的重启引擎才用上：有改动还没用上时，那个按钮是珊瑚红的。
+「服务」「内存」两页改的是引擎怎么起（端口、同时处理几条、Qwen4 的专家留多少在内存里、缓存、最大上下文）。改了以后按那一页顶上的重启引擎才记下、才用上：有改动还没用上时，那个按钮是珊瑚红的。没按就换到别的页或者关掉窗口，那一页回到原来的样子。
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/app/zh-dark/window-server.png"><img src="images/app/zh-light/window-server.png" width="400" alt="「服务」页"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="images/app/zh-dark/window-memory.png"><img src="images/app/zh-light/window-memory.png" width="400" alt="「内存」页"></picture>
 </p>
+
+「内存」页的**常驻专家**是 Qwen4 的专家留几 GB 在内存里。专家是权重里大的那一部分（3 位的 Qwen4-35B-A3B 是 14.1 GB）；超出这个数的留在 `~/Library/Application Support/LuokeEngine/experts` 的文件里，用到哪些读哪些。最右一档「全部」是专家全读进内存：最快，模型加载着的时候一直占 17 GB 上下。内存不超过 32 GB 的 Mac 上滑块一开始在 4 GB，M6 32 GB 上这样用时引擎进程最高占 5.5 GB；更大的 Mac 上一开始在「全部」。头一次把专家留在文件里加载时要把这些文件写出来（占 14.1 GB 的盘，20 秒上下），以后的加载一秒上下。把模型移到废纸篓（或者拿掉指到别处的模型的链接）时它的专家文件一起删。
 
 「诊断」页是最近两分钟每秒出多少 token；出了问题时可以复制一份诊断信息。
 
@@ -30,7 +32,7 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/app/zh-dark/window-diagnostics.png"><img src="images/app/zh-light/window-diagnostics.png" width="640" alt="「诊断」页"></picture>
 </p>
 
-手上已有的模型也能用：把[认得的结构](../README.zh-CN.md#认得的模型)的 MLX 权重放进模型目录（「模型」页上的文件夹按钮打开它）。
+手上已有的模型也能用：Hugging Face 的缓存、oMLX、螺壳.app 里引擎用得了的，应用起来时自己认出来，和下载的一样列在「模型」页上（见下面「本机已有的模型」）。别处的，把[认得的结构](../README.zh-CN.md#认得的模型)的 MLX 权重放进模型目录（「模型」页上的文件夹按钮打开它）。
 
 ## 快速开始
 
@@ -48,7 +50,7 @@ luoke-engine run qwen4-3bit
 
 ```console
 $ luoke-engine run qwen4-3bit "用一句话介绍杭州。"
-$ luoke-engine models          # 手上有的和能下载的
+$ luoke-engine models          # 手上有的（连别的工具下过的）和能下载的
 $ luoke-engine pull qwen4-4bit # 只下载，不聊
 $ luoke-engine rm qwen4-4bit   # 把一个模型移到废纸篓
 ```
@@ -77,7 +79,25 @@ curl -s -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" http
 
 有服务在跑的时候（这样起的，或者菜单栏应用），`luoke-engine run` 把话交给它，模型在两次之间一直加载着。没有服务时每次 `run` 自己加载模型，答完退出，不留后台进程。
 
-这几个命令和菜单栏应用用同一个目录 `~/Library/Application Support/LuokeEngine`：密钥在 `settings.json`，模型在 `models/`。应用里下载的模型命令行直接能用，反过来也一样。能下载的两个模型有短名：`qwen4-3bit`（`Qwen4-35B-A3B-oQ3e-mtp`）、`qwen4-4bit`（`Qwen4-35B-A3B-oQ4e-mtp`）。自己的[认得的结构](../README.zh-CN.md#认得的模型)的 MLX 权重放到 `models/` 下，用目录名叫它。
+这几个命令和菜单栏应用用同一个目录 `~/Library/Application Support/LuokeEngine`：密钥在 `settings.json`，模型在 `models/`。应用里下载的模型命令行直接能用，反过来也一样。「常驻专家」那个设置也是共用的：内存不超过 32 GB 的 Mac 上，`serve` 和 `run` 把 Qwen4 的专家留 4 GB 在内存里、其余从文件里读，除非应用的「内存」页另外设过，或者命令行上给了 `--qwen4-experts-in-memory`（全读进内存）或自己的 `--qwen4-experts-dir`。能下载的两个模型有短名：`qwen4-3bit`（`Qwen4-35B-A3B-oQ3e-mtp`）、`qwen4-4bit`（`Qwen4-35B-A3B-oQ4e-mtp`）。自己的[认得的结构](../README.zh-CN.md#认得的模型)的 MLX 权重放到 `models/` 下，用目录名叫它。
+
+### 本机已有的模型
+
+用别的工具下过的模型不用再下一遍。`models`、`run`、`pull`、`rm` 和不带 `--base-path`、`--model-dir` 的 `serve` 每次开头都到这几处看一遍，引擎用得了的对话模型就和下载的一样用：
+
+| 哪一家 | 看哪儿 |
+|---|---|
+| Hugging Face 的缓存 | `$HF_HUB_CACHE`，没设就 `$HUGGINGFACE_HUB_CACHE`、`$HF_HOME/hub`、`$XDG_CACHE_HOME/huggingface/hub`，都没设是 `~/.cache/huggingface/hub`。每个仓库取 `refs/main` 指的那个提交 |
+| oMLX | 它的 `settings.json` 里 `model.model_dirs` 写的目录，加上 `~/.omlx/models`（设置指到别处时也看；认 `OMLX_BASE_PATH`、`OMLX_MODEL_DIR`）。这个文件只读 `model` 一项 |
+| 螺壳.app | `~/Library/Application Support/luoke-core/models` |
+
+- **怎么算用得了**：`config.json` 的 `model_type` 是[认得的结构](../README.zh-CN.md#认得的模型)里对话的那几种（Qwen4、Qwen3.5、Gemma 4；嵌入、转写的模型是工作进程用的，不在这里认），文件齐（分片不缺、链接都指得到文件），权重文件的布局对，加载器只读文件头预估时不报错，带着分词器和对话模板（Qwen4 没有模板文件，它的对话格式是引擎自带的）。用不了的不列；想知道一个目录为什么不行，`luoke-engine inspect <目录>` 的第一行写着。
+- **怎么用上的**：在 `models/` 下放一个指过去的软链接，名字是那个目录或仓库的名字（被占了用 `组织--名字`）。不复制、不下载，那边的文件一个都不动。
+- **`models` 里的样子**：状态是 `ready (Hugging Face cache)`、`ready (oMLX)`、`ready (Luoke)`。菜单栏应用的「模型」页上是普通的一行，名字下面写在哪一家，最后一个按钮是在访达里显示它实际在哪。
+- **清单里的两个模型**：别处那一份的每个文件都和清单对得上（大小；16 MB 以内的文件还比 SHA-256）才用清单里的名字和短名，这时 `run`、`pull` 不再下载。
+- **那边删了、挪了**：下一遍看的时候链接跟着拿掉。Hugging Face 缓存里的仓库更新了，链接改指新的提交，名字不变。
+- **`rm`**：别家目录里的模型不归引擎删，`rm` 只告诉你它在哪。你自己放进 `models/` 的软链接，`rm` 只拿掉链接。
+- 带 `--base-path` 起的 `serve`（螺壳主控这样起）不做这些，只认给它的模型目录。菜单栏应用起来时、每次打开设置时各看一遍；它拿不到终端里设的环境变量，在终端里改过 `HF_HOME` 的，先在终端里跑一次 `luoke-engine models`。
 
 密钥和模型想放在别处，就把路径都自己给 `serve`，这时它什么都不替你补：
 
@@ -94,9 +114,9 @@ luoke-engine serve --base-path <放着 settings.json 的目录> --model-dir <模
 
 ```
 luoke-engine run <模型> [提示词]         # 聊，或者答一句；没下载的先问要不要下载
-luoke-engine models                     # 手上有的和能下载的模型
+luoke-engine models                     # 手上有的（连别的工具下过的）和能下载的模型
 luoke-engine pull <模型>                # 下载一个模型
-luoke-engine rm <模型>                  # 把一个模型移到废纸篓
+luoke-engine rm <模型>                  # 把一个下载的模型移到废纸篓
 luoke-engine key                        # 打印密钥
 luoke-engine serve                      # 起服务：默认的目录，端口 8000
 luoke-engine serve --base-path B --model-dir M --host 127.0.0.1 --port P --memory-guard-gb G
@@ -104,7 +124,7 @@ luoke-engine generate --model-dir <模型目录> --user "用一句话介绍杭�
 luoke-engine score-worker <模型目录>      # 打分工作进程：标准输入一行请求、标准输出一行答复，不听端口
 luoke-engine embed-worker <模型目录>      # 嵌入工作进程（EmbeddingGemma 2；带 --media 收图片和声音），同样按行收发
 luoke-engine transcribe-worker <模型目录> # 转写工作进程（Qwen3-ASR），同样按行收发
-luoke-engine inspect <模型目录>
+luoke-engine inspect <模型目录>           # 引擎用不用得了它、为什么；量化办法和每个数组
 luoke-engine bench [--model-dir M]          # 读内存的带宽；带模型时再量读提示、首字、出字，和带宽上限比，见 docs/bench.md
 luoke-engine selftest                       # 在 GPU 上算一个小矩阵乘法，核对结果
 luoke-engine --version
@@ -118,6 +138,7 @@ luoke-engine --version
 | `--prompt-mlx-cache-mb N` | 读提示词的那几步里，MLX 留着准备复用的缓冲最多 N MB（`0` 是一点不留）：读长提示词时最高占得少，读得慢一点。只出字的步子不受影响 |
 | `--qwen4-mtp-rows N` | Qwen4 的多 token 预测层只给 N 个 token 打分，不给整个词表（`all`，默认）。答的 token 不变；预测层的输出层在一步里占得多的机器上出字快 |
 | `--keep-alive-s N` | 没有请求时隔一秒让模型读一个 token，到最后一条请求以后 N 秒为止，GPU 不降下来。M3 Ultra 256 GB、Qwen4-35B-A3B 上，停 5 秒、30 秒以后来的短请求首字从 181–189 毫秒变成 110 毫秒左右，这 N 秒里占一个核的 7%；答复不变。`0`（默认）是空闲时什么都不算。Qwen4 专家留在文件里时读了也不早，不做。做的时候 `/v1/status` 里这个模型多一项 `keep_alive` |
+| `--prefix-point-spacing N` | 读提示词时两个前缀缓存断点之间至少隔 N 个 token（向上取整到 32-token 块；`0` 是默认，不跳过任何断点）。16 GB 机器上 Qwen4 专家映射着用时，能把短提示词和多轮短历史里多余的切段合进一次扫盘，冷首字降一半左右、前缀状态少占内存；短于 N 个 token 的系统提示词不再单独留断点，同一 N 下开、关缓存答复仍逐字相同 |
 
 前两个是给小内存机器的。MLX RT 在 M6 32 GB 上用它自己的示例服务（不是引擎）量过：Qwen4-35B-A3B 专家留在文件里、留用 4 GiB，一条冷的 2 万 token 提示词，两个都不开时进程最高 7.80 GB、出字每秒 45.6 个 token，两个都开（上限 64 MiB、词向量表留在文件里）时 5.87 GB [5.81–5.88]、每秒 45.8 个。引擎自己在 M6 上还没核过；在 M3 Ultra 上的数见 [rt/README.md](../rt/README.md)。
 

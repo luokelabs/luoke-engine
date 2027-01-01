@@ -4,7 +4,7 @@
 
 **[螺壳](https://luoke.ai)的本机推理引擎：用 Rust 写、底层是 MLX 的一个可执行文件，<br>只服务认得的几种模型，把它们跑快。**
 
-[![Version](https://img.shields.io/badge/version-0.1.13-blue)](https://github.com/luokelabs/luoke-engine)
+[![Version](https://img.shields.io/badge/version-0.1.14-blue)](https://github.com/luokelabs/luoke-engine)
 [![License](https://img.shields.io/github/license/luokelabs/luoke-engine)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-macOS%2026.2%2B%20%C2%B7%20Apple%20Silicon-lightgrey)](docs/development.zh-CN.md)
 [![Rust](https://img.shields.io/badge/Rust-1.97-orange?logo=rust&logoColor=white)](rt/rust-toolchain.toml)
@@ -21,7 +21,7 @@
 
 ## 菜单栏应用
 
-`LuokeEngine.app` 不用终端就能跑引擎。双击它，菜单栏上出现一条螺线：引擎已经在 `127.0.0.1:8000` 上答请求，密钥也替你生成好了。别的都在一个设置窗口里，中文、英文都有，浅色、深色都跟着系统。
+`LuokeEngine.app` 不用终端就能跑引擎。双击它，菜单栏上出现一只背着齿轮的螺：引擎已经在 `127.0.0.1:8000` 上答请求，密钥也替你生成好了。别的都在一个设置窗口里，中文、英文都有，浅色、深色都跟着系统。
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/app/zh-dark/window-models.png"><img src="docs/images/app/zh-light/window-models.png" width="640" alt="「模型」页：一个下载好的 Qwen4 加载着、点了图钉，另一个在下载"></picture>
@@ -29,7 +29,7 @@
 
 - **模型**：点一下就从 Hugging Face 下载认得的 Qwen4；每个文件都定在一个提交上，SHA-256 对上了模型才出现在列表里。加载、卸载、点图钉让它启动时自己加载、移到废纸篓。
 - **服务**：端口、同时处理几条请求；地址和密钥复制出来，填进任何 OpenAI 兼容的客户端。
-- **内存**：引擎现在用了多少、内存上限、内存里和盘上的前缀缓存、最大上下文。
+- **内存**：引擎现在用了多少、Qwen4 的专家留多少在内存里（其余从文件里读）、内存里和盘上的前缀缓存、最大上下文。
 - **诊断**：最近两分钟每秒出多少 token、首字用时、失败数、日志，还有一份可以复制的诊断信息（里面没有密钥，也没有请求和答复的文字）。
 
 | | |
@@ -50,7 +50,7 @@
 
 ## 现状
 
-版本 **0.1.13**（2026-12-31）。螺壳的开发版已经用螺壳引擎的发行版替下了 oMLX。
+版本 **0.1.14**（2027-01-01）。螺壳的开发版已经用螺壳引擎的发行版替下了 oMLX。
 
 引擎的实现在 `rt/`（Rust，底下是 mlx-rt）。0.1.7 及以前发布的是底下用 mlx-swift 的 Swift 实现，代码在 git 历史里（提交 `c08b7ed` 及以前）；两个实现在同一台机器上的对比见 [bench/2026-12-21-rt-acceptance/](bench/2026-12-21-rt-acceptance/README.md)、[bench/2026-12-22-rt-vs-swift-why/](bench/2026-12-22-rt-vs-swift-why/README.md)。
 
@@ -94,6 +94,8 @@ luoke-engine serve                               # OpenAI 兼容的服务，http
 tools/rt_build.sh          # 第一次要编 MLX，几分钟
 rt/target/release/luoke-engine generate --model-dir <模型目录> --user "用一句话介绍杭州。"
 ```
+
+用别的工具下过的模型不用再下：Hugging Face 的缓存、oMLX、螺壳.app 里引擎用得了的，`luoke-engine models` 直接列出来，照名字用（[本机已有的模型](docs/usage.zh-CN.md#本机已有的模型)）。
 
 用菜单栏应用，或者在终端里起成服务、发对话请求，照 [docs/usage.zh-CN.md](docs/usage.zh-CN.md)。
 
